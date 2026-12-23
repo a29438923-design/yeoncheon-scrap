@@ -1024,6 +1024,7 @@
   var PHONE = "01053703883";
   var IS_IOS = /iP(hone|ad|od)/.test(navigator.userAgent) ||
     (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  var IS_MOBILE_UA = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
   var K_MEMBERS = "dongwol_members_v1";
   var K_SESSION = "dongwol_session_v1";
   var K_LANG = "dongwol_lang";
@@ -1633,7 +1634,8 @@
   }
   function sharePage() {
     var data = { title: t("share.title"), text: t("share.text"), url: window.location.href };
-    if (navigator.share) {
+    // 띄워쓰기·데스크톱에서는 OS 공유 시트 대신 링크 복사로 안내 (모바일은 Web Share API 사용)
+    if (navigator.share && IS_MOBILE_UA) {
       var p = null, started = Date.now();
       try { p = navigator.share(data); } catch (err) { p = null; }
       if (p && typeof p.then === "function") {
