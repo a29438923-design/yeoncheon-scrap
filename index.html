@@ -810,11 +810,28 @@
     return v;
   }
 
-  // ---------- 오늘 날짜 ----------
-  (function setDate() {
-    var d = new Date();
+  // ---------- 기준일 표시 (prices.json updatedAt 반영, 없으면 오늘 날짜) ----------
+  function parseDateValue(value) {
+    if (value == null) return null;
+    if (typeof value === "number") {
+      var t = new Date(value);
+      return isFinite(t.getTime()) ? t : null;
+    }
+    var s = String(value).trim();
+    var m = s.match(/^(\d{4})[-./](\d{1,2})[-./](\d{1,2})/);
+    if (m) {
+      var d = new Date(parseInt(m[1], 10), parseInt(m[2], 10) - 1, parseInt(m[3], 10));
+      return isNaN(d.getTime()) ? null : d;
+    }
+    var d2 = new Date(s);
+    return isFinite(d2.getTime()) ? d2 : null;
+  }
+
+  function setDateLabel(value) {
+    var d = parseDateValue(value) || new Date();
     $("dateLbl").textContent = d.getFullYear() + "년 " + (d.getMonth() + 1) + "월 " + d.getDate() + "일 기준";
-  })();
+  }
+  setDateLabel();
 
   // ---------- 단가표 ----------
   function renderPriceGrid() {
@@ -923,6 +940,7 @@
       return;
     }
     state.list.push({
+      id: item.id,
       name: item.name,
       unit: item.unit,
       weight: w,
@@ -1105,6 +1123,94 @@
     }
   });
 
+  // ---------- prices.json 실시간 단가 연동 ----------
+  function toPriceNumber(v) {
+    if (typeof v === "number") return isFinite(v) && v >= 0 ? Math.round(v) : null;
+    if (typeof v === "string") {
+      var s = v.replace(/[,\s원]/g, "");
+      if (!/^\d+(\.\d+)?$/.test(s)) return null;
+      var n = parseFloat(s);
+      return isFinite(n) && n >= 0 ? Math.round(n) : null;
+    }
+    return null;
+  }
+
+  // prices.json 형식: { updatedAt, prices: { copper: 10500, ... } }
+  // 배열([{ id, price }]) 또는 최상위 id:가격 맵도 허용
+  function applyPriceData(data) {
+    if (!data || typeof data !== "object") return false;
+    var map = {};
+    var src = data.prices || data.items || data;
+    if (Array.isArray(src)) {
+      src.forEach(function (row) {
+        if (!row || row.id == null) return;
+        var n = toPriceNumber(row.price != null ? row.price : row.unitPrice);
+        if (n != null) map[String(row.id)] = n;
+      });
+    } else if (src && typeof src === "object") {
+      Object.keys(src).forEach(function (key) {
+        if (key === "updatedAt" || key === "currency" || key === "unitNote" || key === "note") return;
+        var v = src[key];
+        if (v && typeof v === "object") v = v.price != null ? v.price : v.unitPrice;
+        var n = toPriceNumber(v);
+        if (n != null) map[key] = n;
+      });
+    }
+
+    var applied = 0;
+    PRICES.forEach(function (item) {
+      var keys = [item.id];
+      if (item.id === "appliance") keys.push("appliances");
+      if (item.id === "appliances") keys.push("appliance");
+      for (var i = 0; i < keys.length; i++) {
+        if (Object.prototype.hasOwnProperty.call(map, keys[i])) {
+          item.price = map[keys[i]];
+          applied++;
+          break;
+        }
+      }
+    });
+    if (applied > 0) {
+      if (data.updatedAt != null) setDateLabel(data.updatedAt);
+      return true;
+    }
+    return false;
+  }
+
+  // 이미 견적에 담아 둔 품목도 새 단가로 다시 계산
+  function syncListPrices() {
+    state.list.forEach(function (x) {
+      if (!x.id) return;
+      for (var i = 0; i < PRICES.length; i++) {
+        if (PRICES[i].id === x.id) {
+          x.name = PRICES[i].name;
+          x.unit = PRICES[i].unit;
+          x.price = PRICES[i].price;
+          x.amount = Math.round(x.weight * x.price);
+          break;
+        }
+      }
+    });
+  }
+
+  function loadPrices() {
+    if (typeof fetch !== "function") return;
+    fetch("./prices.json?t=" + Date.now(), { cache: "no-store" })
+      .then(function (res) {
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return res.json();
+      })
+      .then(function (data) {
+        if (!applyPriceData(data)) return;
+        syncListPrices();
+        renderAll();
+        updateMessage();
+      })
+      .catch(function () {
+        // 네트워크 실패 시 내장 기본 단가(PRICES) 그대로 유지
+      });
+  }
+
   // ---------- 전체 갱신 ----------
   function renderAll() {
     renderPriceGrid();
@@ -1115,6 +1221,7 @@
 
   renderAll();
   updateMessage();
+  loadPrices();
 })();
 </script>
 </body>
