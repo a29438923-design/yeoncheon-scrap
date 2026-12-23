@@ -450,6 +450,28 @@
   .hint svg { width: 15px; height: 15px; flex-shrink: 0; margin-top: 2px; fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
   .hint strong { font-weight: 700; }
 
+  /* ---------- 사진 무료 수거 / 비용 안내 ---------- */
+  .free-card {
+    border: 1.5px solid var(--brand);
+    background: linear-gradient(160deg, var(--brand-soft) 0%, var(--card) 62%);
+  }
+  .free-card .step { font-size: 16px; }
+  .btn-free { min-height: 58px; font-size: 17.5px; letter-spacing: -0.02em; }
+  .cost-notice {
+    display: flex; align-items: flex-start; gap: 7px;
+    margin-top: 10px;
+    padding: 11px 13px;
+    border-radius: 12px;
+    background: var(--accent-soft);
+    border: 1.5px solid var(--accent);
+    color: var(--ink);
+    font-size: 13.5px;
+    font-weight: 700;
+    line-height: 1.5;
+  }
+  .cost-notice svg { width: 17px; height: 17px; flex-shrink: 0; margin-top: 1px; fill: none; stroke: var(--accent); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .actions .cost-notice { margin-top: 2px; }
+
   .actions { display: grid; gap: 9px; margin-top: 20px; }
   .actions-note { font-size: 12px; color: var(--faint); text-align: center; line-height: 1.5; margin-top: 2px; }
 
@@ -527,7 +549,7 @@
           <small>사진 견적 · 방문 수거</small>
         </span>
       </a>
-      <a class="top-call" href="tel:01053703883" aria-label="전화 상담 010-5370-3883">
+      <a class="top-call" href="tel:01093428923" aria-label="전화 상담 010-9342-8923">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
         전화 상담
       </a>
@@ -541,6 +563,7 @@
       <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>계좌 즉시 입금</li>
     </ul>
     <nav class="quicknav" aria-label="페이지 바로 가기">
+      <a href="#free">📷 사진 무료 수거</a>
       <a href="#prices">오늘 단가표</a>
       <a href="#calc">견적 계산기</a>
       <a href="#apply">수거 신청</a>
@@ -549,6 +572,29 @@
 </header>
 
 <main class="wrap">
+
+  <!-- ===== 사진 무료 수거 신청 ===== -->
+  <section id="free" class="card free-card" aria-labelledby="freeTitle">
+    <div class="sec-head">
+      <span class="step" aria-hidden="true">📷</span>
+      <div>
+        <h2 id="freeTitle">사진만 보내면 무료 수거 문의</h2>
+        <p>품목·무게를 몰라도 괜찮아요. <strong>현장 사진</strong>만 문자로 보내 주시면 바로 확인해서 안내드려요.</p>
+      </div>
+    </div>
+
+    <a id="freeSmsBtn" class="btn btn-primary btn-free" href="sms:01093428923?body=%5B%EC%97%B0%EC%B2%9C%EA%B3%A0%EB%AC%BC%EC%83%81%20%EC%82%AC%EC%A7%84%20%EB%AC%B4%EB%A3%8C%20%EC%88%98%EA%B1%B0%20%EB%AC%B8%EC%9D%98%5D%0A%EB%B0%A9%EB%AC%B8%20%EC%A3%BC%EC%86%8C%3A%20(%EC%A3%BC%EC%86%8C%20%EB%AF%B8%EC%9E%85%EB%A0%A5)%0A%ED%9D%AC%EB%A7%9D%20%EC%8B%9C%EA%B0%84%3A%20%ED%98%91%EC%9D%98%0A%EC%82%AC%EC%A7%84%3A%20%EC%9D%B4%20%EB%AC%B8%EC%9E%90%EC%97%90%20%EC%B2%A8%EB%B6%80%ED%95%A9%EB%8B%88%EB%8B%A4.%20(%EB%AC%B8%EC%9E%90%20%EC%95%B1%EC%97%90%EC%84%9C%20%F0%9F%93%8E%EB%A1%9C%20%EC%82%AC%EC%A7%84%EC%9D%84%20%EC%B2%A8%EB%B6%80%ED%95%B4%20%EC%A3%BC%EC%84%B8%EC%9A%94)">
+      📷 사진 무료 수거 신청
+    </a>
+    <p class="cost-notice" role="note">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.6v.2"/></svg>
+      <span>※ 품목·상태·현장 여건에 따라 수거 비용이 발생할 수 있습니다.</span>
+    </p>
+    <p class="hint">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.6v.2"/></svg>
+      <span>버튼을 누르면 문자 앱이 열려요. <strong>📎 첨부 버튼</strong>을 눌러 현장 사진을 함께 보내 주세요. 아래 <strong>3번 ‘사진 올리고 방문 수거 신청’</strong>에 주소·메모를 적으면 문자에 자동으로 담겨요.</span>
+    </p>
+  </section>
 
   <!-- ===== 오늘의 매입 단가표 ===== -->
   <section id="prices" class="card" aria-labelledby="pricesTitle">
@@ -659,14 +705,18 @@
     </div>
 
     <div class="actions">
-      <a id="smsBtn" class="btn btn-primary" href="sms:01053703883?body=%5B%EC%97%B0%EC%B2%9C%EA%B3%A0%EB%AC%BC%EC%83%81%20%EB%B0%A9%EB%AC%B8%20%EC%88%98%EA%B1%B0%20%EC%8B%A0%EC%B2%AD%5D">
+      <a id="smsBtn" class="btn btn-primary" href="sms:01093428923?body=%5B%EC%97%B0%EC%B2%9C%EA%B3%A0%EB%AC%BC%EC%83%81%20%EB%B0%A9%EB%AC%B8%20%EC%88%98%EA%B1%B0%20%EC%8B%A0%EC%B2%AD%5D">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.4 8.7 8.7 0 0 1-3.7-.8L3 21l1.9-5.6a8.3 8.3 0 0 1-.9-3.9A8.4 8.4 0 0 1 12.5 3 8.4 8.4 0 0 1 21 11.5Z"/></svg>
         문자로 수거 신청하기
       </a>
-      <a id="telBtn" class="btn btn-outline" href="tel:01053703883">
+      <a id="telBtn" class="btn btn-outline" href="tel:01093428923">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
-        바로 전화 상담 · 010-5370-3883
+        바로 전화 상담 · 010-9342-8923
       </a>
+      <p class="cost-notice" role="note">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.6v.2"/></svg>
+        <span>※ 품목·상태·현장 여건에 따라 수거 비용이 발생할 수 있습니다.</span>
+      </p>
       <p class="actions-note">문자를 보내면 사장님 휴대폰으로 바로 접수돼요. 사진은 문자에 첨부해 주세요.</p>
     </div>
 
@@ -676,7 +726,7 @@
         <button id="copyBtn" class="btn btn-soft btn-sm" type="button" style="margin:0">복사</button>
       </div>
       <textarea id="msgOut" class="input" rows="7" readonly aria-label="문자로 보낼 신청 내용"></textarea>
-      <p class="actions-note" style="text-align:left;margin-top:7px">문자 앱이 내용을 자동으로 채우지 않는 기기라면, 위 내용을 길게 눌러 복사한 뒤 <strong>010-5370-3883</strong>으로 문자를 보내 주세요.</p>
+      <p class="actions-note" style="text-align:left;margin-top:7px">문자 앱이 내용을 자동으로 채우지 않는 기기라면, 위 내용을 길게 눌러 복사한 뒤 <strong>010-9342-8923</strong>으로 문자를 보내 주세요.</p>
     </div>
   </section>
 
@@ -685,12 +735,12 @@
 <footer>
   <div class="foot-brand"><span aria-hidden="true">♻</span> 연천고물상</div>
   <p>고철 · 구리 · 알루미늄 · 폐전선 · 폐가전 · 폐지 방문 수거</p>
-  <p>전화 상담 <a href="tel:01053703883">010-5370-3883</a></p>
+  <p>전화 상담 <a href="tel:01093428923">010-9342-8923</a></p>
   <small>표시된 매입 단가는 오늘 기준이며, 시세와 현장 품질·계근 결과에 따라 달라질 수 있습니다.<br>이 페이지는 고객님의 사진을 서버에 저장·전송하지 않습니다.</small>
 </footer>
 
 <div class="sticky-cta" aria-label="빠른 상담">
-  <a class="btn btn-outline" href="tel:01053703883">전화 상담</a>
+  <a class="btn btn-outline" href="tel:01093428923">전화 상담</a>
   <a class="btn btn-primary" href="#apply">수거 신청하기</a>
 </div>
 
@@ -700,8 +750,8 @@
 (function () {
   "use strict";
 
-  var PHONE = "01053703883";
-  var PHONE_PRETTY = "010-5370-3883";
+  var PHONE = "01093428923";
+  var PHONE_PRETTY = "010-9342-8923";
   var IS_IOS = /iPhone|iPad|iPod/.test(navigator.userAgent || "");
 
   // 오늘의 매입 단가 (원/단위)
@@ -986,6 +1036,19 @@
     return lines.join("\n");
   }
 
+  // ---------- 사진 무료 수거 문의 메시지 ----------
+  function buildFreeMessage() {
+    var lines = ["[연천고물상 사진 무료 수거 문의]"];
+    var addr = $("addr").value.trim();
+    var visit = $("visit").value.trim();
+    var note = $("note").value.trim();
+    lines.push("방문 주소: " + (addr || "(주소 미입력)"));
+    lines.push("희망 시간: " + (visit || "협의"));
+    if (note) lines.push("현장 메모: " + note);
+    lines.push("사진: 이 문자에 첨부합니다. (문자 앱에서 📎로 사진을 첨부해 주세요)");
+    return lines.join("\n");
+  }
+
   function smsHref(msg) {
     // iOS는 &body=, Android는 ?body= — 둘 다 동작하는 형식으로 분기
     return "sms:" + PHONE + (IS_IOS ? "&body=" : "?body=") + encodeURIComponent(msg);
@@ -995,6 +1058,7 @@
     var msg = buildMessage();
     $("msgOut").value = msg;
     $("smsBtn").setAttribute("href", smsHref(msg));
+    $("freeSmsBtn").setAttribute("href", smsHref(buildFreeMessage()));
   }
 
   ["addr", "note"].forEach(function (id) {
@@ -1013,6 +1077,11 @@
       $("addr").scrollIntoView({ behavior: "smooth", block: "center" });
       setTimeout(function () { $("addr").focus(); }, 350);
     }
+  });
+
+  // 사진 무료 수거 버튼은 주소 없이도 바로 문자창이 열려요 (입력한 주소·메모 자동 반영)
+  $("freeSmsBtn").addEventListener("click", function () {
+    updateMessage();
   });
 
   // ---------- 복사하기 ----------
