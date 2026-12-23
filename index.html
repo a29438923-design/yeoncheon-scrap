@@ -184,6 +184,19 @@
   }
   .quicknav a:first-child { background: var(--hero-hi); color: #3B2A05; }
   .quicknav a:active { transform: scale(0.97); }
+  .hero-share-row { display: flex; margin-top: 14px; }
+  .hero-share {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    min-height: 44px; padding: 0 18px;
+    border-radius: 999px;
+    background: var(--hero-hi);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    color: #3B2A05;
+    font-size: 14px; font-weight: 800; letter-spacing: -0.01em;
+    white-space: nowrap;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+  }
+  .hero-share:active { transform: scale(0.97); }
 
   /* ---------- Sections ---------- */
   main.wrap { display: grid; gap: 14px; padding-top: 16px; }
@@ -490,6 +503,18 @@
   .foot-brand { display: inline-flex; align-items: center; gap: 6px; font-size: 15px; font-weight: 800; color: var(--ink); margin-bottom: 4px; }
   .foot-brand span { color: var(--brand); }
   footer a { color: var(--brand); font-weight: 700; text-decoration: none; }
+  .foot-share {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    margin-top: 12px;
+    min-height: 44px; padding: 0 18px;
+    border-radius: 999px;
+    background: var(--brand-soft);
+    border: 1.5px solid var(--brand);
+    color: var(--brand);
+    font-size: 13.5px; font-weight: 700;
+    white-space: nowrap;
+  }
+  .foot-share:active { transform: scale(0.97); }
   footer small { display: block; margin-top: 8px; font-size: 11.5px; color: var(--faint); line-height: 1.6; }
 
   /* ---------- Sticky mobile CTA ---------- */
@@ -562,6 +587,9 @@
       <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>현장 계근</li>
       <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>계좌 즉시 입금</li>
     </ul>
+    <div class="hero-share-row">
+      <button type="button" class="hero-share" data-share aria-label="연천자원 페이지 링크 공유하기">🔗 페이지 공유</button>
+    </div>
     <nav class="quicknav" aria-label="페이지 바로 가기">
       <a href="#prices">오늘 단가표</a>
       <a href="#calc">견적 계산기</a>
@@ -736,6 +764,7 @@
   <div class="foot-brand"><span aria-hidden="true">♻</span> 연천자원</div>
   <p>고철 · 구리 · 알루미늄 · 폐전선 · 폐가전 · 폐지 방문 수거</p>
   <p>전화 상담 <a href="tel:01093428923">010-9342-8923</a></p>
+  <button type="button" class="foot-share" data-share aria-label="연천자원 페이지 링크 공유하기">🔗 페이지 공유</button>
   <small>표시된 매입 단가는 오늘 기준이며, 시세와 현장 품질·계근 결과에 따라 달라질 수 있습니다.<br>이 페이지는 고객님의 사진을 서버에 저장·전송하지 않습니다.</small>
 </footer>
 
@@ -1122,6 +1151,66 @@
       fallback();
     }
   });
+
+  // ---------- 페이지 공유 ----------
+  var SHARE_TITLE = "연천자원 · 사진 견적 & 방문 수거";
+  var SHARE_TEXT = "고철·비철·폐가전·파지 사진 한 장으로 바로 견적 받고 방문 수거 신청하세요!";
+  var SHARE_TOAST = "링크가 복사되었어요! 카톡이나 문자에 붙여넣어 보세요.";
+
+  function copyShareUrl() {
+    var url = window.location.href;
+    function legacyCopy() {
+      var ta = document.createElement("textarea");
+      ta.value = url;
+      ta.setAttribute("readonly", "");
+      ta.setAttribute("aria-hidden", "true");
+      ta.style.position = "fixed";
+      ta.style.top = "-9999px";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (err) { ok = false; }
+      document.body.removeChild(ta);
+      if (ok) toast(SHARE_TOAST);
+      return ok;
+    }
+    function clipboardFallback() {
+      if (legacyCopy()) return;
+      toast("주소창의 링크를 길게 눌러 복사해 주세요");
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) {
+      navigator.clipboard.writeText(url).then(function () {
+        toast(SHARE_TOAST);
+      }, clipboardFallback);
+    } else {
+      clipboardFallback();
+    }
+  }
+
+  function sharePage() {
+    var data = { title: SHARE_TITLE, text: SHARE_TEXT, url: window.location.href };
+    if (navigator.share) {
+      var p = null;
+      try { p = navigator.share(data); } catch (err) { p = null; }
+      if (p && typeof p.then === "function") {
+        p.then(function () {}, function (err) {
+          if (err && err.name === "AbortError") return;
+          copyShareUrl();
+        });
+        return;
+      }
+      copyShareUrl();
+    } else {
+      copyShareUrl();
+    }
+  }
+
+  var shareBtns = document.querySelectorAll("[data-share]");
+  for (var s = 0; s < shareBtns.length; s++) {
+    shareBtns[s].addEventListener("click", sharePage);
+  }
 
   // ---------- prices.json 실시간 단가 연동 ----------
   function toPriceNumber(v) {
