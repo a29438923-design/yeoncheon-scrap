@@ -197,6 +197,20 @@
   .hero-actions .btn { font-size: 15px; padding-left: 10px; padding-right: 10px; }
   .btn-hero-primary { background: #fff; color: #003E6B; box-shadow: 0 8px 22px rgba(0,0,0,0.22); }
   .btn-hero-outline { background: rgba(255,255,255,0.10); border-color: rgba(255,255,255,0.42); color: #fff; }
+  .hero-share-row { display: flex; margin-top: 12px; }
+  .hero-share {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    min-height: 44px; padding: 0 18px;
+    border-radius: 999px;
+    background: rgba(159, 216, 255, 0.14);
+    border: 1px solid rgba(159, 216, 255, 0.42);
+    color: var(--hero-hi);
+    font-family: inherit; font-size: 14px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.35;
+    white-space: nowrap;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.16);
+  }
+  .hero-share:active { transform: scale(0.97); }
   .quicknav {
     display: flex;
     gap: 6px;
@@ -529,6 +543,19 @@
   .foot-brand svg { width: 22px; height: 22px; }
   footer p { margin: 2px 0; }
   footer small { display: block; margin-top: 10px; font-size: 11.5px; color: var(--faint); line-height: 1.65; }
+  .foot-share {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    margin-top: 12px;
+    min-height: 44px; padding: 0 18px;
+    border-radius: 999px;
+    background: var(--brand-soft);
+    border: 1.5px solid var(--brand);
+    color: var(--brand-text);
+    font-family: inherit; font-size: 13.5px; font-weight: 700; line-height: 1.35;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .foot-share:active { transform: scale(0.97); }
 
   /* ===== Sticky CTA ===== */
   .sticky-cta {
@@ -622,6 +649,9 @@
     <div class="hero-actions">
       <a class="btn btn-hero-primary" href="#quote">📷 1차 사진 견적 문의</a>
       <a class="btn btn-hero-outline" href="tel:01053703883">전화 상담</a>
+    </div>
+    <div class="hero-share-row">
+      <button type="button" class="hero-share" data-share aria-label="금오환경 주원산업 페이지 링크 공유하기">🔗 페이지 공유</button>
     </div>
     <nav class="quicknav" aria-label="페이지 바로 가기">
       <a href="#items">취급 품목</a>
@@ -936,6 +966,7 @@
   </div>
   <p>폐기물 종합재활용업 · 정수처리오니 · 하수준설토 · 무기성오니 · 광재류 · 분진 · 폐내화물 · 폐토사</p>
   <p>대표 이종수 · 휴대폰 <a href="tel:01053703883">010-5370-3883</a> · 사무실 <a href="tel:0553111378">055-311-1378</a> · <a href="mailto:1000yr@naver.com">1000yr@naver.com</a></p>
+  <button type="button" class="foot-share" data-share aria-label="금오환경 주원산업 페이지 링크 공유하기">🔗 페이지 공유</button>
   <small>처리 단가는 톤(ton)당 기준의 변동 단가이며, 배출지 거리 · 운반 차량 · 예상 물량 · 폐기물 성상(수분·혼합 여부)과 현장 실사 결과에 따라 달라집니다.<br>이 페이지는 고객님이 입력한 내용과 고른 사진을 서버에 저장·전송하지 않습니다.</small>
 </footer>
 
@@ -1276,6 +1307,66 @@
   }
   wireCopy("copyBtn1", "msg1", "견적 문의 내용을 복사했어요");
   wireCopy("copyBtn2", "msg2", "방문 예약 내용을 복사했어요");
+
+  // ---------- 페이지 공유 ----------
+  var SHARE_TITLE = "(주)금오환경 · (주)주원산업 · 산업폐기물 1차 견적 & 방문 예약";
+  var SHARE_TEXT = "정수처리오니·하수준설토·폐토사 등 산업폐기물 처리, 사진 한 장으로 1차 견적 받아보세요!";
+  var SHARE_TOAST = "링크가 복사되었어요! 카톡이나 문자에 붙여넣어 보세요.";
+
+  function copyShareUrl() {
+    var url = window.location.href;
+    function legacyCopy() {
+      var ta = document.createElement("textarea");
+      ta.value = url;
+      ta.setAttribute("readonly", "");
+      ta.setAttribute("aria-hidden", "true");
+      ta.style.position = "fixed";
+      ta.style.top = "-9999px";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (err) { ok = false; }
+      document.body.removeChild(ta);
+      if (ok) toast(SHARE_TOAST);
+      return ok;
+    }
+    function clipboardFallback() {
+      if (legacyCopy()) return;
+      toast("주소창의 링크를 길게 눌러 복사해 주세요");
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) {
+      navigator.clipboard.writeText(url).then(function () {
+        toast(SHARE_TOAST);
+      }, clipboardFallback);
+    } else {
+      clipboardFallback();
+    }
+  }
+
+  function sharePage() {
+    var data = { title: SHARE_TITLE, text: SHARE_TEXT, url: window.location.href };
+    if (navigator.share) {
+      var p = null;
+      try { p = navigator.share(data); } catch (err) { p = null; }
+      if (p && typeof p.then === "function") {
+        p.then(function () {}, function (err) {
+          if (err && err.name === "AbortError") return;
+          copyShareUrl();
+        });
+        return;
+      }
+      copyShareUrl();
+    } else {
+      copyShareUrl();
+    }
+  }
+
+  var shareBtns = document.querySelectorAll("[data-share]");
+  for (var s = 0; s < shareBtns.length; s++) {
+    shareBtns[s].addEventListener("click", sharePage);
+  }
 
   // ---------- 초기화 ----------
   $("visitDate").min = todayStr();
