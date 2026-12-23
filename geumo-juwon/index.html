@@ -1120,11 +1120,13 @@
   function fmtDate(v) {
     if (!v) return "";
     var p = String(v).split("-");
-    if (p.length !== 3) return v;
-    var d = new Date(+p[0], +p[1] - 1, +p[2]);
-    if (isNaN(d.getTime())) return v;
+    if (p.length !== 3 || !/^\d{4}$/.test(p[0])) return "";
+    var y = +p[0], m = +p[1], day = +p[2];
+    if (!(m >= 1 && m <= 12) || !(day >= 1 && day <= 31)) return "";
+    var d = new Date(y, m - 1, day);
+    if (isNaN(d.getTime()) || d.getMonth() !== m - 1 || d.getDate() !== day) return "";
     var w = ["일", "월", "화", "수", "목", "금", "토"][d.getDay()];
-    return p[0] + "년 " + (+p[1]) + "월 " + (+p[2]) + "일 (" + w + ")";
+    return y + "년 " + m + "월 " + day + "일 (" + w + ")";
   }
 
   function todayStr() {
@@ -1218,7 +1220,7 @@
   // ---------- 2차 방문 예약 버튼 검증 ----------
   function checkStep2() {
     updateMessages();
-    if (!$("visitDate").value) {
+    if (!fmtDate($("visitDate").value)) {
       toast("방문 희망일을 선택해 주세요");
       $("visitDate").scrollIntoView({ behavior: "smooth", block: "center" });
       setTimeout(function () { $("visitDate").focus(); }, 350);
