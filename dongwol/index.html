@@ -3,13 +3,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="description" content="주식회사 동월 — 하나의 달, 두 개의 얼굴. 낮의 동월 양지바른토스트(07:00–19:00)와 밤의 동월 음지바른토스트(17:00–02:00), 2-Brand 토스트 프랜차이즈. 가맹비 0원 창업 안내.">
-<meta name="theme-color" id="themeColor" content="#FAF3E3">
+<meta name="description" id="metaDesc" content="주식회사 동월 — 하나의 달, 두 개의 얼굴. 낮의 동월 양지바른토스트(07:00–19:00)와 밤의 동월 음지바른토스트(17:00–02:00), 2-Brand 토스트 프랜차이즈. 가맹비 0원 창업 안내.">
+<meta name="theme-color" id="themeColor" content="#FFFFFF">
 <meta property="og:type" content="website">
-<meta property="og:title" content="주식회사 동월 · 동월 양지바른토스트 &amp; 음지바른토스트">
-<meta property="og:description" content="하나의 달, 두 개의 얼굴 — 낮의 양지, 밤의 음지. 가맹비 0원 2-Brand 토스트 프랜차이즈.">
-<title>주식회사 동월 · 동월 양지바른토스트 &amp; 음지바른토스트</title>
+<meta property="og:title" id="ogTitle" content="주식회사 동월 · 동월 양지바른토스트 &amp; 음지바른토스트">
+<meta property="og:description" id="ogDesc" content="하나의 달, 두 개의 얼굴 — 낮의 양지, 밤의 음지. 가맹비 0원 2-Brand 토스트 프랜차이즈.">
+<meta property="og:image" content="./assets/hero-yangji.jpg">
+<title id="pageTitle">주식회사 동월 · 동월 양지바른토스트 &amp; 음지바른토스트</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23111A38'/%3E%3Cpath d='M32 2a30 30 0 0 0 0 60z' fill='%23F0A63C'/%3E%3Ccircle cx='19' cy='23' r='6' fill='%23FFE08A'/%3E%3Cpath d='M45 18a11 11 0 1 0 7 19 9 9 0 1 1-7-19z' fill='%23EBD096'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="./assets/hero-yangji.jpg">
+<link rel="preload" as="image" href="./assets/hero-eumji.jpg">
 <script>
   // 현재 시각 기준으로 낮/밤 모드 초기값 설정 (17:00~02:00 = 밤)
   (function () {
@@ -20,1470 +26,1530 @@
 <style>
   /* ============================================================
      주식회사 동월 (DONGWOL · 東月) — 공식 홈페이지
-     Day: 햇살 크림 · 앰버 · 올리브 / Night: 미드나이트 네이비 · 문 골드 · 플럼
+     Starbucks-style full-bleed layout · Day/Night · KR/EN · Membership
      ============================================================ */
-  :root {
-    --hero-day-bg:
-      radial-gradient(900px 500px at 82% 6%, rgba(255, 208, 118, .85), rgba(255, 208, 118, 0) 62%),
-      radial-gradient(760px 440px at 6% 52%, rgba(241, 176, 92, .34), rgba(241, 176, 92, 0) 62%),
-      linear-gradient(180deg, #FDF5E4 0%, #FAEACB 48%, #FAF3E3 100%);
-    --hero-night-bg:
-      radial-gradient(880px 500px at 82% 5%, rgba(217, 179, 108, .27), rgba(217, 179, 108, 0) 62%),
-      radial-gradient(760px 440px at 4% 52%, rgba(126, 74, 107, .36), rgba(126, 74, 107, 0) 62%),
-      linear-gradient(180deg, #080E20 0%, #0E1836 50%, #0A1126 100%);
+  :root{
+    --navy:#0B1324;
+    --gold:#D9B36C;
+    --max:1200px;
+    --font:'Noto Sans KR',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Segoe UI',sans-serif;
+    --serif:'Playfair Display','Noto Sans KR',Georgia,serif;
   }
+  html[data-mode="day"]{
+    color-scheme:light;
+    --bg:#FFFFFF;
+    --bg-alt:#F7F3EA;
+    --surface:#FFFFFF;
+    --surface-2:#F6F1E7;
+    --ink:#15110B;
+    --ink-2:#4C463C;
+    --muted:#82796A;
+    --line:rgba(20,15,8,.13);
+    --line-2:rgba(20,15,8,.07);
+    --accent:#D96B1C;
+    --accent-2:#F0A63C;
+    --accent-soft:#FCEDD9;
+    --accent-on:#FFFFFF;
+    --p1:#C25E14;
+    --p1-ink:#FFFFFF;
+    --head:rgba(255,255,255,.92);
+    --btn-bg:#111111;
+    --btn-ink:#FFFFFF;
+    --card-shadow:0 14px 36px rgba(60,40,15,.10);
+    --card-shadow-sm:0 4px 16px rgba(60,40,15,.07);
+    --hero-veil:linear-gradient(90deg, rgba(12,9,5,.80) 0%, rgba(12,9,5,.52) 44%, rgba(12,9,5,.14) 100%);
+  }
+  html[data-mode="night"]{
+    color-scheme:dark;
+    --bg:#0A1126;
+    --bg-alt:#080E20;
+    --surface:#101A34;
+    --surface-2:#0D1730;
+    --ink:#F5EFE2;
+    --ink-2:#C9C1B1;
+    --muted:#9891A6;
+    --line:rgba(255,255,255,.15);
+    --line-2:rgba(255,255,255,.08);
+    --accent:#D9B36C;
+    --accent-2:#9A86E0;
+    --accent-soft:rgba(217,179,108,.16);
+    --accent-on:#141018;
+    --p1:#6B3F6E;
+    --p1-ink:#F6E9F5;
+    --head:rgba(8,14,32,.9);
+    --btn-bg:#D9B36C;
+    --btn-ink:#141018;
+    --card-shadow:0 14px 36px rgba(0,0,0,.4);
+    --card-shadow-sm:0 4px 16px rgba(0,0,0,.3);
+    --hero-veil:linear-gradient(90deg, rgba(4,6,16,.84) 0%, rgba(4,6,16,.56) 46%, rgba(4,6,16,.18) 100%);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:78px}
+  body{margin:0;font-family:var(--font);background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.55;transition:background .45s ease,color .45s ease;overflow-x:hidden}
+  [hidden]{display:none!important}
+  img{max-width:100%}
+  a{color:inherit;text-decoration:none}
+  button{font-family:inherit}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+  .eyebrow{font-size:12px;font-weight:800;letter-spacing:.16em;color:var(--accent);text-transform:uppercase;margin:0}
+  .section{padding:84px 0}
+  .section.alt{background:var(--bg-alt)}
+  .sec-head{max-width:780px;margin-bottom:40px}
+  .sec-head.center{margin-left:auto;margin-right:auto;text-align:center}
+  .sec-head h2{font-size:clamp(1.7rem,3.5vw,2.6rem);font-weight:900;letter-spacing:-.03em;line-height:1.15;margin:12px 0 14px}
+  .sec-head p{color:var(--ink-2);font-size:1.02rem;line-height:1.75;margin:0}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:14px 24px;font-weight:800;font-size:15px;cursor:pointer;white-space:nowrap;transition:transform .15s ease, filter .2s ease, background .3s}
+  .btn:active{transform:scale(.97)}
+  .btn-dark{background:var(--btn-bg);color:var(--btn-ink)}
+  .btn-dark:hover{filter:brightness(1.12)}
+  .btn-white{background:#FFFFFF;color:#141008}
+  .btn-white:hover{filter:brightness(.94)}
+  .btn-outline-w{background:rgba(255,255,255,.1);color:#FFFFFF;border:1.5px solid rgba(255,255,255,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+  .btn-outline-w:hover{background:rgba(255,255,255,.22)}
+  .btn-gold{background:var(--gold);color:#141018}
+  .btn-gold:hover{filter:brightness(1.08)}
+  .btn-ghost{border:1.5px solid var(--line);background:transparent;color:var(--ink)}
 
-  html[data-mode="day"] {
-    color-scheme: light;
-    --bg: #FAF3E3;
-    --bg-soft: #F4E9D3;
-    --surface: #FFFDF8;
-    --surface-2: #FBF3E2;
-    --ink: #2A2114;
-    --ink-2: #5B4A32;
-    --muted: #87765C;
-    --line: rgba(92, 64, 22, .14);
-    --line-strong: rgba(92, 64, 22, .28);
-    --accent: #D9741E;
-    --accent-2: #F0A83E;
-    --accent-soft: #FCE8CB;
-    --accent-ink: #8A4308;
-    --olive: #5E6E2C;
-    --olive-soft: #EBF0D6;
-    --btn-bg: #2B2214;
-    --btn-ink: #FFF6E6;
-    --chip-bg: rgba(255, 253, 248, .8);
-    --glass: rgba(255, 253, 248, .78);
-    --card-shadow: 0 16px 36px rgba(96, 62, 16, .10);
-    --card-shadow-sm: 0 4px 14px rgba(96, 62, 16, .07);
-    --head-bg: rgba(250, 243, 227, .84);
-    --toast-bg: #2B2214;
-    --toast-ink: #FFF6E6;
-    --grad-text: linear-gradient(100deg, #D9741E 0%, #A94A0C 100%);
-    --ok: #2F9E64;
-    --ok-soft: rgba(63, 181, 122, .18);
-    --sec-alt: #F5EAD5;
-  }
+  /* ---------- ① GNB ---------- */
+  .site-header{position:fixed;top:0;left:0;right:0;z-index:100;height:68px;background:var(--head);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line-2);transition:background .45s ease, box-shadow .25s ease}
+  .site-header.scrolled{box-shadow:0 8px 28px rgba(0,0,0,.10)}
+  .header-inner{max-width:1320px;margin:0 auto;height:68px;padding:0 24px;display:flex;align-items:center;gap:18px}
+  .logo{display:flex;align-items:center;gap:9px;font-weight:900;font-size:18px;letter-spacing:.01em;white-space:nowrap;flex-shrink:0}
+  .logo-mark{width:30px;height:30px;border-radius:50%;background:linear-gradient(100deg,#F0A63C 0 48%,#0B1324 48% 100%);box-shadow:inset 0 0 0 2px rgba(255,255,255,.18);flex-shrink:0}
+  html[data-mode="night"] .logo-mark{background:linear-gradient(100deg,#D9B36C 0 48%,#2A3866 48% 100%)}
+  .logo .dot{opacity:.45}
+  .logo .ko{font-weight:900}
+  .main-nav{flex:1;display:flex;justify-content:center;gap:2px}
+  .main-nav a{padding:9px 16px;font-size:15px;font-weight:700;border-radius:999px;color:var(--ink);opacity:.88;transition:background .2s, opacity .2s}
+  .main-nav a:hover{opacity:1;background:var(--surface-2)}
+  .header-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
+  .lang-toggle{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--surface)}
+  .lang-toggle button{border:0;background:transparent;color:var(--ink);padding:7px 9px;font-size:12.5px;font-weight:800;letter-spacing:.03em;cursor:pointer}
+  .lang-toggle button.active{background:var(--btn-bg);color:var(--btn-ink)}
+  .lang-toggle .sep{color:var(--muted);font-size:11px;padding:0 1px;opacity:.7}
+  .mode-toggle{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--surface-2)}
+  .mode-toggle button{border:0;background:transparent;color:var(--ink-2);font-size:12.5px;font-weight:800;padding:5px 10px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:background .25s, color .25s}
+  .mode-toggle button.active{background:var(--btn-bg);color:var(--btn-ink)}
+  .btn-login{border:0;background:transparent;color:var(--ink);font-weight:800;font-size:14px;padding:9px 10px;border-radius:999px;cursor:pointer}
+  .btn-login:hover{background:var(--surface-2)}
+  .btn-join{border:0;background:var(--btn-bg);color:var(--btn-ink);font-weight:800;font-size:14px;padding:10px 18px;border-radius:999px;cursor:pointer;white-space:nowrap}
+  .member-badge{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);font-weight:800;font-size:14px;padding:8px 14px;border-radius:999px;cursor:pointer;max-width:150px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .member-badge .m-dot{width:8px;height:8px;border-radius:50%;background:var(--accent);flex-shrink:0}
+  .btn-logout{border:0;background:transparent;color:var(--muted);font-size:12.5px;font-weight:700;cursor:pointer;text-decoration:underline;padding:6px}
+  .hamburger{display:none;width:42px;height:42px;border:1px solid var(--line);border-radius:12px;background:transparent;color:var(--ink);align-items:center;justify-content:center;flex-direction:column;gap:5px;cursor:pointer;flex-shrink:0}
+  .hamburger span{width:18px;height:2px;background:currentColor;border-radius:2px;transition:.25s}
+  .hamburger[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .hamburger[aria-expanded="true"] span:nth-child(2){opacity:0}
+  .hamburger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  .mobile-menu{position:fixed;top:68px;left:0;right:0;bottom:0;z-index:95;background:var(--bg);padding:14px 22px 44px;overflow-y:auto;display:none}
+  .mobile-menu.open{display:block;animation:mmIn .22s ease}
+  @keyframes mmIn{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+  .mm-nav a{display:block;padding:15px 4px;font-size:19px;font-weight:800;border-bottom:1px solid var(--line-2);letter-spacing:-.01em}
+  .mm-settings{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 4px 6px;flex-wrap:wrap}
+  .mm-auth{display:flex;gap:10px;margin-top:14px}
+  .mm-auth .btn{flex:1;padding:14px 12px}
 
-  html[data-mode="night"] {
-    color-scheme: dark;
-    --bg: #0A1126;
-    --bg-soft: #0E1733;
-    --surface: #121C3E;
-    --surface-2: #18244B;
-    --ink: #F4EEDF;
-    --ink-2: #C9C3B2;
-    --muted: #989AB8;
-    --line: rgba(232, 202, 140, .16);
-    --line-strong: rgba(232, 202, 140, .34);
-    --accent: #D9B36C;
-    --accent-2: #F0D28C;
-    --accent-soft: rgba(217, 179, 108, .16);
-    --accent-ink: #EBD096;
-    --olive: #D5A3C4;
-    --olive-soft: rgba(154, 91, 133, .28);
-    --btn-bg: #E7C987;
-    --btn-ink: #101A38;
-    --chip-bg: rgba(18, 28, 62, .78);
-    --glass: rgba(18, 28, 62, .78);
-    --card-shadow: 0 16px 40px rgba(0, 0, 0, .45);
-    --card-shadow-sm: 0 4px 14px rgba(0, 0, 0, .32);
-    --head-bg: rgba(10, 17, 38, .84);
-    --toast-bg: #F0D28C;
-    --toast-ink: #101A38;
-    --grad-text: linear-gradient(100deg, #F5DCA2 0%, #C79A4D 100%);
-    --ok: #54D18E;
-    --ok-soft: rgba(84, 209, 142, .18);
-    --sec-alt: #0D1630;
-  }
+  /* ---------- ② HERO ---------- */
+  .hero{position:relative;min-height:clamp(580px,88vh,820px);display:flex;align-items:flex-end;overflow:hidden;color:#FFFFFF;isolation:isolate;background:#0B1324}
+  .hero-bg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transform:scale(1.05);transition:opacity 1s ease, transform 7s ease;z-index:-3}
+  .hero-bg.day{background-image:url('./assets/hero-yangji.jpg');background-position:center 60%}
+  .hero-bg.night{background-image:url('./assets/hero-eumji.jpg');background-position:center 55%}
+  html[data-mode="day"] .hero-bg.day{opacity:1;transform:scale(1)}
+  html[data-mode="night"] .hero-bg.night{opacity:1;transform:scale(1)}
+  .hero::before{content:"";position:absolute;inset:0;background:var(--hero-veil);z-index:-2}
+  .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:42%;background:linear-gradient(180deg,transparent,rgba(5,7,13,.6));z-index:-1}
+  .hero-inner{width:100%;max-width:var(--max);margin:0 auto;padding:124px 24px 66px}
+  .hero-copy{max-width:860px}
+  .hero-copy.swap{animation:heroSwap .55s ease}
+  @keyframes heroSwap{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .hero-chip{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:rgba(0,0,0,.42);border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-size:13px;font-weight:800;letter-spacing:.01em}
+  .hero-chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .hero-status{display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border-radius:999px;background:rgba(0,0,0,.42);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-size:12.5px;font-weight:700}
+  .status-dot{width:8px;height:8px;border-radius:50%;background:#B9B9B9}
+  .hero-status.open .status-dot{background:#7CE38B;box-shadow:0 0 0 4px rgba(124,227,139,.22)}
+  .hero h1{font-size:clamp(2.1rem,5.6vw,4.35rem);line-height:1.08;font-weight:900;letter-spacing:-.038em;margin:20px 0 16px;text-shadow:0 2px 26px rgba(0,0,0,.38)}
+  .hero-sub{font-size:clamp(.98rem,1.5vw,1.15rem);line-height:1.65;color:rgba(255,255,255,.9);max-width:600px;margin:0 0 30px;font-weight:500}
+  .hero-ctas{display:flex;flex-wrap:wrap;gap:12px}
+  .hero-share{position:absolute;top:94px;right:24px;display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(255,255,255,.45);background:rgba(0,0,0,.32);color:#FFFFFF;border-radius:999px;padding:9px 15px;font-size:12.5px;font-weight:800;cursor:pointer;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);z-index:5}
+  .hero-share:hover{background:rgba(0,0,0,.55)}
 
-  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--ink);
-    font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Noto Sans CJK KR", sans-serif;
-    font-size: 16px;
-    line-height: 1.55;
-    word-break: keep-all;
-    overflow-wrap: break-word;
-    font-variant-numeric: tabular-nums;
-    overflow-x: hidden;
-    transition: background-color .5s ease, color .5s ease;
-  }
-  button, input { font-family: inherit; font-size: inherit; color: inherit; }
-  button { cursor: pointer; }
-  .mode-btn, .btn, .share-btn, .head-toggle, .head-cta, .model-opt span {
-    -webkit-user-select: none; user-select: none; touch-action: manipulation;
-  }
-  a { color: inherit; }
-  h1, h2, h3, h4, p, ul, ol, dl, dd { margin: 0; }
-  ul, ol { padding: 0; list-style: none; }
-  .wrap { width: min(1120px, 100% - 40px); margin-inline: auto; }
+  /* ---------- ③ NOTICE / PROMOTION BAND ---------- */
+  .band{position:relative;z-index:6}
+  .band-btns{display:grid;grid-template-columns:1fr 1fr}
+  .band-btn{display:flex;align-items:center;gap:14px;padding:19px clamp(20px,4vw,48px);border:0;cursor:pointer;text-align:left;color:#FFFFFF;min-height:70px;transition:filter .2s}
+  .band-btn:hover{filter:brightness(1.13)}
+  .band-btn.notice{background:#090909}
+  .band-btn.promo{background:var(--p1);color:var(--p1-ink)}
+  .band-label{font-size:11px;font-weight:800;letter-spacing:.14em;opacity:.72;white-space:nowrap}
+  .band-title{font-size:15.5px;font-weight:800;letter-spacing:-.01em;flex:1;line-height:1.35}
+  .band-arrow{font-size:14px;transition:transform .3s;flex-shrink:0}
+  .band-btn[aria-expanded="true"] .band-arrow{transform:rotate(180deg)}
+  .band-panel{background:var(--surface);border-bottom:1px solid var(--line);max-height:0;opacity:0;overflow:hidden;transition:max-height .55s cubic-bezier(.25,.8,.3,1),opacity .35s ease}
+  .band-panel.open{max-height:1400px;opacity:1}
+  .band-panel-inner{max-width:var(--max);margin:0 auto;padding:32px 24px 38px;display:grid;grid-template-columns:1.25fr .75fr;gap:30px;align-items:center}
+  .notice-panel .band-panel-inner{grid-template-columns:1fr}
+  .band-panel h3{font-size:clamp(1.15rem,2vw,1.4rem);font-weight:900;margin:0 0 10px;letter-spacing:-.02em}
+  .band-panel p{color:var(--ink-2);line-height:1.75;margin:0 0 10px;font-size:.95rem}
+  .bp-link{display:inline-block;margin-top:6px;color:var(--accent);font-weight:800;font-size:.93rem;cursor:pointer}
+  .bp-img{border-radius:16px;overflow:hidden;box-shadow:var(--card-shadow)}
+  .bp-img img{display:block;width:100%;height:100%;max-height:300px;object-fit:cover}
 
-  /* 테마에 따라 통째로 바뀌는 요소들의 색 전환 */
-  .head, .head-toggle, .head-cta, .btn, .share-btn, .mode-toggle, .mode-btn,
-  .menu-card, .type-card, .brand-card, .timeline-card, .ck-wrap, .contact-card,
-  .fr-zero, .fr-metric, .info-chip, .status, .drink-item, .sms-preview,
-  #regionInput, .model-opt span, .step, .proc-list li, .road-list li, .foot, .toast {
-    transition: background-color .45s ease, border-color .45s ease, color .45s ease, box-shadow .3s ease, transform .2s ease;
-  }
+  /* ---------- ④ REWARDS / FRANCHISE BAND ---------- */
+  .rewards{background:#0B1324;color:#FFFFFF;padding:80px 0 70px;position:relative;overflow:hidden}
+  .rewards::before{content:"";position:absolute;width:620px;height:620px;border-radius:50%;right:-160px;top:-260px;background:radial-gradient(circle,rgba(217,179,108,.2),rgba(217,179,108,0) 68%);pointer-events:none}
+  .rewards .eyebrow{color:var(--gold)}
+  .rewards-head{margin-bottom:42px;max-width:820px}
+  .rewards h2{font-size:clamp(1.7rem,3.6vw,2.7rem);font-weight:900;letter-spacing:-.03em;margin:12px 0 10px;line-height:1.15}
+  .rewards-sub{color:rgba(255,255,255,.72);font-size:1rem;margin:0;line-height:1.65}
+  .numbers{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid rgba(255,255,255,.16);border-bottom:1px solid rgba(255,255,255,.16)}
+  .num-cell{padding:32px 28px 30px;border-left:1px solid rgba(255,255,255,.16)}
+  .num-cell:first-child{border-left:0;padding-left:0}
+  .num-label{font-size:12px;font-weight:800;letter-spacing:.15em;color:var(--gold)}
+  .num-value{font-size:clamp(2.2rem,4.6vw,3.6rem);font-weight:900;letter-spacing:-.045em;line-height:1.12;margin:10px 0 8px;white-space:nowrap}
+  .num-sub{color:rgba(255,255,255,.64);font-size:.89rem;line-height:1.55}
+  .rewards-mem{display:flex;align-items:center;justify-content:space-between;gap:22px;flex-wrap:wrap;margin-top:36px}
+  .rewards-mem h3{font-size:clamp(1.15rem,2.2vw,1.6rem);font-weight:800;letter-spacing:-.02em;margin:0 0 6px}
+  .rewards-mem p{margin:0;color:rgba(255,255,255,.68);font-size:.92rem;line-height:1.55}
+  .rewards-note{margin:28px 0 0;color:rgba(255,255,255,.42);font-size:12.5px;line-height:1.6}
 
-  /* 낮/밤 텍스트 스왑 */
-  html[data-mode="day"] .only-night { display: none !important; }
-  html[data-mode="night"] .only-day { display: none !important; }
+  /* ---------- ⑤ BRAND / SHOWCASE ---------- */
+  .showcase-grid{display:grid;grid-template-columns:1fr 1fr;border-radius:26px;overflow:hidden;box-shadow:var(--card-shadow)}
+  .show-card{position:relative;min-height:520px;display:flex;align-items:flex-end;color:#FFFFFF;background-size:cover;background-position:center;isolation:isolate}
+  .show-card.y{background-image:url('./assets/hero-yangji.jpg');background-position:center 62%}
+  .show-card.e{background-image:url('./assets/hero-eumji.jpg');background-position:center 58%}
+  .show-card::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.02) 28%,rgba(0,0,0,.84) 100%);z-index:-1}
+  .show-body{padding:34px 32px}
+  .show-badge{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.12em;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.32);border-radius:999px;padding:6px 12px;margin-bottom:14px}
+  .show-body h3{font-size:clamp(1.5rem,2.6vw,2.05rem);font-weight:900;margin:0 0 6px;letter-spacing:-.025em}
+  .show-slogan{font-weight:800;font-size:.98rem;color:rgba(255,255,255,.94);margin:0}
+  .show-body .desc{margin:10px 0 0;color:rgba(255,255,255,.8);line-height:1.65;font-size:.9rem;max-width:430px}
+  .brand-cols{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:30px}
+  .brand-col{border:1px solid var(--line);border-radius:22px;padding:28px;background:var(--surface);box-shadow:var(--card-shadow-sm)}
+  .brand-col .bc-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+  .brand-col h3{margin:0;font-size:1.3rem;font-weight:900;letter-spacing:-.02em}
+  .bc-meta{font-size:12px;font-weight:800;letter-spacing:.06em;color:var(--accent);white-space:nowrap}
+  .brand-col .bc-slogan{font-weight:800;margin:0 0 8px;color:var(--ink)}
+  .brand-col p{margin:0 0 12px;color:var(--ink-2);font-size:.93rem;line-height:1.7}
+  .bc-sign{display:flex;gap:8px;align-items:baseline;border-top:1px dashed var(--line);padding-top:12px;font-size:.88rem}
+  .bc-sign b{color:var(--muted);font-size:11.5px;letter-spacing:.08em;white-space:nowrap}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:20px}
+  .stat{background:var(--surface-2);border:1px solid var(--line-2);border-radius:16px;padding:20px 22px}
+  .stat b{display:block;font-size:clamp(1.3rem,2.2vw,1.65rem);font-weight:900;letter-spacing:-.03em;line-height:1.2}
+  .stat span{color:var(--muted);font-size:.83rem;font-weight:600;line-height:1.45;display:block;margin-top:4px}
 
-  .grad-text {
-    background: var(--grad-text);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
+  /* ---------- MENU ---------- */
+  .menu-chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:30px}
+  .menu-chip{border:1px solid var(--line);border-radius:999px;padding:8px 15px;font-size:.83rem;font-weight:800;color:var(--ink-2);background:var(--surface)}
+  .menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+  .menu-card{background:var(--surface);border:1px solid var(--line);border-radius:26px;padding:30px 28px;box-shadow:var(--card-shadow)}
+  .menu-card.y{border-top:4px solid #E8892F}
+  .menu-card.e{border-top:4px solid #7C5CC4}
+  .menu-brand-head{display:flex;align-items:center;gap:12px}
+  .menu-brand-head .ic{font-size:27px;line-height:1}
+  .menu-brand-head h3{margin:0;font-size:1.35rem;font-weight:900;letter-spacing:-.02em}
+  .menu-brand-head .hrs{margin:3px 0 0;color:var(--muted);font-size:12px;font-weight:800;letter-spacing:.05em}
+  .menu-brand-sub{color:var(--ink-2);font-size:.92rem;margin:10px 0 4px}
+  .menu-group{margin-top:22px}
+  .mg-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;border-bottom:2px solid var(--ink);padding-bottom:8px;margin-bottom:4px}
+  .mg-title{font-weight:900;font-size:1rem}
+  .mg-sub{color:var(--muted);font-size:12px;font-weight:600;text-align:right}
+  .m-item{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px dashed var(--line-2)}
+  .m-item:last-child{border-bottom:0}
+  .m-name{font-weight:800;font-size:.97rem;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+  .m-tag{font-style:normal;font-size:10.5px;font-weight:800;letter-spacing:.03em;padding:2px 7px;border-radius:999px;background:var(--accent-soft);color:var(--accent);white-space:nowrap}
+  .m-tag.plain{background:transparent;border:1px solid var(--line);color:var(--muted)}
+  .m-desc{color:var(--muted);font-size:.84rem;line-height:1.5;margin-top:3px}
+  .m-price{font-weight:900;font-size:.97rem;white-space:nowrap;letter-spacing:-.01em}
+  .menu-notes{margin-top:24px;color:var(--muted);font-size:12.5px;line-height:1.7}
+  .menu-notes p{margin:0 0 4px}
 
-  /* ===== Header ===== */
-  .head {
-    position: sticky; top: 0; z-index: 60;
-    background: var(--head-bg);
-    -webkit-backdrop-filter: blur(14px) saturate(1.2);
-    backdrop-filter: blur(14px) saturate(1.2);
-    border-bottom: 1px solid var(--line);
-  }
-  .head-in { height: 64px; display: flex; align-items: center; gap: 14px; }
-  .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); flex: none; }
-  .brand-mark { width: 36px; height: 36px; display: block; flex: none; }
-  .brand-name { font-size: 20px; font-weight: 800; letter-spacing: -.03em; line-height: 1; }
-  .brand-sub { font-size: 9.5px; font-weight: 800; letter-spacing: .24em; color: var(--muted); margin-top: 3px; }
-  .nav { display: flex; align-items: center; gap: 2px; margin-left: auto; }
-  .nav a {
-    text-decoration: none; color: var(--ink-2); font-size: 14px; font-weight: 700;
-    padding: 8px 12px; border-radius: 999px; transition: background-color .2s, color .2s;
-  }
-  .nav a:hover { background: var(--accent-soft); color: var(--ink); }
-  .head-right { display: flex; align-items: center; gap: 8px; }
-  .head-toggle {
-    display: inline-flex; align-items: center; gap: 5px; height: 40px; padding: 0 13px;
-    border-radius: 999px; border: 1px solid var(--line-strong); background: var(--surface);
-    font-size: 13px; font-weight: 800; white-space: nowrap;
-  }
-  .head-toggle:hover { background: var(--accent-soft); }
-  .head-cta {
-    text-decoration: none; background: var(--btn-bg); color: var(--btn-ink);
-    font-size: 13px; font-weight: 800; padding: 11px 15px; border-radius: 999px; white-space: nowrap;
-  }
-  @media (max-width: 820px) {
-    .nav { display: none; }
-    .head-right { margin-left: auto; }
-    .brand-sub { display: none; }
-  }
-  @media (max-width: 400px) {
-    .head-cta { display: none; }
-  }
+  /* ---------- STORE TYPES ---------- */
+  .store-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
+  .store-card{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:28px 26px;box-shadow:var(--card-shadow-sm);position:relative}
+  .store-card.featured{border:2px solid var(--accent);box-shadow:0 16px 40px rgba(217,107,28,.15)}
+  .store-tag{font-size:11.5px;font-weight:800;letter-spacing:.13em;color:var(--accent);padding-right:74px}
+  .store-card h3{font-size:1.45rem;font-weight:900;letter-spacing:-.025em;margin:8px 0 8px}
+  .store-desc{color:var(--ink-2);font-size:.91rem;line-height:1.65;margin:0 0 14px}
+  .store-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:11px 0;border-top:1px solid var(--line-2)}
+  .store-row .k{color:var(--muted);font-size:.8rem;font-weight:700;flex-shrink:0}
+  .store-row .v{font-weight:900;font-size:1.02rem;text-align:right;letter-spacing:-.01em}
+  .store-row .v.sm{font-size:.85rem;font-weight:700;line-height:1.5}
+  .store-note{font-size:.78rem;color:var(--muted);margin:8px 0 18px;line-height:1.55}
+  .store-cta{margin-top:auto;display:block;text-align:center;background:var(--btn-bg);color:var(--btn-ink);border-radius:999px;padding:13px 14px;font-weight:800;font-size:.9rem;transition:filter .2s}
+  .store-cta:hover{filter:brightness(1.12)}
+  .store-card.featured .store-cta{background:var(--accent);color:var(--accent-on)}
+  .promo-pill{position:absolute;top:22px;right:20px;background:var(--accent);color:var(--accent-on);font-size:10px;font-weight:900;letter-spacing:.1em;padding:4px 9px;border-radius:999px}
+  .process{margin-top:42px;background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:28px;box-shadow:var(--card-shadow-sm)}
+  .process h3{margin:0 0 18px;font-size:1.12rem;font-weight:900;letter-spacing:-.01em}
+  .steps{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+  .step b{display:flex;width:28px;height:28px;border-radius:50%;background:var(--btn-bg);color:var(--btn-ink);align-items:center;justify-content:center;font-size:12.5px;margin-bottom:9px}
+  .step strong{display:block;font-size:.9rem;line-height:1.4}
+  .step span{color:var(--muted);font-size:.78rem;font-weight:600}
 
-  /* ===== Hero ===== */
-  .hero { position: relative; overflow: hidden; isolation: isolate; }
-  .hero::before, .hero::after { content: ""; position: absolute; inset: 0; z-index: -2; transition: opacity .7s ease; }
-  .hero::before { background: var(--hero-day-bg); opacity: 1; }
-  .hero::after { background: var(--hero-night-bg); opacity: 0; }
-  html[data-mode="night"] .hero::before { opacity: 0; }
-  html[data-mode="night"] .hero::after { opacity: 1; }
+  /* ---------- CONTACT ---------- */
+  .contact{margin-top:24px;display:grid;grid-template-columns:.9fr 1.1fr;gap:20px;align-items:stretch}
+  .contact-info{background:#0B1324;color:#FFFFFF;border-radius:24px;padding:34px 30px;display:flex;flex-direction:column}
+  .contact-info .eyebrow{color:var(--gold)}
+  .contact-info h2{font-size:clamp(1.5rem,2.6vw,1.9rem);font-weight:900;margin:10px 0 8px;letter-spacing:-.02em}
+  .contact-info p{color:rgba(255,255,255,.72);font-size:.92rem;line-height:1.7;margin:0 0 10px}
+  .contact-phone{display:inline-block;font-size:clamp(1.6rem,2.9vw,2.1rem);font-weight:900;letter-spacing:-.01em;color:#FFFFFF;margin:14px 0 4px;white-space:nowrap}
+  .contact-info .btn{margin-top:auto;align-self:flex-start;margin-top:18px}
+  .contact-form{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:30px 28px;box-shadow:var(--card-shadow-sm)}
+  .contact-form h3{margin:0 0 16px;font-size:1.1rem;font-weight:900}
+  .cf-label{display:block;font-size:.8rem;font-weight:800;color:var(--ink-2);margin:0 0 8px}
+  .model-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+  .model-chip input{position:absolute;opacity:0;pointer-events:none}
+  .model-chip label{display:inline-block;padding:9px 14px;border-radius:999px;border:1.5px solid var(--line);font-size:.84rem;font-weight:700;cursor:pointer;color:var(--ink-2);transition:.15s}
+  .model-chip input:checked + label{border-color:var(--accent);background:var(--accent-soft);color:var(--ink)}
+  .field-input{width:100%;padding:13px 15px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-size:.95rem;font-family:inherit;margin-bottom:16px}
+  .field-input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+  .sms-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+  .sms-head span{font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--muted)}
+  .sms-preview{background:var(--surface-2);border:1px dashed var(--line);border-radius:14px;padding:14px 16px;font-size:.85rem;white-space:pre-line;color:var(--ink-2);line-height:1.6}
+  .contact-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+  .contact-actions .btn{padding:13px 18px;font-size:.9rem}
+  .contact-note{color:var(--muted);font-size:11.5px;line-height:1.6;margin:12px 0 0}
 
-  .stars {
-    position: absolute; inset: 0; z-index: -1; pointer-events: none;
-    opacity: 0; transition: opacity .9s ease;
-    background-image:
-      radial-gradient(1.7px 1.7px at 7% 18%, rgba(255, 241, 205, .95) 50%, transparent 51%),
-      radial-gradient(1.3px 1.3px at 15% 34%, rgba(255, 241, 205, .75) 50%, transparent 51%),
-      radial-gradient(1.9px 1.9px at 24% 12%, rgba(255, 241, 205, .9) 50%, transparent 51%),
-      radial-gradient(1.4px 1.4px at 33% 26%, rgba(255, 241, 205, .7) 50%, transparent 51%),
-      radial-gradient(1.8px 1.8px at 44% 8%, rgba(255, 241, 205, .85) 50%, transparent 51%),
-      radial-gradient(1.3px 1.3px at 55% 20%, rgba(255, 241, 205, .8) 50%, transparent 51%),
-      radial-gradient(2px 2px at 64% 9%, rgba(255, 241, 205, .95) 50%, transparent 51%),
-      radial-gradient(1.4px 1.4px at 73% 30%, rgba(255, 241, 205, .7) 50%, transparent 51%),
-      radial-gradient(1.8px 1.8px at 86% 13%, rgba(255, 241, 205, .9) 50%, transparent 51%),
-      radial-gradient(1.3px 1.3px at 93% 27%, rgba(255, 241, 205, .7) 50%, transparent 51%),
-      radial-gradient(1.6px 1.6px at 96% 46%, rgba(255, 241, 205, .65) 50%, transparent 51%),
-      radial-gradient(1.3px 1.3px at 61% 44%, rgba(255, 241, 205, .6) 50%, transparent 51%),
-      radial-gradient(1.5px 1.5px at 11% 58%, rgba(255, 241, 205, .55) 50%, transparent 51%),
-      radial-gradient(1.3px 1.3px at 90% 62%, rgba(255, 241, 205, .55) 50%, transparent 51%),
-      radial-gradient(1.5px 1.5px at 29% 5%, rgba(255, 241, 205, .8) 50%, transparent 51%),
-      radial-gradient(1.3px 1.3px at 48% 38%, rgba(255, 241, 205, .55) 50%, transparent 51%);
-  }
-  html[data-mode="night"] .stars { opacity: 1; }
+  /* ---------- MEMBERSHIP ---------- */
+  .mem-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .mem-benefit{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:var(--card-shadow-sm)}
+  .mem-benefit .ic{font-size:24px}
+  .mem-benefit h3{font-size:1.02rem;font-weight:900;margin:10px 0 6px;letter-spacing:-.01em}
+  .mem-benefit p{color:var(--ink-2);font-size:.87rem;line-height:1.65;margin:0}
+  .mem-area{margin-top:26px}
+  .mem-guest{background:var(--surface-2);border:1px solid var(--line);border-radius:24px;padding:34px 28px;text-align:center}
+  .mem-guest h3{font-size:1.3rem;font-weight:900;margin:0 0 8px}
+  .mem-guest p{color:var(--ink-2);font-size:.93rem;margin:0 auto 20px;max-width:480px;line-height:1.65}
+  .mem-guest .acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+  .mem-link{border:0;background:transparent;color:var(--muted);font-size:.85rem;font-weight:700;text-decoration:underline;cursor:pointer;padding:8px}
+  .member-card{background:#0B1324;color:#FFFFFF;border-radius:24px;padding:30px;display:grid;grid-template-columns:1.1fr .9fr;gap:28px;border:1px solid rgba(217,179,108,.4);box-shadow:0 20px 50px rgba(11,19,36,.25);animation:cardIn .5s ease}
+  @keyframes cardIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+  .member-card h3{margin:0 0 8px;font-size:1.4rem;font-weight:900;letter-spacing:-.01em}
+  .member-type{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.05em;border-radius:999px;padding:4px 10px;background:rgba(217,179,108,.2);color:#E7C98A;margin-bottom:12px}
+  .mem-meta{color:rgba(255,255,255,.62);font-size:.8rem;margin:0 0 14px}
+  .mem-stamps-head{font-size:12px;font-weight:800;letter-spacing:.08em;color:#E7C98A;margin-bottom:8px}
+  .stamps{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;max-width:300px}
+  .stamp{aspect-ratio:1;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.85rem;border:1.5px dashed rgba(255,255,255,.28);color:rgba(255,255,255,.25);font-weight:800}
+  .stamp.on{background:#D9B36C;border:0;color:#141018}
+  .coupon{background:rgba(255,255,255,.07);border:1px dashed rgba(217,179,108,.62);border-radius:16px;padding:18px;margin-top:6px}
+  .coupon small{color:#E7C98A;font-weight:800;letter-spacing:.08em;font-size:10.5px}
+  .coupon b{display:block;font-size:1.02rem;margin:6px 0 4px;line-height:1.4}
+  .coupon span{color:rgba(255,255,255,.6);font-size:.8rem}
+  .member-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px;align-items:center}
+  .member-actions .btn{padding:11px 18px;font-size:.86rem}
+  .member-actions .link-out{background:transparent;border:0;color:rgba(255,255,255,.6);font-size:.8rem;text-decoration:underline;cursor:pointer;padding:8px}
+  .static-note{color:var(--muted);font-size:12px;line-height:1.6;margin:16px 0 0;text-align:center}
 
-  .hero-grid {
-    position: relative;
-    display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr);
-    gap: clamp(16px, 4vw, 48px); align-items: center;
-    padding: clamp(24px, 3.6vw, 42px) 0 clamp(60px, 8vw, 92px);
-  }
-  .hero-copy { position: relative; z-index: 2; }
+  /* ---------- FOOTER ---------- */
+  .site-footer{background:#070B18;color:#B9BDC9;padding:58px 0 34px}
+  .footer-top{display:flex;justify-content:space-between;gap:28px;flex-wrap:wrap;padding-bottom:28px;border-bottom:1px solid rgba(255,255,255,.12)}
+  .footer-brand b{color:#FFFFFF;font-size:1.25rem;font-weight:900}
+  .footer-brand p{margin:8px 0 0;font-size:.85rem;line-height:1.65;max-width:440px;color:#9AA0B0}
+  .footer-contact{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+  .footer-phone{color:#FFFFFF;font-weight:900;font-size:1.15rem}
+  .footer-share{border:1px solid rgba(255,255,255,.3);background:transparent;color:#FFFFFF;border-radius:999px;padding:10px 17px;font-weight:800;font-size:.85rem;cursor:pointer}
+  .footer-share:hover{background:rgba(255,255,255,.1)}
+  .footer-links{display:flex;gap:18px;flex-wrap:wrap;font-size:.85rem;font-weight:700;margin-top:22px}
+  .footer-legal{margin-top:20px;font-size:11.5px;line-height:1.75;color:#7E8494}
+  .footer-legal p{margin:0 0 4px}
+  .footer-copy{margin-top:16px;font-size:11.5px;color:#6C7282}
 
-  .mode-toggle {
-    display: inline-flex; align-items: center; gap: 4px; padding: 5px;
-    border-radius: 999px; background: var(--surface); border: 1px solid var(--line);
-    box-shadow: var(--card-shadow-sm); max-width: 100%;
-  }
-  .mode-btn {
-    appearance: none; border: 0; background: transparent; color: var(--ink-2);
-    display: inline-flex; align-items: center; gap: 7px; white-space: nowrap;
-    font-size: 13.5px; font-weight: 800; letter-spacing: -.01em;
-    padding: 10px 16px; border-radius: 999px;
-    transition: background-color .3s ease, color .3s ease, box-shadow .3s ease, transform .12s ease;
-  }
-  .mode-btn .ico { font-size: 15px; line-height: 1; }
-  .mode-btn:active { transform: scale(.98); }
-  .mode-btn.active { background: var(--btn-bg); color: var(--btn-ink); box-shadow: 0 5px 14px rgba(0, 0, 0, .16); }
-  .mode-btn:focus-visible { outline: 3px solid var(--accent-2); outline-offset: 2px; }
+  /* ---------- MODAL ---------- */
+  .modal-overlay{position:fixed;inset:0;z-index:200;background:rgba(6,9,18,.62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:18px;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+  .modal-overlay.open{opacity:1;visibility:visible}
+  .modal{position:relative;width:100%;max-width:470px;max-height:calc(100vh - 36px);overflow-y:auto;background:var(--surface);color:var(--ink);border-radius:26px;padding:28px 26px 24px;box-shadow:0 30px 80px rgba(0,0,0,.45);transform:translateY(14px) scale(.98);transition:transform .25s}
+  .modal-overlay.open .modal{transform:none}
+  .modal-x{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;border:0;background:var(--surface-2);color:var(--ink);font-size:17px;cursor:pointer;line-height:1}
+  .modal-tabs{display:flex;background:var(--surface-2);border-radius:999px;padding:4px;margin:4px 44px 20px 0}
+  .modal-tab{flex:1;border:0;background:transparent;border-radius:999px;padding:10px;font-weight:800;font-size:.9rem;color:var(--muted);cursor:pointer}
+  .modal-tab.active{background:var(--btn-bg);color:var(--btn-ink)}
+  .modal h3{font-size:1.3rem;font-weight:900;margin:0 0 6px;letter-spacing:-.02em}
+  .modal .hint{color:var(--muted);font-size:.85rem;margin:0 0 16px;line-height:1.55}
+  .fld{margin-bottom:13px}
+  .fld .lbl{display:block;font-size:.81rem;font-weight:800;margin-bottom:6px;color:var(--ink-2)}
+  .fld input[type=text],.fld input[type=tel],.fld input[type=password],.fld input[type=email]{width:100%;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-size:15px;font-family:inherit}
+  .fld input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+  .type-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .type-opt input{position:absolute;opacity:0;pointer-events:none}
+  .type-opt label{display:block;border:1.5px solid var(--line);border-radius:14px;padding:11px 12px;cursor:pointer;height:100%}
+  .type-opt input:checked + label{border-color:var(--accent);background:var(--accent-soft)}
+  .type-opt b{display:block;font-size:.87rem}
+  .type-opt span{font-size:.73rem;color:var(--muted);line-height:1.4;display:block;margin-top:2px}
+  .terms-row{display:flex;gap:8px;align-items:flex-start;font-size:.81rem;color:var(--ink-2);line-height:1.5;margin:4px 0 4px}
+  .terms-row input{margin-top:3px;accent-color:var(--accent);width:16px;height:16px;flex-shrink:0}
+  .form-err{color:#D14343;font-size:.82rem;font-weight:700;margin:6px 0 0;min-height:1.15em}
+  .modal-submit{width:100%;margin-top:12px;border:0;border-radius:999px;background:var(--btn-bg);color:var(--btn-ink);padding:14px;font-size:15.5px;font-weight:900;cursor:pointer}
+  .modal-submit:active{transform:scale(.985)}
+  .demo-note{color:var(--muted);font-size:11px;line-height:1.6;margin:12px 0 0}
+  .welcome{text-align:center}
+  .welcome .big{font-size:38px;line-height:1}
+  .welcome .hint{margin:10px auto 16px;max-width:340px}
+  .wc-card{text-align:left;background:#0B1324;color:#FFFFFF;border-radius:18px;padding:20px;margin:0 0 16px}
+  .wc-card h4{margin:0 0 10px;font-size:1rem;font-weight:900}
+  .wc-stamps{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+  .owner-hint{background:var(--accent-soft);border-radius:14px;padding:12px 14px;font-size:.83rem;color:var(--ink);line-height:1.6;margin:0 0 12px;text-align:left;font-weight:600}
 
-  .overline {
-    display: flex; align-items: center; gap: 10px;
-    font-size: 11.5px; font-weight: 800; letter-spacing: .18em; color: var(--accent);
-    text-transform: uppercase;
-  }
-  .overline::before { content: ""; width: 24px; height: 2px; border-radius: 2px; background: var(--accent); flex: none; }
-  .hero-overline { margin-top: 24px; }
-  .hero h1 {
-    margin-top: 12px;
-    font-size: clamp(40px, 6.3vw, 72px); font-weight: 800; letter-spacing: -.045em; line-height: 1.12;
-  }
-  .hero-dyn { display: grid; margin-top: 18px; }
-  .hero-dyn .dyn { grid-area: 1 / 1; transition: opacity .4s ease, visibility .4s ease; }
-  html[data-mode="day"] .hero-dyn .dyn.night,
-  html[data-mode="night"] .hero-dyn .dyn.day { opacity: 0; visibility: hidden; pointer-events: none; }
-  .hero-brandline { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 15px; }
-  .hero-brandline b { font-weight: 800; letter-spacing: -.01em; }
-  .hours-pill {
-    display: inline-flex; align-items: center; gap: 4px;
-    font-size: 11.5px; font-weight: 800; letter-spacing: .02em;
-    padding: 4px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-ink);
-  }
-  .hero-quote { margin-top: 6px; font-size: clamp(21px, 2.8vw, 29px); font-weight: 800; letter-spacing: -.035em; line-height: 1.25; }
-  .hero-desc { margin-top: 14px; max-width: 540px; font-size: 15.5px; color: var(--ink-2); line-height: 1.65; }
-  .hero-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 22px; }
-  .btn {
-    display: inline-flex; align-items: center; justify-content: center; gap: 7px;
-    border-radius: 999px; padding: 13px 20px; border: 1.5px solid transparent;
-    font-size: 14.5px; font-weight: 800; letter-spacing: -.01em; text-decoration: none; white-space: nowrap;
-  }
-  .btn:active { transform: scale(.98); }
-  .btn:focus-visible, .share-btn:focus-visible, .head-toggle:focus-visible, .head-cta:focus-visible, .type-cta:focus-visible {
-    outline: 3px solid var(--accent-2); outline-offset: 2px;
-  }
-  .btn-primary { background: var(--btn-bg); color: var(--btn-ink); box-shadow: 0 8px 22px rgba(0, 0, 0, .16); }
-  .btn-primary:hover { box-shadow: 0 10px 28px rgba(0, 0, 0, .22); }
-  .btn-outline { background: var(--surface); color: var(--ink); border-color: var(--line-strong); }
-  .btn-outline:hover { background: var(--surface-2); }
-  .share-btn {
-    display: inline-flex; align-items: center; justify-content: center; gap: 7px;
-    border-radius: 999px; padding: 13px 20px; border: 1.5px solid transparent;
-    font-size: 14.5px; font-weight: 800; letter-spacing: -.01em; white-space: nowrap;
-    background: var(--accent-soft); color: var(--accent-ink);
-  }
-  .share-btn:hover { box-shadow: var(--card-shadow-sm); }
-  .share-btn:active { transform: scale(.98); }
-  .hero-status { margin-top: 16px; }
-  .status {
-    display: inline-flex; align-items: center; gap: 8px;
-    font-size: 12.5px; font-weight: 700; color: var(--ink-2);
-    padding: 7px 12px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line);
-  }
-  .status .pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); flex: none; }
-  .status.open .pulse { background: var(--ok); box-shadow: 0 0 0 4px var(--ok-soft); }
-  .status.open .status-text { color: var(--ink); }
+  /* ---------- TOAST ---------- */
+  .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:#111111;color:#FFFFFF;padding:13px 20px;border-radius:999px;font-size:.87rem;font-weight:700;z-index:300;opacity:0;pointer-events:none;transition:.3s;box-shadow:0 10px 30px rgba(0,0,0,.3);max-width:calc(100vw - 32px);text-align:center}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
 
-  /* ===== Hero art ===== */
-  .hero-art { position: relative; width: 100%; max-width: 460px; aspect-ratio: 1 / 1.04; margin-inline: auto; }
-  .orb { position: absolute; left: 50%; top: 45%; transform: translate(-50%, -50%); width: 82%; aspect-ratio: 1; }
-  .orb-ring {
-    position: absolute; inset: -3%; border-radius: 50%;
-    border: 1.5px dashed var(--line-strong); opacity: .85;
-    animation: spin 140s linear infinite;
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:1080px){
+    .main-nav{display:none}
+    .hamburger{display:inline-flex}
+    .header-inner{padding:0 16px;gap:10px}
+    .header-actions .lang-toggle{display:none}
+    .header-actions .btn-login{display:none}
+    .header-actions .btn-logout{display:none}
+    .mode-toggle .mode-label{display:none}
+    .mode-toggle button{padding:6px 8px}
+    .hero-share{top:84px;right:16px}
   }
-  .orb-ring::after {
-    content: ""; position: absolute; top: 8%; left: 21%; width: 9px; height: 9px; border-radius: 50%;
-    background: var(--accent); box-shadow: 0 0 14px 4px var(--accent);
+  @media (max-width:980px){
+    .band-panel-inner{grid-template-columns:1fr}
+    .contact{grid-template-columns:1fr}
+    .store-grid{grid-template-columns:1fr}
+    .steps{grid-template-columns:repeat(2,1fr)}
+    .mem-grid{grid-template-columns:1fr}
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .menu-grid{grid-template-columns:1fr}
+    .member-card{grid-template-columns:1fr}
   }
-  .orb-rays {
-    position: absolute; inset: -8%; border-radius: 50%;
-    background: repeating-conic-gradient(from 8deg, rgba(240, 158, 48, .55) 0deg 3.5deg, transparent 3.5deg 15deg);
-    -webkit-mask: radial-gradient(circle closest-side, transparent 60%, #000 61% 96%, transparent 97%);
-    mask: radial-gradient(circle closest-side, transparent 60%, #000 61% 96%, transparent 97%);
-    animation: spin 110s linear infinite;
-    transition: opacity .55s ease, transform .7s ease;
+  @media (max-width:720px){
+    .section{padding:60px 0}
+    .wrap{padding:0 18px}
+    .hero-inner{padding:112px 18px 46px}
+    .hero{min-height:600px}
+    .hero-share{font-size:11.5px;padding:8px 12px}
+    .hero-ctas .btn{padding:13px 18px;font-size:14px}
+    .showcase-grid{grid-template-columns:1fr}
+    .show-card{min-height:420px}
+    .brand-cols{grid-template-columns:1fr}
+    .band-btn{flex-direction:column;align-items:flex-start;gap:4px;padding:14px 16px;min-height:76px;position:relative}
+    .band-title{font-size:13.5px;padding-right:18px}
+    .band-arrow{position:absolute;right:14px;top:50%;transform:translateY(-50%)}
+    .band-btn[aria-expanded="true"] .band-arrow{transform:translateY(-50%) rotate(180deg)}
+    .band-panel-inner{padding:22px 18px 28px}
+    .numbers{grid-template-columns:1fr}
+    .num-cell{border-left:0;border-top:1px solid rgba(255,255,255,.16);padding:20px 0}
+    .num-cell:first-child{border-top:0;padding-top:24px}
+    .num-value{font-size:2.5rem}
+    .rewards{padding:60px 0 54px}
+    .rewards-mem .btn{width:100%}
+    .btn-join{padding:9px 13px;font-size:13px}
+    .member-badge{max-width:104px;padding:8px 11px;font-size:13px}
+    .menu-card{padding:24px 20px}
+    .store-card{padding:24px 20px}
+    .process{padding:22px 20px}
+    .contact-info,.contact-form{padding:26px 20px}
+    .modal{padding:24px 18px 20px;border-radius:22px}
+    .footer-top{flex-direction:column;gap:20px}
+    .type-opts{grid-template-columns:1fr}
+    .contact-actions .btn{flex:1}
   }
-  .orb-sun {
-    position: absolute; inset: 12%; border-radius: 50%;
-    background: radial-gradient(circle at 36% 30%, #FFF6D5 0%, #FFDD84 32%, #F3A93C 70%, #E28325 100%);
-    box-shadow: 0 0 70px 16px rgba(244, 169, 62, .55), inset -20px -24px 44px rgba(176, 88, 16, .28);
-    transition: opacity .55s ease, transform .7s ease;
-  }
-  .orb-moon {
-    position: absolute; inset: 12%; border-radius: 50%; opacity: 1;
-    background: radial-gradient(circle at 36% 30%, #FFF9E6 0%, #F2DCA8 36%, #CFA65F 74%, #9C7640 100%);
-    box-shadow: 0 0 70px 16px rgba(216, 179, 106, .30), inset -20px -24px 46px rgba(84, 58, 24, .4);
-    transition: opacity .55s ease, transform .7s ease;
-  }
-  .orb-moon .cr { position: absolute; border-radius: 50%; background: rgba(120, 88, 40, .22); }
-  .orb-moon .cr.c1 { width: 13%; height: 13%; left: 23%; top: 46%; }
-  .orb-moon .cr.c2 { width: 8%; height: 8%; left: 56%; top: 24%; }
-  .orb-moon .cr.c3 { width: 16%; height: 16%; left: 55%; top: 56%; }
-  html[data-mode="night"] .orb-sun, html[data-mode="night"] .orb-rays { opacity: 0; transform: scale(.82); }
-  html[data-mode="day"] .orb-moon { opacity: 0; transform: scale(.82); }
-  @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-
-  .hero-toast {
-    position: absolute; left: 0; bottom: -1%; width: 47%; z-index: 2;
-    transform: rotate(-5deg); transform-origin: 50% 80%;
-    filter: drop-shadow(0 18px 20px rgba(60, 30, 0, .22));
-    transition: transform .5s ease, filter .5s ease;
-  }
-  .hero-toast svg { display: block; width: 100%; height: auto; }
-  html[data-mode="day"] .hero-toast svg.night-toast { display: none; }
-  html[data-mode="night"] .hero-toast svg.day-toast { display: none; }
-  html[data-mode="night"] .hero-toast { transform: rotate(4deg); filter: drop-shadow(0 18px 24px rgba(0, 0, 0, .5)); }
-
-  .hero-chip {
-    position: absolute; right: -1%; bottom: 15%; z-index: 3; max-width: 63%;
-    padding: 12px 16px; border-radius: 18px;
-    background: var(--glass); border: 1px solid var(--line);
-    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
-    box-shadow: var(--card-shadow);
-    transition: background-color .45s ease, border-color .45s ease;
-  }
-  .hero-chip small { display: block; font-size: 11px; font-weight: 800; letter-spacing: .02em; color: var(--muted); }
-  .hero-chip b { display: block; margin-top: 2px; font-size: 13.5px; font-weight: 800; letter-spacing: -.02em; }
-
-  /* ===== Sections ===== */
-  .section { padding: clamp(60px, 8.5vw, 100px) 0; scroll-margin-top: 68px; }
-  .section-alt { background: var(--sec-alt); transition: background-color .5s ease; }
-  .sec-head { max-width: 820px; }
-  .sec-title {
-    margin-top: 10px;
-    font-size: clamp(27px, 4.2vw, 40px); font-weight: 800; letter-spacing: -.04em; line-height: 1.18;
-  }
-  .sec-lead { margin-top: 12px; color: var(--ink-2); font-size: 15.5px; line-height: 1.65; max-width: 720px; }
-  .sec-lead b { color: var(--ink); font-weight: 800; }
-  .card {
-    background: var(--surface); border: 1px solid var(--line); border-radius: 22px; box-shadow: var(--card-shadow-sm);
-  }
-
-  /* ===== Brand ===== */
-  .brand-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 32px; }
-  .brand-card {
-    position: relative; overflow: hidden; border-radius: 26px; padding: 26px 26px 24px;
-    border: 1px solid transparent;
-  }
-  .brand-card::after {
-    content: ""; position: absolute; right: -44px; top: -48px; width: 190px; height: 190px;
-    border-radius: 50%; opacity: .6; pointer-events: none;
-  }
-  .bc-day {
-    background: linear-gradient(160deg, #FFF8E9 0%, #FCEBCB 100%);
-    color: #33260F; border-color: rgba(217, 116, 30, .28);
-    box-shadow: 0 16px 36px rgba(120, 78, 20, .14);
-  }
-  .bc-day::after { background: radial-gradient(circle, #FFD176 0%, rgba(255, 209, 118, 0) 70%); }
-  .bc-night {
-    background: linear-gradient(160deg, #192550 0%, #0B1330 100%);
-    color: #F2ECD9; border-color: rgba(216, 179, 106, .34);
-    box-shadow: 0 18px 40px rgba(5, 10, 26, .5);
-  }
-  .bc-night::after { background: radial-gradient(circle, rgba(217, 179, 106, .4) 0%, rgba(217, 179, 106, 0) 70%); }
-  html[data-mode="day"] .bc-day { box-shadow: 0 0 0 2px #E08A2E, 0 18px 40px rgba(120, 78, 20, .18); }
-  html[data-mode="night"] .bc-night { box-shadow: 0 0 0 2px #D9B36C, 0 18px 44px rgba(0, 0, 0, .5); }
-  .bc-top { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-  .bc-tag { font-size: 11.5px; font-weight: 800; letter-spacing: .12em; padding: 6px 11px; border-radius: 999px; white-space: nowrap; }
-  .bc-day .bc-tag { background: #FCE2B8; color: #8A4308; }
-  .bc-night .bc-tag { background: rgba(216, 179, 106, .18); color: #EBD096; }
-  .bc-hours { font-size: 12.5px; font-weight: 800; letter-spacing: .04em; white-space: nowrap; }
-  .bc-day .bc-hours { color: #8A5A1C; }
-  .bc-night .bc-hours { color: #CBB488; }
-  .brand-card h3 { position: relative; z-index: 1; margin-top: 16px; font-size: clamp(22px, 2.5vw, 28px); font-weight: 800; letter-spacing: -.035em; }
-  .bc-quote { position: relative; z-index: 1; margin-top: 3px; font-size: 16px; font-weight: 800; letter-spacing: -.015em; }
-  .bc-day .bc-quote { color: #B4530F; }
-  .bc-night .bc-quote { color: #EBD096; }
-  .bc-desc { position: relative; z-index: 1; margin-top: 10px; font-size: 14px; line-height: 1.6; }
-  .bc-day .bc-desc { color: #6A5634; }
-  .bc-night .bc-desc { color: #B9B4A8; }
-  .bc-list { position: relative; z-index: 1; margin-top: 18px; padding-top: 15px; display: grid; gap: 9px; border-top: 1px dashed currentColor; }
-  .bc-day .bc-list { border-color: rgba(90, 60, 20, .22); }
-  .bc-night .bc-list { border-color: rgba(230, 205, 150, .2); }
-  .bc-list > div { display: grid; grid-template-columns: 76px 1fr; gap: 10px; font-size: 13.5px; line-height: 1.45; }
-  .bc-list dt { font-weight: 700; opacity: .6; }
-  .bc-list dd { font-weight: 700; }
-
-  .timeline-card { margin-top: 16px; padding: 24px 26px; }
-  .tl-title-row { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 12px; }
-  .tl-title-row h3 { font-size: 18px; font-weight: 800; letter-spacing: -.025em; }
-  .tl-title-row span { font-size: 12.5px; font-weight: 700; color: var(--muted); }
-  .tl-axis {
-    display: flex; justify-content: space-between;
-    margin: 14px 0 4px 94px; font-size: 10.5px; font-weight: 700; color: var(--muted);
-  }
-  .tl-row { display: grid; grid-template-columns: 84px 1fr; align-items: center; gap: 10px; margin-top: 8px; }
-  .tl-name { display: flex; flex-direction: column; line-height: 1.3; }
-  .tl-name b { font-size: 13.5px; font-weight: 800; letter-spacing: -.01em; }
-  .tl-name small { font-size: 11px; font-weight: 700; color: var(--muted); }
-  .tl-track { position: relative; height: 30px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--line); overflow: hidden; }
-  .tl-bar { position: absolute; top: 4px; bottom: 4px; border-radius: 7px; }
-  .bar-day { background: linear-gradient(90deg, #F0A63C, #E08A2E); box-shadow: 0 2px 8px rgba(224, 138, 46, .35); }
-  .bar-night { background: linear-gradient(90deg, #2C3D78, #17234F); box-shadow: 0 2px 8px rgba(23, 35, 79, .45); }
-  .tl-mark {
-    position: absolute; top: 0; bottom: 0; pointer-events: none;
-    background: repeating-linear-gradient(135deg, rgba(217, 179, 106, .30) 0 4px, transparent 4px 8px);
-  }
-  .tl-note { display: flex; align-items: flex-start; gap: 8px; margin-top: 14px; font-size: 12px; font-weight: 600; color: var(--muted); line-height: 1.5; }
-  .tl-note .sw { flex: none; width: 16px; height: 12px; margin-top: 2px; border-radius: 3px; background: repeating-linear-gradient(135deg, rgba(217, 179, 106, .65) 0 3px, transparent 3px 6px); border: 1px solid var(--line-strong); }
-
-  .ck-wrap {
-    margin-top: 16px; padding: 26px 28px; border-radius: 24px;
-    background: var(--surface); border: 1px solid var(--line); box-shadow: var(--card-shadow-sm);
-    display: grid; grid-template-columns: .88fr 1.12fr; gap: 20px; align-items: center;
-  }
-  .ck-wrap h3 { margin-top: 8px; font-size: clamp(19px, 2.2vw, 24px); font-weight: 800; letter-spacing: -.03em; }
-  .ck-desc { margin-top: 6px; font-size: 14px; color: var(--ink-2); line-height: 1.6; }
-  .ck-steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
-  .ck-steps li {
-    display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center;
-    padding: 13px 8px 11px; border-radius: 16px; background: var(--surface-2); border: 1px solid var(--line);
-  }
-  .ck-num { font-size: 10.5px; font-weight: 800; letter-spacing: .08em; color: var(--accent); }
-  .ck-steps b { font-size: 12.5px; font-weight: 800; letter-spacing: -.02em; line-height: 1.3; }
-  .ck-sec { font-size: 11.5px; font-weight: 800; color: var(--ink-2); }
-  .ck-total { background: var(--btn-bg) !important; color: var(--btn-ink); border-color: transparent !important; }
-  .ck-total .ck-num, .ck-total .ck-sec { color: inherit; opacity: .82; }
-
-  .chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
-  .info-chip {
-    display: inline-flex; align-items: center; gap: 6px;
-    padding: 8px 13px; border-radius: 999px;
-    background: var(--surface); border: 1px solid var(--line);
-    font-size: 12.5px; font-weight: 700; color: var(--ink-2);
-  }
-  .info-chip b { color: var(--ink); font-weight: 800; }
-
-  /* ===== Menu ===== */
-  .menu-toggle { margin-top: 22px; }
-  .menu-panel { margin-top: 26px; animation: panelIn .45s ease both; }
-  @keyframes panelIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
-  .menu-block + .menu-block { margin-top: 28px; }
-  .block-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 12px; }
-  .block-head h3 { font-size: 18px; font-weight: 800; letter-spacing: -.025em; }
-  .block-sub { font-size: 12.5px; font-weight: 600; color: var(--muted); }
-  .menu-grid { display: grid; gap: 10px; }
-  .toast-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .set-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .menu-card {
-    display: flex; align-items: center; justify-content: space-between; gap: 14px;
-    padding: 16px 20px; border-radius: 18px;
-    background: var(--surface); border: 1px solid var(--line); box-shadow: var(--card-shadow-sm);
-  }
-  .menu-card:hover { transform: translateY(-2px); box-shadow: var(--card-shadow); }
-  .menu-main { min-width: 0; }
-  .tag { display: inline-block; margin-bottom: 5px; padding: 3px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 800; letter-spacing: .03em; }
-  .tag-entry { background: var(--olive-soft); color: var(--olive); }
-  .tag-sig, .tag-time { background: var(--accent-soft); color: var(--accent-ink); }
-  .menu-card h4 { font-size: 16.5px; font-weight: 800; letter-spacing: -.02em; line-height: 1.3; }
-  .menu-card p { margin-top: 3px; font-size: 12.5px; font-weight: 500; color: var(--muted); line-height: 1.45; }
-  .price { flex: none; text-align: right; white-space: nowrap; }
-  .price strong { font-size: 20px; font-weight: 800; letter-spacing: -.02em; }
-  .price span { margin-left: 2px; font-size: 12.5px; font-weight: 700; color: var(--ink-2); }
-
-  .drink-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 12px; }
-  .drink-item {
-    display: flex; align-items: baseline; gap: 8px;
-    padding: 12px 16px; border-radius: 14px;
-    background: var(--surface); border: 1px solid var(--line);
-  }
-  .drink-name { font-size: 14.5px; font-weight: 800; letter-spacing: -.01em; }
-  .drink-sub { font-size: 11px; font-weight: 700; color: var(--muted); white-space: nowrap; }
-  .drink-item .dots { flex: 1; min-width: 10px; border-bottom: 1.5px dotted var(--line-strong); transform: translateY(-3px); }
-  .drink-price { font-size: 14.5px; font-weight: 800; white-space: nowrap; }
-  .menu-note { margin-top: 18px; font-size: 12px; line-height: 1.6; color: var(--muted); }
-
-  /* ===== Franchise ===== */
-  .fr-hero { display: grid; grid-template-columns: 1.05fr 1fr; gap: 14px; margin-top: 30px; }
-  .fr-zero {
-    position: relative; overflow: hidden; border-radius: 26px; padding: 26px 28px;
-    display: flex; flex-direction: column; justify-content: center;
-    background: linear-gradient(135deg, #33270F 0%, #1D1508 100%);
-    color: #FFF3DA; border: 1px solid rgba(240, 168, 62, .35);
-    box-shadow: 0 18px 40px rgba(60, 38, 10, .25);
-  }
-  html[data-mode="night"] .fr-zero {
-    background: linear-gradient(135deg, #1C2A58 0%, #0E1734 100%);
-    border-color: rgba(216, 179, 106, .4);
-    box-shadow: 0 18px 44px rgba(0, 0, 0, .45);
-  }
-  .fr-zero::after {
-    content: "月"; position: absolute; right: 8px; bottom: -34px;
-    font-size: 168px; font-weight: 800; line-height: 1; color: rgba(255, 255, 255, .05); pointer-events: none;
-  }
-  .fr-zero-tag { font-size: 11.5px; font-weight: 800; letter-spacing: .18em; color: #F0B65F; }
-  html[data-mode="night"] .fr-zero-tag { color: #EBD096; }
-  .fr-zero-big { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin-top: 4px; }
-  .fr-zero-big s { font-size: 17px; font-weight: 600; color: rgba(255, 243, 218, .55); text-decoration-thickness: 2px; }
-  .fr-zero-big strong { font-size: clamp(48px, 6vw, 68px); font-weight: 800; letter-spacing: -.045em; line-height: 1.05; color: #F5B04A; }
-  html[data-mode="night"] .fr-zero-big strong { color: #EBD096; }
-  .fr-zero p { margin-top: 8px; font-size: 13.5px; font-weight: 600; color: rgba(255, 243, 218, .82); line-height: 1.55; }
-  .fr-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-  .fr-metric { padding: 18px 14px; display: flex; flex-direction: column; justify-content: center; gap: 1px; }
-  .fr-metric span { font-size: 11.5px; font-weight: 700; color: var(--muted); }
-  .fr-metric strong { font-size: clamp(23px, 2.8vw, 30px); font-weight: 800; letter-spacing: -.035em; line-height: 1.15; }
-  .fr-metric small { font-size: 11px; font-weight: 600; color: var(--muted); }
-
-  .type-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 14px; }
-  .type-card { position: relative; overflow: hidden; padding: 26px; display: flex; flex-direction: column; }
-  .type-card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 6px; background: var(--type-accent); }
-  .type-card.ta { --type-accent: linear-gradient(90deg, #F0A63C, #D9741E); }
-  .type-card.tb { --type-accent: linear-gradient(90deg, #3A4F92, #14214B); }
-  html[data-mode="night"] .type-card.tb { --type-accent: linear-gradient(90deg, #EBD096, #B8893F); }
-  .type-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
-  .type-badge { padding: 5px 10px; border-radius: 8px; font-size: 11px; font-weight: 800; letter-spacing: .14em; background: var(--accent-soft); color: var(--accent-ink); }
-  .tb .type-badge { background: #1B2956; color: #EBD096; border: 1px solid rgba(216, 179, 106, .3); }
-  .type-pill { font-size: 11.5px; font-weight: 800; color: var(--olive); background: var(--olive-soft); padding: 5px 10px; border-radius: 999px; }
-  .type-card h3 { font-size: clamp(22px, 2.6vw, 26px); font-weight: 800; letter-spacing: -.035em; }
-  .type-desc { margin-top: 5px; font-size: 13px; font-weight: 500; color: var(--ink-2); line-height: 1.6; }
-  .type-cost { margin-top: 16px; padding: 14px 18px; border-radius: 18px; background: var(--surface-2); border: 1px solid var(--line); }
-  .tc-label { display: block; font-size: 11.5px; font-weight: 700; color: var(--muted); }
-  .tc-value { display: flex; align-items: baseline; gap: 5px; margin-top: 1px; }
-  .tc-value strong { font-size: 40px; font-weight: 800; letter-spacing: -.045em; line-height: 1.12; }
-  .tc-value span { font-size: 15px; font-weight: 800; }
-  .tc-note { display: block; margin-top: 1px; font-size: 11px; font-weight: 600; color: var(--muted); }
-  .type-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 10px; }
-  .type-stats > div { padding: 10px 4px; border-radius: 12px; background: var(--surface-2); text-align: center; }
-  .type-stats dt { font-size: 10.5px; font-weight: 700; color: var(--muted); }
-  .type-stats dd { margin-top: 2px; font-size: 15.5px; font-weight: 800; letter-spacing: -.02em; white-space: nowrap; }
-  .type-stats dd small { margin-left: 1px; font-size: 10px; font-weight: 700; }
-  .type-cta { margin-top: 14px; width: 100%; }
-
-  .fr-extra { display: grid; grid-template-columns: 1.05fr 1fr; gap: 14px; margin-top: 14px; }
-  .fr-extra .card { padding: 22px 24px; }
-  .fr-extra h4 { margin-bottom: 12px; font-size: 16px; font-weight: 800; letter-spacing: -.02em; }
-  .road-list { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
-  .road-list li { display: flex; flex-direction: column; gap: 1px; padding: 11px 10px; border-radius: 14px; background: var(--surface-2); border: 1px solid var(--line); }
-  .road-list b { font-size: 11px; font-weight: 800; color: var(--accent); letter-spacing: .01em; }
-  .road-list span { font-size: 16px; font-weight: 800; letter-spacing: -.025em; }
-  .road-list em { font-style: normal; font-size: 10.5px; font-weight: 600; color: var(--muted); line-height: 1.4; }
-  .proc-list { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-  .proc-list li { display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px 6px 6px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--line); font-size: 12.5px; font-weight: 800; letter-spacing: -.01em; }
-  .proc-list i { font-style: normal; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: var(--btn-bg); color: var(--btn-ink); font-size: 11px; font-weight: 800; flex: none; }
-  .proc-list span { font-size: 11px; font-weight: 600; color: var(--muted); }
-  .fr-note { margin-top: 14px; font-size: 11.5px; line-height: 1.6; color: var(--muted); }
-
-  /* ===== Contact ===== */
-  .contact-grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: 14px; margin-top: 30px; }
-  .contact-card { padding: 26px 28px; display: flex; flex-direction: column; align-items: flex-start; }
-  .cc-label { font-size: 11.5px; font-weight: 800; letter-spacing: .16em; color: var(--accent); }
-  .cc-phone { margin-top: 4px; font-size: clamp(30px, 4.2vw, 42px); font-weight: 800; letter-spacing: -.035em; line-height: 1.12; text-decoration: none; color: var(--ink); }
-  .cc-phone:hover { color: var(--accent); }
-  .cc-sub { margin-top: 10px; font-size: 13.5px; color: var(--muted); line-height: 1.6; }
-  .cc-points { margin-top: 18px; display: grid; gap: 7px; font-size: 12.5px; font-weight: 700; color: var(--ink-2); }
-  .cc-points li { display: flex; gap: 8px; align-items: flex-start; }
-  .cc-points li::before { content: ""; flex: none; width: 6px; height: 6px; margin-top: 6px; border-radius: 50%; background: var(--accent); }
-  .cc-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
-
-  .sms-card { padding: 26px 28px; }
-  .sms-card h3 { margin-bottom: 14px; font-size: 18px; font-weight: 800; letter-spacing: -.025em; }
-  .field { border: 0; margin: 0 0 14px; padding: 0; min-width: 0; }
-  .field-label { display: flex; align-items: center; gap: 8px; margin-bottom: 7px; font-size: 12.5px; font-weight: 800; color: var(--ink-2); }
-  .model-opts { display: flex; flex-wrap: wrap; gap: 6px; }
-  .model-opt { position: relative; }
-  .model-opt input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-  .model-opt span {
-    display: inline-flex; align-items: center; padding: 9px 13px; border-radius: 999px;
-    border: 1.5px solid var(--line-strong); background: var(--surface);
-    font-size: 12.5px; font-weight: 800; color: var(--ink-2); cursor: pointer; white-space: nowrap;
-    transition: background-color .2s, color .2s, border-color .2s;
-  }
-  .model-opt input:checked + span { background: var(--btn-bg); color: var(--btn-ink); border-color: var(--btn-bg); }
-  .model-opt input:focus-visible + span { outline: 3px solid var(--accent-2); outline-offset: 2px; }
-  #regionInput {
-    width: 100%; padding: 12px 14px; border-radius: 14px;
-    border: 1.5px solid var(--line-strong); background: var(--surface); color: var(--ink);
-    font-size: 14.5px; font-weight: 700; outline: none;
-  }
-  #regionInput::placeholder { color: var(--muted); font-weight: 500; }
-  #regionInput:focus { border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
-  .auto-badge { padding: 3px 7px; border-radius: 999px; font-size: 10px; font-weight: 800; letter-spacing: .04em; background: var(--accent-soft); color: var(--accent-ink); }
-  .sms-preview {
-    margin: 0; padding: 13px 16px; min-height: 98px; border-radius: 16px;
-    background: var(--surface-2); border: 1px dashed var(--line-strong);
-    font-family: inherit; font-size: 13.5px; font-weight: 600; line-height: 1.6; color: var(--ink);
-    white-space: pre-wrap; word-break: break-word;
-  }
-  .sms-hint { margin-top: 9px; font-size: 11.5px; color: var(--muted); line-height: 1.55; }
-  .sms-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 15px; }
-
-  /* ===== Footer ===== */
-  .foot { border-top: 1px solid var(--line); background: var(--bg-soft); padding: clamp(40px, 6vw, 60px) 0 36px; }
-  .foot-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; }
-  .foot-brand { display: flex; align-items: center; gap: 12px; }
-  .foot-brand .brand-mark { width: 42px; height: 42px; }
-  .foot-brand strong { display: block; font-size: 18px; font-weight: 800; letter-spacing: -.025em; }
-  .foot-brand span { display: block; margin-top: 2px; font-size: 12px; font-weight: 600; color: var(--muted); }
-  .foot-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-  .foot-link { padding: 12px 6px; font-size: 15px; font-weight: 800; text-decoration: none; color: var(--ink); }
-  .foot-link:hover { color: var(--accent); }
-  .foot-note { margin-top: 22px; font-size: 12.5px; font-weight: 700; color: var(--ink-2); line-height: 1.6; }
-  .foot-disc { margin-top: 6px; max-width: 880px; font-size: 11.5px; font-weight: 500; color: var(--muted); line-height: 1.65; }
-  .foot-bottom { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px; margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 11.5px; font-weight: 600; color: var(--muted); }
-  .foot-nav { display: flex; gap: 14px; }
-  .foot-nav a { text-decoration: none; color: var(--muted); }
-  .foot-nav a:hover { color: var(--ink); }
-
-  /* ===== Toast ===== */
-  .toast {
-    position: fixed; left: 50%; bottom: calc(26px + env(safe-area-inset-bottom)); z-index: 100;
-    transform: translate(-50%, 16px); opacity: 0; pointer-events: none;
-    max-width: calc(100vw - 32px); padding: 13px 22px; border-radius: 999px;
-    background: var(--toast-bg); color: var(--toast-ink);
-    font-size: 13.5px; font-weight: 800; text-align: center; line-height: 1.4;
-    box-shadow: 0 14px 36px rgba(0, 0, 0, .28);
-    transition: opacity .25s ease, transform .25s ease, background-color .45s ease, color .45s ease;
-  }
-  .toast.show { opacity: 1; transform: translate(-50%, 0); }
-
-  /* ===== Responsive ===== */
-  @media (max-width: 900px) {
-    .hero-grid { grid-template-columns: 1fr; padding-top: 22px; gap: 10px; }
-    .hero-art { max-width: 350px; margin-top: 4px; }
-    .ck-wrap { grid-template-columns: 1fr; }
-    .contact-grid { grid-template-columns: 1fr; }
-    .fr-extra { grid-template-columns: 1fr; }
-  }
-  @media (max-width: 780px) {
-    .brand-cards { grid-template-columns: 1fr; }
-    .type-grid { grid-template-columns: 1fr; }
-    .fr-hero { grid-template-columns: 1fr; }
-    .toast-grid { grid-template-columns: 1fr; }
-    .set-grid { grid-template-columns: 1fr; }
-    .drink-list { grid-template-columns: 1fr; }
-  }
-  @media (max-width: 560px) {
-    .wrap { width: calc(100% - 36px); }
-    .head-in { height: 58px; }
-    .mode-btn { padding: 9px 12px; font-size: 12.5px; gap: 5px; }
-    .mode-btn .ico { font-size: 13px; }
-    .hero h1 { font-size: clamp(36px, 11vw, 46px); }
-    .hero-desc { font-size: 14.5px; }
-    .hero-cta .btn, .hero-cta .share-btn { padding: 12px 15px; font-size: 13.5px; }
-    .hero-toast { width: 49%; left: 0; bottom: 0; }
-    .hero-chip { padding: 9px 11px; right: 0; bottom: 13%; max-width: 64%; }
-    .hero-chip small { font-size: 10px; }
-    .hero-chip b { font-size: 12px; }
-    .brand-card { padding: 22px 20px 20px; }
-    .bc-list > div { grid-template-columns: 70px 1fr; font-size: 13px; }
-    .timeline-card { padding: 20px 18px; }
-    .tl-axis { margin-left: 82px; }
-    .tl-row { grid-template-columns: 74px 1fr; gap: 8px; }
-    .ck-wrap { padding: 22px 18px; }
-    .ck-steps { grid-template-columns: repeat(auto-fit, minmax(92px, 1fr)); }
-    .type-card { padding: 22px 20px; }
-    .type-stats { grid-template-columns: repeat(2, 1fr); }
-    .fr-zero { padding: 22px 20px; }
-    .fr-metrics { gap: 8px; }
-    .fr-metric { padding: 14px 10px; }
-    .road-list { grid-template-columns: repeat(2, 1fr); }
-    .contact-card, .sms-card { padding: 22px 20px; }
-    .menu-card { padding: 14px 16px; gap: 10px; }
-    .menu-card h4 { font-size: 15.5px; }
-    .price strong { font-size: 18px; }
-    .sec-lead { font-size: 14.5px; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { animation: none !important; scroll-behavior: auto !important; }
+  @media (prefers-reduced-motion:reduce){
+    *{transition-duration:.01ms!important;animation-duration:.01ms!important;scroll-behavior:auto!important}
   }
 </style>
 </head>
 <body id="top">
 
-<header class="head">
-  <div class="wrap head-in">
-    <a class="brand" href="#top" aria-label="주식회사 동월 홈으로">
-      <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
-        <circle cx="24" cy="24" r="22" fill="#182451"/>
-        <path d="M24 2a22 22 0 0 0 0 44z" fill="#F0A63C"/>
-        <circle cx="14" cy="17" r="4" fill="#FFE9B0"/>
-        <g stroke="#FFE9B0" stroke-width="1.4" stroke-linecap="round">
-          <line x1="14" y1="9.5" x2="14" y2="11"/><line x1="8" y1="17" x2="9.5" y2="17"/>
-          <line x1="9.8" y1="12.8" x2="10.9" y2="13.9"/><line x1="18.2" y1="12.8" x2="17.1" y2="13.9"/>
-        </g>
-        <path d="M33.5 14a9.4 9.4 0 1 0 7.2 15.4A7.6 7.6 0 1 1 33.5 14z" fill="#EBD096"/>
-        <circle cx="24" cy="24" r="22" fill="none" stroke="rgba(255,255,255,.38)" stroke-width="1.5"/>
-      </svg>
-      <span>
-        <span class="brand-name">동월</span>
-        <span class="brand-sub">DONGWOL</span>
-      </span>
+<!-- ============ ① 고정 GNB ============ -->
+<header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <a href="#top" class="logo" aria-label="DONGWOL 동월 홈">
+      <span class="logo-mark" aria-hidden="true"></span>
+      <span>DONGWOL</span><span class="dot">·</span><span class="ko">동월</span>
     </a>
-    <nav class="nav" aria-label="주요 메뉴">
-      <a href="#brand">브랜드</a>
-      <a href="#menu">메뉴</a>
-      <a href="#franchise">창업 안내</a>
-      <a href="#contact">상담</a>
+    <nav class="main-nav" aria-label="주요 메뉴">
+      <a href="#brand" data-i18n="nav.brand">브랜드</a>
+      <a href="#menu" data-i18n="nav.menu">메뉴</a>
+      <a href="#franchise" data-i18n="nav.franchise">창업</a>
+      <a href="#stores" data-i18n="nav.stores">매장</a>
+      <a href="#membership" data-i18n="nav.membership">멤버십</a>
     </nav>
-    <div class="head-right">
-      <button class="head-toggle" type="button" id="headModeToggle" aria-label="밤 모드로 전환">
-        <span class="only-day" aria-hidden="true">☀️</span><span class="only-day">낮</span>
-        <span class="only-night" aria-hidden="true">🌙</span><span class="only-night">밤</span>
+    <div class="header-actions">
+      <div class="lang-toggle" role="group" aria-label="Language">
+        <button type="button" data-lang-btn="ko" class="active" aria-pressed="true">KR</button>
+        <span class="sep">|</span>
+        <button type="button" data-lang-btn="en" aria-pressed="false">EN</button>
+      </div>
+      <div class="mode-toggle" role="group" aria-label="낮/밤 모드" data-i18n-aria="hero.modeAria">
+        <button type="button" data-mode-btn="day" class="active" aria-pressed="true">☀️ <span class="mode-label" data-i18n="mode.day">낮</span></button>
+        <button type="button" data-mode-btn="night" aria-pressed="false">🌙 <span class="mode-label" data-i18n="mode.night">밤</span></button>
+      </div>
+      <div id="headerAuthGuest" style="display:flex;align-items:center;gap:4px">
+        <button type="button" class="btn-login" data-open-auth="login" data-i18n="header.login">로그인</button>
+        <button type="button" class="btn-join" data-open-auth="join" data-i18n="header.join">회원가입</button>
+      </div>
+      <div id="headerAuthMember" hidden style="display:flex;align-items:center;gap:4px">
+        <button type="button" class="member-badge" id="memberBadge" title="멤버십 카드 보기"><span class="m-dot"></span><span id="memberBadgeName">회원님</span></button>
+        <button type="button" class="btn-logout" data-logout data-i18n="header.logout">로그아웃</button>
+      </div>
+      <button type="button" class="hamburger" id="hamburger" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mobileMenu">
+        <span></span><span></span><span></span>
       </button>
-      <a class="head-cta" href="#contact">가맹 문의</a>
     </div>
   </div>
 </header>
 
-<!-- ================= HERO ================= -->
-<section class="hero" aria-label="동월 소개">
-  <div class="stars" aria-hidden="true"></div>
-  <div class="wrap hero-grid">
-    <div class="hero-copy">
-      <div class="mode-toggle" role="group" aria-label="낮·밤 브랜드 전환">
-        <button type="button" class="mode-btn active" data-mode-btn="day" aria-pressed="true">
-          <span class="ico" aria-hidden="true">☀️</span>낮 · 양지바른토스트
-        </button>
-        <button type="button" class="mode-btn" data-mode-btn="night" aria-pressed="false">
-          <span class="ico" aria-hidden="true">🌙</span>밤 · 음지바른토스트
-        </button>
-      </div>
-
-      <p class="overline hero-overline">DONGWOL · 東月 · 2-BRAND TOAST</p>
-      <h1>하나의 달,<br><span class="grad-text">두 개의 얼굴</span></h1>
-
-      <div class="hero-dyn">
-        <div class="dyn day">
-          <p class="hero-brandline"><b>동월 양지바른토스트</b><span class="hours-pill">☀️ 07:00 – 19:00</span></p>
-          <p class="hero-quote">“햇살 드는 곳에 바른 한 끼”</p>
-        </div>
-        <div class="dyn night">
-          <p class="hero-brandline"><b>동월 음지바른토스트</b><span class="hours-pill">🌙 17:00 – 02:00</span></p>
-          <p class="hero-quote">“달빛 아래, 숨은 아지트 한 입”</p>
-        </div>
-      </div>
-
-      <p class="hero-desc">한 매장에서 낮에는 양지, 밤에는 음지로 — 전용 CK 센트럴키친과 3분 조리 시스템으로 하루 어느 시간대든 가장 잘 바른 토스트 한 끼를 만듭니다.</p>
-
-      <div class="hero-cta">
-        <a class="btn btn-primary" href="#menu">메뉴 보기 <span aria-hidden="true">→</span></a>
-        <a class="btn btn-outline" href="#franchise">가맹비 0원 창업</a>
-        <button class="share-btn" type="button" data-share aria-label="주식회사 동월 페이지 링크 공유하기">🔗 페이지 공유</button>
-      </div>
-
-      <p class="hero-status"><span id="openStatus" class="status"><i class="pulse" aria-hidden="true"></i><span class="status-text">지금 영업 중</span></span></p>
+<!-- 모바일 드로어 -->
+<div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+  <nav class="mm-nav" aria-label="모바일 메뉴">
+    <a href="#brand" data-i18n="nav.brand">브랜드</a>
+    <a href="#menu" data-i18n="nav.menu">메뉴</a>
+    <a href="#franchise" data-i18n="nav.franchise">창업</a>
+    <a href="#stores" data-i18n="nav.stores">매장</a>
+    <a href="#membership" data-i18n="nav.membership">멤버십</a>
+  </nav>
+  <div class="mm-settings">
+    <div class="lang-toggle" role="group" aria-label="Language">
+      <button type="button" data-lang-btn="ko" class="active" aria-pressed="true">KR</button>
+      <span class="sep">|</span>
+      <button type="button" data-lang-btn="en" aria-pressed="false">EN</button>
     </div>
+    <div class="mode-toggle" role="group" aria-label="낮/밤 모드">
+      <button type="button" data-mode-btn="day" class="active" aria-pressed="true">☀️ <span data-i18n="mode.day">낮</span></button>
+      <button type="button" data-mode-btn="night" aria-pressed="false">🌙 <span data-i18n="mode.night">밤</span></button>
+    </div>
+  </div>
+  <div class="mm-auth" id="drawerAuthGuest">
+    <button type="button" class="btn btn-ghost" data-open-auth="login" data-i18n="header.login">로그인</button>
+    <button type="button" class="btn btn-dark" data-open-auth="join" data-i18n="header.join">회원가입</button>
+  </div>
+  <div class="mm-auth" id="drawerAuthMember" hidden>
+    <button type="button" class="btn btn-ghost" id="drawerMemberBtn">회원 멤버십</button>
+    <button type="button" class="btn btn-dark" data-logout data-i18n="header.logout">로그아웃</button>
+  </div>
+</div>
 
-    <div class="hero-art" aria-hidden="true">
-      <div class="orb">
-        <div class="orb-ring"></div>
-        <div class="orb-rays"></div>
-        <div class="orb-sun"></div>
-        <div class="orb-moon"><i class="cr c1"></i><i class="cr c2"></i><i class="cr c3"></i></div>
+<!-- ============ ② 풀블리드 히어로 ============ -->
+<section class="hero" id="hero" aria-label="시그니처">
+  <div class="hero-bg day" aria-hidden="true"></div>
+  <div class="hero-bg night" aria-hidden="true"></div>
+  <button type="button" class="hero-share" data-share><span aria-hidden="true">🔗</span> <span data-i18n="hero.share">페이지 공유</span></button>
+  <div class="hero-inner">
+    <div class="hero-copy" id="heroCopy">
+      <div class="hero-chips">
+        <span class="hero-chip" id="heroChip">☀️ 오늘의 양지 · 07:00–19:00</span>
+        <span class="hero-status" id="heroStatus"><i class="status-dot"></i><span id="openStatus">지금 영업 중</span></span>
       </div>
-
-      <div class="hero-toast">
-        <!-- 낮 토스트: 부드러운 식빵 · 스크램블 에그 · 아보카도 · 체리토마토 -->
-        <svg class="day-toast" viewBox="0 0 300 300" role="img" aria-label="양지 토스트 일러스트">
-          <defs>
-            <linearGradient id="dCrust" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#DFA45C"/><stop offset="1" stop-color="#B9762F"/>
-            </linearGradient>
-            <linearGradient id="dInner" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#FFF4D6"/><stop offset="1" stop-color="#F3D9A1"/>
-            </linearGradient>
-            <radialGradient id="dYolk" cx=".38" cy=".35" r=".75">
-              <stop offset="0" stop-color="#FFE68F"/><stop offset=".55" stop-color="#F8BE4B"/><stop offset="1" stop-color="#E8952A"/>
-            </radialGradient>
-            <linearGradient id="dAvo" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#C9E084"/><stop offset="1" stop-color="#7FA63F"/>
-            </linearGradient>
-          </defs>
-          <ellipse cx="150" cy="274" rx="96" ry="12" fill="#8A5A1E" opacity=".18"/>
-          <path d="M62 104 C32 102 24 64 48 47 C60 12 111 2 150 22 C189 2 240 12 252 47 C276 64 268 102 238 104 L238 238 C238 258 222 272 202 272 L98 272 C78 272 62 258 62 238 Z" fill="url(#dCrust)"/>
-          <path d="M78 108 C58 104 52 74 70 59 C82 32 118 24 150 40 C182 24 218 32 230 59 C248 74 242 104 222 108 L222 230 C222 245 212 255 198 255 L102 255 C88 255 78 245 78 230 Z" fill="url(#dInner)"/>
-          <path d="M96 112 C124 102 176 102 204 112" fill="none" stroke="#FFF9E8" stroke-width="9" stroke-linecap="round" opacity=".65"/>
-          <path d="M104 168 C92 144 110 122 136 126 C148 110 178 112 186 132 C208 132 216 156 202 174 C196 196 168 202 148 194 C128 198 110 188 104 168 Z" fill="#FFFDF5" stroke="#EAD9B8" stroke-width="3"/>
-          <circle cx="156" cy="158" r="24" fill="url(#dYolk)"/>
-          <ellipse cx="148" cy="149" rx="8" ry="5" fill="#FFF7D6" opacity=".75" transform="rotate(-24 148 149)"/>
-          <g transform="translate(166 192) rotate(-18)">
-            <path d="M0 0 C16 -24 48 -24 60 0 C48 20 16 20 0 0 Z" fill="#6E9A35"/>
-            <path d="M5 -1 C19 -18 44 -18 54 -1 C44 14 19 14 5 -1 Z" fill="url(#dAvo)"/>
-          </g>
-          <g transform="translate(158 214) rotate(-4)">
-            <path d="M0 0 C14 -20 42 -20 52 0 C42 17 14 17 0 0 Z" fill="#6E9A35"/>
-            <path d="M4 -1 C16 -15 37 -15 47 -1 C37 12 16 12 4 -1 Z" fill="url(#dAvo)"/>
-          </g>
-          <circle cx="104" cy="220" r="15" fill="#E2573B"/>
-          <circle cx="98" cy="214" r="4.5" fill="#F58A6D" opacity=".85"/>
-          <path d="M104 205 l4 -8 l4 8 l8 -3 l-5 8 Z" fill="#4F7C2E"/>
-          <path d="M206 122 C222 110 240 116 240 132 C226 140 212 134 206 122 Z" fill="#5C8A33"/>
-          <path d="M216 136 C228 130 238 138 236 148 C226 152 218 146 216 136 Z" fill="#6E9E3E"/>
-          <g fill="#FFF8E4" opacity=".85">
-            <ellipse cx="124" cy="106" rx="2.6" ry="1.6" transform="rotate(24 124 106)"/>
-            <ellipse cx="142" cy="102" rx="2.6" ry="1.6" transform="rotate(-12 142 102)"/>
-            <ellipse cx="162" cy="104" rx="2.6" ry="1.6" transform="rotate(14 162 104)"/>
-          </g>
-        </svg>
-        <!-- 밤 토스트: 다크 식빵 · 체다 치즈 · 스모키 풀드포크 · 머쉬룸 -->
-        <svg class="night-toast" viewBox="0 0 300 300" role="img" aria-label="음지 토스트 일러스트">
-          <defs>
-            <linearGradient id="nCrust" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#6A5038"/><stop offset="1" stop-color="#3B2A19"/>
-            </linearGradient>
-            <linearGradient id="nInner" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#8A6E4E"/><stop offset="1" stop-color="#5E4730"/>
-            </linearGradient>
-            <linearGradient id="nCheese" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#FFD873"/><stop offset="1" stop-color="#E9AC33"/>
-            </linearGradient>
-            <radialGradient id="nPork" cx=".4" cy=".3" r=".8">
-              <stop offset="0" stop-color="#B46A48"/><stop offset="1" stop-color="#84422A"/>
-            </radialGradient>
-          </defs>
-          <ellipse cx="150" cy="274" rx="96" ry="12" fill="#000000" opacity=".28"/>
-          <path d="M62 104 C32 102 24 64 48 47 C60 12 111 2 150 22 C189 2 240 12 252 47 C276 64 268 102 238 104 L238 238 C238 258 222 272 202 272 L98 272 C78 272 62 258 62 238 Z" fill="url(#nCrust)"/>
-          <path d="M78 108 C58 104 52 74 70 59 C82 32 118 24 150 40 C182 24 218 32 230 59 C248 74 242 104 222 108 L222 230 C222 245 212 255 198 255 L102 255 C88 255 78 245 78 230 Z" fill="url(#nInner)"/>
-          <!-- 멜팅 치즈 -->
-          <path d="M88 168 C102 146 198 142 214 166 C220 178 206 188 196 182 C194 200 178 208 172 194 L170 184 C156 190 136 190 126 184 C112 192 92 184 88 168 Z" fill="url(#nCheese)"/>
-          <path d="M110 160 C130 150 172 150 192 160" fill="none" stroke="#FFF0B8" stroke-width="5" stroke-linecap="round" opacity=".55"/>
-          <!-- 스모키 풀드포크 -->
-          <path d="M106 152 C100 134 120 118 140 128 C148 113 172 113 180 128 C198 122 210 142 198 154 C180 166 126 166 106 152 Z" fill="url(#nPork)"/>
-          <g fill="none" stroke="#6E3520" stroke-width="4" stroke-linecap="round" opacity=".85">
-            <path d="M118 144 C130 136 144 138 152 146"/>
-            <path d="M136 158 C150 152 166 154 178 150"/>
-            <path d="M150 130 C162 126 174 130 182 138"/>
-          </g>
-          <g fill="none" stroke="#D08A5E" stroke-width="3" stroke-linecap="round" opacity=".8">
-            <path d="M124 152 C136 148 146 150 156 156"/>
-            <path d="M162 140 C172 138 180 142 188 148"/>
-          </g>
-          <!-- 머쉬룸 슬라이스 -->
-          <g transform="translate(198 128) rotate(16)">
-            <path d="M-17 0 C-17 -15 17 -15 17 0 Z" fill="#EFE0C0"/>
-            <path d="M-17 0 C-17 -15 17 -15 17 0 C6 -6 -6 -6 -17 0 Z" fill="#C8AC7E" opacity=".75"/>
-            <rect x="-4" y="-1" width="8" height="13" rx="4" fill="#EFE0C0"/>
-          </g>
-          <g transform="translate(112 114) rotate(-18)">
-            <path d="M-14 0 C-14 -12 14 -12 14 0 Z" fill="#EFE0C0"/>
-            <path d="M-14 0 C-14 -12 14 -12 14 0 C5 -5 -5 -5 -14 0 Z" fill="#C8AC7E" opacity=".75"/>
-            <rect x="-3.5" y="-1" width="7" height="11" rx="3.5" fill="#EFE0C0"/>
-          </g>
-          <!-- 대파 · 고추 flakes -->
-          <g fill="#7FAE55">
-            <rect x="150" y="104" width="11" height="5" rx="2.5" transform="rotate(-25 150 104)"/>
-            <rect x="176" y="108" width="10" height="5" rx="2.5" transform="rotate(20 176 108)"/>
-            <rect x="128" y="196" width="10" height="5" rx="2.5" transform="rotate(12 128 196)"/>
-            <rect x="188" y="192" width="10" height="5" rx="2.5" transform="rotate(-18 188 192)"/>
-          </g>
-          <g fill="#D9502F">
-            <circle cx="140" cy="106" r="2.8"/><circle cx="164" cy="196" r="2.8"/>
-            <circle cx="206" cy="176" r="2.6"/><circle cx="100" cy="182" r="2.6"/>
-          </g>
-          <circle cx="206" cy="118" r="2" fill="#FFF3D6" opacity=".8"/>
-          <circle cx="104" cy="126" r="2" fill="#FFF3D6" opacity=".8"/>
-          <circle cx="150" cy="216" r="2" fill="#FFF3D6" opacity=".75"/>
-        </svg>
-      </div>
-
-      <div class="hero-chip">
-        <span class="only-day"><small>☀️ 오늘의 양지 시그니처</small><b>동 아보카도 브리오슈 · 6,800원</b></span>
-        <span class="only-night"><small>🌙 오늘의 음지 시그니처</small><b>월 스모키 풀드포크 · 7,500원</b></span>
+      <h1 id="heroTitle">햇살 드는 곳에, 바른 한 끼.</h1>
+      <p class="hero-sub" id="heroSub">동월 양지바른토스트 · 07:00–19:00 — 담백하고 신선하게, 3분 만에 픽업하는 낮의 한 끼.</p>
+      <div class="hero-ctas">
+        <a href="#menu" class="btn btn-white" data-i18n="hero.ctaMenu">메뉴 보기</a>
+        <a href="#contact" class="btn btn-outline-w" data-i18n="hero.ctaFranchise">가맹비 0원 상담</a>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ================= BRAND ================= -->
+<!-- ============ ③ 공지 & 프로모션 2분할 띠 ============ -->
+<section class="band" aria-label="공지 및 프로모션">
+  <div class="band-btns">
+    <button type="button" class="band-btn notice" data-band="notice" aria-expanded="false" aria-controls="panelNotice">
+      <span class="band-label" data-i18n="band.noticeLabel">NOTICE · 공지사항</span>
+      <span class="band-title" data-i18n="band.noticeTitle">가맹비 0원 1차 파트너 모집 안내</span>
+      <span class="band-arrow" aria-hidden="true">▼</span>
+    </button>
+    <button type="button" class="band-btn promo" data-band="promo" aria-expanded="false" aria-controls="panelPromo">
+      <span class="band-label" data-i18n="band.promoLabel">PROMOTION · 동월 프로모션</span>
+      <span class="band-title" data-i18n="band.promoTitle">어닝 전환 복합매장 프로모션</span>
+      <span class="band-arrow" aria-hidden="true">▼</span>
+    </button>
+  </div>
+  <div class="band-panel notice-panel" id="panelNotice" role="region" aria-label="공지사항">
+    <div class="band-panel-inner">
+      <div>
+        <h3 data-i18n="notice.panelTitle">가맹비 0원, 1차 파트너 모집</h3>
+        <p data-i18n="notice.p1">정가 1,000만 원 가맹비를 전액 면제하고 갱신비도 0원입니다. Type A 5,800만 원 · Type B 8,800만 원, 로열티 3.0%로 1차 파트너를 모집합니다.</p>
+        <p data-i18n="notice.p2">상담부터 오픈까지 평균 8~10주. 상권 실사 후 양지·음지 브랜드를 매칭해 드립니다.</p>
+        <a href="#franchise" class="bp-link" data-i18n="notice.link">창업 안내 보기 →</a>
+      </div>
+    </div>
+  </div>
+  <div class="band-panel" id="panelPromo" role="region" aria-label="동월 프로모션">
+    <div class="band-panel-inner">
+      <div>
+        <h3 data-i18n="promo.panelTitle">하나의 매장, 낮과 밤 두 개의 얼굴 — 어닝 전환 복합매장</h3>
+        <p data-i18n="promo.p1">해 질 녘 17:00, 전동 어닝이 스르륵 접히면 다크 네이비 '음지바른토스트' 간판이 드러납니다. 아침 07:00 어닝이 다시 펼쳐지면 '양지바른토스트'로 전환됩니다.</p>
+        <p data-i18n="promo.p2">Type B(15~22평) 기반 · 주거·복합·번화가 상권 추천 · 어닝 전환 간판 옵션은 상담 시 별도 견적 안내.</p>
+        <a href="#contact" class="bp-link" data-pick-model="C" data-i18n="promo.cta">복합매장 상담하기 →</a>
+      </div>
+      <div class="bp-img">
+        <img src="./assets/store-awning.jpg" alt="낮의 우드 매장 외관과 밤의 어닝 전환 간판" loading="lazy" data-i18n-alt="promo.imgAlt" width="1344" height="756">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ④ 짙은 브랜드 혜택 밴드 ============ -->
+<section class="rewards" id="franchise">
+  <div class="wrap">
+    <div class="rewards-head">
+      <p class="eyebrow" data-i18n="reward.eyebrow">DONGWOL FRANCHISE · 창업 혜택</p>
+      <h2 data-i18n="reward.title">가맹비 0원, 숫자로 증명합니다</h2>
+      <p class="rewards-sub" data-i18n="reward.sub">정가 1,000만 원 가맹비 전액 면제 · 갱신비 0원. 가벼운 창업, 깊은 수익.</p>
+    </div>
+    <div class="numbers">
+      <div class="num-cell">
+        <div class="num-label" data-i18n="reward.n1Label">가맹비</div>
+        <div class="num-value" data-i18n="reward.n1Value">0원</div>
+        <div class="num-sub" data-i18n="reward.n1Sub">정가 1,000만 원 전액 면제</div>
+      </div>
+      <div class="num-cell">
+        <div class="num-label" data-i18n="reward.n2Label">로열티</div>
+        <div class="num-value" data-i18n="reward.n2Value">3.0%</div>
+        <div class="num-sub" data-i18n="reward.n2Sub">매출 기준 · 오픈 3개월 면제</div>
+      </div>
+      <div class="num-cell">
+        <div class="num-label" data-i18n="reward.n3Label">투자 회수</div>
+        <div class="num-value" data-i18n="reward.n3Value">12.8개월</div>
+        <div class="num-sub" data-i18n="reward.n3Sub">Type A 표준 · 개설비 5,800만 원</div>
+      </div>
+    </div>
+    <div class="rewards-mem">
+      <div>
+        <h3 data-i18n="reward.memTitle">동월 멤버십 — 스탬프 10개로 무료 토스트 한 장</h3>
+        <p data-i18n="reward.memSub">양지에서 모은 스탬프, 음지에서도 그대로 씁니다.</p>
+      </div>
+      <button type="button" class="btn btn-gold" id="rewardMemBtn" data-i18n="reward.memBtn">동월 멤버십 회원가입</button>
+    </div>
+    <p class="rewards-note" data-i18n="reward.note">* 모든 수치는 사업계획서 기준 가정치이며 상권·임대·원가에 따라 달라질 수 있습니다.</p>
+  </div>
+</section>
+
+<!-- ============ ⑤ 브랜드 & 양지 vs 음지 쇼케이스 ============ -->
 <section class="section" id="brand">
   <div class="wrap">
     <div class="sec-head">
-      <p class="overline">BRAND · 브랜드</p>
-      <h2 class="sec-title">하나의 우산, 두 개의 브랜드</h2>
-      <p class="sec-lead">동월(東月)은 낮의 <b>양지바른토스트</b>와 밤의 <b>음지바른토스트</b>를 한 우산 아래 두고, 상권과 시간대에 맞춰 전환·선택 출점하는 2-Brand 토스트 프랜차이즈입니다. 낮과 밤이 겹치지 않는 두 개의 얼굴로 하루 24시간 상권을 나눠 갖습니다.</p>
+      <p class="eyebrow" data-i18n="brand.eyebrow">BRAND · 브랜드</p>
+      <h2 data-i18n="brand.title">하나의 우산, 두 개의 브랜드</h2>
+      <p data-i18n="brand.lead">동월(東月)은 낮의 양지바른토스트와 밤의 음지바른토스트를 한 우산 아래 두고, 상권과 시간대에 맞춰 선택 출점하는 2-Brand 토스트 프랜차이즈입니다.</p>
     </div>
-
-    <div class="brand-cards">
-      <article class="brand-card bc-day">
+    <div class="showcase-grid">
+      <article class="show-card y">
+        <div class="show-body">
+          <span class="show-badge" data-i18n="show.yBadge">☀️ DAY · 07:00–19:00</span>
+          <h3 data-i18n="show.yTitle">동월 양지바른토스트</h3>
+          <p class="show-slogan" data-i18n="show.ySlogan">“햇살 드는 곳에 바른 한 끼”</p>
+          <p class="desc" data-i18n="show.yDesc">담백하고 신선하게 바른 낮의 한 끼. 입문 4,500원부터.</p>
+        </div>
+      </article>
+      <article class="show-card e">
+        <div class="show-body">
+          <span class="show-badge" data-i18n="show.eBadge">🌙 NIGHT · 17:00–02:00</span>
+          <h3 data-i18n="show.eTitle">동월 음지바른토스트</h3>
+          <p class="show-slogan" data-i18n="show.eSlogan">“달빛 아래, 숨은 아지트 한 입”</p>
+          <p class="desc" data-i18n="show.eDesc">딥소스·스모키·매콤, 달빛 아래 한 입. 입문 4,500원부터.</p>
+        </div>
+      </article>
+    </div>
+    <div class="brand-cols">
+      <div class="brand-col">
         <div class="bc-top">
-          <span class="bc-tag">☀️ DAY · 양지</span>
-          <span class="bc-hours">07:00 – 19:00</span>
+          <h3 data-i18n="brand.dayName">동월 양지바른토스트</h3>
+          <span class="bc-meta" data-i18n="brand.dayMeta">07:00–19:00 · 모닝·런치 70%</span>
         </div>
-        <h3>동월 양지바른토스트</h3>
-        <p class="bc-quote">“햇살 드는 곳에 바른 한 끼”</p>
-        <p class="bc-desc">밝고 따뜻한 낮·아침 햇살. 우드·화이트 중심, 대형 창과 채광이 드는 공간에서 담백하고 신선하게 바른 토스트.</p>
-        <dl class="bc-list">
-          <div><dt>주요 상권</dt><dd>오피스 · 역세권 · 주거 상권</dd></div>
-          <div><dt>메뉴 철학</dt><dd>‘동 …’ · 담백 · 신선</dd></div>
-          <div><dt>대표 메뉴</dt><dd>동 에그 토스트 · 동 아보카도 브리오슈</dd></div>
-          <div><dt>브랜드 컬러</dt><dd>크림 · 오렌지 · 올리브</dd></div>
-          <div><dt>출점 형식</dt><dd>Type A 익스프레스 · Type B 브런치 카페</dd></div>
-        </dl>
-      </article>
-
-      <article class="brand-card bc-night">
+        <p class="bc-slogan" data-i18n="brand.daySlogan">“햇살 드는 곳에 바른 한 끼”</p>
+        <p data-i18n="brand.dayDesc">우드·화이트 중심, 대형 창과 채광이 드는 공간에서 담백하고 신선하게 바른 토스트. 오피스·역세권·주거 상권.</p>
+        <div class="bc-sign"><b data-i18n="brand.signLabel">대표 메뉴</b><span data-i18n="brand.daySign">동 아보카도 브리오슈 · 동 리코타 그릴드치킨</span></div>
+      </div>
+      <div class="brand-col">
         <div class="bc-top">
-          <span class="bc-tag">🌙 NIGHT · 음지</span>
-          <span class="bc-hours">17:00 – 02:00</span>
+          <h3 data-i18n="brand.nightName">동월 음지바른토스트</h3>
+          <span class="bc-meta" data-i18n="brand.nightMeta">17:00–02:00 · 저녁·심야 75%</span>
         </div>
-        <h3>동월 음지바른토스트</h3>
-        <p class="bc-quote">“달빛 아래, 숨은 아지트 한 입”</p>
-        <p class="bc-desc">아늑하고 힙한 밤·달빛 아래 숨은 아지트. 다크 톤·무드 조명·감성 인테리어에서 딥소스·스모키·매콤하게 바른 토스트.</p>
-        <dl class="bc-list">
-          <div><dt>주요 상권</dt><dd>대학가 · 상업지 · 야간/심야 배달</dd></div>
-          <div><dt>메뉴 철학</dt><dd>‘월 …’ · 딥소스 · 스모키 · 매콤</dd></div>
-          <div><dt>대표 메뉴</dt><dd>월 스모키 풀드포크 · 월 트러플 머쉬룸</dd></div>
-          <div><dt>브랜드 컬러</dt><dd>미드나이트 네이비 · 문 골드 · 플럼</dd></div>
-          <div><dt>출점 형식</dt><dd>Type A 스탠드 · Type B 달빛 라운지</dd></div>
-        </dl>
-      </article>
+        <p class="bc-slogan" data-i18n="brand.nightSlogan">“달빛 아래, 숨은 아지트 한 입”</p>
+        <p data-i18n="brand.nightDesc">다크 톤·무드 조명의 아늑하고 힙한 공간에서 딥소스·스모키·매콤하게 바른 토스트. 대학가·상업지·야간 배달.</p>
+        <div class="bc-sign"><b data-i18n="brand.signLabel">대표 메뉴</b><span data-i18n="brand.nightSign">월 스모키 풀드포크 · 월 트러플 머쉬룸</span></div>
+      </div>
     </div>
-
-    <div class="timeline-card card">
-      <div class="tl-title-row">
-        <h3>하루 24시간, 두 개의 얼굴</h3>
-        <span>양지 07:00–19:00 (모닝·런치 매출 70%) · 음지 17:00–02:00 (저녁·심야 매출 75%)</span>
-      </div>
-      <div class="tl-axis" aria-hidden="true">
-        <span>00</span><span>03</span><span>06</span><span>09</span><span>12</span><span>15</span><span>18</span><span>21</span><span>24</span>
-      </div>
-      <div class="tl-row">
-        <div class="tl-name"><b>☀️ 양지</b><small>07:00 – 19:00</small></div>
-        <div class="tl-track">
-          <div class="tl-mark" style="left:70.83%;width:8.34%"></div>
-          <div class="tl-bar bar-day" style="left:29.17%;width:50%"></div>
-        </div>
-      </div>
-      <div class="tl-row">
-        <div class="tl-name"><b>🌙 음지</b><small>17:00 – 02:00</small></div>
-        <div class="tl-track">
-          <div class="tl-mark" style="left:70.83%;width:8.34%"></div>
-          <div class="tl-bar bar-night" style="left:70.83%;width:29.17%"></div>
-          <div class="tl-bar bar-night" style="left:0%;width:8.33%"></div>
-        </div>
-      </div>
-      <p class="tl-note"><span class="sw" aria-hidden="true"></span>17:00 – 19:00은 양지와 음지가 겹치는 전환 시간대. 피크(오전 vs 밤 10시~자정)가 겹치지 않도록 시간 분리 원칙으로 운영합니다.</p>
+    <div class="stats">
+      <div class="stat"><b data-i18n="brand.st1v">3분</b><span data-i18n="brand.st1k">주문 후 픽업까지</span></div>
+      <div class="stat"><b data-i18n="brand.st2v">22종</b><span data-i18n="brand.st2k">메뉴 · SKU 28종</span></div>
+      <div class="stat"><b data-i18n="brand.st3v">33.0%</b><span data-i18n="brand.st3k">평균 원가율</span></div>
+      <div class="stat"><b data-i18n="brand.st4v">9,500 / 11,500원</b><span data-i18n="brand.st4k">목표 객단가 · 양지 / 음지</span></div>
     </div>
-
-    <div class="ck-wrap">
-      <div>
-        <p class="overline">3-MINUTE KITCHEN · 3분 조리</p>
-        <h3>전용 CK 센트럴키친, 주문 후 3분</h3>
-        <p class="ck-desc">전처리 식자재와 표준 레시피로 누가 만들어도 같은 맛. 복합 그릴·에어프라이어 2대로 피크 시간에도 3분 안에 픽업합니다.</p>
-      </div>
-      <ol class="ck-steps">
-        <li><span class="ck-num">01</span><b>주문 접수</b><span class="ck-sec">15초</span></li>
-        <li><span class="ck-num">02</span><b>토스트·번 굽기</b><span class="ck-sec">60초</span></li>
-        <li><span class="ck-num">03</span><b>에그·토핑 조립</b><span class="ck-sec">75초</span></li>
-        <li><span class="ck-num">04</span><b>포장·전달</b><span class="ck-sec">30초</span></li>
-        <li class="ck-total"><span class="ck-num">=</span><b>합계 3분</b><span class="ck-sec">픽업까지</span></li>
-      </ol>
-    </div>
-
-    <div class="chip-row">
-      <span class="info-chip">메뉴 <b>22종</b> · SKU 28종</span>
-      <span class="info-chip">평균 원가율 <b>33.0%</b></span>
-      <span class="info-chip">목표 객단가 양지 <b>9,500원</b> · 음지 <b>11,500원</b></span>
-      <span class="info-chip">공통 인프라 <b>CK · 표준 레시피 · 통합 POS</b></span>
-    </div>
+    <p class="rewards-note" style="color:var(--muted);margin-top:18px" data-i18n="show.overlap">17:00–19:00은 양지와 음지가 겹치는 전환 시간대. 피크가 겹치지 않도록 시간 분리 원칙으로 운영합니다.</p>
   </div>
 </section>
 
-<!-- ================= MENU ================= -->
-<section class="section section-alt" id="menu">
+<!-- ============ ⑤-2 전체 메뉴판 ============ -->
+<section class="section alt" id="menu">
   <div class="wrap">
     <div class="sec-head">
-      <p class="overline">MENU · 메뉴</p>
-      <h2 class="sec-title">
-        <span class="only-day">낮의 메뉴, <span class="grad-text">양지바른토스트</span></span>
-        <span class="only-night">밤의 메뉴, <span class="grad-text">음지바른토스트</span></span>
-      </h2>
-      <p class="sec-lead only-day">입문 4,500원부터, 시그니처 5,800~7,800원. 담백하고 신선하게 바른 낮의 한 끼.</p>
-      <p class="sec-lead only-night">입문 4,500원부터, 시그니처 6,800~8,200원. 딥소스·스모키·매콤, 달빛 아래 한 입.</p>
-
-      <div class="mode-toggle menu-toggle" role="group" aria-label="낮·밤 메뉴 전환">
-        <button type="button" class="mode-btn active" data-mode-btn="day" aria-pressed="true">
-          <span class="ico" aria-hidden="true">☀️</span>낮 · 양지바른토스트
-        </button>
-        <button type="button" class="mode-btn" data-mode-btn="night" aria-pressed="false">
-          <span class="ico" aria-hidden="true">🌙</span>밤 · 음지바른토스트
-        </button>
-      </div>
+      <p class="eyebrow" data-i18n="menu.eyebrow">MENU · 전체 메뉴판</p>
+      <h2 data-i18n="menu.title">낮과 밤, 스물두 가지 메뉴</h2>
+      <p data-i18n="menu.sub">사업계획서 기준 전 메뉴 — 토스트 12종 · 세트 5종 · 드링크 10종.</p>
     </div>
-
-    <!-- ===== 낮 · 양지 메뉴 ===== -->
-    <div class="menu-panel only-day" data-panel="day">
-      <div class="menu-block">
-        <div class="block-head"><h3>토스트</h3><span class="block-sub">입문 2 · 시그니처 4</span></div>
-        <div class="menu-grid toast-grid">
-          <article class="menu-card">
-            <div class="menu-main">
-              <span class="tag tag-entry">입문</span>
-              <h4>동 에그 토스트</h4>
-              <p>부드러운 식빵 · 스크램블 에그 · 버터</p>
-            </div>
-            <div class="price"><strong>4,500</strong><span>원</span></div>
-          </article>
-          <article class="menu-card">
-            <div class="menu-main">
-              <span class="tag tag-entry">입문</span>
-              <h4>동 햄치즈 토스트</h4>
-              <p>햄 · 체다 치즈 · 에그 · 머스타드</p>
-            </div>
-            <div class="price"><strong>4,900</strong><span>원</span></div>
-          </article>
-          <article class="menu-card">
-            <div class="menu-main">
-              <span class="tag tag-sig">시그니처</span>
-              <h4>동 리코타 토마토</h4>
-              <p>토마토 마리네이드 · 리코타 · 바질</p>
-            </div>
-            <div class="price"><strong>5,800</strong><span>원</span></div>
-          </article>
-          <article class="menu-card">
-            <div class="menu-main">
-              <span class="tag tag-sig">시그니처</span>
-              <h4>동 아보카도 브리오슈</h4>
-              <p>아보카도 · 에그 · 레몬 올리브오일</p>
-            </div>
-            <div class="price"><strong>6,800</strong><span>원</span></div>
-          </article>
-          <article class="menu-card">
-            <div class="menu-main">
-              <span class="tag tag-sig">시그니처</span>
-              <h4>동 리코타 그릴드치킨</h4>
-              <p>그릴드 치킨 · 리코타 · 허니머스타드 · 양상추</p>
-            </div>
-            <div class="price"><strong>7,500</strong><span>원</span></div>
-          </article>
-          <article class="menu-card">
-            <div class="menu-main">
-              <span class="tag tag-sig">시그니처</span>
-              <h4>동 아보카도 콥 샌드</h4>
-              <p>아보카도 · 그릴드 치킨 · 에그 · 콥 소스</p>
-            </div>
-            <div class="price"><strong>7,800</strong><span>원</span></div>
-          </article>
-        </div>
-      </div>
-
-      <div class="menu-block">
-        <div class="block-head"><h3>세트</h3><span class="block-sub">시간대별 모닝 · 런치 · 브런치</span></div>
-        <div class="menu-grid set-grid">
-          <article class="menu-card">
-            <div class="menu-main">
-              <span class="tag tag-time">오전 11시 전</span>
-              <h4>동 모닝 세트</h4>
-              <p>동 에그 토스트 + 아메리카노</p>
-            </div>
-            <div class="price"><strong>6,900</strong><span>원</span></div>
-          </article>
-          <article class="menu-card">
-            <div class="menu-main">
-              <span class="tag tag-time">11~14시</span>
-              <h4>동 런치 세트</h4>
-              <p>토스트 + 음료 + 해시브라운</p>
-            </div>
-            <div class="price"><strong>8,900</strong><span>원</span></div>
-          </article>
-          <article class="menu-card">
-            <div class="menu-main">
-              <span class="tag tag-time">주말</span>
-              <h4>동 브런치 세트</h4>
-              <p>토스트 + 라떼 + 샐러드</p>
-            </div>
-            <div class="price"><strong>10,900</strong><span>원</span></div>
-          </article>
-        </div>
-      </div>
-
-      <div class="menu-block">
-        <div class="block-head"><h3>드링크</h3><span class="block-sub">스페셜티 커피 &amp; 에이드</span></div>
-        <ul class="drink-list">
-          <li class="drink-item"><span class="drink-name">아메리카노</span><span class="dots"></span><span class="drink-price">2,800원</span></li>
-          <li class="drink-item"><span class="drink-name">카페라떼</span><span class="dots"></span><span class="drink-price">3,500원</span></li>
-          <li class="drink-item"><span class="drink-name">스페니쉬 라떼</span><span class="dots"></span><span class="drink-price">4,000원</span></li>
-          <li class="drink-item"><span class="drink-name">콜드브루</span><span class="dots"></span><span class="drink-price">3,800원</span></li>
-          <li class="drink-item"><span class="drink-name">수제 레몬에이드</span><span class="dots"></span><span class="drink-price">4,500원</span></li>
-        </ul>
-      </div>
-
-      <p class="menu-note">※ 입문 2종은 트래픽 유입용 메뉴로, 시그니처·세트 업셀링을 전제로 평균 원가율 33.0%를 유지합니다. 표시 가격은 가정치 기준입니다.</p>
+    <div class="menu-chips">
+      <span class="menu-chip" data-i18n="menu.chipToast">토스트 12종</span>
+      <span class="menu-chip" data-i18n="menu.chipSet">세트 5종</span>
+      <span class="menu-chip" data-i18n="menu.chipDrink">드링크 10종</span>
     </div>
-
-    <!-- ===== 밤 · 음지 메뉴 ===== -->
-    <div class="menu-panel only-night" data-panel="night">
-      <div class="menu-block">
-        <div class="block-head"><h3>토스트</h3><span class="block-sub">입문 2 · 시그니처 4</span></div>
-        <div class="menu-grid toast-grid">
-          <article class="menu-card">
-            <div class="menu-main">
-              <span class="tag tag-entry">입문</span>
-              <h4>월 매콤 에그 토스트</h4>
-              <p>매콤 깍두기 소스 · 스크램블 에그 · 모차렐라</p>
-            </div>
-            <div class="price"><strong>4,500</strong><span>원</span></div>
-          </article>
-          <article class="menu-card">
-            <div class="menu-main">
-              <span class="tag tag-entry">입문</span>
-              <h4>월 갈릭버터 토스트</h4>
-              <p>갈릭버터 · 모차렐라 · 파슬리</p>
-            </div>
-            <div class="price"><strong>4,900</strong><span>원</span></div>
-          </article>
-          <article class="menu-card">
-            <div class="menu-main">
-              <span class="tag tag-sig">시그니처</span>
-              <h4>월 해장 치즈 계란</h4>
-              <p>매콤 해장소스 · 계란 · 치즈 · 대파</p>
-            </div>
-            <div class="price"><strong>6,800</strong><span>원</span></div>
-          </article>
-          <article class="menu-card">
-            <div class="menu-main">
-              <span class="tag tag-sig">시그니처</span>
-              <h4>월 트러플 머쉬룸</h4>
-              <p>양송이 · 트러플 오일 · 모차렐라 · 루꼴라</p>
-            </div>
-            <div class="price"><strong>7,200</strong><span>원</span></div>
-          </article>
-          <article class="menu-card">
-            <div class="menu-main">
-              <span class="tag tag-sig">시그니처</span>
-              <h4>월 스모키 풀드포크</h4>
-              <p>스모키 풀드포크 · 체다 · 컬리 슬로</p>
-            </div>
-            <div class="price"><strong>7,500</strong><span>원</span></div>
-          </article>
-          <article class="menu-card">
-            <div class="menu-main">
-              <span class="tag tag-sig">시그니처</span>
-              <h4>월 더블치즈 폭탄</h4>
-              <p>스모키 풀드포크 · 베이컨 · 체다·모차렐라</p>
-            </div>
-            <div class="price"><strong>8,200</strong><span>원</span></div>
-          </article>
-        </div>
-      </div>
-
-      <div class="menu-block">
-        <div class="block-head"><h3>세트</h3><span class="block-sub">밤을 위한 심야 · 해장</span></div>
-        <div class="menu-grid set-grid">
-          <article class="menu-card">
-            <div class="menu-main">
-              <span class="tag tag-time">21시 이후</span>
-              <h4>월 심야 콤보</h4>
-              <p>토스트 + 에이드/하이볼</p>
-            </div>
-            <div class="price"><strong>10,900</strong><span>원</span></div>
-          </article>
-          <article class="menu-card">
-            <div class="menu-main">
-              <span class="tag tag-time">23시 이후</span>
-              <h4>월 해장 세트</h4>
-              <p>월 해장 치즈 계란 + 콜드브루</p>
-            </div>
-            <div class="price"><strong>9,500</strong><span>원</span></div>
-          </article>
-        </div>
-      </div>
-
-      <div class="menu-block">
-        <div class="block-head"><h3>드링크</h3><span class="block-sub">나이트 에이드 &amp; 칵테일</span></div>
-        <ul class="drink-list">
-          <li class="drink-item"><span class="drink-name">문라이트 하이볼</span><span class="drink-sub">논알콜 5,500원</span><span class="dots"></span><span class="drink-price">6,500원</span></li>
-          <li class="drink-item"><span class="drink-name">패션후르츠 에이드</span><span class="dots"></span><span class="drink-price">4,800원</span></li>
-          <li class="drink-item"><span class="drink-name">콜드브루 토닉</span><span class="dots"></span><span class="drink-price">4,500원</span></li>
-          <li class="drink-item"><span class="drink-name">플럼 에이드</span><span class="dots"></span><span class="drink-price">4,500원</span></li>
-          <li class="drink-item"><span class="drink-name">딥초코 라떼</span><span class="dots"></span><span class="drink-price">4,500원</span></li>
-        </ul>
-      </div>
-
-      <p class="menu-note">※ 문라이트 하이볼은 주류 면허 보유점에 한정되며, 미보유점은 논알코올 칵테일(5,500원)로 대체합니다. 표시 가격은 가정치 기준입니다.</p>
-    </div>
-  </div>
-</section>
-
-<!-- ================= FRANCHISE ================= -->
-<section class="section" id="franchise">
-  <div class="wrap">
-    <div class="sec-head">
-      <p class="overline">FRANCHISE · 가맹 안내</p>
-      <h2 class="sec-title">가맹비 0원, 가벼워진 창업</h2>
-      <p class="sec-lead">정가 1,000만 원 가맹비를 전액 면제하고, 갱신비도 0원. 2-Brand × 2-Format 출점으로 상권에 맞는 모델을 고릅니다.</p>
-    </div>
-
-    <div class="fr-hero">
-      <div class="fr-zero">
-        <span class="fr-zero-tag">가맹비 · FRANCHISE FEE</span>
-        <div class="fr-zero-big">
-          <s>정가 1,000만 원</s>
-          <strong>0원</strong>
-        </div>
-        <p>가맹비 전액 면제 · 갱신비 0원 · 로열티 3.0% · 평균 원가율 33.0%</p>
-      </div>
-      <div class="fr-metrics">
-        <div class="fr-metric card"><span>로열티</span><strong>3.0%</strong><small>매출 기준</small></div>
-        <div class="fr-metric card"><span>평균 원가율</span><strong>33.0%</strong><small>식자재 + 포장</small></div>
-        <div class="fr-metric card"><span>조리 시간</span><strong>3분</strong><small>주문 후 픽업까지</small></div>
-      </div>
-    </div>
-
-    <div class="type-grid">
-      <article class="type-card card ta">
-        <div class="type-top">
-          <span class="type-badge">TYPE A</span>
-          <span class="type-pill">가맹비 0원</span>
-        </div>
-        <h3>익스프레스형</h3>
-        <p class="type-desc">8~12평 · 테이크아웃·배달 중심 · 1~2인 운영<br>양지 익스프레스 / 음지 스탠드</p>
-        <div class="type-cost">
-          <span class="tc-label">총 개설비</span>
-          <div class="tc-value"><strong>5,800</strong><span>만 원</span></div>
-          <span class="tc-note">임차보증금·부가세 별도</span>
-        </div>
-        <dl class="type-stats">
-          <div><dt>표준 월매출</dt><dd>2,800<small>만 원</small></dd></div>
-          <div><dt>월 영업이익</dt><dd>452<small>만 원</small></dd></div>
-          <div><dt>영업이익률</dt><dd>16.1<small>%</small></dd></div>
-          <div><dt>투자회수</dt><dd>12.8<small>개월</small></dd></div>
-        </dl>
-        <a class="btn btn-primary type-cta" data-sms-model="A" href="sms:01053703883?body=%5B%EB%8F%99%EC%9B%94%20%EA%B0%80%EB%A7%B9%20%EC%83%81%EB%8B%B4%5D%20%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94%2C%20%EB%8F%99%EC%9B%94%20%EA%B0%80%EB%A7%B9%20%EC%83%81%EB%8B%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4.%0A%ED%9D%AC%EB%A7%9D%20%EB%AA%A8%EB%8D%B8%3A%20Type%20A%20%EC%9D%B5%EC%8A%A4%ED%94%84%EB%A0%88%EC%8A%A4%ED%98%95%20%288~12%ED%8F%89%29%0A%ED%9D%AC%EB%A7%9D%20%EC%A7%80%EC%97%AD%3A%20%EB%AF%B8%EC%A0%95">💬 Type A로 상담 문자 보내기</a>
-      </article>
-
-      <article class="type-card card tb">
-        <div class="type-top">
-          <span class="type-badge">TYPE B</span>
-          <span class="type-pill">가맹비 0원</span>
-        </div>
-        <h3>카페·라운지형</h3>
-        <p class="type-desc">15~22평 · 홀+테이크아웃+배달 · 2~3인 운영<br>양지 브런치 카페 / 음지 달빛 라운지</p>
-        <div class="type-cost">
-          <span class="tc-label">총 개설비</span>
-          <div class="tc-value"><strong>8,800</strong><span>만 원</span></div>
-          <span class="tc-note">임차보증금·부가세 별도</span>
-        </div>
-        <dl class="type-stats">
-          <div><dt>표준 월매출</dt><dd>4,000<small>만 원</small></dd></div>
-          <div><dt>월 영업이익</dt><dd>640<small>만 원</small></dd></div>
-          <div><dt>영업이익률</dt><dd>16.0<small>%</small></dd></div>
-          <div><dt>투자회수</dt><dd>13.8<small>개월</small></dd></div>
-        </dl>
-        <a class="btn btn-primary type-cta" data-sms-model="B" href="sms:01053703883?body=%5B%EB%8F%99%EC%9B%94%20%EA%B0%80%EB%A7%B9%20%EC%83%81%EB%8B%B4%5D%20%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94%2C%20%EB%8F%99%EC%9B%94%20%EA%B0%80%EB%A7%B9%20%EC%83%81%EB%8B%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4.%0A%ED%9D%AC%EB%A7%9D%20%EB%AA%A8%EB%8D%B8%3A%20Type%20B%20%EC%B9%B4%ED%8E%98%C2%B7%EB%9D%BC%EC%9A%B4%EC%A7%80%ED%98%95%20%2815~22%ED%8F%89%29%0A%ED%9D%AC%EB%A7%9D%20%EC%A7%80%EC%97%AD%3A%20%EB%AF%B8%EC%A0%95">💬 Type B로 상담 문자 보내기</a>
-      </article>
-    </div>
-
-    <div class="fr-extra">
-      <div class="card road">
-        <h4>3개년 출점 로드맵</h4>
-        <ol class="road-list">
-          <li><b>2026–27</b><span>2개점</span><em>Stage 0 · 직영 양지 1 + 음지 1</em></li>
-          <li><b>2027</b><span>15개점</span><em>양지 10 · 음지 5</em></li>
-          <li><b>2028</b><span>45개점</span><em>양지 27 · 음지 18</em></li>
-          <li><b>2029</b><span>100개점</span><em>양지 60 · 음지 40</em></li>
-        </ol>
-      </div>
-      <div class="card proc">
-        <h4>가맹 개설 5단계 · 평균 8~10주</h4>
-        <ol class="proc-list">
-          <li><i>1</i>상담·상권 실사<span>2주</span></li>
-          <li><i>2</i>가맹계약<span>1주 · 가맹비 0원</span></li>
-          <li><i>3</i>본사 교육<span>5일</span></li>
-          <li><i>4</i>시공·기기<span>3~4주</span></li>
-          <li><i>5</i>오픈<span>2주</span></li>
-        </ol>
-      </div>
-    </div>
-
-    <p class="fr-note">※ 모든 수치는 국내 소형 토스트·브런치 프랜차이즈 업계 표준을 반영한 가정치이며, 실제 상권·임대·원가·인력 조건에 따라 달라질 수 있습니다. 임차보증금·권리금·첫 달 임차료는 별도입니다.</p>
-  </div>
-</section>
-
-<!-- ================= CONTACT ================= -->
-<section class="section section-alt" id="contact">
-  <div class="wrap">
-    <div class="sec-head">
-      <p class="overline">CONTACT · 상담</p>
-      <h2 class="sec-title">가맹·매장 상담</h2>
-      <p class="sec-lead">희망 모델과 지역을 고르면 문자 내용이 자동으로 채워집니다. 가맹 문의부터 매장 이용·단체 주문까지 편하게 연락 주세요.</p>
-    </div>
-
-    <div class="contact-grid">
-      <div class="contact-card card">
-        <p class="cc-label">전화 상담 · PHONE</p>
-        <a class="cc-phone" href="tel:01053703883">010-5370-3883</a>
-        <p class="cc-sub">가맹 · 매장 · 단체 주문 모두 같은 번호로 연결됩니다.<br>상담 접수 상시 · 평균 8~10주 오픈 프로세스 안내.</p>
-        <ul class="cc-points">
-          <li>가맹비 0원 · 로열티 3.0% · Type A 5,800만 원부터</li>
-          <li>문자로 상담하면 희망 모델(Type A/B)과 지역이 자동 입력됩니다.</li>
-        </ul>
-        <div class="cc-actions">
-          <a class="btn btn-outline" href="tel:01053703883">📞 전화 상담</a>
-        </div>
-      </div>
-
-      <div class="sms-card card">
-        <h3>문자 상담 내용 만들기</h3>
-
-        <fieldset class="field">
-          <legend class="field-label">희망 모델</legend>
-          <div class="model-opts">
-            <label class="model-opt"><input type="radio" name="model" value="A" checked><span>Type A 익스프레스형</span></label>
-            <label class="model-opt"><input type="radio" name="model" value="B"><span>Type B 카페·라운지형</span></label>
-            <label class="model-opt"><input type="radio" name="model" value="C"><span>상담 후 결정</span></label>
+    <div class="menu-grid">
+      <div class="menu-card y">
+        <div class="menu-brand-head">
+          <span class="ic" aria-hidden="true">☀️</span>
+          <div>
+            <h3 data-i18n="menu.yName">동월 양지바른토스트</h3>
+            <p class="hrs" data-i18n="menu.yHours">07:00–19:00 · 낮</p>
           </div>
-        </fieldset>
-
-        <label class="field" for="regionInput">
-          <span class="field-label">희망 지역</span>
-          <input id="regionInput" type="text" maxlength="40" placeholder="예: 서울 성북구, 대학가" autocomplete="off">
-        </label>
-
-        <div class="field">
-          <p class="field-label">문자 내용 미리보기 <span class="auto-badge">자동 입력</span></p>
-          <pre id="smsPreview" class="sms-preview" aria-live="polite">[동월 가맹 상담] 안녕하세요, 동월 가맹 상담 문의드립니다.
-희망 모델: Type A 익스프레스형 (8~12평)
-희망 지역: 미정</pre>
         </div>
-
-        <div class="sms-actions">
-          <a id="smsBtn" class="btn btn-primary" href="sms:01053703883?body=%5B%EB%8F%99%EC%9B%94%20%EA%B0%80%EB%A7%B9%20%EC%83%81%EB%8B%B4%5D%20%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94%2C%20%EB%8F%99%EC%9B%94%20%EA%B0%80%EB%A7%B9%20%EC%83%81%EB%8B%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4.%0A%ED%9D%AC%EB%A7%9D%20%EB%AA%A8%EB%8D%B8%3A%20Type%20A%20%EC%9D%B5%EC%8A%A4%ED%94%84%EB%A0%88%EC%8A%A4%ED%98%95%20%288~12%ED%8F%89%29%0A%ED%9D%AC%EB%A7%9D%20%EC%A7%80%EC%97%AD%3A%20%EB%AF%B8%EC%A0%95">💬 문자 상담하기</a>
-          <a class="btn btn-outline" href="tel:01053703883">📞 010-5370-3883 전화하기</a>
+        <p class="menu-brand-sub" data-i18n="menu.ySub">밝고 담백한 낮의 메뉴 · 4,500~7,800원</p>
+        <div id="menuYangji"></div>
+      </div>
+      <div class="menu-card e">
+        <div class="menu-brand-head">
+          <span class="ic" aria-hidden="true">🌙</span>
+          <div>
+            <h3 data-i18n="menu.eName">동월 음지바른토스트</h3>
+            <p class="hrs" data-i18n="menu.eHours">17:00–02:00 · 밤</p>
+          </div>
         </div>
-        <p class="sms-hint">‘문자 상담하기’를 누르면 문자 앱에 위 내용이 자동으로 입력됩니다. (아이폰·안드로이드 모두 지원)</p>
+        <p class="menu-brand-sub" data-i18n="menu.eSub">딥소스·스모키한 밤의 메뉴 · 4,500~8,200원</p>
+        <div id="menuEumji"></div>
+      </div>
+    </div>
+    <div class="menu-notes">
+      <p data-i18n="menu.note1">※ 입문 2종은 트래픽 유입용 메뉴로, 시그니처·세트 업셀링을 전제로 평균 원가율 33.0%를 유지합니다. 표시 가격은 사업계획서 기준 가정치입니다.</p>
+      <p data-i18n="menu.note2">※ 문라이트 하이볼은 주류 면허 보유점에 한정되며, 미보유점은 논알코올 칵테일(5,500원)로 대체합니다.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ⑤-3 매장 3타입 + 가맹 상담 ============ -->
+<section class="section" id="stores">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow" data-i18n="store.eyebrow">STORE · 매장 타입</p>
+      <h2 data-i18n="store.title">상권에 맞게 고르는 세 가지 매장</h2>
+      <p data-i18n="store.sub">가맹비는 모든 타입 0원. 상권·평수·운영 인력에 맞춰 선택하세요.</p>
+    </div>
+    <div class="store-grid">
+      <!-- Type A -->
+      <article class="store-card">
+        <span class="store-tag" data-i18n="store.aTag">TYPE A · 익스프레스형</span>
+        <h3 data-i18n="store.aName">익스프레스형</h3>
+        <p class="store-desc" data-i18n="store.aDesc">8~12평 · 테이크아웃·배달 중심 · 1~2인 운영. 양지 익스프레스 / 음지 스탠드.</p>
+        <div class="store-row"><span class="k" data-i18n="store.setupK">총 개설비</span><span class="v" data-i18n="store.aSetup">5,800만 원</span></div>
+        <div class="store-row"><span class="k" data-i18n="store.monthlyK">표준 월매출</span><span class="v" data-i18n="store.aMonthly">2,800만 원</span></div>
+        <div class="store-row"><span class="k" data-i18n="store.profitK">월 영업이익</span><span class="v sm" data-i18n="store.aProfit">452만 원 · 16.1%</span></div>
+        <div class="store-row"><span class="k" data-i18n="store.paybackK">투자 회수</span><span class="v" data-i18n="store.aPayback">12.8개월</span></div>
+        <p class="store-note" data-i18n="store.aNote">임차보증금·부가세 별도 · Type A 표준 기준</p>
+        <a class="store-cta" href="sms:01053703883" data-sms-model="A" data-i18n="store.aCta">💬 Type A로 상담 문자 보내기</a>
+      </article>
+      <!-- Type B -->
+      <article class="store-card">
+        <span class="store-tag" data-i18n="store.bTag">TYPE B · 카페·라운지형</span>
+        <h3 data-i18n="store.bName">카페·라운지형</h3>
+        <p class="store-desc" data-i18n="store.bDesc">15~22평 · 홀+테이크아웃+배달 · 2~3인 운영. 양지 브런치 카페 / 음지 달빛 라운지.</p>
+        <div class="store-row"><span class="k" data-i18n="store.setupK">총 개설비</span><span class="v" data-i18n="store.bSetup">8,800만 원</span></div>
+        <div class="store-row"><span class="k" data-i18n="store.monthlyK">표준 월매출</span><span class="v" data-i18n="store.bMonthly">4,000만 원</span></div>
+        <div class="store-row"><span class="k" data-i18n="store.profitK">월 영업이익</span><span class="v sm" data-i18n="store.bProfit">640만 원 · 16.0%</span></div>
+        <div class="store-row"><span class="k" data-i18n="store.paybackK">투자 회수</span><span class="v" data-i18n="store.bPayback">13.8개월</span></div>
+        <p class="store-note" data-i18n="store.bNote">임차보증금·부가세 별도 · Type B 표준 기준</p>
+        <a class="store-cta" href="sms:01053703883" data-sms-model="B" data-i18n="store.bCta">💬 Type B로 상담 문자 보내기</a>
+      </article>
+      <!-- Dual -->
+      <article class="store-card featured">
+        <span class="promo-pill" data-i18n="store.cPill">PROMOTION</span>
+        <span class="store-tag" data-i18n="store.cTag">DUAL · 주야간 어닝 복합형</span>
+        <h3 data-i18n="store.cName">어닝 전환 복합형</h3>
+        <p class="store-desc" data-i18n="store.cDesc">하나의 매장에서 낮엔 양지, 밤엔 음지. 17:00 전동 어닝이 접히며 간판이 자동 전환됩니다. 15~22평 · 주거·복합·번화가.</p>
+        <div class="store-row"><span class="k" data-i18n="store.hoursK">운영 시간</span><span class="v sm" data-i18n="store.cHours">07:00–19:00 양지 → 17:00 어닝 전환 → 02:00 음지</span></div>
+        <div class="store-row"><span class="k" data-i18n="store.setupK">총 개설비</span><span class="v sm" data-i18n="store.cSetup">Type B 기준 8,800만 원 + 어닝 시스템 별도 견적</span></div>
+        <div class="store-row"><span class="k" data-i18n="store.paybackK">투자 회수</span><span class="v sm" data-i18n="store.cPayback">상담 시 산정</span></div>
+        <p class="store-note" data-i18n="store.cNote">주거·복합·번화가 추천 · 어닝 전환 간판 옵션 상담 시 안내</p>
+        <a class="store-cta" href="sms:01053703883" data-sms-model="C" data-i18n="store.cCta">💬 어닝 복합형 상담하기</a>
+      </article>
+    </div>
+
+    <div class="process">
+      <h3 data-i18n="process.title">가맹 개설 5단계 · 평균 8~10주</h3>
+      <div class="steps">
+        <div class="step"><b>1</b><strong data-i18n="process.s1">상담·상권 실사</strong><span data-i18n="process.s1t">2주</span></div>
+        <div class="step"><b>2</b><strong data-i18n="process.s2">가맹계약</strong><span data-i18n="process.s2t">1주 · 가맹비 0원</span></div>
+        <div class="step"><b>3</b><strong data-i18n="process.s3">본사 교육</strong><span data-i18n="process.s3t">5일</span></div>
+        <div class="step"><b>4</b><strong data-i18n="process.s4">시공·기기</strong><span data-i18n="process.s4t">3~4주</span></div>
+        <div class="step"><b>5</b><strong data-i18n="process.s5">오픈</strong><span data-i18n="process.s5t">2주</span></div>
+      </div>
+    </div>
+
+    <div class="contact" id="contact">
+      <div class="contact-info">
+        <p class="eyebrow" data-i18n="contact.eyebrow">CONTACT · 상담</p>
+        <h2 data-i18n="contact.title">가맹·매장 상담</h2>
+        <p data-i18n="contact.sub">희망 모델과 지역을 고르면 문자 내용이 자동으로 채워집니다. 가맹 문의부터 매장 이용·단체 주문까지 편하게 연락 주세요.</p>
+        <p data-i18n="contact.phoneLabel" style="margin-top:10px;font-size:11.5px;font-weight:800;letter-spacing:.12em;color:#D9B36C">전화 상담 · PHONE</p>
+        <a href="tel:01053703883" class="contact-phone">010-5370-3883</a>
+        <p data-i18n="contact.phoneDesc">가맹·매장·단체 주문 모두 같은 번호로 연결됩니다.</p>
+        <p data-i18n="contact.phoneNote">상담 접수 상시 · 평균 8~10주 오픈 프로세스 안내.</p>
+        <a href="tel:01053703883" class="btn btn-gold" data-i18n="contact.call">📞 전화 상담</a>
+      </div>
+      <div class="contact-form">
+        <h3 data-i18n="contact.smsTitle">문자 상담 내용 만들기</h3>
+        <span class="cf-label" data-i18n="contact.modelLabel">희망 모델</span>
+        <div class="model-chips">
+          <span class="model-chip"><input type="radio" name="model" id="mA" value="A" checked><label for="mA" data-i18n="model.A">Type A 익스프레스형</label></span>
+          <span class="model-chip"><input type="radio" name="model" id="mB" value="B"><label for="mB" data-i18n="model.B">Type B 카페·라운지형</label></span>
+          <span class="model-chip"><input type="radio" name="model" id="mC" value="C"><label for="mC" data-i18n="model.C">주야간 어닝 복합형</label></span>
+          <span class="model-chip"><input type="radio" name="model" id="mD" value="D"><label for="mD" data-i18n="model.D">상담 후 결정</label></span>
+        </div>
+        <label class="cf-label" for="regionInput" data-i18n="contact.regionLabel">희망 지역</label>
+        <input type="text" class="field-input" id="regionInput" data-i18n-ph="contact.regionPh" placeholder="예) 연천군, 서울 마포구" autocomplete="off">
+        <div class="sms-head">
+          <span data-i18n="contact.previewLabel">문자 내용 미리보기</span>
+          <span data-i18n="contact.autoLabel">자동 입력</span>
+        </div>
+        <div class="sms-preview" id="smsPreview"></div>
+        <div class="contact-actions">
+          <a href="sms:01053703883" class="btn btn-dark" id="smsBtn" data-i18n="contact.smsBtn">💬 문자 상담하기</a>
+          <a href="tel:01053703883" class="btn btn-ghost" data-i18n="contact.callBtn">📞 010-5370-3883 전화하기</a>
+        </div>
+        <p class="contact-note" data-i18n="contact.smsNote">‘문자 상담하기’를 누르면 문자 앱에 위 내용이 자동으로 입력됩니다. (아이폰·안드로이드 모두 지원)</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ================= FOOTER ================= -->
-<footer class="foot">
+<!-- ============ ⑤-4 멤버십 ============ -->
+<section class="section alt" id="membership">
   <div class="wrap">
-    <div class="foot-top">
-      <div class="foot-brand">
-        <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
-          <circle cx="24" cy="24" r="22" fill="#182451"/>
-          <path d="M24 2a22 22 0 0 0 0 44z" fill="#F0A63C"/>
-          <circle cx="14" cy="17" r="4" fill="#FFE9B0"/>
-          <path d="M33.5 14a9.4 9.4 0 1 0 7.2 15.4A7.6 7.6 0 1 1 33.5 14z" fill="#EBD096"/>
-          <circle cx="24" cy="24" r="22" fill="none" stroke="rgba(255,255,255,.38)" stroke-width="1.5"/>
-        </svg>
+    <div class="sec-head center">
+      <p class="eyebrow" data-i18n="mem.eyebrow">MEMBERSHIP · 동월 멤버십</p>
+      <h2 data-i18n="mem.title">한 달, 두 얼굴의 혜택</h2>
+      <p data-i18n="mem.sub">양지에서 모은 스탬프를 음지에서도 쓰는 통합 멤버십. 지금 가입하고 웰컴 스탬프를 받으세요.</p>
+    </div>
+    <div class="mem-grid">
+      <div class="mem-benefit">
+        <div class="ic" aria-hidden="true">☕</div>
+        <h3 data-i18n="mem.b1t">스탬프 10개 = 무료 토스트 1개</h3>
+        <p data-i18n="mem.b1d">매장 방문 시 스탬프 적립, 10개를 모으면 시그니처 토스트 한 장이 무료입니다.</p>
+      </div>
+      <div class="mem-benefit">
+        <div class="ic" aria-hidden="true">🎟️</div>
+        <h3 data-i18n="mem.b2t">웰컴 쿠폰 1,000원 할인</h3>
+        <p data-i18n="mem.b2d">가입 즉시 세트 메뉴 1,000원 할인 쿠폰이 발급됩니다.</p>
+      </div>
+      <div class="mem-benefit">
+        <div class="ic" aria-hidden="true">🌗</div>
+        <h3 data-i18n="mem.b3t">양지·음지 통합 사용</h3>
+        <p data-i18n="mem.b3d">낮에 모은 스탬프를 밤의 음지에서 그대로 사용할 수 있습니다.</p>
+      </div>
+    </div>
+    <div class="mem-area">
+      <div class="mem-guest" id="memGuest">
+        <h3 data-i18n="mem.guestTitle">아직 회원이 아니신가요?</h3>
+        <p data-i18n="mem.guestSub">30초면 충분합니다. 이름과 연락처만 입력하면 웰컴 스탬프가 바로 적립됩니다.</p>
+        <div class="acts">
+          <button type="button" class="btn btn-dark" data-open-auth="join" data-i18n="mem.joinBtn">동월 멤버십 회원가입</button>
+        </div>
         <div>
-          <strong>주식회사 동월</strong>
-          <span>DONGWOL · 東月 — 하나의 달, 두 개의 얼굴, 낮의 양지 · 밤의 음지</span>
+          <button type="button" class="mem-link" data-open-auth="login" data-i18n="mem.loginLink">이미 회원이신가요? 로그인</button>
         </div>
       </div>
-      <div class="foot-actions">
-        <a class="foot-link" href="tel:01053703883">010-5370-3883</a>
-        <button class="share-btn" type="button" data-share aria-label="주식회사 동월 페이지 링크 공유하기">🔗 페이지 공유</button>
+      <div class="member-card" id="memCard" hidden>
+        <div>
+          <h3 id="cardGreeting">회원님의 동월 멤버십</h3>
+          <span class="member-type" id="cardType">일반 고객</span>
+          <p class="mem-meta" id="cardMeta">가입일 2026-12-23</p>
+          <div class="mem-stamps-head" id="stampHead">스탬프 1/10</div>
+          <div class="stamps" id="stampGrid" aria-hidden="true"></div>
+        </div>
+        <div>
+          <div class="coupon">
+            <small data-i18n="mem.couponLabel">WELCOME COUPON</small>
+            <b data-i18n="mem.couponTitle">웰컴 쿠폰 · 세트 메뉴 1,000원 할인</b>
+            <span data-i18n="mem.couponSub">전 매장 사용 가능 · 유효기간 30일</span>
+          </div>
+          <div class="member-actions">
+            <button type="button" class="btn btn-gold" id="cardConsultBtn" data-i18n="mem.consultBtn" hidden>가맹 상담 연결하기 →</button>
+            <button type="button" class="link-out" data-logout data-i18n="mem.logout">로그아웃</button>
+          </div>
+        </div>
       </div>
     </div>
+    <p class="static-note" data-i18n="mem.staticNote">ⓘ 회원 정보는 이 브라우저(localStorage)에만 저장되며 서버로 전송되지 않는 정적 데모입니다.</p>
+  </div>
+</section>
 
-    <p class="foot-note">동월 양지바른토스트 07:00–19:00 · 동월 음지바른토스트 17:00–02:00 · 가맹비 0원 · 로열티 3.0% · 평균 원가율 33.0%</p>
-    <p class="foot-disc">본 페이지의 메뉴 가격과 창업 수치는 사업계획서 기준 가정치이며, 실제 상권·임대·원가 조건에 따라 달라질 수 있습니다. 하이볼은 주류 면허 보유점에 한정되며, 미보유점은 논알코올 칵테일로 대체됩니다. 가맹 계약 시 「가맹사업거래의 공정화에 관한 법률」에 따른 정보공개서 제공 및 숙고 기간을 준수합니다.</p>
-
-    <div class="foot-bottom">
-      <span>© 2026 주식회사 동월 DONGWOL. All rights reserved.</span>
-      <nav class="foot-nav" aria-label="푸터 메뉴">
-        <a href="#brand">브랜드</a>
-        <a href="#menu">메뉴</a>
-        <a href="#franchise">창업 안내</a>
-        <a href="#contact">상담</a>
-      </nav>
+<!-- ============ FOOTER ============ -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <b>주식회사 동월 · DONGWOL 東月</b>
+        <p data-i18n="footer.tagline">하나의 달, 두 개의 얼굴, 낮의 양지 · 밤의 음지</p>
+      </div>
+      <div class="footer-contact">
+        <a href="tel:01053703883" class="footer-phone">010-5370-3883</a>
+        <button type="button" class="footer-share" data-share><span aria-hidden="true">🔗</span> <span data-i18n="footer.share">페이지 공유</span></button>
+      </div>
     </div>
+    <div class="footer-links">
+      <a href="#brand" data-i18n="nav.brand">브랜드</a>
+      <a href="#menu" data-i18n="nav.menu">메뉴</a>
+      <a href="#franchise" data-i18n="nav.franchise">창업</a>
+      <a href="#stores" data-i18n="nav.stores">매장</a>
+      <a href="#membership" data-i18n="nav.membership">멤버십</a>
+    </div>
+    <div class="footer-legal">
+      <p data-i18n="footer.legal1">본 페이지의 메뉴 가격과 창업 수치는 사업계획서 기준 가정치이며, 실제 상권·임대·원가 조건에 따라 달라질 수 있습니다. 하이볼은 주류 면허 보유점에 한정되며, 미보유점은 논알코올 칵테일로 대체됩니다.</p>
+      <p data-i18n="footer.legal2">가맹 계약 시 「가맹사업거래의 공정화에 관한 법률」에 따른 정보공개서 제공 및 숙고 기간을 준수합니다.</p>
+    </div>
+    <p class="footer-copy" data-i18n="footer.copy">© 2026 주식회사 동월 DONGWOL. All rights reserved.</p>
   </div>
 </footer>
 
-<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<!-- ============ 회원가입 / 로그인 모달 ============ -->
+<div class="modal-overlay" id="modalOverlay" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button type="button" class="modal-x" id="modalClose" aria-label="닫기">✕</button>
+
+    <!-- 회원가입 -->
+    <div id="viewJoin">
+      <div class="modal-tabs" role="tablist">
+        <button type="button" class="modal-tab active" id="tabJoin" data-i18n="modal.joinTab">회원가입</button>
+        <button type="button" class="modal-tab" id="tabLogin" data-i18n="modal.loginTab">로그인</button>
+      </div>
+      <h3 id="modalTitle" data-i18n="modal.joinTitle">동월 멤버십 회원가입</h3>
+      <p class="hint" data-i18n="modal.joinHint">이름과 연락처만 입력하면 웰컴 스탬프 1개와 쿠폰이 바로 적립됩니다.</p>
+      <form id="joinForm" novalidate>
+        <div class="fld">
+          <label class="lbl" for="joinName" data-i18n="modal.name">이름</label>
+          <input type="text" id="joinName" data-i18n-ph="modal.namePh" placeholder="홍길동" autocomplete="name">
+        </div>
+        <div class="fld">
+          <label class="lbl" for="joinContact" data-i18n="modal.contact">휴대폰 번호 또는 이메일</label>
+          <input type="text" id="joinContact" data-i18n-ph="modal.contactPh" placeholder="010-1234-5678 또는 you@email.com" autocomplete="username">
+        </div>
+        <div class="fld">
+          <label class="lbl" for="joinPw" data-i18n="modal.pw">비밀번호 (간편 PIN/비번)</label>
+          <input type="password" id="joinPw" data-i18n-ph="modal.pwPh" placeholder="4자 이상 입력" autocomplete="new-password">
+        </div>
+        <div class="fld">
+          <span class="lbl" data-i18n="modal.type">회원 유형</span>
+          <div class="type-opts">
+            <span class="type-opt">
+              <input type="radio" name="mtype" id="typeCustomer" value="customer" checked>
+              <label for="typeCustomer"><b data-i18n="modal.typeCustomer">일반 고객</b><span data-i18n="modal.typeCustomerD">메뉴·매장 혜택을 받아요</span></label>
+            </span>
+            <span class="type-opt">
+              <input type="radio" name="mtype" id="typeOwner" value="owner">
+              <label for="typeOwner"><b data-i18n="modal.typeOwner">예비 창업자</b><span data-i18n="modal.typeOwnerD">가맹 상담을 바로 연결해 드려요</span></label>
+            </span>
+          </div>
+        </div>
+        <label class="terms-row" for="joinTerms">
+          <input type="checkbox" id="joinTerms">
+          <span data-i18n="modal.terms">이용약관 및 개인정보 처리방침에 동의합니다 (필수)</span>
+        </label>
+        <p class="form-err" id="joinErr" role="alert"></p>
+        <button type="submit" class="modal-submit" data-i18n="modal.submitJoin">가입 완료</button>
+      </form>
+      <p class="demo-note" data-i18n="modal.demoNote">* 정적 데모: 회원 정보는 이 브라우저(localStorage)에만 저장되며 서버로 전송되지 않습니다.</p>
+    </div>
+
+    <!-- 로그인 -->
+    <div id="viewLogin" hidden>
+      <div class="modal-tabs" role="tablist">
+        <button type="button" class="modal-tab" id="tabJoin2" data-i18n="modal.joinTab">회원가입</button>
+        <button type="button" class="modal-tab active" id="tabLogin2" data-i18n="modal.loginTab">로그인</button>
+      </div>
+      <h3 data-i18n="modal.loginTitle">동월 멤버십 로그인</h3>
+      <p class="hint" data-i18n="modal.loginHint">가입할 때 입력한 휴대폰 번호(또는 이메일)와 비밀번호를 입력해 주세요.</p>
+      <form id="loginForm" novalidate>
+        <div class="fld">
+          <label class="lbl" for="loginContact" data-i18n="modal.contact">휴대폰 번호 또는 이메일</label>
+          <input type="text" id="loginContact" data-i18n-ph="modal.contactPh" placeholder="010-1234-5678 또는 you@email.com" autocomplete="username">
+        </div>
+        <div class="fld">
+          <label class="lbl" for="loginPw" data-i18n="modal.pw">비밀번호 (간편 PIN/비번)</label>
+          <input type="password" id="loginPw" data-i18n-ph="modal.pwPh" placeholder="4자 이상 입력" autocomplete="current-password">
+        </div>
+        <p class="form-err" id="loginErr" role="alert"></p>
+        <button type="submit" class="modal-submit" data-i18n="modal.submitLogin">로그인</button>
+      </form>
+      <p class="demo-note" data-i18n="modal.demoNote">* 정적 데모: 회원 정보는 이 브라우저(localStorage)에만 저장되며 서버로 전송되지 않습니다.</p>
+    </div>
+
+    <!-- 가입 완료 웰컴 -->
+    <div id="viewWelcome" class="welcome" hidden>
+      <div class="big" aria-hidden="true">🎉</div>
+      <h3 id="welcomeTitle">환영합니다!</h3>
+      <p class="hint" id="welcomeSub">동월 멤버십 가입이 완료되었습니다.</p>
+      <div class="wc-card">
+        <h4 id="welcomeCardName">동월 멤버십</h4>
+        <div class="wc-stamps">
+          <div>
+            <div class="mem-stamps-head" id="welcomeStampLabel">웰컴 스탬프 1/10</div>
+          </div>
+        </div>
+        <div class="stamps" id="welcomeStamps" aria-hidden="true"></div>
+        <div class="coupon">
+          <small data-i18n="mem.couponLabel">WELCOME COUPON</small>
+          <b data-i18n="mem.couponTitle">웰컴 쿠폰 · 세트 메뉴 1,000원 할인</b>
+          <span data-i18n="mem.couponSub">전 매장 사용 가능 · 유효기간 30일</span>
+        </div>
+      </div>
+      <p class="owner-hint" id="welcomeOwnerHint" hidden data-i18n="modal.ownerHint">예비 창업자로 가입하셨어요. 원하시면 가맹 상담으로 바로 연결해 드릴게요.</p>
+      <button type="button" class="modal-submit" id="welcomeConsult" hidden data-i18n="modal.consultNow">가맹 상담 연결하기 →</button>
+      <button type="button" class="modal-submit" id="welcomeOk" data-i18n="modal.ok">확인</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 (function () {
+  "use strict";
   var root = document.documentElement;
   var PHONE = "01053703883";
   var IS_IOS = /iP(hone|ad|od)/.test(navigator.userAgent) ||
     (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  var K_MEMBERS = "dongwol_members_v1";
+  var K_SESSION = "dongwol_session_v1";
+  var K_LANG = "dongwol_lang";
 
-  /* ---------- 낮 / 밤 모드 전환 ---------- */
-  var modeBtns = document.querySelectorAll("[data-mode-btn]");
-  var headToggle = document.getElementById("headModeToggle");
-  var themeColor = document.getElementById("themeColor");
-  var openStatus = document.getElementById("openStatus");
-
-  function currentMode() {
-    return root.getAttribute("data-mode") === "night" ? "night" : "day";
+  function $(id) { return document.getElementById(id); }
+  function norm(s) { return String(s || "").replace(/[\s\-()]/g, "").toLowerCase(); }
+  function esc(s) {
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   }
 
-  function updateStatus(mode) {
-    if (!openStatus) return;
-    var h = new Date().getHours();
-    var open, text;
-    if (mode === "day") {
-      open = h >= 7 && h < 19;
-      text = open ? "지금 영업 중" : (h < 7 ? "07:00 오픈 예정" : "오늘 영업 종료 · 내일 07:00 오픈");
-    } else {
-      open = h >= 17 || h < 2;
-      text = open ? "지금 영업 중" : "17:00 오픈 예정";
+  /* ============================================================
+     상태
+     ============================================================ */
+  var state = {
+    lang: "ko",
+    mode: root.getAttribute("data-mode") === "night" ? "night" : "day",
+    modalView: null,
+    lastErrJoin: null,
+    lastErrLogin: null,
+    welcomeMember: null
+  };
+  try {
+    var savedLang = localStorage.getItem(K_LANG);
+    if (savedLang === "en" || savedLang === "ko") state.lang = savedLang;
+  } catch (e) {}
+
+  /* ============================================================
+     동적 문자열 (KO / EN)
+     ============================================================ */
+  var STR = {
+    ko: {
+      "hero.chip.day": "☀️ 오늘의 양지 · 07:00–19:00",
+      "hero.chip.night": "🌙 오늘의 음지 · 17:00–02:00",
+      "hero.title.day": "햇살 드는 곳에, 바른 한 끼.",
+      "hero.title.night": "달빛 아래, 숨은 아지트 한 입.",
+      "hero.sub.day": "동월 양지바른토스트 · 07:00–19:00 — 담백하고 신선하게, 3분 만에 픽업하는 낮의 한 끼.",
+      "hero.sub.night": "동월 음지바른토스트 · 17:00–02:00 — 딥소스·스모키·매콤, 달빛 아래 한 입.",
+      "status.open": "지금 영업 중",
+      "status.closedDay": "영업 종료 · 07:00 오픈",
+      "status.closedNight": "17:00 오픈 예정",
+      "model.A": "Type A 익스프레스형 (8~12평)",
+      "model.B": "Type B 카페·라운지형 (15~22평)",
+      "model.C": "주야간 어닝 복합형 (15~22평)",
+      "model.D": "상담 후 결정",
+      "sms.body": "[동월 가맹 상담] 안녕하세요, 동월 가맹 상담 문의드립니다.\n희망 모델: {model}\n희망 지역: {region}",
+      "lang.aria": "언어 선택",
+      "menu.open": "메뉴 열기", "menu.close": "메뉴 닫기",
+      "share.title": "주식회사 동월 · 동월 양지바른토스트 · 음지바른토스트",
+      "share.text": "하나의 달, 두 개의 얼굴 — 낮의 양지, 밤의 음지. 가맹비 0원 2-Brand 토스트",
+      "toast.copied": "링크가 복사되었어요! 카톡이나 문자에 붙여넣어 보세요.",
+      "toast.copyManual": "주소창의 링크를 길게 눌러 복사해 주세요",
+      "toast.welcome": "{name}님, 환영합니다!",
+      "toast.logout": "로그아웃되었습니다.",
+      "title.page": "주식회사 동월 · 동월 양지바른토스트 & 음지바른토스트",
+      "desc.page": "주식회사 동월 — 하나의 달, 두 개의 얼굴. 낮의 동월 양지바른토스트(07:00–19:00)와 밤의 동월 음지바른토스트(17:00–02:00), 2-Brand 토스트 프랜차이즈. 가맹비 0원 창업 안내.",
+      "og.title": "주식회사 동월 · 동월 양지바른토스트 & 음지바른토스트",
+      "og.desc": "하나의 달, 두 개의 얼굴 — 낮의 양지, 밤의 음지. 가맹비 0원 2-Brand 토스트 프랜차이즈.",
+      "badge.name": "{name}님",
+      "badge.title": "멤버십 카드 보기",
+      "drawer.member": "{name}님 · 멤버십 보기",
+      "reward.memBtn": "동월 멤버십 회원가입",
+      "reward.memBtnOn": "{name}님 멤버십 보기",
+      "card.greeting": "{name}님의 동월 멤버십",
+      "card.type.owner": "예비 창업자",
+      "card.type.customer": "일반 고객",
+      "card.joined": "가입일 {date}",
+      "card.stampCount": "스탬프 {n}/10",
+      "card.welcomeStamp": "웰컴 스탬프 {n}/10",
+      "welcome.title": "환영합니다, {name}님!",
+      "welcome.sub": "동월 멤버십 가입이 완료되었습니다. 웰컴 스탬프 1개와 쿠폰을 드렸어요.",
+      "welcome.cardName": "{name}님의 동월 멤버십",
+      "err.name": "이름을 입력해 주세요.",
+      "err.contact": "휴대폰 번호 또는 이메일을 입력해 주세요.",
+      "err.pw": "비밀번호는 4자 이상이어야 합니다.",
+      "err.terms": "이용약관에 동의해 주세요.",
+      "err.dup": "이미 가입된 번호/이메일입니다. 로그인해 주세요.",
+      "err.login": "가입 정보와 일치하지 않습니다. 번호/이메일과 비밀번호를 확인해 주세요.",
+      "err.loginEmpty": "번호/이메일과 비밀번호를 입력해 주세요.",
+      "month.1":"1월","month.2":"2월","month.3":"3월","month.4":"4월","month.5":"5월","month.6":"6월",
+      "month.7":"7월","month.8":"8월","month.9":"9월","month.10":"10월","month.11":"11월","month.12":"12월",
+      "cat.toast": "토스트", "cat.set": "세트", "cat.drink": "드링크",
+      "g.toastSub": "입문 2 · 시그니처 4",
+      "g.setY": "모닝 · 런치 · 브런치", "g.setE": "심야 · 해장",
+      "g.drinkY": "스페셜티 커피 & 에이드", "g.drinkE": "나이트 에이드 & 칵테일",
+      "tag.entry": "입문", "tag.sig": "시그니처",
+      "price.unit": "{p}원"
+    },
+    en: {
+      "hero.chip.day": "☀️ Yangji today · 07:00–19:00",
+      "hero.chip.night": "🌙 Eumji tonight · 17:00–02:00",
+      "hero.title.day": "A warm bite, right in the sunlight.",
+      "hero.title.night": "A hidden bite under the moonlight.",
+      "hero.sub.day": "Dongwol Yangji Toast · 07:00–19:00 — light, fresh toast, ready in 3 minutes.",
+      "hero.sub.night": "Dongwol Eumji Toast · 17:00–02:00 — deep-sauced, smoky and spicy, one bite under the moon.",
+      "status.open": "Open now",
+      "status.closedDay": "Closed · opens 07:00",
+      "status.closedNight": "Opens 17:00",
+      "model.A": "Type A Express (8–12 pyeong)",
+      "model.B": "Type B Cafe & Lounge (15–22 pyeong)",
+      "model.C": "Day–Night Awning Dual Store (15–22 pyeong)",
+      "model.D": "Not sure yet",
+      "sms.body": "[Dongwol Franchise] Hello, I'd like to inquire about a Dongwol franchise.\nPreferred model: {model}\nArea: {region}",
+      "lang.aria": "Select language",
+      "menu.open": "Open menu", "menu.close": "Close menu",
+      "share.title": "Dongwol · Yangji Toast & Eumji Toast",
+      "share.text": "One moon, two faces — Yangji by day, Eumji by night. 2-brand toast, ₩0 franchise fee.",
+      "toast.copied": "Link copied! Paste it into KakaoTalk or a text.",
+      "toast.copyManual": "Press and hold the address bar to copy the link.",
+      "toast.welcome": "Welcome, {name}!",
+      "toast.logout": "You've been signed out.",
+      "title.page": "Dongwol · Yangji Toast & Eumji Toast | 0-Fee Toast Franchise",
+      "desc.page": "Dongwol (東月) — one moon, two faces. Daytime Yangji Toast (07:00–19:00) and nighttime Eumji Toast (17:00–02:00), a 2-brand toast franchise with a ₩0 franchise fee.",
+      "og.title": "Dongwol · Yangji Toast & Eumji Toast",
+      "og.desc": "One moon, two faces — Yangji by day, Eumji by night. 2-brand toast franchise, ₩0 franchise fee.",
+      "badge.name": "Hi, {name}",
+      "badge.title": "View membership card",
+      "drawer.member": "{name} · View membership",
+      "reward.memBtn": "Join Dongwol Membership",
+      "reward.memBtnOn": "View {name}'s membership",
+      "card.greeting": "{name}'s Dongwol Membership",
+      "card.type.owner": "Prospective Owner",
+      "card.type.customer": "Customer",
+      "card.joined": "Joined {date}",
+      "card.stampCount": "Stamps {n}/10",
+      "card.welcomeStamp": "Welcome stamp {n}/10",
+      "welcome.title": "Welcome, {name}!",
+      "welcome.sub": "Your Dongwol Membership is ready. Here's your welcome stamp and coupon.",
+      "welcome.cardName": "{name}'s Dongwol Membership",
+      "err.name": "Please enter your name.",
+      "err.contact": "Please enter your phone number or email.",
+      "err.pw": "Password must be at least 4 characters.",
+      "err.terms": "Please agree to the terms of service.",
+      "err.dup": "This phone/email is already registered. Please sign in.",
+      "err.login": "Phone/email or password doesn't match. Please check and try again.",
+      "err.loginEmpty": "Please enter your phone/email and password.",
+      "month.1":"Jan","month.2":"Feb","month.3":"Mar","month.4":"Apr","month.5":"May","month.6":"Jun",
+      "month.7":"Jul","month.8":"Aug","month.9":"Sep","month.10":"Oct","month.11":"Nov","month.12":"Dec",
+      "cat.toast": "Toast", "cat.set": "Sets", "cat.drink": "Drinks",
+      "g.toastSub": "2 entry · 4 signature",
+      "g.setY": "Morning · Lunch · Brunch", "g.setE": "Late-night · Hangover",
+      "g.drinkY": "Specialty Coffee & Ade", "g.drinkE": "Night Ade & Cocktails",
+      "tag.entry": "Entry", "tag.sig": "Signature",
+      "price.unit": "₩{p}"
     }
-    openStatus.classList.toggle("open", open);
-    openStatus.querySelector(".status-text").textContent = text;
+  };
+  function t(key) {
+    var d = STR[state.lang] || STR.ko;
+    return d[key] != null ? d[key] : (STR.ko[key] != null ? STR.ko[key] : key);
+  }
+  function tpl(key, vars) {
+    var s = t(key);
+    for (var k in vars) s = s.split("{" + k + "}").join(vars[k]);
+    return s;
   }
 
-  function setMode(mode) {
-    root.setAttribute("data-mode", mode);
-    for (var i = 0; i < modeBtns.length; i++) {
-      var b = modeBtns[i];
-      var on = b.getAttribute("data-mode-btn") === mode;
+  /* ============================================================
+     DOM i18n 캐시 (초기 한국어 텍스트를 기억)
+     ============================================================ */
+  var i18nText = [], i18nPh = [], i18nAria = [], i18nAlt = [];
+  Array.prototype.forEach.call(document.querySelectorAll("[data-i18n]"), function (el) {
+    i18nText.push({ el: el, key: el.getAttribute("data-i18n"), ko: el.textContent });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-i18n-ph]"), function (el) {
+    i18nPh.push({ el: el, key: el.getAttribute("data-i18n-ph"), ko: el.getAttribute("placeholder") || "" });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-i18n-aria]"), function (el) {
+    i18nAria.push({ el: el, key: el.getAttribute("data-i18n-aria"), ko: el.getAttribute("aria-label") || "" });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-i18n-alt]"), function (el) {
+    i18nAlt.push({ el: el, key: el.getAttribute("data-i18n-alt"), ko: el.getAttribute("alt") || "" });
+  });
+
+  var EN = {
+    "nav.brand": "Brand", "nav.menu": "Menu", "nav.franchise": "Franchise", "nav.stores": "Stores", "nav.membership": "Membership",
+    "header.login": "Sign In", "header.join": "Join", "header.logout": "Sign Out",
+    "mode.day": "Day", "mode.night": "Night", "hero.modeAria": "Day / Night mode",
+    "hero.share": "Share Page", "hero.ctaMenu": "View Menu", "hero.ctaFranchise": "₩0 Fee Consult",
+    "band.noticeLabel": "NOTICE", "band.noticeTitle": "1st partner recruitment — ₩0 franchise fee",
+    "band.promoLabel": "PROMOTION", "band.promoTitle": "Day–Night Awning Dual-Store Promotion",
+    "notice.panelTitle": "Zero franchise fee — first partners wanted",
+    "notice.p1": "The full ₩10M franchise fee is waived, and renewal is ₩0. Type A from ₩58M, Type B ₩88M, royalty 3.0% — first partners are now open.",
+    "notice.p2": "On average 8–10 weeks from consult to opening. After a trade-area survey, we match Yangji or Eumji to your location.",
+    "notice.link": "See franchise details →",
+    "promo.panelTitle": "One store, two faces — the awning dual store",
+    "promo.p1": "At 17:00 the motorized awning folds away to reveal the dark navy Eumji Toast sign. At 07:00 it opens again for Yangji Toast.",
+    "promo.p2": "Based on Type B (15–22 pyeong) · recommended for residential, mixed-use and downtown areas · awning sign option quoted separately.",
+    "promo.cta": "Ask about the dual store →", "promo.imgAlt": "Bright wooden storefront by day with a day–night awning sign",
+    "reward.eyebrow": "DONGWOL FRANCHISE",
+    "reward.title": "Zero franchise fee, proven in numbers",
+    "reward.sub": "Full ₩10M franchise fee waived · ₩0 renewal. A lighter start, deeper returns.",
+    "reward.n1Label": "FRANCHISE FEE", "reward.n1Value": "₩0", "reward.n1Sub": "Full ₩10M fee waived",
+    "reward.n2Label": "ROYALTY", "reward.n2Value": "3.0%", "reward.n2Sub": "of sales · first 3 months waived",
+    "reward.n3Label": "PAYBACK", "reward.n3Value": "12.8 mo", "reward.n3Sub": "Type A standard · ₩58M setup",
+    "reward.memTitle": "Dongwol Membership — 10 stamps for a free toast",
+    "reward.memSub": "Stamps collected at Yangji work at Eumji too.",
+    "reward.memBtn": "Join Dongwol Membership",
+    "reward.note": "* All figures are planning assumptions from the business plan and may vary by trade area, rent and costs.",
+    "brand.eyebrow": "BRAND", "brand.title": "One umbrella, two brands",
+    "brand.lead": "Dongwol (東月) unites daytime Yangji Toast and nighttime Eumji Toast under one umbrella — a 2-brand toast franchise you open where your trade area and hours fit best.",
+    "show.yBadge": "☀️ DAY · 07:00–19:00", "show.yTitle": "Dongwol Yangji Toast",
+    "show.ySlogan": "“A warm bite in the sunlight”", "show.yDesc": "Light, fresh toast for the daytime. From ₩4,500.",
+    "show.eBadge": "🌙 NIGHT · 17:00–02:00", "show.eTitle": "Dongwol Eumji Toast",
+    "show.eSlogan": "“A hidden bite under the moonlight”", "show.eDesc": "Deep-sauced, smoky and spicy. From ₩4,500.",
+    "brand.dayName": "Dongwol Yangji Toast", "brand.dayMeta": "07:00–19:00 · morning & lunch 70%",
+    "brand.daySlogan": "“A warm bite in the sunlight”",
+    "brand.dayDesc": "Light, fresh toast in a bright wood-and-white space with big windows. Offices, stations and residential areas.",
+    "brand.signLabel": "SIGNATURE", "brand.daySign": "Avocado Brioche · Ricotta Grilled Chicken",
+    "brand.nightName": "Dongwol Eumji Toast", "brand.nightMeta": "17:00–02:00 · evening & late night 75%",
+    "brand.nightSlogan": "“A hidden bite under the moonlight”",
+    "brand.nightDesc": "Deep-sauced, smoky, spicy toast in a cozy, hip dark-toned space. Campus, downtown and late-night delivery.",
+    "brand.nightSign": "Smoky Pulled Pork · Truffle Mushroom",
+    "brand.st1v": "3 min", "brand.st1k": "from order to pickup",
+    "brand.st2v": "22 items", "brand.st2k": "menu · 28 SKUs",
+    "brand.st3v": "33.0%", "brand.st3k": "average food cost",
+    "brand.st4v": "₩9.5K / ₩11.5K", "brand.st4k": "target ticket · Yangji / Eumji",
+    "show.overlap": "17:00–19:00 is the handover window between Yangji and Eumji. We keep peaks apart by separating operating hours.",
+    "menu.eyebrow": "MENU", "menu.title": "22 dishes for day and night",
+    "menu.sub": "The complete business-plan menu — 12 toasts, 5 sets and 10 drinks.",
+    "menu.chipToast": "12 Toasts", "menu.chipSet": "5 Sets", "menu.chipDrink": "10 Drinks",
+    "menu.yName": "Dongwol Yangji Toast", "menu.yHours": "07:00–19:00 · Daytime",
+    "menu.ySub": "Light, fresh daytime menu · ₩4,500–7,800",
+    "menu.eName": "Dongwol Eumji Toast", "menu.eHours": "17:00–02:00 · Night",
+    "menu.eSub": "Deep-sauced, smoky night menu · ₩4,500–8,200",
+    "menu.note1": "※ The two entry items bring in traffic; the 33.0% average food cost assumes upselling to signature items and sets. Prices are planning assumptions from the business plan.",
+    "menu.note2": "※ Moonlight Highball is available only at stores with a liquor licence; others serve a non-alcoholic cocktail (₩5,500).",
+    "store.eyebrow": "STORE", "store.title": "Three store types for every trade area",
+    "store.sub": "₩0 franchise fee on every type. Pick the one that fits your area, size and staffing.",
+    "store.aTag": "TYPE A · EXPRESS", "store.aName": "Express",
+    "store.aDesc": "8–12 pyeong · takeout & delivery focused · 1–2 staff. Yangji Express / Eumji Stand.",
+    "store.setupK": "Total setup", "store.aSetup": "₩58M",
+    "store.monthlyK": "Standard monthly sales", "store.aMonthly": "₩28M",
+    "store.profitK": "Monthly profit", "store.aProfit": "₩4.52M · 16.1%",
+    "store.paybackK": "Payback", "store.aPayback": "12.8 months",
+    "store.aNote": "Deposit & VAT excluded · Type A standard",
+    "store.aCta": "💬 Text us about Type A",
+    "store.bTag": "TYPE B · CAFE & LOUNGE", "store.bName": "Cafe & Lounge",
+    "store.bDesc": "15–22 pyeong · dine-in, takeout & delivery · 2–3 staff. Yangji Brunch Cafe / Eumji Moonlight Lounge.",
+    "store.bSetup": "₩88M", "store.bMonthly": "₩40M",
+    "store.bProfit": "₩6.4M · 16.0%", "store.bPayback": "13.8 months",
+    "store.bNote": "Deposit & VAT excluded · Type B standard",
+    "store.bCta": "💬 Text us about Type B",
+    "store.cPill": "PROMOTION", "store.cTag": "DUAL · AWNING DAY–NIGHT", "store.cName": "Awning Dual Store",
+    "store.cDesc": "One store, Yangji by day and Eumji by night. At 17:00 the motorized awning folds and the sign switches automatically. 15–22 pyeong · residential, mixed-use and downtown.",
+    "store.hoursK": "Hours", "store.cHours": "07:00–19:00 Yangji → 17:00 awning → 02:00 Eumji",
+    "store.cSetup": "From ₩88M (Type B) + awning system quote",
+    "store.cPayback": "Quoted on consult",
+    "store.cNote": "Best for residential, mixed-use & downtown · awning sign option explained on consult",
+    "store.cCta": "💬 Text us about the Dual store",
+    "process.title": "Opening in 5 steps · 8–10 weeks on average",
+    "process.s1": "Consult & area survey", "process.s1t": "2 weeks",
+    "process.s2": "Franchise contract", "process.s2t": "1 week · ₩0 fee",
+    "process.s3": "HQ training", "process.s3t": "5 days",
+    "process.s4": "Build-out & equipment", "process.s4t": "3–4 weeks",
+    "process.s5": "Opening", "process.s5t": "2 weeks",
+    "contact.eyebrow": "CONTACT", "contact.title": "Franchise & store inquiries",
+    "contact.sub": "Pick a model and area and your text message fills in automatically. Questions about franchise, visits or group orders — reach us anytime.",
+    "contact.phoneLabel": "PHONE", "contact.phoneDesc": "Franchise, store and group orders all go to the same number.",
+    "contact.phoneNote": "Always open · average 8–10 week opening process.",
+    "contact.call": "📞 Call now",
+    "contact.smsTitle": "Build your text message",
+    "contact.modelLabel": "Preferred model",
+    "model.A": "Type A Express", "model.B": "Type B Cafe & Lounge", "model.C": "Day–Night Awning Dual", "model.D": "Not sure yet",
+    "contact.regionLabel": "Your area", "contact.regionPh": "e.g. Yeoncheon, Mapo-gu Seoul",
+    "contact.previewLabel": "Message preview", "contact.autoLabel": "AUTO-FILLED",
+    "contact.smsBtn": "💬 Send text inquiry", "contact.callBtn": "📞 Call 010-5370-3883",
+    "contact.smsNote": "Tapping ‘Send text inquiry’ opens your messages app with this text filled in. (iPhone & Android supported)",
+    "mem.eyebrow": "MEMBERSHIP", "mem.title": "One moon, two faces of perks",
+    "mem.sub": "One membership: stamps from Yangji work at Eumji. Join now and get a welcome stamp.",
+    "mem.b1t": "10 stamps = 1 free toast", "mem.b1d": "Collect a stamp per visit; 10 stamps earn one free signature toast.",
+    "mem.b2t": "₩1,000 welcome coupon", "mem.b2d": "Join and get a ₩1,000 off set-menu coupon right away.",
+    "mem.b3t": "Works at Yangji and Eumji", "mem.b3d": "Stamps earned by day can be used at night at Eumji.",
+    "mem.guestTitle": "Not a member yet?",
+    "mem.guestSub": "It takes 30 seconds. Just your name and contact — your welcome stamp is added right away.",
+    "mem.joinBtn": "Join Dongwol Membership", "mem.loginLink": "Already a member? Sign in",
+    "mem.couponLabel": "WELCOME COUPON", "mem.couponTitle": "Welcome coupon · ₩1,000 off a set",
+    "mem.couponSub": "Valid at all stores · 30 days",
+    "mem.consultBtn": "Go to franchise consult →", "mem.logout": "Sign Out",
+    "mem.staticNote": "ⓘ Static demo: member data is stored only in this browser (localStorage) and never sent to a server.",
+    "footer.tagline": "DONGWOL 東月 — one moon, two faces: Yangji by day, Eumji by night",
+    "footer.share": "Share Page",
+    "footer.legal1": "Menu prices and franchise figures on this page are planning assumptions from the business plan and may vary by trade area, rent and cost. Highball is limited to licensed stores; others serve a non-alcoholic cocktail.",
+    "footer.legal2": "Franchise contracts follow the Fair Transactions in Franchise Business Act, including disclosure and cooling-off periods.",
+    "footer.copy": "© 2026 Dongwol Co., Ltd. DONGWOL. All rights reserved.",
+    "modal.joinTab": "Join", "modal.loginTab": "Sign In",
+    "modal.joinTitle": "Join Dongwol Membership",
+    "modal.joinHint": "Just your name and contact — get a welcome stamp and coupon right away.",
+    "modal.name": "Name", "modal.namePh": "Your name",
+    "modal.contact": "Phone number or email", "modal.contactPh": "010-1234-5678 or you@email.com",
+    "modal.pw": "Password (PIN or password)", "modal.pwPh": "4+ characters",
+    "modal.type": "Member type",
+    "modal.typeCustomer": "Customer", "modal.typeCustomerD": "Menu & store perks",
+    "modal.typeOwner": "Prospective owner", "modal.typeOwnerD": "Priority franchise consult",
+    "modal.terms": "I agree to the Terms of Service and Privacy Policy (required)",
+    "modal.submitJoin": "Complete Sign-up", "modal.submitLogin": "Sign In",
+    "modal.demoNote": "* Static demo: member data is stored only in this browser (localStorage) and never sent to a server.",
+    "modal.loginTitle": "Sign in to Dongwol Membership",
+    "modal.loginHint": "Enter the phone number (or email) and password you signed up with.",
+    "modal.ownerHint": "You joined as a prospective owner. We can connect you to a franchise consult right away.",
+    "modal.consultNow": "Go to franchise consult →", "modal.ok": "Done"
+  };
+
+  function applyI18n() {
+    var en = state.lang === "en";
+    i18nText.forEach(function (o) { o.el.textContent = en ? (EN[o.key] != null ? EN[o.key] : o.ko) : o.ko; });
+    i18nPh.forEach(function (o) { o.el.setAttribute("placeholder", en ? (EN[o.key] != null ? EN[o.key] : o.ko) : o.ko); });
+    i18nAria.forEach(function (o) { o.el.setAttribute("aria-label", en ? (EN[o.key] != null ? EN[o.key] : o.ko) : o.ko); });
+    i18nAlt.forEach(function (o) { o.el.setAttribute("alt", en ? (EN[o.key] != null ? EN[o.key] : o.ko) : o.ko); });
+    // lang toggle state
+    Array.prototype.forEach.call(document.querySelectorAll("[data-lang-btn]"), function (b) {
+      var on = b.getAttribute("data-lang-btn") === state.lang;
       b.classList.toggle("active", on);
       b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    // meta
+    document.title = t("title.page");
+    $("metaDesc").setAttribute("content", t("desc.page"));
+    $("ogTitle").setAttribute("content", t("og.title"));
+    $("ogDesc").setAttribute("content", t("og.desc"));
+    $("pageTitle").textContent = t("title.page");
+    // html lang
+    root.setAttribute("lang", state.lang === "en" ? "en" : "ko");
+    // hamburger labels
+    updateHamburgerAria();
+    updateHero();
+    updateStatus();
+    renderMenu();
+    renderMember();
+    updateSms();
+    refreshAuthUI();
+    if (state.modalView === "welcome") renderWelcome();
+    if (state.lastErrJoin) $("joinErr").textContent = t(state.lastErrJoin);
+    if (state.lastErrLogin) $("loginErr").textContent = t(state.lastErrLogin);
+  }
+
+  function setLang(lang) {
+    if (lang !== "en" && lang !== "ko") return;
+    state.lang = lang;
+    try { localStorage.setItem(K_LANG, lang); } catch (e) {}
+    applyI18n();
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-lang-btn]"), function (b) {
+    b.addEventListener("click", function () { setLang(b.getAttribute("data-lang-btn")); });
+  });
+
+  /* ============================================================
+     낮 / 밤 모드
+     ============================================================ */
+  var modeBtns = document.querySelectorAll("[data-mode-btn]");
+  function updateHero() {
+    var day = state.mode === "day";
+    $("heroChip").textContent = t(day ? "hero.chip.day" : "hero.chip.night");
+    $("heroTitle").textContent = t(day ? "hero.title.day" : "hero.title.night");
+    $("heroSub").textContent = t(day ? "hero.sub.day" : "hero.sub.night");
+    var copy = $("heroCopy");
+    copy.classList.remove("swap");
+    void copy.offsetWidth;
+    copy.classList.add("swap");
+  }
+  function updateStatus() {
+    var h = new Date().getHours();
+    var el = $("heroStatus");
+    var open = state.mode === "day" ? (h >= 7 && h < 19) : (h >= 17 || h < 2);
+    el.classList.toggle("open", open);
+    $("openStatus").textContent = open ? t("status.open") : t(state.mode === "day" ? "status.closedDay" : "status.closedNight");
+  }
+  function setMode(mode) {
+    state.mode = mode === "night" ? "night" : "day";
+    root.setAttribute("data-mode", state.mode);
+    Array.prototype.forEach.call(modeBtns, function (b) {
+      var on = b.getAttribute("data-mode-btn") === state.mode;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    var tc = $("themeColor");
+    if (tc) tc.setAttribute("content", state.mode === "night" ? "#0A1126" : "#FFFFFF");
+    updateHero();
+    updateStatus();
+  }
+  Array.prototype.forEach.call(modeBtns, function (b) {
+    b.addEventListener("click", function () { setMode(b.getAttribute("data-mode-btn")); });
+  });
+
+  /* ============================================================
+     공지 / 프로모션 2분할 띠
+     ============================================================ */
+  var panelNotice = $("panelNotice"), panelPromo = $("panelPromo");
+  var bandBtns = document.querySelectorAll("[data-band]");
+  function setPanel(which) {
+    var openNotice = which === "notice" && !panelNotice.classList.contains("open");
+    var openPromo = which === "promo" && !panelPromo.classList.contains("open");
+    panelNotice.classList.toggle("open", openNotice);
+    panelPromo.classList.toggle("open", openPromo);
+    Array.prototype.forEach.call(bandBtns, function (b) {
+      var k = b.getAttribute("data-band");
+      var on = (k === "notice" && openNotice) || (k === "promo" && openPromo);
+      b.setAttribute("aria-expanded", on ? "true" : "false");
+    });
+  }
+  Array.prototype.forEach.call(bandBtns, function (b) {
+    b.addEventListener("click", function () { setPanel(b.getAttribute("data-band")); });
+  });
+
+  /* ============================================================
+     모바일 메뉴
+     ============================================================ */
+  var hamburger = $("hamburger"), mobileMenu = $("mobileMenu");
+  function updateHamburgerAria() {
+    if (!hamburger) return;
+    var open = mobileMenu.classList.contains("open");
+    hamburger.setAttribute("aria-label", open ? t("menu.close") : t("menu.open"));
+  }
+  function closeMobileMenu() {
+    mobileMenu.classList.remove("open");
+    mobileMenu.setAttribute("aria-hidden", "true");
+    hamburger.setAttribute("aria-expanded", "false");
+    updateHamburgerAria();
+  }
+  function toggleMobileMenu() {
+    var open = !mobileMenu.classList.contains("open");
+    mobileMenu.classList.toggle("open", open);
+    mobileMenu.setAttribute("aria-hidden", open ? "false" : "true");
+    hamburger.setAttribute("aria-expanded", open ? "true" : "false");
+    updateHamburgerAria();
+  }
+  hamburger.addEventListener("click", toggleMobileMenu);
+  Array.prototype.forEach.call(mobileMenu.querySelectorAll("a"), function (a) {
+    a.addEventListener("click", closeMobileMenu);
+  });
+
+  /* ============================================================
+     헤더 스크롤 그림자
+     ============================================================ */
+  var header = $("siteHeader");
+  window.addEventListener("scroll", function () {
+    header.classList.toggle("scrolled", window.scrollY > 8);
+  }, { passive: true });
+
+  /* ============================================================
+     메뉴판 (전 메뉴 22종 · 양지/음지)
+     ============================================================ */
+  var MENU = {
+    yangji: {
+      toasts: [
+        { tag: "entry", n: ["동 에그 토스트", "Dong Egg Toast"], d: ["부드러운 식빵 · 스크램블 에그 · 버터", "Soft milk bread · scrambled egg · butter"], p: 4500 },
+        { tag: "entry", n: ["동 햄치즈 토스트", "Dong Ham & Cheese Toast"], d: ["햄 · 체다 치즈 · 에그 · 머스터드", "Ham · cheddar · egg · mustard"], p: 4900 },
+        { tag: "sig", n: ["동 리코타 토마토", "Dong Ricotta Tomato"], d: ["토마토 마리네이드 · 리코타 · 바질", "Marinated tomato · ricotta · basil"], p: 5800 },
+        { tag: "sig", n: ["동 아보카도 브리오슈", "Dong Avocado Brioche"], d: ["아보카도 · 에그 · 레몬 올리브오일", "Avocado · egg · lemon olive oil"], p: 6800 },
+        { tag: "sig", n: ["동 리코타 그릴드치킨", "Dong Ricotta Grilled Chicken"], d: ["그릴드 치킨 · 리코타 · 허니머스터드 · 양상추", "Grilled chicken · ricotta · honey mustard · lettuce"], p: 7500 },
+        { tag: "sig", n: ["동 아보카도 콥 샌드", "Dong Avocado Cobb Sandwich"], d: ["아보카도 · 그릴드 치킨 · 에그 · 콥 소스", "Avocado · grilled chicken · egg · cobb sauce"], p: 7800 }
+      ],
+      sets: [
+        { tm: ["오전 11시 전", "Before 11 AM"], n: ["동 모닝 세트", "Dong Morning Set"], d: ["동 에그 토스트 + 아메리카노", "Dong Egg Toast + Americano"], p: 6900 },
+        { tm: ["11~14시", "11 AM–2 PM"], n: ["동 런치 세트", "Dong Lunch Set"], d: ["토스트 + 음료 + 해시브라운", "Toast + drink + hash brown"], p: 8900 },
+        { tm: ["주말", "Weekends"], n: ["동 브런치 세트", "Dong Brunch Set"], d: ["토스트 + 라떼 + 샐러드", "Toast + latte + salad"], p: 10900 }
+      ],
+      drinks: [
+        { n: ["아메리카노", "Americano"], d: ["", ""], p: 2800 },
+        { n: ["카페라떼", "Caffè Latte"], d: ["", ""], p: 3500 },
+        { n: ["스페니쉬 라떼", "Spanish Latte"], d: ["", ""], p: 4000 },
+        { n: ["콜드브루", "Cold Brew"], d: ["", ""], p: 3800 },
+        { n: ["수제 레몬에이드", "Handmade Lemonade"], d: ["", ""], p: 4500 }
+      ]
+    },
+    eumji: {
+      toasts: [
+        { tag: "entry", n: ["월 매콤 에그 토스트", "Wol Spicy Egg Toast"], d: ["매콤 깍두기 소스 · 스크램블 에그 · 모차렐라", "Spicy radish sauce · scrambled egg · mozzarella"], p: 4500 },
+        { tag: "entry", n: ["월 갈릭버터 토스트", "Wol Garlic Butter Toast"], d: ["갈릭버터 · 모차렐라 · 파슬리", "Garlic butter · mozzarella · parsley"], p: 4900 },
+        { tag: "sig", n: ["월 해장 치즈 계란", "Wol Hangover Cheese Egg"], d: ["매콤 해장소스 · 계란 · 치즈 · 대파", "Spicy hangover sauce · egg · cheese · green onion"], p: 6800 },
+        { tag: "sig", n: ["월 트러플 머쉬룸", "Wol Truffle Mushroom"], d: ["양송이 · 트러플 오일 · 모차렐라 · 루꼴라", "Button mushroom · truffle oil · mozzarella · arugula"], p: 7200 },
+        { tag: "sig", n: ["월 스모키 풀드포크", "Wol Smoky Pulled Pork"], d: ["스모키 풀드포크 · 체다 · 컬리 슬로", "Smoky pulled pork · cheddar · coleslaw"], p: 7500 },
+        { tag: "sig", n: ["월 더블치즈 폭탄", "Wol Double Cheese Bomb"], d: ["스모키 풀드포크 · 베이컨 · 체다·모차렐라", "Smoky pulled pork · bacon · cheddar & mozzarella"], p: 8200 }
+      ],
+      sets: [
+        { tm: ["21시 이후", "After 9 PM"], n: ["월 심야 콤보", "Wol Late-Night Combo"], d: ["토스트 + 에이드/하이볼", "Toast + ade or highball"], p: 10900 },
+        { tm: ["23시 이후", "After 11 PM"], n: ["월 해장 세트", "Wol Hangover Set"], d: ["월 해장 치즈 계란 + 콜드브루", "Wol Hangover Cheese Egg + cold brew"], p: 9500 }
+      ],
+      drinks: [
+        { n: ["문라이트 하이볼", "Moonlight Highball"], d: ["하이볼 · 논알코올 5,500원", "Highball · non-alcoholic option ₩5,500"], p: 6500 },
+        { n: ["패션후르츠 에이드", "Passion Fruit Ade"], d: ["", ""], p: 4800 },
+        { n: ["콜드브루 토닉", "Cold Brew Tonic"], d: ["", ""], p: 4500 },
+        { n: ["플럼 에이드", "Plum Ade"], d: ["", ""], p: 4500 },
+        { n: ["딥초코 라떼", "Deep Choco Latte"], d: ["", ""], p: 4500 }
+      ]
     }
-    if (themeColor) themeColor.setAttribute("content", mode === "night" ? "#0A1126" : "#FAF3E3");
-    if (headToggle) headToggle.setAttribute("aria-label", mode === "night" ? "낮 모드로 전환" : "밤 모드로 전환");
-    updateStatus(mode);
-  }
-
-  for (var m = 0; m < modeBtns.length; m++) {
-    modeBtns[m].addEventListener("click", function () {
-      setMode(this.getAttribute("data-mode-btn"));
-    });
-  }
-  if (headToggle) {
-    headToggle.addEventListener("click", function () {
-      setMode(currentMode() === "day" ? "night" : "day");
-    });
-  }
-  setMode(currentMode());
-
-  /* ---------- 문자 상담 링크 자동 생성 ---------- */
-  var MODEL_LABELS = {
-    A: "Type A 익스프레스형 (8~12평)",
-    B: "Type B 카페·라운지형 (15~22평)",
-    C: "상담 후 결정"
   };
-  var smsBtn = document.getElementById("smsBtn");
-  var smsPreview = document.getElementById("smsPreview");
-  var regionInput = document.getElementById("regionInput");
+  function fmtPrice(p) {
+    return tpl("price.unit", { p: p.toLocaleString(state.lang === "en" ? "en-US" : "ko-KR") });
+  }
+  function itemHtml(lang, it, tagText, tagCls) {
+    var name = it.n[lang], desc = it.d[lang];
+    return '<div class="m-item"><div class="m-main"><div class="m-name"><span>' + esc(name) + "</span>" +
+      (tagText ? '<em class="m-tag ' + tagCls + '">' + esc(tagText) + "</em>" : "") +
+      "</div>" + (desc ? '<div class="m-desc">' + esc(desc) + "</div>" : "") +
+      '</div><div class="m-price">' + fmtPrice(it.p) + "</div></div>";
+  }
+  function groupHtml(title, sub, itemsHtml) {
+    return '<div class="menu-group"><div class="mg-head"><span class="mg-title">' + esc(title) + '</span><span class="mg-sub">' + esc(sub) + "</span></div>" + itemsHtml + "</div>";
+  }
+  function renderMenu() {
+    var L = state.lang === "en" ? 1 : 0;
+    var brands = [["yangji", "menuYangji"], ["eumji", "menuEumji"]];
+    brands.forEach(function (pair) {
+      var b = MENU[pair[0]];
+      var html = "";
+      // Toast
+      var th = "";
+      b.toasts.forEach(function (it) {
+        th += itemHtml(L, it, t(it.tag === "entry" ? "tag.entry" : "tag.sig"), it.tag === "entry" ? "" : "plain");
+      });
+      html += groupHtml(t("cat.toast"), t("g.toastSub"), th);
+      // Sets
+      var sh = "";
+      b.sets.forEach(function (it) { sh += itemHtml(L, it, it.tm[L], "plain"); });
+      html += groupHtml(t("cat.set"), t(pair[0] === "yangji" ? "g.setY" : "g.setE"), sh);
+      // Drinks
+      var dh = "";
+      b.drinks.forEach(function (it) { dh += itemHtml(L, it, "", ""); });
+      html += groupHtml(t("cat.drink"), t(pair[0] === "yangji" ? "g.drinkY" : "g.drinkE"), dh);
+      $(pair[1]).innerHTML = html;
+    });
+  }
+
+  /* ============================================================
+     문자 상담 빌더
+     ============================================================ */
+  var smsBtn = $("smsBtn"), smsPreview = $("smsPreview"), regionInput = $("regionInput");
   var modelRadios = document.querySelectorAll('input[name="model"]');
   var cardSmsLinks = document.querySelectorAll("a[data-sms-model]");
 
-  function smsBody(model, region) {
-    var label = MODEL_LABELS[model] || MODEL_LABELS.C;
-    var reg = (region || "").trim();
-    return "[동월 가맹 상담] 안녕하세요, 동월 가맹 상담 문의드립니다.\n" +
-      "희망 모델: " + label + "\n" +
-      "희망 지역: " + (reg || "미정");
+  function selectedModel() {
+    for (var i = 0; i < modelRadios.length; i++) if (modelRadios[i].checked) return modelRadios[i].value;
+    return "A";
   }
-
+  function smsBody(model, region) {
+    var label = t("model." + model) || t("model.D");
+    return tpl("sms.body", { model: label, region: (region || "").trim() || (state.lang === "en" ? "TBD" : "미정") });
+  }
   function smsHref(model, region) {
     return "sms:" + PHONE + (IS_IOS ? "&body=" : "?body=") + encodeURIComponent(smsBody(model, region));
   }
-
-  function selectedModel() {
-    for (var i = 0; i < modelRadios.length; i++) {
-      if (modelRadios[i].checked) return modelRadios[i].value;
-    }
-    return "A";
-  }
-
   function updateSms() {
     var model = selectedModel();
     var region = regionInput ? regionInput.value : "";
@@ -1494,37 +1560,35 @@
       a.setAttribute("href", smsHref(a.getAttribute("data-sms-model"), region));
     }
   }
-
-  for (var r = 0; r < modelRadios.length; r++) {
-    modelRadios[r].addEventListener("change", updateSms);
+  function pickModel(mv) {
+    for (var i = 0; i < modelRadios.length; i++) if (modelRadios[i].value === mv) modelRadios[i].checked = true;
+    updateSms();
   }
+  for (var r = 0; r < modelRadios.length; r++) modelRadios[r].addEventListener("change", updateSms);
   if (regionInput) regionInput.addEventListener("input", updateSms);
   for (var c = 0; c < cardSmsLinks.length; c++) {
     cardSmsLinks[c].addEventListener("click", function () {
-      var mv = this.getAttribute("data-sms-model");
-      for (var i = 0; i < modelRadios.length; i++) {
-        if (modelRadios[i].value === mv) modelRadios[i].checked = true;
-      }
-      updateSms();
+      pickModel(this.getAttribute("data-sms-model"));
     });
   }
-  updateSms();
+  Array.prototype.forEach.call(document.querySelectorAll("[data-pick-model]"), function (a) {
+    a.addEventListener("click", function () {
+      pickModel(a.getAttribute("data-pick-model"));
+      setPanel(null);
+    });
+  });
 
-  /* ---------- 페이지 공유 (Web Share API + 클립보드 복사 폴백) ---------- */
-  var SHARE_TITLE = "주식회사 동월 · 동월 양지바른토스트 · 음지바른토스트";
-  var SHARE_TEXT = "하나의 달, 두 개의 얼굴 — 낮의 양지, 밤의 음지. 동월 2-Brand 토스트";
-  var SHARE_TOAST = "링크가 복사되었어요! 카톡이나 문자에 붙여넣어 보세요.";
+  /* ============================================================
+     페이지 공유
+     ============================================================ */
   var toastTimer = null;
-
   function toast(msg) {
-    var t = document.getElementById("toast");
-    if (!t) return;
-    t.textContent = msg;
-    t.classList.add("show");
+    var el = $("toast");
+    el.textContent = msg;
+    el.classList.add("show");
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { t.classList.remove("show"); }, 2600);
+    toastTimer = setTimeout(function () { el.classList.remove("show"); }, 2800);
   }
-
   function copyShareUrl() {
     var url = window.location.href;
     function legacyCopy() {
@@ -1536,29 +1600,25 @@
       ta.style.top = "-9999px";
       ta.style.left = "-9999px";
       document.body.appendChild(ta);
-      ta.focus();
-      ta.select();
+      ta.focus(); ta.select();
       var ok = false;
       try { ok = document.execCommand("copy"); } catch (err) { ok = false; }
       document.body.removeChild(ta);
-      if (ok) toast(SHARE_TOAST);
+      if (ok) toast(t("toast.copied"));
       return ok;
     }
-    function clipboardFallback() {
+    function fallback() {
       if (legacyCopy()) return;
-      toast("주소창의 링크를 길게 눌러 복사해 주세요");
+      toast(t("toast.copyManual"));
     }
     if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) {
-      navigator.clipboard.writeText(url).then(function () {
-        toast(SHARE_TOAST);
-      }, clipboardFallback);
+      navigator.clipboard.writeText(url).then(function () { toast(t("toast.copied")); }, fallback);
     } else {
-      clipboardFallback();
+      fallback();
     }
   }
-
   function sharePage() {
-    var data = { title: SHARE_TITLE, text: SHARE_TEXT, url: window.location.href };
+    var data = { title: t("share.title"), text: t("share.text"), url: window.location.href };
     if (navigator.share) {
       var p = null;
       try { p = navigator.share(data); } catch (err) { p = null; }
@@ -1569,16 +1629,260 @@
         });
         return;
       }
-      copyShareUrl();
+    }
+    copyShareUrl();
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-share]"), function (b) {
+    b.addEventListener("click", sharePage);
+  });
+
+  /* ============================================================
+     회원 (localStorage)
+     ============================================================ */
+  function loadMembers() {
+    try {
+      var arr = JSON.parse(localStorage.getItem(K_MEMBERS) || "[]");
+      return Array.isArray(arr) ? arr : [];
+    } catch (e) { return []; }
+  }
+  function saveMembers(arr) {
+    try { localStorage.setItem(K_MEMBERS, JSON.stringify(arr)); } catch (e) {}
+  }
+  function getSessionContact() {
+    try { return localStorage.getItem(K_SESSION) || ""; } catch (e) { return ""; }
+  }
+  function setSession(contact) {
+    try {
+      if (contact) localStorage.setItem(K_SESSION, contact);
+      else localStorage.removeItem(K_SESSION);
+    } catch (e) {}
+  }
+  function currentMember() {
+    var c = getSessionContact();
+    if (!c) return null;
+    var arr = loadMembers();
+    for (var i = 0; i < arr.length; i++) if (arr[i].contact === c) return arr[i];
+    return null;
+  }
+  function stampGridHtml(n) {
+    var h = "";
+    for (var i = 0; i < 10; i++) {
+      h += '<div class="stamp' + (i < n ? " on" : "") + '">' + (i < n ? "★" : (i + 1)) + "</div>";
+    }
+    return h;
+  }
+  function fmtJoined(iso) {
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return "";
+    var m = d.getMonth() + 1, day = d.getDate();
+    if (state.lang === "en") return t("month." + m) + " " + day + ", " + d.getFullYear();
+    return d.getFullYear() + "-" + (m < 10 ? "0" + m : m) + "-" + (day < 10 ? "0" + day : day);
+  }
+  function refreshAuthUI() {
+    var m = currentMember();
+    $("headerAuthGuest").hidden = !!m;
+    $("headerAuthMember").hidden = !m;
+    $("drawerAuthGuest").hidden = !!m;
+    $("drawerAuthMember").hidden = !m;
+    if (m) {
+      $("memberBadgeName").textContent = state.lang === "en" ? tpl("badge.name", { name: m.name }) : m.name + "님";
+      $("drawerMemberBtn").textContent = tpl("drawer.member", { name: m.name });
+      $("memberBadge").setAttribute("title", t("badge.title"));
+      $("rewardMemBtn").textContent = tpl("reward.memBtnOn", { name: m.name });
     } else {
-      copyShareUrl();
+      $("rewardMemBtn").textContent = t("reward.memBtn");
     }
   }
 
-  var shareBtns = document.querySelectorAll("[data-share]");
-  for (var s = 0; s < shareBtns.length; s++) {
-    shareBtns[s].addEventListener("click", sharePage);
+  function renderMember() {
+    var m = currentMember();
+    var guest = $("memGuest"), card = $("memCard");
+    guest.hidden = !!m;
+    card.hidden = !m;
+    if (!m) return;
+    $("cardGreeting").textContent = tpl("card.greeting", { name: m.name });
+    $("cardType").textContent = t(m.type === "owner" ? "card.type.owner" : "card.type.customer");
+    $("cardMeta").textContent = tpl("card.joined", { date: fmtJoined(m.joinedAt) });
+    $("stampHead").textContent = tpl("card.stampCount", { n: m.stamps || 1 });
+    $("stampGrid").innerHTML = stampGridHtml(m.stamps || 1);
+    $("cardConsultBtn").hidden = m.type !== "owner";
   }
+
+  /* ============================================================
+     모달
+     ============================================================ */
+  var overlay = $("modalOverlay");
+  function showView(view) {
+    state.modalView = view;
+    $("viewJoin").hidden = view !== "join";
+    $("viewLogin").hidden = view !== "login";
+    $("viewWelcome").hidden = view !== "welcome";
+  }
+  function openModal(view) {
+    $("joinErr").textContent = ""; state.lastErrJoin = null;
+    $("loginErr").textContent = ""; state.lastErrLogin = null;
+    showView(view);
+    overlay.classList.add("open");
+    overlay.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    if (view === "join") { try { $("joinName").focus(); } catch (e) {} }
+    if (view === "login") { try { $("loginContact").focus(); } catch (e) {} }
+  }
+  function closeModal() {
+    overlay.classList.remove("open");
+    overlay.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+    state.modalView = null;
+  }
+  function openAuth(tab) { openModal(tab === "login" ? "login" : "join"); }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-open-auth]"), function (b) {
+    b.addEventListener("click", function () {
+      closeMobileMenu();
+      openAuth(b.getAttribute("data-open-auth"));
+    });
+  });
+  $("modalClose").addEventListener("click", closeModal);
+  overlay.addEventListener("click", function (e) { if (e.target === overlay) closeModal(); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") {
+      if (overlay.classList.contains("open")) closeModal();
+      else if (mobileMenu.classList.contains("open")) closeMobileMenu();
+    }
+  });
+  $("tabJoin").addEventListener("click", function () { openModal("join"); });
+  $("tabJoin2").addEventListener("click", function () { openModal("join"); });
+  $("tabLogin").addEventListener("click", function () { openModal("login"); });
+  $("tabLogin2").addEventListener("click", function () { openModal("login"); });
+
+  /* ---- 가입 ---- */
+  function setJoinErr(key) {
+    state.lastErrJoin = key;
+    $("joinErr").textContent = key ? t(key) : "";
+  }
+  $("joinForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var name = $("joinName").value.trim();
+    var contact = $("joinContact").value.trim();
+    var pw = $("joinPw").value;
+    var typeEl = document.querySelector('input[name="mtype"]:checked');
+    var type = typeEl ? typeEl.value : "customer";
+    var terms = $("joinTerms").checked;
+    if (!name) return setJoinErr("err.name");
+    if (!contact) return setJoinErr("err.contact");
+    if (!pw || pw.length < 4) return setJoinErr("err.pw");
+    if (!terms) return setJoinErr("err.terms");
+    var arr = loadMembers();
+    for (var i = 0; i < arr.length; i++) {
+      if (norm(arr[i].contact) === norm(contact)) return setJoinErr("err.dup");
+    }
+    var member = {
+      id: Date.now(),
+      name: name,
+      contact: contact,
+      pw: pw,
+      type: type,
+      stamps: 1,
+      coupon: true,
+      joinedAt: new Date().toISOString()
+    };
+    arr.push(member);
+    saveMembers(arr);
+    setSession(contact);
+    state.welcomeMember = member;
+    setJoinErr(null);
+    $("joinForm").reset();
+    refreshAuthUI();
+    renderMember();
+    renderWelcome();
+    showView("welcome");
+    toast(tpl("toast.welcome", { name: name }));
+  });
+  function renderWelcome() {
+    var m = state.welcomeMember;
+    if (!m) return;
+    $("welcomeTitle").textContent = tpl("welcome.title", { name: m.name });
+    $("welcomeSub").textContent = t("welcome.sub");
+    $("welcomeCardName").textContent = tpl("welcome.cardName", { name: m.name });
+    $("welcomeStampLabel").textContent = tpl("card.welcomeStamp", { n: m.stamps || 1 });
+    $("welcomeStamps").innerHTML = stampGridHtml(m.stamps || 1);
+    var isOwner = m.type === "owner";
+    $("welcomeOwnerHint").hidden = !isOwner;
+    $("welcomeConsult").hidden = !isOwner;
+  }
+  $("welcomeOk").addEventListener("click", function () { closeModal(); });
+  $("welcomeConsult").addEventListener("click", function () {
+    closeModal();
+    pickModel("C");
+    var c = $("contact");
+    if (c) c.scrollIntoView({ behavior: "smooth", block: "start" });
+    setTimeout(function () { try { regionInput.focus({ preventScroll: true }); } catch (e) {} }, 500);
+  });
+
+  /* ---- 로그인 ---- */
+  function setLoginErr(key) {
+    state.lastErrLogin = key;
+    $("loginErr").textContent = key ? t(key) : "";
+  }
+  $("loginForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var contact = $("loginContact").value.trim();
+    var pw = $("loginPw").value;
+    if (!contact || !pw) return setLoginErr("err.loginEmpty");
+    var arr = loadMembers();
+    var found = null;
+    for (var i = 0; i < arr.length; i++) {
+      if (norm(arr[i].contact) === norm(contact) && arr[i].pw === pw) { found = arr[i]; break; }
+    }
+    if (!found) return setLoginErr("err.login");
+    setSession(found.contact);
+    setLoginErr(null);
+    $("loginForm").reset();
+    refreshAuthUI();
+    renderMember();
+    closeModal();
+    toast(tpl("toast.welcome", { name: found.name }));
+  });
+
+  /* ---- 로그아웃 ---- */
+  Array.prototype.forEach.call(document.querySelectorAll("[data-logout]"), function (b) {
+    b.addEventListener("click", function () {
+      setSession("");
+      refreshAuthUI();
+      renderMember();
+      closeMobileMenu();
+      toast(t("toast.logout"));
+    });
+  });
+
+  /* ---- 헤더 배지 / 드로어 멤버 버튼 → 멤버십 카드로 스크롤 ---- */
+  function goMembership() {
+    closeMobileMenu();
+    var el = $("membership");
+    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    var card = $("memCard");
+    if (card && !card.hidden) {
+      card.style.animation = "none";
+      void card.offsetWidth;
+      card.style.animation = "cardIn .55s ease";
+    }
+  }
+  $("memberBadge").addEventListener("click", goMembership);
+  $("drawerMemberBtn").addEventListener("click", goMembership);
+  $("rewardMemBtn").addEventListener("click", function () {
+    if (currentMember()) goMembership();
+    else openAuth("join");
+  });
+  $("cardConsultBtn").addEventListener("click", function () {
+    pickModel("C");
+    var c = $("contact");
+    if (c) c.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
+  /* ============================================================
+     초기화
+     ============================================================ */
+  setMode(state.mode);
+  applyI18n();
 })();
 </script>
 </body>
