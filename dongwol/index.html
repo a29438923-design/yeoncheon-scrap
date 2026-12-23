@@ -379,6 +379,7 @@
   .terms-row input{margin-top:3px;accent-color:var(--accent);width:16px;height:16px;flex-shrink:0}
   .form-err{color:#D14343;font-size:.82rem;font-weight:700;margin:6px 0 0;min-height:1.15em}
   .modal-submit{width:100%;margin-top:12px;border:0;border-radius:999px;background:var(--btn-bg);color:var(--btn-ink);padding:14px;font-size:15.5px;font-weight:900;cursor:pointer}
+  .modal-submit.alt{background:var(--surface-2);color:var(--ink);border:1.5px solid var(--line);margin-top:8px}
   .modal-submit:active{transform:scale(.985)}
   .demo-note{color:var(--muted);font-size:11px;line-height:1.6;margin:12px 0 0}
   .welcome{text-align:center}
@@ -438,6 +439,19 @@
     .rewards-mem .btn{width:100%}
     .btn-join{padding:9px 13px;font-size:13px}
     .member-badge{max-width:104px;padding:8px 11px;font-size:13px}
+    .header-inner{padding:0 14px;gap:6px}
+    .header-actions{gap:6px}
+    .logo{font-size:13.5px;gap:6px}
+    .logo .dot{display:none}
+    .logo-mark{width:24px;height:24px}
+    .mode-toggle{padding:2px}
+    .mode-toggle button{padding:6px 7px}
+    .member-badge{max-width:88px;padding:7px 10px;font-size:12.5px}
+    .hamburger{width:38px;height:38px}
+    .btn-join{padding:8px 12px;font-size:12.5px}
+    .hero-inner{padding-top:116px}
+    .hero-share{top:74px;right:14px}
+    .hero-chips{padding-right:0}
     .menu-card{padding:24px 20px}
     .store-card{padding:24px 20px}
     .process{padding:22px 20px}
@@ -906,7 +920,7 @@
 <!-- ============ 회원가입 / 로그인 모달 ============ -->
 <div class="modal-overlay" id="modalOverlay" aria-hidden="true">
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <button type="button" class="modal-x" id="modalClose" aria-label="닫기">✕</button>
+    <button type="button" class="modal-x" id="modalClose" aria-label="닫기" data-i18n-aria="modal.close">✕</button>
 
     <!-- 회원가입 -->
     <div id="viewJoin">
@@ -996,7 +1010,7 @@
       </div>
       <p class="owner-hint" id="welcomeOwnerHint" hidden data-i18n="modal.ownerHint">예비 창업자로 가입하셨어요. 원하시면 가맹 상담으로 바로 연결해 드릴게요.</p>
       <button type="button" class="modal-submit" id="welcomeConsult" hidden data-i18n="modal.consultNow">가맹 상담 연결하기 →</button>
-      <button type="button" class="modal-submit" id="welcomeOk" data-i18n="modal.ok">확인</button>
+      <button type="button" class="modal-submit alt" id="welcomeOk" data-i18n="modal.ok">확인</button>
     </div>
   </div>
 </div>
@@ -1308,7 +1322,7 @@
     "modal.loginTitle": "Sign in to Dongwol Membership",
     "modal.loginHint": "Enter the phone number (or email) and password you signed up with.",
     "modal.ownerHint": "You joined as a prospective owner. We can connect you to a franchise consult right away.",
-    "modal.consultNow": "Go to franchise consult →", "modal.ok": "Done"
+    "modal.consultNow": "Go to franchise consult →", "modal.ok": "Done", "modal.close": "Close"
   };
 
   function applyI18n() {
@@ -1620,10 +1634,13 @@
   function sharePage() {
     var data = { title: t("share.title"), text: t("share.text"), url: window.location.href };
     if (navigator.share) {
-      var p = null;
+      var p = null, started = Date.now();
       try { p = navigator.share(data); } catch (err) { p = null; }
       if (p && typeof p.then === "function") {
-        p.then(function () {}, function (err) {
+        p.then(function () {
+          // 공유 시트가 실제로 열리지 않고 즉시 끝난 환경(데스크톱 등)은 링크 복사로 대체
+          if (Date.now() - started < 600) copyShareUrl();
+        }, function (err) {
           if (err && err.name === "AbortError") return;
           copyShareUrl();
         });
