@@ -257,6 +257,7 @@
   .price-tile .pt-price { display: flex; align-items: baseline; gap: 2px; flex-wrap: wrap; }
   .price-tile .pt-price strong { font-size: 18px; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); }
   .price-tile .pt-price span { font-size: 11.5px; color: var(--muted); font-weight: 600; }
+  .price-tile .pt-price.is-quote strong { color: var(--brand); }
   .price-note {
     margin-top: 12px;
     font-size: 12px;
@@ -381,6 +382,7 @@
   .li-name { font-weight: 700; }
   .li-sub { font-size: 11.5px; color: var(--muted); margin-top: 1px; }
   .li-amt { font-weight: 800; font-size: 14.5px; white-space: nowrap; }
+  .li-amt.is-quote { color: var(--brand); }
   .li-x {
     appearance: none; border: 0; background: transparent; color: var(--faint);
     width: 34px; height: 34px; border-radius: 9px; font-size: 17px; line-height: 1;
@@ -615,7 +617,7 @@
       <span class="tap-note">탭해서 품목 선택</span>
     </div>
     <div class="price-grid" id="priceGrid"></div>
-    <p class="price-note"><strong>안내</strong> · 위 단가는 오늘 기준 대표 단가이며, 실제 매입가는 시세와 현장 품질·계근 결과에 따라 달라질 수 있습니다. 섞인 품목이나 철거물은 사진으로 문의해 주세요.</p>
+    <p class="price-note"><strong>안내</strong> · <strong>시세</strong>로 표시된 품목은 당일 시세에 따라 매입가가 달라져 <strong>사진·방문 견적</strong>으로 안내해 드립니다. 실제 매입가는 시세와 현장 품질·계근 결과에 따라 달라질 수 있습니다. 섞인 품목이나 철거물은 사진으로 문의해 주세요.</p>
   </section>
 
   <!-- ===== 예상 견적 계산기 ===== -->
@@ -643,7 +645,7 @@
         <div class="est-lbl" id="estLbl">예상 매입가</div>
         <div class="est-break" id="estBreak">품목을 골라 주세요</div>
       </div>
-      <div class="est-val" id="estVal">0원</div>
+      <div class="est-val" id="estVal">시세</div>
     </div>
 
     <button id="addBtn" class="btn btn-soft" type="button">＋ 다른 품목이 있으면 견적에 담기</button>
@@ -654,7 +656,7 @@
         <button id="clearList" class="txt-btn" type="button">전체 삭제</button>
       </div>
       <ul id="estList"></ul>
-      <div class="sum-row"><span>담은 품목 합계</span><strong id="listSum">0원</strong></div>
+      <div class="sum-row"><span>담은 품목 합계</span><strong id="listSum">시세 (사진·방문 견적)</strong></div>
     </div>
   </section>
 
@@ -783,16 +785,16 @@
   var PHONE_PRETTY = "010-9342-8923";
   var IS_IOS = /iPhone|iPad|iPod/.test(navigator.userAgent || "");
 
-  // 오늘의 매입 단가 (원/단위)
+  // 오늘의 매입 단가 (원/단위) — 0이면 '시세'(사진·방문 견적)로 표시
   var PRICES = [
-    { id: "copper",    name: "구리 (동)",        desc: "전선·배관·모터",      unit: "kg", price: 10500 },
-    { id: "brass",     name: "신주 (황동)",      desc: "수도꼭지·밸브·부품",  unit: "kg", price: 7200 },
-    { id: "wire",      name: "폐전선",           desc: "피복 전선·케이블",    unit: "kg", price: 4500 },
-    { id: "alu",       name: "알루미늄",         desc: "창틀·샷시·캔류",      unit: "kg", price: 2400 },
-    { id: "sus",       name: "스텐 (SUS)",       desc: "싱크대·냄비·배관",    unit: "kg", price: 1600 },
-    { id: "iron",      name: "고철",             desc: "생철·중량철·철근",    unit: "kg", price: 380 },
-    { id: "paper",     name: "종이 (파지/박스)", desc: "신문·박스·종이류",    unit: "kg", price: 120 },
-    { id: "appliance", name: "대형 폐가전",      desc: "에어컨·세탁기 등",    unit: "대", price: 15000 }
+    { id: "copper",    name: "구리 (동)",        desc: "전선·배관·모터",      unit: "kg", price: 0 },
+    { id: "brass",     name: "신주 (황동)",      desc: "수도꼭지·밸브·부품",  unit: "kg", price: 0 },
+    { id: "wire",      name: "폐전선",           desc: "피복 전선·케이블",    unit: "kg", price: 0 },
+    { id: "alu",       name: "알루미늄",         desc: "창틀·샷시·캔류",      unit: "kg", price: 0 },
+    { id: "sus",       name: "스텐 (SUS)",       desc: "싱크대·냄비·배관",    unit: "kg", price: 0 },
+    { id: "iron",      name: "고철",             desc: "생철·중량철·철근",    unit: "kg", price: 0 },
+    { id: "paper",     name: "종이 (파지/박스)", desc: "신문·박스·종이류",    unit: "kg", price: 0 },
+    { id: "appliance", name: "대형 폐가전",      desc: "에어컨·세탁기 등",    unit: "대", price: 0 }
   ];
 
   var QUICK = {
@@ -809,6 +811,15 @@
     return String(s).replace(/[&<>"']/g, function (c) {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
     });
+  };
+
+  // 단가가 0 이하이면 '시세' 품목 — 숫자 대신 사진·방문 견적으로 안내
+  var QUOTE_DETAIL = "시세 (사진·방문 견적)";
+  var isQuotePrice = function (p) { return !(Number(p) > 0); };
+  var listMoneyText = function (amount, quoteCount) {
+    if (quoteCount > 0 && amount <= 0) return QUOTE_DETAIL;
+    if (quoteCount > 0) return fmt(amount) + "원 + 시세";
+    return fmt(amount) + "원";
   };
 
   var state = {
@@ -865,9 +876,13 @@
   // ---------- 단가표 ----------
   function renderPriceGrid() {
     $("priceGrid").innerHTML = PRICES.map(function (p) {
+      var quote = isQuotePrice(p.price);
+      var priceHtml = quote
+        ? '<span class="pt-price is-quote"><strong>시세</strong></span>'
+        : '<span class="pt-price"><strong>' + fmt(p.price) + '원</strong><span>/' + esc(p.unit) + '</span></span>';
       return '<button type="button" class="price-tile' + (p.id === state.itemId ? " is-active" : "") + '" data-price-id="' + p.id + '">' +
         '<span><span class="pt-name">' + esc(p.name) + '</span><br><span class="pt-desc">' + esc(p.desc) + '</span></span>' +
-        '<span class="pt-price"><strong>' + fmt(p.price) + '원</strong><span>/' + esc(p.unit) + '</span></span>' +
+        priceHtml +
       '</button>';
     }).join("");
   }
@@ -923,23 +938,35 @@
   function updateCalc(animate) {
     var item = currentItem();
     var w = currentWeight();
-    var curAmt = Math.round(w * item.price);
+    var curQuote = isQuotePrice(item.price);
+    var curAmt = curQuote ? 0 : Math.round(w * item.price);
     var listSum = state.list.reduce(function (s, x) { return s + x.amount; }, 0);
+    var listQuoteCount = state.list.filter(function (x) { return isQuotePrice(x.price); }).length;
     var total = listSum + curAmt;
+    var quoteOnly = (state.list.length > 0 ? (listQuoteCount === state.list.length && curAmt <= 0) : curQuote);
 
     if (state.list.length > 0) {
       $("estLbl").textContent = "예상 매입가 합계";
-      $("estBreak").textContent = "담은 품목 " + state.list.length + "건 " + fmt(listSum) + "원" +
-        (curAmt > 0 ? " + 현재 " + item.name + " " + fmt(curAmt) + "원" : "");
+      var breakTxt = "담은 품목 " + state.list.length + "건 " + listMoneyText(listSum, listQuoteCount);
+      if (curAmt > 0) breakTxt += " + 현재 " + item.name + " " + fmt(curAmt) + "원";
+      else if (curQuote && w > 0) breakTxt += " + 현재 " + item.name + " " + QUOTE_DETAIL;
+      $("estBreak").textContent = breakTxt;
     } else {
       $("estLbl").textContent = "예상 매입가";
-      $("estBreak").textContent = w > 0
-        ? item.name + " · " + fmt(item.price) + "원/" + item.unit + " × " + fmtNum(w) + item.unit
-        : item.name + " · " + fmt(item.price) + "원/" + item.unit + " 기준";
+      if (curQuote) {
+        $("estBreak").textContent = w > 0
+          ? item.name + " · " + QUOTE_DETAIL + " × " + fmtNum(w) + item.unit
+          : item.name + " · " + QUOTE_DETAIL;
+      } else {
+        $("estBreak").textContent = w > 0
+          ? item.name + " · " + fmt(item.price) + "원/" + item.unit + " × " + fmtNum(w) + item.unit
+          : item.name + " · " + fmt(item.price) + "원/" + item.unit + " 기준";
+      }
     }
 
-    var txt = fmt(total) + "원";
+    var txt = (quoteOnly || total <= 0 && listQuoteCount > 0) ? "시세" : fmt(total) + "원";
     $("estVal").textContent = txt;
+    $("estVal").classList.toggle("is-quote", txt === "시세");
     if (animate && txt !== lastShown) {
       $("estVal").classList.remove("bump");
       void $("estVal").offsetWidth;
@@ -948,11 +975,12 @@
     lastShown = txt;
 
     $("listWrap").hidden = state.list.length === 0;
-    $("listSum").textContent = fmt(listSum) + "원";
+    $("listSum").textContent = listMoneyText(listSum, listQuoteCount);
     $("estList").innerHTML = state.list.map(function (x, i) {
+      var q = isQuotePrice(x.price);
       return '<li>' +
-        '<span class="li-main"><span class="li-name">' + esc(x.name) + '</span><span class="li-sub"> · ' + fmtNum(x.weight) + esc(x.unit) + ' × ' + fmt(x.price) + '원/' + esc(x.unit) + '</span></span>' +
-        '<span class="li-amt">' + fmt(x.amount) + '원</span>' +
+        '<span class="li-main"><span class="li-name">' + esc(x.name) + '</span><span class="li-sub"> · ' + fmtNum(x.weight) + esc(x.unit) + ' × ' + (q ? '시세' : fmt(x.price) + '원/' + esc(x.unit)) + '</span></span>' +
+        '<span class="li-amt' + (q ? ' is-quote' : '') + '">' + (q ? '시세' : fmt(x.amount) + '원') + '</span>' +
         '<button type="button" class="li-x" data-del-list="' + i + '" aria-label="' + esc(x.name) + ' 삭제">✕</button>' +
       '</li>';
     }).join("");
@@ -1056,19 +1084,22 @@
     var item = currentItem();
     var w = currentWeight();
     var entries = state.list.map(function (x) {
-      return { name: x.name, unit: x.unit, weight: x.weight, amount: x.amount };
+      return { name: x.name, unit: x.unit, weight: x.weight, amount: x.amount, quote: isQuotePrice(x.price) };
     });
     if (w > 0) {
-      entries.push({ name: item.name, unit: item.unit, weight: w, amount: Math.round(w * item.price) });
+      entries.push({ name: item.name, unit: item.unit, weight: w, amount: isQuotePrice(item.price) ? 0 : Math.round(w * item.price), quote: isQuotePrice(item.price) });
     }
     var total = entries.reduce(function (s, x) { return s + x.amount; }, 0);
+    var quoteCount = entries.filter(function (x) { return x.quote; }).length;
 
     var lines = ["[연천자원 방문 수거 신청]"];
     if (entries.length) {
       entries.forEach(function (x) {
-        lines.push("· " + x.name + " " + fmtNum(x.weight) + x.unit + " → " + fmt(x.amount) + "원");
+        lines.push("· " + x.name + " " + fmtNum(x.weight) + x.unit + " → " + (x.quote ? QUOTE_DETAIL : fmt(x.amount) + "원"));
       });
-      lines.push("예상 매입가 합계: " + fmt(total) + "원");
+      if (quoteCount > 0 && total <= 0) lines.push("예상 매입가: " + QUOTE_DETAIL);
+      else if (quoteCount > 0) lines.push("예상 매입가 합계: " + fmt(total) + "원 + 시세 품목 (사진·방문 견적)");
+      else lines.push("예상 매입가 합계: " + fmt(total) + "원");
       lines.push("(오늘 단가표 기준 · 현장 계근 후 확정)");
     } else {
       lines.push("· 품목: (계산기에서 품목·무게를 입력해 주세요)");

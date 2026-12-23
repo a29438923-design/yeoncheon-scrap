@@ -1,15 +1,15 @@
 {
-  "updatedAt": "2026-12-23T14:19:40+09:00",
+  "updatedAt": "2026-12-24T07:03:32+09:00",
   "currency": "KRW",
-  "unitNote": "단가는 품목별 표시 단위(kg 또는 대) 기준 매입가",
+  "unitNote": "단가 0은 '시세' 표시 — 사진·방문 견적으로 안내",
   "prices": {
-    "copper": 10,
-    "brass": 20,
-    "wire": 30,
-    "alu": 40,
-    "sus": 50,
-    "iron": 60,
-    "appliances": 70,
-    "paper": 8
+    "copper": 0,
+    "brass": 0,
+    "wire": 0,
+    "alu": 0,
+    "sus": 0,
+    "iron": 0,
+    "appliances": 0,
+    "paper": 0
   }
 }
