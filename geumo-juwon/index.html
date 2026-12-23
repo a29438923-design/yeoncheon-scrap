@@ -194,6 +194,7 @@
   }
   .trust svg { width: 13px; height: 13px; fill: none; stroke: var(--hero-hi); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
   .hero-actions { display: grid; grid-template-columns: 1.25fr 1fr; gap: 10px; margin-top: 20px; }
+  .hero-actions .btn { font-size: 15px; padding-left: 10px; padding-right: 10px; }
   .btn-hero-primary { background: #fff; color: #003E6B; box-shadow: 0 8px 22px rgba(0,0,0,0.22); }
   .btn-hero-outline { background: rgba(255,255,255,0.10); border-color: rgba(255,255,255,0.42); color: #fff; }
   .quicknav {
@@ -470,6 +471,7 @@
   .btn-soft { background: var(--brand-soft); color: var(--brand-text); border-color: transparent; }
   .btn-sm { min-height: 38px; padding: 8px 12px; font-size: 13px; border-radius: 11px; margin: 0; }
   .tel-row { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+  .tel-row .btn { font-size: 15px; padding-left: 8px; padding-right: 8px; gap: 6px; white-space: nowrap; }
   .actions-note { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.6; text-align: center; }
 
   /* copy box */
@@ -519,6 +521,7 @@
   .contact-btn b { display: block; font-size: 11.5px; color: var(--muted); font-weight: 700; line-height: 1.3; }
   .contact-btn span { display: block; font-size: 13.5px; font-weight: 800; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: -0.01em; }
   .contact-btn.is-wide { grid-column: 1 / -1; }
+  .contact-btn.cb-wide { grid-column: 1 / -1; }
 
   /* ===== Footer ===== */
   footer { padding: 12px 0 26px; text-align: center; color: var(--muted); font-size: 12.5px; line-height: 1.7; }
@@ -572,6 +575,12 @@
     .card { padding: 26px 24px; }
     .contact-grid { grid-template-columns: repeat(4, 1fr); }
     .contact-btn.is-wide { grid-column: span 2; }
+    .contact-btn.cb-wide { grid-column: auto; }
+  }
+  @media (max-width: 380px) {
+    .brand-txt strong { font-size: 14px; }
+    .logo { width: 40px; height: 40px; }
+    .top-call { padding: 8px 10px; font-size: 12.5px; }
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
@@ -907,13 +916,13 @@
         <span class="cb-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg></span>
         <span><b>사무실 T</b><span>055-311-1378</span></span>
       </a>
-      <a class="contact-btn" href="mailto:1000yr@naver.com">
-        <span class="cb-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg></span>
-        <span><b>이메일 E</b><span>1000yr@naver.com</span></span>
-      </a>
       <a class="contact-btn" href="#quote">
         <span class="cb-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.4 8.7 8.7 0 0 1-3.7-.8L3 21l1.9-5.6a8.3 8.3 0 0 1-.9-3.9A8.4 8.4 0 0 1 12.5 3 8.4 8.4 0 0 1 21 11.5Z"/></svg></span>
         <span><b>문자 견적</b><span>1차 견적 문의</span></span>
+      </a>
+      <a class="contact-btn cb-wide" href="mailto:1000yr@naver.com">
+        <span class="cb-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg></span>
+        <span><b>이메일 E</b><span>1000yr@naver.com</span></span>
       </a>
     </div>
   </section>
