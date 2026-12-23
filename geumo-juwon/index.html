@@ -1,0 +1,1276 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="description" content="(주)금오환경 · (주)주원산업 폐기물 종합재활용업. 정수처리오니·하수준설토·무기성오니·광재류·분진·폐내화물·폐토사 처리. 톤(ton)당 기준 1차 사진 견적 문의와 2차 현장 방문 실사 예약.">
+<meta name="theme-color" content="#003E6B" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#07121C" media="(prefers-color-scheme: dark)">
+<title>(주)금오환경 · (주)주원산업 | 산업폐기물 처리 · 사진 견적</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #EEF2F6;
+    --bg-2: #E3E9F0;
+    --card: #FFFFFF;
+    --panel: #F4F7FA;
+    --chip: #E8EEF4;
+    --ink: #0E1B28;
+    --ink-2: #35485A;
+    --muted: #617485;
+    --faint: #8C9AAA;
+    --line: rgba(14, 27, 40, 0.10);
+    --line-strong: rgba(14, 27, 40, 0.20);
+    --brand: #003E6B;
+    --brand-2: #00558F;
+    --brand-text: #003E6B;
+    --brand-soft: #E2EDF6;
+    --brand-ink: #FFFFFF;
+    --slate: #5B6B7C;
+    --slate-soft: #E8EDF2;
+    --accent: #B9791C;
+    --accent-soft: #FBF2E1;
+    --focus-ring: rgba(0, 85, 143, 0.18);
+    --shadow: 0 10px 30px rgba(0, 45, 80, 0.08);
+    --shadow-sm: 0 2px 8px rgba(0, 45, 80, 0.06);
+    --r-lg: 24px;
+    --r-md: 18px;
+    --r-sm: 14px;
+    --hero-1: #002C4D;
+    --hero-2: #003E6B;
+    --hero-3: #075184;
+    --hero-hi: #9FD8FF;
+    --cta-bg: rgba(238, 242, 246, 0.93);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #07121C;
+      --bg-2: #0B1926;
+      --card: #0F1E2C;
+      --panel: #132535;
+      --chip: #1A2F42;
+      --ink: #EAF2F9;
+      --ink-2: #C4D3E1;
+      --muted: #93A6B8;
+      --faint: #7A8B9C;
+      --line: rgba(255, 255, 255, 0.10);
+      --line-strong: rgba(255, 255, 255, 0.20);
+      --brand: #4FA3DE;
+      --brand-2: #6DB5E6;
+      --brand-text: #8FC8EF;
+      --brand-soft: rgba(79, 163, 222, 0.14);
+      --brand-ink: #04131F;
+      --slate: #9FB0C1;
+      --slate-soft: rgba(159, 176, 193, 0.13);
+      --accent: #E0B062;
+      --accent-soft: rgba(224, 176, 98, 0.12);
+      --focus-ring: rgba(79, 163, 222, 0.30);
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.25);
+      --hero-1: #041C30;
+      --hero-2: #062B47;
+      --hero-3: #0A3B5E;
+      --hero-hi: #9FD8FF;
+      --cta-bg: rgba(7, 18, 28, 0.93);
+    }
+  }
+
+  * { -webkit-tap-highlight-color: transparent; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, -apple-system, sans-serif;
+    font-size: 16px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    padding-bottom: calc(92px + env(safe-area-inset-bottom));
+    word-break: keep-all;
+  }
+  a { color: inherit; }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 0 16px; }
+
+  /* ===== Hero ===== */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(158deg, var(--hero-1) 0%, var(--hero-2) 52%, var(--hero-3) 100%);
+    color: #fff;
+    padding: 16px 0 34px;
+    border-radius: 0 0 30px 30px;
+  }
+  .hero::before {
+    content: "";
+    position: absolute;
+    right: -90px;
+    top: -80px;
+    width: 280px;
+    height: 280px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,255,255,0.13), rgba(255,255,255,0) 68%);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: "";
+    position: absolute;
+    left: -70px;
+    bottom: -120px;
+    width: 240px;
+    height: 240px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(120, 190, 240, 0.14), rgba(120,190,240,0) 70%);
+    pointer-events: none;
+  }
+  .hero .wrap { position: relative; z-index: 1; }
+  .topbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: #fff; min-width: 0; }
+  .logo { flex: none; width: 46px; height: 46px; display: block; }
+  .brand-txt { display: flex; flex-direction: column; line-height: 1.25; min-width: 0; }
+  .brand-txt strong { font-size: 15.5px; font-weight: 800; letter-spacing: -0.02em; white-space: nowrap; }
+  .brand-txt small { font-size: 11.5px; color: rgba(255,255,255,0.72); letter-spacing: 0.02em; }
+  .top-call {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 13px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.14);
+    border: 1px solid rgba(255,255,255,0.32);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 800;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .top-call svg { width: 14px; height: 14px; }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin: 26px 0 0;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: rgba(159, 216, 255, 0.14);
+    border: 1px solid rgba(159, 216, 255, 0.30);
+    color: var(--hero-hi);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+  .hero h1 {
+    margin: 13px 0 0;
+    font-size: 30px;
+    line-height: 1.24;
+    font-weight: 900;
+    letter-spacing: -0.035em;
+  }
+  .hero h1 .hi { color: var(--hero-hi); }
+  .hero-p {
+    margin: 12px 0 0;
+    font-size: 14.5px;
+    line-height: 1.68;
+    color: rgba(255,255,255,0.86);
+  }
+  .trust {
+    list-style: none;
+    margin: 16px 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px 8px;
+  }
+  .trust li {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 10px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.10);
+    font-size: 12.5px;
+    font-weight: 700;
+    color: rgba(255,255,255,0.94);
+  }
+  .trust svg { width: 13px; height: 13px; fill: none; stroke: var(--hero-hi); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+  .hero-actions { display: grid; grid-template-columns: 1.25fr 1fr; gap: 10px; margin-top: 20px; }
+  .btn-hero-primary { background: #fff; color: #003E6B; box-shadow: 0 8px 22px rgba(0,0,0,0.22); }
+  .btn-hero-outline { background: rgba(255,255,255,0.10); border-color: rgba(255,255,255,0.42); color: #fff; }
+  .quicknav {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    margin: 20px -16px -8px;
+    padding: 0 16px 6px;
+    scrollbar-width: none;
+  }
+  .quicknav::-webkit-scrollbar { display: none; }
+  .quicknav a {
+    flex: none;
+    padding: 8px 13px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.16);
+    color: rgba(255,255,255,0.92);
+    font-size: 12.5px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  /* ===== Sections ===== */
+  main { padding-top: 14px; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
+    padding: 22px 18px;
+    margin: 0 0 14px;
+    box-shadow: var(--shadow);
+    scroll-margin-top: 10px;
+  }
+  .sec-head { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 15px; }
+  .step {
+    flex: none;
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    background: var(--brand);
+    color: var(--brand-ink);
+    font-weight: 900;
+    font-size: 16.5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    letter-spacing: -0.02em;
+  }
+  .sec-head h2 { margin: 1px 0 0; font-size: 20px; font-weight: 900; letter-spacing: -0.03em; line-height: 1.3; }
+  .sec-head p { margin: 5px 0 0; font-size: 13.5px; color: var(--muted); line-height: 1.6; }
+  .sec-head p strong { color: var(--ink-2); }
+
+  .subhead { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 0 9px; }
+  .subhead .title { font-size: 13.5px; font-weight: 800; color: var(--ink-2); }
+  .count-pill { font-size: 12px; font-weight: 800; color: var(--brand-text); background: var(--brand-soft); padding: 3px 9px; border-radius: 999px; }
+
+  /* ===== Item grid ===== */
+  .item-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+  .item-tile {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3px;
+    text-align: left;
+    padding: 12px 12px 11px;
+    border-radius: var(--r-sm);
+    border: 1.5px solid var(--line);
+    background: var(--panel);
+    color: var(--ink);
+    font-family: inherit;
+    cursor: pointer;
+    transition: border-color .15s, background .15s, transform .1s;
+  }
+  .item-tile:active { transform: scale(0.985); }
+  .item-tile:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .item-no { font-size: 11px; font-weight: 900; color: var(--faint); letter-spacing: 0.06em; }
+  .item-name { font-size: 15px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.35; color: var(--ink); }
+  .item-desc { font-size: 12px; line-height: 1.45; color: var(--muted); }
+  .item-tile::after {
+    content: "✓";
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 1.5px solid var(--line-strong);
+    background: var(--card);
+    color: transparent;
+    font-size: 12px;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+  }
+  .item-tile.is-on { border-color: var(--brand); background: var(--brand-soft); }
+  .item-tile.is-on .item-no { color: var(--brand-text); }
+  .item-tile.is-on::after { content: "✓"; background: var(--brand); border-color: var(--brand); color: var(--brand-ink); }
+  .grid-note { margin: 11px 0 0; font-size: 12.5px; color: var(--muted); line-height: 1.6; }
+  .grid-note strong { color: var(--ink-2); }
+
+  /* ===== Price notice ===== */
+  .price-top {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 14px;
+    border-radius: var(--r-sm);
+    background: var(--brand);
+    color: var(--brand-ink);
+  }
+  .price-top .pt-ico { flex: none; width: 34px; height: 34px; border-radius: 10px; background: rgba(255,255,255,0.16); display: flex; align-items: center; justify-content: center; }
+  .price-top .pt-ico svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .price-top strong { display: block; font-size: 15.5px; font-weight: 900; letter-spacing: -0.02em; line-height: 1.3; }
+  .price-top small { display: block; font-size: 12px; opacity: 0.82; margin-top: 1px; }
+  .price-callout {
+    margin: 12px 0 0;
+    padding: 13px 15px;
+    background: var(--brand-soft);
+    border-left: 5px solid var(--brand);
+    border-radius: 4px 14px 14px 4px;
+    font-size: 14.5px;
+    line-height: 1.68;
+    color: var(--ink-2);
+  }
+  .price-callout strong { color: var(--brand-text); font-weight: 900; }
+  .factor-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+  .factor {
+    display: flex;
+    gap: 9px;
+    align-items: flex-start;
+    padding: 11px 11px;
+    border-radius: var(--r-sm);
+    background: var(--panel);
+    border: 1px solid var(--line);
+  }
+  .factor .f-ico { flex: none; width: 30px; height: 30px; border-radius: 9px; background: var(--slate-soft); color: var(--slate); display: flex; align-items: center; justify-content: center; }
+  .factor .f-ico svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .factor b { display: block; font-size: 13.5px; font-weight: 800; color: var(--ink); letter-spacing: -0.01em; line-height: 1.35; }
+  .factor span { display: block; font-size: 11.5px; color: var(--muted); line-height: 1.45; margin-top: 1px; }
+  .flow { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; gap: 5px; align-items: stretch; margin-top: 13px; }
+  .flow-step { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r-sm); padding: 10px 5px; text-align: center; }
+  .flow-step b { display: block; font-size: 10.5px; font-weight: 800; color: var(--brand-text); letter-spacing: 0.03em; }
+  .flow-step span { display: block; margin-top: 3px; font-size: 12.5px; font-weight: 800; color: var(--ink); line-height: 1.35; letter-spacing: -0.02em; }
+  .flow-arrow { display: flex; align-items: center; justify-content: center; color: var(--faint); font-weight: 900; font-size: 14px; }
+  .price-foot { margin: 11px 0 0; font-size: 12.5px; color: var(--muted); line-height: 1.6; display: flex; gap: 6px; }
+  .price-foot svg { flex: none; width: 15px; height: 15px; margin-top: 2px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* ===== Forms ===== */
+  .field { margin-top: 16px; }
+  .field:first-of-type { margin-top: 0; }
+  .f-label { display: flex; align-items: center; gap: 6px; font-size: 13.5px; font-weight: 800; color: var(--ink-2); margin-bottom: 8px; }
+  .f-label em {
+    font-style: normal;
+    font-size: 11px;
+    font-weight: 800;
+    line-height: 1.4;
+    padding: 1px 6px;
+    border-radius: 6px;
+    background: var(--chip);
+    color: var(--muted);
+  }
+  .f-label em.req { background: var(--brand); color: var(--brand-ink); }
+  .input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px 14px;
+    border-radius: var(--r-sm);
+    border: 1.5px solid var(--line-strong);
+    background: var(--card);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  .input::placeholder { color: var(--faint); opacity: 1; }
+  .input:focus { outline: none; border-color: var(--brand); box-shadow: 0 0 0 3px var(--focus-ring); }
+  textarea.input { resize: vertical; min-height: 70px; }
+  .num-box { position: relative; }
+  .num-box .input { padding-right: 50px; font-weight: 800; font-size: 17px; }
+  .num-box .unit { position: absolute; right: 15px; top: 50%; transform: translateY(-50%); font-size: 15px; font-weight: 800; color: var(--muted); pointer-events: none; }
+  .chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 9px; }
+  .chip {
+    padding: 9px 13px;
+    min-height: 40px;
+    border-radius: 999px;
+    border: 1.5px solid var(--line-strong);
+    background: var(--card);
+    color: var(--ink-2);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.3;
+    cursor: pointer;
+    transition: background .12s, color .12s, border-color .12s;
+  }
+  .chip.is-on { background: var(--brand); border-color: var(--brand); color: var(--brand-ink); }
+  .chips-label { margin: 14px 0 0; font-size: 12px; color: var(--muted); }
+  .chips-wrap { margin-top: 0; }
+
+  /* photo picker */
+  .photo-pick {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 14px;
+    border-radius: var(--r-sm);
+    border: 1.5px dashed var(--line-strong);
+    background: var(--panel);
+    cursor: pointer;
+    transition: border-color .15s, background .15s;
+  }
+  .photo-pick:active { background: var(--chip); }
+  .photo-ico { flex: none; width: 42px; height: 42px; border-radius: 12px; background: var(--brand-soft); color: var(--brand-text); display: flex; align-items: center; justify-content: center; }
+  .photo-ico svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+  .pp-t { min-width: 0; }
+  .pp-t strong { display: block; font-size: 14.5px; font-weight: 800; color: var(--ink); letter-spacing: -0.01em; }
+  .pp-t small { display: block; font-size: 12px; color: var(--muted); margin-top: 1px; line-height: 1.45; }
+  .photo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-top: 10px; }
+  .photo-thumb { position: relative; aspect-ratio: 1 / 1; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); background: var(--chip); }
+  .photo-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .photo-thumb button {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 0;
+    background: rgba(10, 20, 30, 0.72);
+    color: #fff;
+    font-size: 15px;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+  .hint { display: flex; gap: 7px; margin: 11px 0 0; font-size: 12.5px; line-height: 1.62; color: var(--muted); }
+  .hint svg { flex: none; width: 15px; height: 15px; margin-top: 2px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .hint strong { color: var(--ink-2); }
+
+  /* actions */
+  .actions { display: flex; flex-direction: column; gap: 9px; margin-top: 18px; }
+  .btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 54px;
+    padding: 13px 16px;
+    border-radius: 16px;
+    border: 1.5px solid transparent;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 800;
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform .1s, opacity .15s;
+  }
+  .btn:active { transform: scale(0.985); }
+  .btn svg { flex: none; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .btn-primary { background: var(--brand); color: var(--brand-ink); box-shadow: 0 6px 16px rgba(0, 62, 107, 0.24); }
+  .btn-outline { background: var(--card); border-color: var(--line-strong); color: var(--ink); }
+  .btn-soft { background: var(--brand-soft); color: var(--brand-text); border-color: transparent; }
+  .btn-sm { min-height: 38px; padding: 8px 12px; font-size: 13px; border-radius: 11px; margin: 0; }
+  .tel-row { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+  .actions-note { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.6; text-align: center; }
+
+  /* copy box */
+  .copy-box { margin-top: 16px; padding: 12px; border-radius: var(--r-md); background: var(--panel); border: 1px solid var(--line); }
+  .row-between { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+  .copy-box textarea {
+    width: 100%;
+    box-sizing: border-box;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 10px 12px;
+    background: var(--card);
+    color: var(--ink-2);
+    font-family: inherit;
+    font-size: 13px;
+    line-height: 1.6;
+    resize: none;
+    display: block;
+  }
+  .copy-box .actions-note { text-align: left; margin-top: 8px; }
+
+  /* ===== Contact / company ===== */
+  .info-card { padding-bottom: 16px; }
+  .info-row { display: grid; grid-template-columns: 78px 1fr; gap: 10px; padding: 11px 0; border-bottom: 1px dashed var(--line); font-size: 14px; }
+  .info-row:last-of-type { border-bottom: 0; }
+  .info-row .k { color: var(--muted); font-weight: 700; font-size: 13px; padding-top: 1px; }
+  .info-row .v { color: var(--ink); font-weight: 600; line-height: 1.55; }
+  .info-row .v strong { font-weight: 800; }
+  .info-row .v a { color: var(--brand-text); font-weight: 800; text-decoration: none; }
+  .info-row .v small { display: block; font-size: 12px; color: var(--muted); font-weight: 500; margin-top: 2px; }
+  .map-link { display: inline-flex; align-items: center; gap: 3px; font-size: 12.5px; font-weight: 800; color: var(--brand-text); text-decoration: none; margin-top: 4px; background: var(--brand-soft); padding: 3px 8px; border-radius: 999px; }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 16px; }
+  .contact-btn {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 11px 12px;
+    border-radius: var(--r-sm);
+    border: 1px solid var(--line);
+    background: var(--panel);
+    text-decoration: none;
+    color: var(--ink);
+    min-width: 0;
+  }
+  .contact-btn .cb-ico { flex: none; width: 34px; height: 34px; border-radius: 10px; background: var(--brand-soft); color: var(--brand-text); display: flex; align-items: center; justify-content: center; }
+  .contact-btn .cb-ico svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .contact-btn b { display: block; font-size: 11.5px; color: var(--muted); font-weight: 700; line-height: 1.3; }
+  .contact-btn span { display: block; font-size: 13.5px; font-weight: 800; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: -0.01em; }
+  .contact-btn.is-wide { grid-column: 1 / -1; }
+
+  /* ===== Footer ===== */
+  footer { padding: 12px 0 26px; text-align: center; color: var(--muted); font-size: 12.5px; line-height: 1.7; }
+  .foot-brand { display: inline-flex; align-items: center; gap: 7px; font-size: 15px; font-weight: 900; color: var(--ink); letter-spacing: -0.02em; margin-bottom: 4px; }
+  .foot-brand svg { width: 22px; height: 22px; }
+  footer p { margin: 2px 0; }
+  footer small { display: block; margin-top: 10px; font-size: 11.5px; color: var(--faint); line-height: 1.65; }
+
+  /* ===== Sticky CTA ===== */
+  .sticky-cta {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 50;
+    background: var(--cta-bg);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    border-top: 1px solid var(--line);
+    padding: 10px 0 calc(10px + env(safe-area-inset-bottom));
+  }
+  .sticky-cta .wrap { display: grid; grid-template-columns: 1fr 1.35fr; gap: 9px; }
+  .sticky-cta .btn { min-height: 52px; font-size: 15.5px; }
+
+  /* ===== Toast ===== */
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(86px + env(safe-area-inset-bottom));
+    transform: translate(-50%, 14px);
+    max-width: calc(100vw - 40px);
+    padding: 11px 16px;
+    border-radius: 999px;
+    background: rgba(12, 24, 36, 0.92);
+    color: #fff;
+    font-size: 13.5px;
+    font-weight: 700;
+    text-align: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .2s, transform .2s;
+    z-index: 60;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  @media (min-width: 560px) {
+    .hero h1 { font-size: 36px; }
+    .item-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .item-tile:last-child:nth-child(odd) { grid-column: auto; }
+    .card { padding: 26px 24px; }
+    .contact-grid { grid-template-columns: repeat(4, 1fr); }
+    .contact-btn.is-wide { grid-column: span 2; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body id="top">
+
+<header class="hero">
+  <div class="wrap">
+    <div class="topbar">
+      <a class="brand" href="#top" aria-label="금오환경 주원산업 맨 위로">
+        <svg class="logo" viewBox="0 0 64 64" aria-hidden="true">
+          <circle cx="32" cy="32" r="30" fill="#0A558A"/>
+          <circle cx="32" cy="32" r="30" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="1.5"/>
+          <path d="M43.5 19.5a16 16 0 1 0 4.2 15" fill="none" stroke="#ffffff" stroke-width="7.5" stroke-linecap="round"/>
+          <path d="M32 34.5h16" fill="none" stroke="#9FD8FF" stroke-width="6.5" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-txt">
+          <strong>금오환경 · 주원산업</strong>
+          <small>폐기물 종합재활용업</small>
+        </span>
+      </a>
+      <a class="top-call" href="tel:01053703883" aria-label="전화 상담 010-5370-3883">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+        전화 상담
+      </a>
+    </div>
+
+    <p class="eyebrow">산업폐기물 7종 · 톤(ton)당 기준 견적</p>
+    <h1>사진 한 장으로<br><span class="hi">1차 견적</span>, 현장 실사까지</h1>
+    <p class="hero-p">정수처리오니 · 하수준설토 · 무기성오니 · 광재류 · 분진 · 폐내화물 · 폐토사를 취급합니다. 품목과 예상 물량, 배출지만 알려주시면 처리 단가를 톤(ton)당 기준으로 안내해 드립니다.</p>
+    <ul class="trust" aria-label="진행 절차 요약">
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>문자·이메일 1차 사진 견적</li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>현장 방문 실사 예약</li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>톤(ton)당 변동 단가</li>
+    </ul>
+    <div class="hero-actions">
+      <a class="btn btn-hero-primary" href="#quote">📷 1차 사진 견적 문의</a>
+      <a class="btn btn-hero-outline" href="tel:01053703883">전화 상담</a>
+    </div>
+    <nav class="quicknav" aria-label="페이지 바로 가기">
+      <a href="#items">취급 품목</a>
+      <a href="#price">단가 안내</a>
+      <a href="#quote">1차 사진 견적</a>
+      <a href="#visit">2차 현장 실사</a>
+      <a href="#company">회사 정보</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ===== 취급 품목 ===== -->
+  <section id="items" class="card" aria-labelledby="itemsTitle">
+    <div class="sec-head">
+      <span class="step" aria-hidden="true">01</span>
+      <div>
+        <h2 id="itemsTitle">취급 품목</h2>
+        <p>아래 <strong>7종</strong>의 폐기물을 처리합니다. 품목을 누르면 <strong>1차 사진 견적</strong>에 바로 선택돼요.</p>
+      </div>
+    </div>
+    <div class="subhead">
+      <span class="title">품목을 눌러 선택 <em style="font-style:normal;font-weight:700;color:var(--muted);font-size:12px">(복수 선택 가능)</em></span>
+      <span class="count-pill" id="itemCount">0 / 7 선택</span>
+    </div>
+    <div class="item-grid" id="itemGrid"></div>
+    <p class="grid-note"><strong>안내</strong> · 목록에 없는 폐기물도 성상에 따라 상담 가능 여부를 확인해 드립니다. 사진과 함께 문의해 주세요.</p>
+  </section>
+
+  <!-- ===== 단가 안내 ===== -->
+  <section id="price" class="card" aria-labelledby="priceTitle">
+    <div class="sec-head">
+      <span class="step" aria-hidden="true">₩</span>
+      <div>
+        <h2 id="priceTitle">처리 단가 안내</h2>
+        <p>금오환경 · 주원산업은 <strong>톤(ton)당 변동 단가</strong>로 견적을 드립니다.</p>
+      </div>
+    </div>
+
+    <div class="price-top">
+      <span class="pt-ico" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M3 17.5 7.5 9l4 5 3-3.5L19 17.5"/><path d="M3 21h18"/><circle cx="18.2" cy="5.8" r="2.3"/></svg>
+      </span>
+      <div>
+        <strong>처리 단가는 톤(ton)당 기준</strong>
+        <small>아래 조건에 따라 단가가 달라집니다</small>
+      </div>
+    </div>
+
+    <p class="price-callout">
+      처리 단가는 <strong>톤(ton)당 기준</strong>이며, <strong>배출지 거리 · 운반 차량 · 예상 물량 · 폐기물 성상(수분·혼합 여부)</strong>에 따라 달라집니다.
+    </p>
+
+    <div class="factor-grid">
+      <div class="factor">
+        <span class="f-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.1 7-11.5A7 7 0 0 0 5 9.5C5 14.9 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.4"/></svg></span>
+        <div><b>배출지 거리</b><span>운반 거리·이동 시간</span></div>
+      </div>
+      <div class="factor">
+        <span class="f-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2.5 16.5h11v-7h-11z"/><path d="M13.5 12h4l3 3v1.5h-7z"/><circle cx="6.5" cy="17.8" r="1.8"/><circle cx="17.5" cy="17.8" r="1.8"/></svg></span>
+        <div><b>운반 차량</b><span>차량 톤급·적재 방식</span></div>
+      </div>
+      <div class="factor">
+        <span class="f-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20V6l8-3 8 3v14"/><path d="M8 20v-5h8v5"/><path d="M8 10h8"/></svg></span>
+        <div><b>예상 물량</b><span>총 톤(ton)수</span></div>
+      </div>
+      <div class="factor">
+        <span class="f-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3s6 6.6 6 11a6 6 0 0 1-12 0c0-4.4 6-11 6-11Z"/><path d="M9.5 14.5a2.5 2.5 0 0 0 2.5 2.5"/></svg></span>
+        <div><b>폐기물 성상</b><span>수분(함수율)·혼합 여부</span></div>
+      </div>
+    </div>
+
+    <div class="flow" aria-label="진행 절차">
+      <div class="flow-step"><b>STEP 1</b><span>1차 사진 견적</span></div>
+      <span class="flow-arrow" aria-hidden="true">›</span>
+      <div class="flow-step"><b>STEP 2</b><span>현장 방문 실사</span></div>
+      <span class="flow-arrow" aria-hidden="true">›</span>
+      <div class="flow-step"><b>STEP 3</b><span>최종 단가 확정</span></div>
+    </div>
+
+    <p class="price-foot">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.6v.2"/></svg>
+      <span>1차 견적은 보내주신 사진과 정보를 바탕으로 톤당 단가를 안내드리며, 최종 처리 단가는 현장 방문 실사 후 확정됩니다.</span>
+    </p>
+  </section>
+
+  <!-- ===== STEP 1. 1차 사진 견적 문의 ===== -->
+  <section id="quote" class="card" aria-labelledby="quoteTitle">
+    <div class="sec-head">
+      <span class="step" aria-hidden="true">1</span>
+      <div>
+        <h2 id="quoteTitle">1차 사진 견적 문의</h2>
+        <p>품목과 현장 정보를 적은 뒤 <strong>문자 또는 이메일</strong>로 보내 주세요. 현장 사진을 함께 보내시면 더 정확하게 안내드립니다.</p>
+      </div>
+    </div>
+
+    <div class="field">
+      <span class="f-label" id="itemChipsLbl">취급 품목 <em>복수 선택 가능</em></span>
+      <div class="chips" id="itemChips" role="group" aria-labelledby="itemChipsLbl" style="margin-top:0"></div>
+    </div>
+
+    <div class="field">
+      <label class="f-label" for="ton">예상 물량</label>
+      <div class="num-box">
+        <input id="ton" class="input" type="number" inputmode="decimal" min="0" step="0.1" placeholder="예) 30" autocomplete="off">
+        <span class="unit">톤(ton)</span>
+      </div>
+      <div class="chips" id="tonChips" role="group" aria-label="예상 물량 빠른 선택">
+        <button type="button" class="chip" data-ton="5">약 5톤</button>
+        <button type="button" class="chip" data-ton="10">약 10톤</button>
+        <button type="button" class="chip" data-ton="30">약 30톤</button>
+        <button type="button" class="chip" data-ton="50">약 50톤</button>
+        <button type="button" class="chip" data-ton="100">100톤 이상</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="f-label" for="pickup">배출 지역 / 주소 <em class="req">필수</em></label>
+      <input id="pickup" class="input" type="text" placeholder="예) 경상남도 김해시 상동면 ○○로 12, ○○공장 부지" autocomplete="street-address" enterkeyhint="next">
+    </div>
+
+    <div class="field">
+      <label class="f-label" for="timing">희망 처리 시기</label>
+      <input id="timing" class="input" type="text" placeholder="예) 가능한 빨리 / 12월 말까지 / 일정 협의" autocomplete="off">
+      <div class="chips" id="timingChips" role="group" aria-label="희망 처리 시기 빠른 선택">
+        <button type="button" class="chip" data-timing="가능한 빨리">가능한 빨리</button>
+        <button type="button" class="chip" data-timing="이번 주">이번 주</button>
+        <button type="button" class="chip" data-timing="다음 주">다음 주</button>
+        <button type="button" class="chip" data-timing="일정 협의">일정 협의</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="f-label" for="memo">현장 메모 <em>선택</em></label>
+      <textarea id="memo" class="input" rows="2" placeholder="예) 5톤 덤프 진입 가능, 함수율 높음, 포대 포장 상태"></textarea>
+    </div>
+
+    <div class="field">
+      <span class="f-label">현장 사진 <em>선택 · 최대 6장</em></span>
+      <label class="photo-pick" id="photoPick" for="photoInput">
+        <span class="photo-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.6l1.2-2h5.4l1.2 2h1.6A2.5 2.5 0 0 1 20 8.5v9A2.5 2.5 0 0 1 17.5 20h-11A2.5 2.5 0 0 1 4 17.5Z"/><circle cx="12" cy="13" r="3.4"/></svg>
+        </span>
+        <span class="pp-t">
+          <strong id="photoPickTitle">눌러서 사진 찍기 · 앨범에서 고르기</strong>
+          <small id="photoPickSub">적재 상태·물량·주변 여건이 보이는 사진을 골라 주세요</small>
+        </span>
+      </label>
+      <input id="photoInput" type="file" accept="image/*" multiple hidden>
+      <div id="photoGrid" class="photo-grid" hidden aria-live="polite"></div>
+      <p class="hint">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.6v.2"/></svg>
+        <span>고른 사진은 <strong>휴대폰 화면에서만 미리 보이고 서버로 전송되지 않아요.</strong> 아래 <strong>‘문자로 1차 사진 견적 보내기’</strong>를 누르면 문자 앱이 열리니, 그때 <strong>📎 첨부 버튼</strong>으로 같은 사진을 함께 보내 주세요. 이메일은 <strong>첨부파일</strong>로 보내 주세요.</span>
+      </p>
+    </div>
+
+    <div class="actions">
+      <a id="smsBtn" class="btn btn-primary" href="sms:01053703883">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.4 8.7 8.7 0 0 1-3.7-.8L3 21l1.9-5.6a8.3 8.3 0 0 1-.9-3.9A8.4 8.4 0 0 1 12.5 3 8.4 8.4 0 0 1 21 11.5Z"/></svg>
+        문자로 1차 사진 견적 보내기
+      </a>
+      <a id="mailBtn" class="btn btn-outline" href="mailto:1000yr@naver.com">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg>
+        이메일로 견적/서류 보내기
+      </a>
+    </div>
+
+    <div class="copy-box">
+      <div class="row-between">
+        <label class="f-label" for="msg1" style="margin:0">문자·이메일로 보낼 내용 <em>길게 눌러 복사</em></label>
+        <button id="copyBtn1" class="btn btn-soft btn-sm" type="button">복사</button>
+      </div>
+      <textarea id="msg1" rows="8" readonly aria-label="1차 견적 문의 내용"></textarea>
+      <p class="actions-note">문자 앱이 내용을 자동으로 채우지 않는 기기라면, 위 내용을 복사한 뒤 <strong>010-5370-3883</strong>으로 문자를 보내 주세요.</p>
+    </div>
+  </section>
+
+  <!-- ===== STEP 2. 2차 현장 방문 실사 예약 ===== -->
+  <section id="visit" class="card" aria-labelledby="visitTitle">
+    <div class="sec-head">
+      <span class="step" aria-hidden="true">2</span>
+      <div>
+        <h2 id="visitTitle">2차 현장 방문 실사 예약</h2>
+        <p>1차 견적 확인 후, 또는 현장 확인이 필요할 때 <strong>방문 일정</strong>을 예약해 주세요. 담당자가 일정을 확인한 뒤 회신드립니다.</p>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="f-label" for="visitDate">방문 희망일 <em class="req">필수</em></label>
+      <input id="visitDate" class="input" type="date">
+    </div>
+
+    <div class="field">
+      <span class="f-label" id="timeLbl">방문 시간대 <em>협의 가능</em></span>
+      <div class="chips" id="timeChips" role="group" aria-labelledby="timeLbl" style="margin-top:0">
+        <button type="button" class="chip" data-time="오전 (09:00~12:00)">오전</button>
+        <button type="button" class="chip" data-time="오후 (13:00~18:00)">오후</button>
+        <button type="button" class="chip" data-time="시간 협의">시간 협의</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="f-label" for="contact">담당자 연락처 <em class="req">필수</em></label>
+      <input id="contact" class="input" type="tel" inputmode="tel" placeholder="예) 010-0000-0000 (홍길동)" autocomplete="tel" enterkeyhint="next">
+    </div>
+
+    <div class="field">
+      <label class="f-label" for="visitAddr">현장 주소 <em class="req">필수</em></label>
+      <input id="visitAddr" class="input" type="text" placeholder="예) 경상남도 김해시 상동면 상동로 375번길 44-24" autocomplete="street-address">
+    </div>
+
+    <div class="field">
+      <label class="f-label" for="visitMemo">요청 사항 <em>선택</em></label>
+      <textarea id="visitMemo" class="input" rows="2" placeholder="예) 오전 중 방문 희망, 대형 차량 진입로 사전 확인 필요"></textarea>
+    </div>
+
+    <div class="actions">
+      <a id="smsVisitBtn" class="btn btn-primary" href="sms:01053703883">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.4 8.7 8.7 0 0 1-3.7-.8L3 21l1.9-5.6a8.3 8.3 0 0 1-.9-3.9A8.4 8.4 0 0 1 12.5 3 8.4 8.4 0 0 1 21 11.5Z"/></svg>
+        문자로 2차 방문 예약하기
+      </a>
+      <div class="tel-row">
+        <a class="btn btn-outline" href="tel:01053703883" aria-label="휴대폰 전화 상담 010-5370-3883">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+          010-5370-3883
+        </a>
+        <a class="btn btn-outline" href="tel:0553111378" aria-label="사무실 전화 상담 055-311-1378">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+          055-311-1378
+        </a>
+      </div>
+      <p class="actions-note">전화 상담 · 휴대폰 010-5370-3883 / 사무실 055-311-1378</p>
+    </div>
+
+    <div class="copy-box">
+      <div class="row-between">
+        <label class="f-label" for="msg2" style="margin:0">문자로 보낼 예약 내용 <em>길게 눌러 복사</em></label>
+        <button id="copyBtn2" class="btn btn-soft btn-sm" type="button">복사</button>
+      </div>
+      <textarea id="msg2" rows="7" readonly aria-label="2차 방문 예약 내용"></textarea>
+      <p class="actions-note">문자 앱이 내용을 자동으로 채우지 않는 기기라면, 위 내용을 복사한 뒤 <strong>010-5370-3883</strong>으로 문자를 보내 주세요.</p>
+    </div>
+  </section>
+
+  <!-- ===== 회사 정보 ===== -->
+  <section id="company" class="card info-card" aria-labelledby="companyTitle">
+    <div class="sec-head">
+      <span class="step" aria-hidden="true">i</span>
+      <div>
+        <h2 id="companyTitle">회사 정보 · 연락처</h2>
+        <p>문의 · 서류 · 현장 방문 관련 연락처입니다.</p>
+      </div>
+    </div>
+
+    <div class="info-row">
+      <span class="k">상호</span>
+      <span class="v"><strong>(주) 금오환경 · (주) 주원산업</strong><small>폐기물 종합재활용업</small></span>
+    </div>
+    <div class="info-row">
+      <span class="k">대표 / 담당</span>
+      <span class="v">이종수 <small style="display:inline;font-weight:500">Lee Jong Soo</small></span>
+    </div>
+    <div class="info-row">
+      <span class="k">본사</span>
+      <span class="v">
+        부산광역시 사하구 비봉로21번길 31<br>더블루오피스텔 512호
+        <br><a class="map-link" href="https://map.naver.com/p/search/%EB%B6%80%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%EC%82%AC%ED%95%98%EA%B5%AC%20%EB%B9%84%EB%B4%89%EB%A1%9C21%EB%B2%88%EA%B8%B8%2031" target="_blank" rel="noopener">네이버지도에서 보기</a>
+      </span>
+    </div>
+    <div class="info-row">
+      <span class="k">사업장</span>
+      <span class="v">
+        경상남도 김해시 상동면<br>상동로 375번길 44-24
+        <br><a class="map-link" href="https://map.naver.com/p/search/%EA%B2%BD%EC%83%81%EB%82%A8%EB%8F%84%20%EA%B9%80%ED%95%B4%EC%8B%9C%20%EC%83%81%EB%8F%99%EB%A9%B4%20%EC%83%81%EB%8F%99%EB%A1%9C%20375%EB%B2%88%EA%B8%B8%2044-24" target="_blank" rel="noopener">네이버지도에서 보기</a>
+      </span>
+    </div>
+    <div class="info-row">
+      <span class="k">연락처</span>
+      <span class="v">
+        M <a href="tel:01053703883">010-5370-3883</a> · T <a href="tel:0553111378">055-311-1378</a><br>
+        F 055-311-1379 · E <a href="mailto:1000yr@naver.com">1000yr@naver.com</a>
+      </span>
+    </div>
+
+    <div class="contact-grid">
+      <a class="contact-btn" href="tel:01053703883">
+        <span class="cb-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg></span>
+        <span><b>휴대폰 M</b><span>010-5370-3883</span></span>
+      </a>
+      <a class="contact-btn" href="tel:0553111378">
+        <span class="cb-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg></span>
+        <span><b>사무실 T</b><span>055-311-1378</span></span>
+      </a>
+      <a class="contact-btn" href="mailto:1000yr@naver.com">
+        <span class="cb-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg></span>
+        <span><b>이메일 E</b><span>1000yr@naver.com</span></span>
+      </a>
+      <a class="contact-btn" href="#quote">
+        <span class="cb-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.4 8.7 8.7 0 0 1-3.7-.8L3 21l1.9-5.6a8.3 8.3 0 0 1-.9-3.9A8.4 8.4 0 0 1 12.5 3 8.4 8.4 0 0 1 21 11.5Z"/></svg></span>
+        <span><b>문자 견적</b><span>1차 견적 문의</span></span>
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="foot-brand">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="var(--brand)"/><path d="M43.5 19.5a16 16 0 1 0 4.2 15" fill="none" stroke="var(--brand-ink)" stroke-width="7.5" stroke-linecap="round"/><path d="M32 34.5h16" fill="none" stroke="var(--brand-ink)" stroke-width="6.5" stroke-linecap="round" opacity="0.55"/></svg>
+    (주) 금오환경 · (주) 주원산업
+  </div>
+  <p>폐기물 종합재활용업 · 정수처리오니 · 하수준설토 · 무기성오니 · 광재류 · 분진 · 폐내화물 · 폐토사</p>
+  <p>대표 이종수 · 휴대폰 <a href="tel:01053703883">010-5370-3883</a> · 사무실 <a href="tel:0553111378">055-311-1378</a> · <a href="mailto:1000yr@naver.com">1000yr@naver.com</a></p>
+  <small>처리 단가는 톤(ton)당 기준의 변동 단가이며, 배출지 거리 · 운반 차량 · 예상 물량 · 폐기물 성상(수분·혼합 여부)과 현장 실사 결과에 따라 달라집니다.<br>이 페이지는 고객님이 입력한 내용과 고른 사진을 서버에 저장·전송하지 않습니다.</small>
+</footer>
+
+<div class="sticky-cta" aria-label="빠른 상담">
+  <div class="wrap">
+    <a class="btn btn-outline" href="tel:01053703883">전화 상담</a>
+    <a class="btn btn-primary" href="#quote">1차 사진 견적</a>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  var PHONE = "01053703883";
+  var PHONE_PRETTY = "010-5370-3883";
+  var EMAIL = "1000yr@naver.com";
+  var IS_IOS = /iPhone|iPad|iPod/.test(navigator.userAgent || "");
+
+  var ITEMS = [
+    { id: "sludge",     name: "정수처리오니",         desc: "정수장·폐수처리 과정에서 나온 오니" },
+    { id: "dredge",     name: "하수준설토",           desc: "하수관로·맨홀 준설 시 발생하는 토사" },
+    { id: "inorg",      name: "그 밖의 무기성오니",   desc: "무기물 비중이 높은 산업 공정 오니" },
+    { id: "slag",       name: "그 밖의 광재류",       desc: "제련·용융 등 고온 공정에서 나오는 광재" },
+    { id: "dust",       name: "그 밖의 분진",         desc: "집진 설비 등에서 포집된 산업 분진" },
+    { id: "refractory", name: "폐내화물",             desc: "소성로·제철 설비 해체 시 나오는 내화벽돌" },
+    { id: "soil",       name: "폐토사",               desc: "굴착·공사 현장에서 발생하는 토사" }
+  ];
+
+  var state = {
+    items: {},     // id -> true
+    time: "",      // 방문 시간대
+    photos: []     // { file, url }
+  };
+
+  function $(id) { return document.getElementById(id); }
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c];
+    });
+  }
+
+  function selectedNames() {
+    var out = [];
+    ITEMS.forEach(function (it) { if (state.items[it.id]) out.push(it.name); });
+    return out;
+  }
+
+  var toastTimer = null;
+  function toast(msg) {
+    var t = $("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove("show"); }, 2600);
+  }
+
+  // ---------- 품목 렌더링 (취급 품목 타일 + 1차 견적 칩 동기화) ----------
+  function renderItems() {
+    var grid = $("itemGrid");
+    var chips = $("itemChips");
+    var html = "", chipHtml = "";
+    ITEMS.forEach(function (it, i) {
+      var on = !!state.items[it.id];
+      var no = (i + 1 < 10 ? "0" : "") + (i + 1);
+      html += '<button type="button" class="item-tile' + (on ? " is-on" : "") + '" data-item="' + it.id + '" aria-pressed="' + (on ? "true" : "false") + '">' +
+              '<span class="item-no">' + no + '</span>' +
+              '<span class="item-name">' + esc(it.name) + '</span>' +
+              '<span class="item-desc">' + esc(it.desc) + '</span>' +
+              '</button>';
+      chipHtml += '<button type="button" class="chip' + (on ? " is-on" : "") + '" data-item="' + it.id + '" aria-pressed="' + (on ? "true" : "false") + '">' + esc(it.name) + '</button>';
+    });
+    grid.innerHTML = html;
+    chips.innerHTML = chipHtml;
+    $("itemCount").textContent = selectedNames().length + " / " + ITEMS.length + " 선택";
+  }
+
+  document.addEventListener("click", function (e) {
+    var tile = e.target.closest ? e.target.closest("[data-item]") : null;
+    if (tile && (tile.classList.contains("item-tile") || tile.classList.contains("chip"))) {
+      var id = tile.getAttribute("data-item");
+      if (state.items[id]) delete state.items[id]; else state.items[id] = true;
+      renderItems();
+      updateMessages();
+    }
+  });
+
+  // ---------- 예상 물량 빠른 선택 ----------
+  var tonChips = $("tonChips");
+  tonChips.addEventListener("click", function (e) {
+    var b = e.target.closest ? e.target.closest("[data-ton]") : null;
+    if (!b) return;
+    var v = b.getAttribute("data-ton");
+    $("ton").value = v;
+    Array.prototype.forEach.call(tonChips.querySelectorAll(".chip"), function (c) {
+      c.classList.toggle("is-on", c === b);
+    });
+    updateMessages();
+  });
+  $("ton").addEventListener("input", function () {
+    Array.prototype.forEach.call(tonChips.querySelectorAll(".chip"), function (c) { c.classList.remove("is-on"); });
+    updateMessages();
+  });
+
+  // ---------- 희망 처리 시기 빠른 선택 ----------
+  var timingChips = $("timingChips");
+  timingChips.addEventListener("click", function (e) {
+    var b = e.target.closest ? e.target.closest("[data-timing]") : null;
+    if (!b) return;
+    var v = b.getAttribute("data-timing");
+    $("timing").value = v;
+    Array.prototype.forEach.call(timingChips.querySelectorAll(".chip"), function (c) {
+      c.classList.toggle("is-on", c === b);
+    });
+    updateMessages();
+  });
+  $("timing").addEventListener("input", function () {
+    var v = $("timing").value.trim();
+    Array.prototype.forEach.call(timingChips.querySelectorAll(".chip"), function (c) {
+      c.classList.toggle("is-on", c.getAttribute("data-timing") === v);
+    });
+    updateMessages();
+  });
+
+  // ---------- 방문 시간대 선택 ----------
+  var timeChips = $("timeChips");
+  timeChips.addEventListener("click", function (e) {
+    var b = e.target.closest ? e.target.closest("[data-time]") : null;
+    if (!b) return;
+    var v = b.getAttribute("data-time");
+    state.time = (state.time === v) ? "" : v;
+    Array.prototype.forEach.call(timeChips.querySelectorAll(".chip"), function (c) {
+      c.classList.toggle("is-on", c.getAttribute("data-time") === state.time);
+    });
+    updateMessages();
+  });
+
+  // ---------- 현장 사진 미리보기 (기기 안에서만, 서버 전송 없음) ----------
+  var photoInput = $("photoInput");
+  photoInput.addEventListener("change", function () {
+    var files = Array.prototype.slice.call(photoInput.files || []);
+    photoInput.value = "";
+    var room = 6 - state.photos.length;
+    if (room <= 0) { toast("사진은 최대 6장까지 미리 볼 수 있어요"); return; }
+    if (files.length > room) toast("사진은 최대 6장까지 미리 볼 수 있어요");
+    files.slice(0, room).forEach(function (f) {
+      if (!/^image\//.test(f.type || "")) return;
+      state.photos.push({ file: f, url: URL.createObjectURL(f) });
+    });
+    renderPhotos();
+  });
+
+  function renderPhotos() {
+    var grid = $("photoGrid");
+    if (!state.photos.length) {
+      grid.hidden = true;
+      grid.innerHTML = "";
+      $("photoPickTitle").textContent = "눌러서 사진 찍기 · 앨범에서 고르기";
+      $("photoPickSub").textContent = "적재 상태·물량·주변 여건이 보이는 사진을 골라 주세요";
+      return;
+    }
+    grid.hidden = false;
+    grid.innerHTML = "";
+    state.photos.forEach(function (p, idx) {
+      var d = document.createElement("div");
+      d.className = "photo-thumb";
+      var img = document.createElement("img");
+      img.src = p.url;
+      img.alt = "선택한 현장 사진 " + (idx + 1);
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.setAttribute("aria-label", "사진 " + (idx + 1) + " 삭제");
+      btn.textContent = "×";
+      btn.addEventListener("click", function () {
+        URL.revokeObjectURL(p.url);
+        state.photos.splice(idx, 1);
+        renderPhotos();
+      });
+      d.appendChild(img);
+      d.appendChild(btn);
+      grid.appendChild(d);
+    });
+    $("photoPickTitle").textContent = "현장 사진 " + state.photos.length + "장 선택됨";
+    $("photoPickSub").textContent = "문자·이메일에 함께 첨부해 주세요";
+  }
+
+  // ---------- 날짜 표기 ----------
+  function fmtDate(v) {
+    if (!v) return "";
+    var p = String(v).split("-");
+    if (p.length !== 3) return v;
+    var d = new Date(+p[0], +p[1] - 1, +p[2]);
+    if (isNaN(d.getTime())) return v;
+    var w = ["일", "월", "화", "수", "목", "금", "토"][d.getDay()];
+    return p[0] + "년 " + (+p[1]) + "월 " + (+p[2]) + "일 (" + w + ")";
+  }
+
+  function todayStr() {
+    var d = new Date();
+    var m = d.getMonth() + 1, day = d.getDate();
+    return d.getFullYear() + "-" + (m < 10 ? "0" + m : m) + "-" + (day < 10 ? "0" + day : day);
+  }
+
+  // ---------- 1차 사진 견적 메시지 ----------
+  function buildStep1Message() {
+    var names = selectedNames();
+    var ton = $("ton").value.trim();
+    var pickup = $("pickup").value.trim();
+    var timing = $("timing").value.trim();
+    var memo = $("memo").value.trim();
+    var lines = ["[금오환경·주원산업 1차 사진 견적 문의]"];
+    lines.push("· 취급 품목: " + (names.length ? names.join(", ") : "(품목 미선택)"));
+    lines.push("· 예상 물량: " + (ton ? ton + "톤" : "(미입력)"));
+    lines.push("· 배출 지역/주소: " + (pickup || "(미입력)"));
+    lines.push("· 희망 처리 시기: " + (timing || "협의"));
+    if (memo) lines.push("· 현장 메모: " + memo);
+    lines.push("· 현장 사진: 첨부합니다 (문자 앱 📎 첨부 / 이메일 첨부)");
+    return lines.join("\n");
+  }
+
+  // ---------- 2차 현장 방문 실사 예약 메시지 ----------
+  function buildStep2Message() {
+    var date = fmtDate($("visitDate").value);
+    var contact = $("contact").value.trim();
+    var addr = $("visitAddr").value.trim();
+    var memo = $("visitMemo").value.trim();
+    var names = selectedNames();
+    var lines = ["[금오환경·주원산업 2차 현장 실사 예약]"];
+    lines.push("· 방문 희망일: " + (date || "(미입력)"));
+    lines.push("· 방문 시간대: " + (state.time || "시간 협의"));
+    lines.push("· 담당자 연락처: " + (contact || "(미입력)"));
+    lines.push("· 현장 주소: " + (addr || "(미입력)"));
+    if (names.length) lines.push("· 관련 품목: " + names.join(", "));
+    if (memo) lines.push("· 요청 사항: " + memo);
+    return lines.join("\n");
+  }
+
+  function smsHref(msg) {
+    return "sms:" + PHONE + (IS_IOS ? "&body=" : "?body=") + encodeURIComponent(msg);
+  }
+
+  function mailHref(msg) {
+    var names = selectedNames();
+    var subject = "[금오환경·주원산업] 1차 사진 견적 문의" + (names.length ? " - " + names.slice(0, 2).join(", ") + (names.length > 2 ? " 외" : "") : "");
+    return "mailto:" + EMAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(msg);
+  }
+
+  function updateMessages() {
+    var m1 = buildStep1Message();
+    var m2 = buildStep2Message();
+    $("msg1").value = m1;
+    $("msg2").value = m2;
+    $("smsBtn").setAttribute("href", smsHref(m1));
+    $("mailBtn").setAttribute("href", mailHref(m1));
+    $("smsVisitBtn").setAttribute("href", smsHref(m2));
+  }
+
+  ["pickup", "memo", "visitDate", "contact", "visitAddr", "visitMemo"].forEach(function (id) {
+    $(id).addEventListener("input", updateMessages);
+  });
+
+  // ---------- 1차 견적 버튼 검증 ----------
+  function checkStep1() {
+    updateMessages();
+    if (!selectedNames().length) {
+      toast("취급 품목을 하나 이상 선택해 주세요");
+      document.getElementById("items").scrollIntoView({ behavior: "smooth", block: "start" });
+      return false;
+    }
+    if (!$("pickup").value.trim()) {
+      toast("배출 지역/주소를 입력해 주세요");
+      $("pickup").scrollIntoView({ behavior: "smooth", block: "center" });
+      setTimeout(function () { $("pickup").focus(); }, 350);
+      return false;
+    }
+    return true;
+  }
+
+  $("smsBtn").addEventListener("click", function (e) {
+    if (!checkStep1()) e.preventDefault();
+  });
+  $("mailBtn").addEventListener("click", function (e) {
+    if (!checkStep1()) e.preventDefault();
+  });
+
+  // ---------- 2차 방문 예약 버튼 검증 ----------
+  function checkStep2() {
+    updateMessages();
+    if (!$("visitDate").value) {
+      toast("방문 희망일을 선택해 주세요");
+      $("visitDate").scrollIntoView({ behavior: "smooth", block: "center" });
+      setTimeout(function () { $("visitDate").focus(); }, 350);
+      return false;
+    }
+    if (!$("contact").value.trim()) {
+      toast("담당자 연락처를 입력해 주세요");
+      $("contact").scrollIntoView({ behavior: "smooth", block: "center" });
+      setTimeout(function () { $("contact").focus(); }, 350);
+      return false;
+    }
+    if (!$("visitAddr").value.trim()) {
+      toast("현장 주소를 입력해 주세요");
+      $("visitAddr").scrollIntoView({ behavior: "smooth", block: "center" });
+      setTimeout(function () { $("visitAddr").focus(); }, 350);
+      return false;
+    }
+    return true;
+  }
+
+  $("smsVisitBtn").addEventListener("click", function (e) {
+    if (!checkStep2()) e.preventDefault();
+  });
+
+  // ---------- 복사 ----------
+  function wireCopy(btnId, boxId, okMsg) {
+    $(btnId).addEventListener("click", function () {
+      var box = $(boxId);
+      var text = box.value;
+      function fallback() {
+        box.focus();
+        box.select();
+        box.setSelectionRange(0, text.length);
+        var ok = false;
+        try { ok = document.execCommand("copy"); } catch (err) { ok = false; }
+        toast(ok ? okMsg : "길게 눌러 직접 복사해 주세요");
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(function () { toast(okMsg); }, fallback);
+      } else {
+        fallback();
+      }
+    });
+  }
+  wireCopy("copyBtn1", "msg1", "견적 문의 내용을 복사했어요");
+  wireCopy("copyBtn2", "msg2", "방문 예약 내용을 복사했어요");
+
+  // ---------- 초기화 ----------
+  $("visitDate").min = todayStr();
+  renderItems();
+  updateMessages();
+})();
+</script>
+</body>
+</html>
