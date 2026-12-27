@@ -1,0 +1,1536 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#FFFFFF">
+<title>정리학연구소 LJDT운용사 | 금정버핏LDT운용사 부속 금융연구소</title>
+<meta name="description" id="metaDesc" content="정리학연구소 LJDT운용사 — 금정버핏LDT운용사의 부속 정량 금융연구소. 정량 시장 연구, 리스크 관리, 양자역학과 우주를 위한 전선 자본.">
+<meta property="og:type" content="website">
+<meta property="og:title" id="ogTitle" content="정리학연구소 LJDT운용사 — 금정버핏LDT운용사 부속 금융연구소">
+<meta property="og:description" id="ogDesc" content="시장의 잡음을 정리하고, 검증된 원리만 남깁니다. 금정버핏LDT운용사의 부속 정량 금융연구소.">
+<meta property="og:url" content="https://a29438923-design.github.io/yeoncheon-scrap/ljdt/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='4' fill='%230B121C'/%3E%3Cellipse cx='20' cy='20' rx='13' ry='5.5' fill='none' stroke='%239A7B4F' stroke-width='1.8' transform='rotate(-28 20 20)'/%3E%3Cellipse cx='20' cy='20' rx='13' ry='5.5' fill='none' stroke='%23ffffff' stroke-opacity='.45' stroke-width='1.4' transform='rotate(34 20 20)'/%3E%3Ccircle cx='20' cy='20' r='3' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif+KR:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "정리학연구소 LJDT운용사",
+  "alternateName": "Jeongrihak Research Institute · LJDT",
+  "url": "https://a29438923-design.github.io/yeoncheon-scrap/ljdt/",
+  "description": "금정버핏LDT운용사의 부속 정량 금융연구소. 정량 시장 연구, 리스크 관리, 양자역학과 우주를 위한 전선 자본.",
+  "parentOrganization": { "@type": "Organization", "name": "금정버핏LDT운용사" },
+  "address": { "@type": "PostalAddress", "addressRegion": "부산 금정 · 경남 양산 동면" },
+  "geo": { "@type": "GeoCoordinates", "latitude": 35.3230, "longitude": 129.0663 }
+}
+</script>
+<style>
+  /* ============================================================
+     정리학연구소 LJDT운용사 — 공식 홈페이지
+     Jeongrihak Research Institute · LJDT
+     Institutional · Obsidian / Warm Off-white / Antique Gold · KR/EN
+     ============================================================ */
+  :root{
+    --white:#FFFFFF;
+    --off:#F4F1EB;
+    --ink:#0B121C;
+    --slate:#526071;
+    --gold:#9A7B4F;
+    --gold-ink:#7A5F38;
+    --gold-light:#C2A577;
+    --line:rgba(11,18,28,.14);
+    --line-2:rgba(11,18,28,.08);
+    --line-d:rgba(255,255,255,.16);
+    --line-d2:rgba(255,255,255,.08);
+    --r:4px;
+    --r-sm:3px;
+    --max:1180px;
+    --head-h:72px;
+    --serif:'Noto Serif KR','Playfair Display',Georgia,'Times New Roman',serif;
+    --sans:'Noto Sans KR',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Segoe UI',sans-serif;
+    --latin:'Playfair Display',Georgia,serif;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:calc(var(--head-h) + 16px);-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--white);color:var(--ink);font-family:var(--sans);font-weight:400;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden;word-break:keep-all}
+  [hidden]{display:none!important}
+  img,svg{max-width:100%}
+  a{color:inherit;text-decoration:none}
+  button,input,select{font-family:inherit}
+  button{cursor:pointer}
+  .num{font-variant-numeric:tabular-nums}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+  .eyebrow{display:flex;align-items:center;gap:12px;margin:0;font-family:var(--sans);font-size:11.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-ink);line-height:1.5}
+  .eyebrow::before{content:"";flex:0 0 26px;height:1px;background:currentColor;opacity:.75}
+  .section{padding:108px 0}
+  .section.off{background:var(--off)}
+  .section.ink{background:var(--ink);color:#fff}
+  .sec-head{max-width:760px;margin-bottom:56px}
+  .sec-head h2{font-family:var(--serif);font-size:clamp(1.85rem,3.6vw,2.75rem);font-weight:600;letter-spacing:-.025em;line-height:1.26;margin:16px 0 18px;color:inherit}
+  .sec-head p{color:var(--slate);font-size:1rem;line-height:1.85;margin:0}
+  .section.ink .sec-head p{color:rgba(255,255,255,.72)}
+
+  /* ---------- Buttons ---------- */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:var(--r-sm);border:1px solid transparent;font-family:var(--sans);font-size:14.5px;font-weight:700;letter-spacing:.01em;line-height:1.2;cursor:pointer;white-space:nowrap;transition:background .2s ease,color .2s ease,border-color .2s ease,transform .15s ease}
+  .btn:active{transform:translateY(1px)}
+  .btn:focus-visible,.lang-toggle button:focus-visible,.hamburger:focus-visible,.modal-close:focus-visible,a:focus-visible,.field input:focus-visible,.field select:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  .btn-light{background:#fff;color:var(--ink)}
+  .btn-light:hover{background:var(--off)}
+  .btn-ghost-d{background:transparent;color:#fff;border-color:rgba(255,255,255,.34)}
+  .btn-ghost-d:hover{border-color:rgba(255,255,255,.72);background:rgba(255,255,255,.06)}
+  .btn-dark{background:var(--ink);color:#fff}
+  .btn-dark:hover{background:#1B2838}
+  .btn-outline{background:transparent;color:var(--ink);border-color:var(--line)}
+  .btn-outline:hover{border-color:var(--ink);background:rgba(11,18,28,.03)}
+
+  /* ---------- Header ---------- */
+  .site-header{position:fixed;top:0;left:0;right:0;height:var(--head-h);z-index:100;background:rgba(255,255,255,.93);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line-2);transition:box-shadow .25s ease,background .25s ease}
+  .site-header.scrolled{box-shadow:0 6px 26px rgba(11,18,28,.07);background:rgba(255,255,255,.97)}
+  .header-inner{max-width:1280px;margin:0 auto;height:100%;padding:0 24px;display:flex;align-items:center;gap:20px}
+  .brand{display:flex;align-items:center;gap:11px;min-width:0;flex-shrink:0}
+  .brand-mark{width:32px;height:32px;flex-shrink:0;display:block}
+  .brand-text{display:flex;flex-direction:column;line-height:1.25;min-width:0}
+  .brand-name{font-family:var(--serif);font-size:16px;font-weight:600;letter-spacing:-.01em;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .brand-sub{font-size:10.5px;font-weight:600;letter-spacing:.04em;color:var(--slate);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .main-nav{display:flex;align-items:center;gap:2px;margin-left:auto}
+  .main-nav a{padding:10px 14px;font-size:14px;font-weight:600;color:var(--ink);opacity:.76;border-radius:var(--r-sm);white-space:nowrap;transition:opacity .2s,background .2s,color .2s}
+  .main-nav a:hover{opacity:1;background:rgba(11,18,28,.05)}
+  .main-nav a.active{opacity:1;color:var(--gold-ink)}
+  .header-actions{display:flex;align-items:center;gap:10px;flex-shrink:0}
+  .lang-toggle{display:inline-flex;border:1px solid var(--line);border-radius:var(--r-sm);overflow:hidden;background:#fff}
+  .lang-toggle button{min-width:42px;min-height:36px;padding:0 8px;border:0;background:transparent;color:var(--slate);font-size:12px;font-weight:700;letter-spacing:.06em;transition:background .2s,color .2s}
+  .lang-toggle button.active{background:var(--ink);color:#fff}
+  .btn-join{min-height:42px;padding:0 18px;border:1px solid var(--ink);border-radius:var(--r-sm);background:var(--ink);color:#fff;font-size:13.5px;font-weight:700;white-space:nowrap;max-width:190px;overflow:hidden;text-overflow:ellipsis;transition:background .2s,color .2s}
+  .btn-join:hover{background:#1B2838}
+  .btn-join.is-member{background:transparent;color:var(--ink);border-color:var(--line)}
+  .btn-join.is-member:hover{border-color:var(--ink)}
+  .hamburger{display:none;width:44px;height:44px;border:1px solid var(--line);border-radius:var(--r-sm);background:transparent;align-items:center;justify-content:center;flex-direction:column;gap:5px;flex-shrink:0;padding:0}
+  .hamburger span{display:block;width:18px;height:2px;background:var(--ink);border-radius:1px;transition:transform .25s ease,opacity .2s ease}
+  .hamburger[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .hamburger[aria-expanded="true"] span:nth-child(2){opacity:0}
+  .hamburger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  .mobile-menu{position:fixed;top:var(--head-h);left:0;right:0;bottom:0;z-index:95;background:#fff;padding:8px 24px 44px;overflow-y:auto;display:none;border-top:1px solid var(--line-2)}
+  .mobile-menu.open{display:block;animation:mmIn .22s ease}
+  @keyframes mmIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+  .mobile-menu .mm-link{display:block;padding:17px 2px;font-family:var(--serif);font-size:20px;font-weight:600;letter-spacing:-.01em;color:var(--ink);border-bottom:1px solid var(--line-2)}
+  .mobile-menu .mm-cta{width:100%;margin-top:24px;min-height:52px}
+
+  /* ---------- Hero ---------- */
+  .hero{position:relative;background:var(--ink);color:#fff;padding:calc(var(--head-h) + 84px) 0 84px;overflow:hidden;isolation:isolate}
+  .hero::before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(760px 540px at 84% 18%,rgba(154,123,79,.26),rgba(154,123,79,0) 66%),linear-gradient(180deg,#0B121C 0%,#0E1724 100%)}
+  .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(154,123,79,.55),rgba(255,255,255,0));z-index:1}
+  .hero-orbit{position:absolute;right:-140px;top:-110px;width:720px;max-width:none;height:auto;opacity:.9;pointer-events:none;z-index:-1}
+  .hero-grid{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,.82fr);gap:56px;align-items:center}
+  .hero .eyebrow{color:var(--gold-light)}
+  .hero h1{font-family:var(--serif);font-weight:600;font-size:clamp(2.45rem,5.6vw,4.3rem);line-height:1.15;letter-spacing:-.025em;margin:22px 0 10px;color:#fff}
+  .hero-brandline{font-family:var(--latin);font-style:italic;font-size:clamp(.95rem,1.4vw,1.12rem);color:var(--gold-light);letter-spacing:.02em;margin:0 0 24px}
+  .hero-lead{font-size:clamp(.98rem,1.35vw,1.08rem);line-height:1.9;color:rgba(255,255,255,.78);max-width:560px;margin:0 0 36px;font-weight:400}
+  .hero-ctas{display:flex;flex-wrap:wrap;gap:12px}
+  .glance{border:1px solid var(--line-d);border-radius:var(--r);background:rgba(255,255,255,.035);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:4px 26px}
+  .glance-title{padding:16px 0 14px;border-bottom:1px solid var(--line-d);font-size:10.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-light)}
+  .glance-row{display:grid;grid-template-columns:94px minmax(0,1fr);gap:14px;padding:13px 0;border-bottom:1px solid var(--line-d2);font-size:13px}
+  .glance-row:last-child{border-bottom:0}
+  .glance-k{color:rgba(255,255,255,.5);font-weight:500}
+  .glance-v{color:rgba(255,255,255,.93);font-weight:500;line-height:1.5;font-variant-numeric:tabular-nums}
+  .glance-v small{display:block;color:rgba(255,255,255,.52);font-size:11.5px;letter-spacing:.04em;margin-top:2px;font-variant-numeric:tabular-nums}
+
+  /* ---------- Vision ---------- */
+  .vision-quote{font-family:var(--serif);font-size:clamp(1.3rem,2.35vw,1.82rem);font-weight:500;line-height:1.6;letter-spacing:-.02em;color:var(--ink);border-left:2px solid var(--gold);padding:6px 0 6px 28px;margin:0 0 50px;max-width:940px}
+  .vision-grid{display:grid;grid-template-columns:1fr 1fr;gap:44px;margin-bottom:58px}
+  .vision-grid p{color:#33404F;font-size:.98rem;line-height:1.95;margin:0}
+  .vision-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:46px}
+  .vision-col{padding:30px 28px 32px;border-left:1px solid var(--line)}
+  .vision-col:first-child{border-left:0;padding-left:0}
+  .vision-col:last-child{padding-right:0}
+  .vc-num{font-family:var(--latin);font-style:italic;font-size:14px;color:var(--gold-ink);letter-spacing:.08em;line-height:1}
+  .vc-title{font-family:var(--serif);font-size:1.16rem;font-weight:600;letter-spacing:-.01em;margin:10px 0 10px;color:var(--ink)}
+  .vc-desc{color:var(--slate);font-size:.9rem;line-height:1.85;margin:0}
+  .vision-sig{display:flex;align-items:center;gap:14px}
+  .sig-line{flex:0 0 34px;height:1px;background:var(--gold)}
+  .vision-sig span:last-child{font-family:var(--serif);font-size:.95rem;font-weight:500;color:var(--ink)}
+
+  /* ---------- Pillars ---------- */
+  .pillars-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+  .pillar{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:var(--r);background:var(--white);padding:34px 30px 28px;transition:border-color .25s ease,box-shadow .25s ease,transform .25s ease}
+  .pillar:hover{border-color:rgba(154,123,79,.6);box-shadow:0 20px 46px rgba(11,18,28,.08);transform:translateY(-3px)}
+  .pillar-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:28px}
+  .pillar-num{font-family:var(--latin);font-style:italic;font-size:1.75rem;color:var(--gold);line-height:1}
+  .pillar-mark{width:36px;height:36px;color:var(--gold-ink);flex-shrink:0}
+  .pillar h3{font-family:var(--serif);font-size:1.22rem;font-weight:600;letter-spacing:-.015em;line-height:1.36;margin:0 0 12px;color:var(--ink)}
+  .pillar p{color:var(--slate);font-size:.9rem;line-height:1.88;margin:0 0 20px}
+  .pillar-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:22px}
+  .tag{display:inline-block;font-size:11.5px;font-weight:600;letter-spacing:.02em;padding:5px 9px;border:1px solid var(--line);border-radius:2px;color:#3D4A58;background:var(--off);font-variant-numeric:tabular-nums;line-height:1.4}
+  .tag-d{border-color:var(--line-d);background:rgba(255,255,255,.06);color:rgba(255,255,255,.86)}
+  .pillar-foot{margin-top:auto;padding-top:16px;border-top:1px solid var(--line-2);font-size:12px;font-weight:600;letter-spacing:.01em;color:var(--gold-ink);line-height:1.6}
+  .pillar-foot::before{content:"→ ";opacity:.8}
+
+  /* ---------- Membership band ---------- */
+  .membership{position:relative;background:var(--ink);color:#fff;padding:88px 0;overflow:hidden}
+  .membership::after{content:"";position:absolute;right:-160px;bottom:-240px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(154,123,79,.28),rgba(154,123,79,0) 68%);pointer-events:none}
+  .mem-grid{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:44px}
+  .mem-copy{max-width:640px}
+  .membership .eyebrow{color:var(--gold-light)}
+  .membership h2{font-family:var(--serif);font-size:clamp(1.7rem,3.2vw,2.4rem);font-weight:600;letter-spacing:-.02em;line-height:1.28;margin:14px 0 14px}
+  .membership p{color:rgba(255,255,255,.72);font-size:.95rem;line-height:1.88;margin:0}
+  .mem-actions{display:flex;flex-direction:column;gap:12px;flex-shrink:0;min-width:240px}
+  .mem-actions .btn{width:100%}
+  .mem-actions .mem-note{font-size:11.5px;letter-spacing:.04em;color:rgba(255,255,255,.46);text-align:center;font-variant-numeric:tabular-nums}
+
+  /* ---------- Location ---------- */
+  .loc-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:stretch}
+  .geo-panel,.dist-card{border:1px solid var(--line);border-radius:var(--r);background:#fff;padding:34px 32px}
+  .geo-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding-bottom:18px;border-bottom:1px solid var(--line-2)}
+  .geo-name{font-family:var(--serif);font-weight:600;font-size:1.1rem;letter-spacing:-.01em;line-height:1.45;color:var(--ink)}
+  .geo-badge{flex-shrink:0;font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-ink);border:1px solid rgba(154,123,79,.42);border-radius:2px;padding:5px 9px;line-height:1.2}
+  .geo-addr{font-size:1.08rem;font-weight:700;color:var(--ink);margin:22px 0 8px;letter-spacing:-.01em}
+  .geo-coord{display:flex;align-items:baseline;gap:10px;font-variant-numeric:tabular-nums;margin-bottom:18px}
+  .geo-coord .k{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--slate)}
+  .geo-coord .v{font-size:15px;font-weight:700;letter-spacing:.03em;color:var(--gold-ink)}
+  .geo-note{color:var(--slate);font-size:.9rem;line-height:1.85;margin:0 0 22px}
+  .geo-figure{margin-top:6px;border-top:1px solid var(--line-2);padding-top:20px}
+  .geo-figure svg{display:block;width:100%;height:auto}
+  .dist-title{font-family:var(--serif);font-size:1.22rem;font-weight:600;letter-spacing:-.01em;margin:0 0 10px;color:var(--ink)}
+  .dist-desc{color:var(--slate);font-size:.9rem;line-height:1.85;margin:0 0 22px}
+  .dist-btn{width:100%}
+  .dist-btn[disabled]{opacity:.65;cursor:wait}
+  .dist-result{display:none;margin-top:20px;padding:20px 20px;background:var(--off);border-left:2px solid var(--gold);border-radius:2px}
+  .dist-result.show{display:block;animation:fadeIn .35s ease}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .dist-km{font-family:var(--serif);font-size:1.35rem;font-weight:600;letter-spacing:-.01em;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.45}
+  .dist-km b{font-weight:700;color:var(--gold-ink)}
+  .dist-sub{font-size:.84rem;color:var(--slate);line-height:1.7;margin-top:8px}
+  .dist-pos{font-size:12px;color:var(--slate);margin-top:8px;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+  .dist-err{display:none;margin-top:18px;padding:14px 16px;border:1px solid rgba(154,123,79,.45);background:rgba(154,123,79,.09);color:#5C4526;font-size:.86rem;font-weight:500;line-height:1.7;border-radius:2px}
+  .dist-err.show{display:block}
+  .map-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:22px}
+  .map-link{min-height:46px;display:inline-flex;align-items:center;justify-content:center;gap:5px;border:1px solid var(--line);border-radius:var(--r-sm);background:#fff;font-size:13px;font-weight:600;color:var(--ink);white-space:nowrap;transition:background .2s,color .2s,border-color .2s}
+  .map-link:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+  .map-link span:last-child{font-size:11px;opacity:.7}
+
+  /* ---------- App & Share ---------- */
+  .app-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:22px;align-items:stretch}
+  .app-card{position:relative;overflow:hidden;border:1px solid var(--ink);border-radius:var(--r);background:var(--ink);color:#fff;padding:38px 36px 34px;display:flex;flex-direction:column}
+  .app-card::after{content:"";position:absolute;right:-120px;top:-140px;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle,rgba(154,123,79,.3),rgba(154,123,79,0) 68%);pointer-events:none}
+  .app-card-inner{position:relative;z-index:1;display:flex;flex-direction:column;height:100%}
+  .app-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:26px}
+  .app-mark{display:inline-flex;align-items:center;justify-content:center;height:30px;padding:0 10px;border:1px solid rgba(194,165,119,.55);border-radius:2px;font-family:var(--latin);font-style:italic;font-size:13px;letter-spacing:.08em;color:var(--gold-light)}
+  .app-status{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+  .app-card h3{font-family:var(--serif);font-size:1.45rem;font-weight:600;letter-spacing:-.015em;margin:0 0 12px;line-height:1.35}
+  .app-card p.app-desc{color:rgba(255,255,255,.74);font-size:.92rem;line-height:1.88;margin:0 0 22px;max-width:520px}
+  .app-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:28px}
+  .app-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto}
+  .app-hint{font-size:11.5px;color:rgba(255,255,255,.48);margin:16px 0 0;line-height:1.6}
+  .share-card{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:var(--r);background:var(--off);padding:38px 34px 34px}
+  .share-card h3{font-family:var(--serif);font-size:1.22rem;font-weight:600;letter-spacing:-.01em;margin:0 0 10px;color:var(--ink)}
+  .share-card p{color:var(--slate);font-size:.9rem;line-height:1.85;margin:0 0 18px}
+  .share-field input{width:100%;min-height:48px;padding:0 14px;border:1px solid var(--line);border-radius:var(--r-sm);background:#fff;color:var(--ink);font-size:13px;font-family:var(--sans);outline:none;letter-spacing:.01em}
+  .share-field input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(154,123,79,.15)}
+  .share-actions{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+  .share-actions .btn{width:100%}
+  .share-hint{margin:14px 0 0!important;padding:12px 14px;border:1px solid rgba(154,123,79,.45);background:rgba(154,123,79,.09);color:#5C4526!important;font-size:.84rem!important;line-height:1.65;border-radius:2px}
+
+  /* ---------- Disclosures ---------- */
+  .disclosures{padding:76px 0}
+  .disc-title{font-family:var(--serif);font-size:1.2rem;font-weight:600;letter-spacing:-.01em;margin:0 0 24px;color:var(--ink)}
+  .disc-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 44px}
+  .disc-grid p{margin:0;color:var(--slate);font-size:.84rem;line-height:1.85;padding-left:16px;position:relative}
+  .disc-grid p::before{content:"";position:absolute;left:0;top:.78em;width:6px;height:1px;background:var(--gold)}
+
+  /* ---------- Footer ---------- */
+  .site-footer{background:var(--ink);color:#fff;padding:56px 0 34px}
+  .footer-top{display:flex;justify-content:space-between;align-items:flex-start;gap:32px;padding-bottom:34px;border-bottom:1px solid var(--line-d2)}
+  .footer-brand{display:flex;align-items:center;gap:12px;min-width:0}
+  .footer-brand .brand-mark{width:36px;height:36px}
+  .footer-name{font-family:var(--serif);font-size:17px;font-weight:600;letter-spacing:-.01em}
+  .footer-tag{font-size:12px;color:rgba(255,255,255,.55);margin-top:2px;line-height:1.5}
+  .footer-nav{display:flex;flex-wrap:wrap;gap:4px 18px;justify-content:flex-end;padding-top:4px}
+  .footer-nav a{font-size:13px;font-weight:500;color:rgba(255,255,255,.72);padding:6px 2px;transition:color .2s}
+  .footer-nav a:hover{color:#fff}
+  .footer-bottom{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-top:24px}
+  .footer-bottom span{font-size:12px;color:rgba(255,255,255,.46);line-height:1.6}
+  .footer-coords{font-variant-numeric:tabular-nums;letter-spacing:.06em}
+
+  /* ---------- Reveal ---------- */
+  .reveal{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .reveal{opacity:1;transform:none;transition:none}
+    .pillar,.btn,.mobile-menu.open{transition:none;animation:none}
+  }
+
+  /* ---------- Modal ---------- */
+  .modal-overlay{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(11,18,28,.62);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);opacity:0;visibility:hidden;transition:opacity .25s ease,visibility .25s ease}
+  .modal-overlay.open{opacity:1;visibility:visible}
+  .modal{position:relative;width:100%;max-width:480px;max-height:calc(100vh - 40px);max-height:calc(100dvh - 40px);overflow-y:auto;background:#fff;border-radius:var(--r);border-top:3px solid var(--gold);padding:34px 34px 30px;box-shadow:0 30px 80px rgba(11,18,28,.32);transform:translateY(10px);transition:transform .25s ease}
+  .modal-overlay.open .modal{transform:none}
+  .modal-close{position:absolute;top:12px;right:12px;width:44px;height:44px;display:flex;align-items:center;justify-content:center;border:0;border-radius:var(--r-sm);background:transparent;color:var(--slate);transition:background .2s,color .2s}
+  .modal-close:hover{background:var(--off);color:var(--ink)}
+  .modal-title{font-family:var(--serif);font-size:1.5rem;font-weight:600;letter-spacing:-.02em;margin:0 40px 6px 0;color:var(--ink)}
+  .modal-sub{font-size:.88rem;color:var(--slate);margin:0 0 24px;line-height:1.65}
+  .field{margin-bottom:18px}
+  .field label{display:block;font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--slate);margin-bottom:7px}
+  .field input,.field select{width:100%;min-height:48px;padding:0 14px;border:1px solid var(--line);border-radius:var(--r-sm);background:#fff;color:var(--ink);font-size:16px;font-family:var(--sans);outline:none;transition:border-color .2s,box-shadow .2s}
+  .field input::placeholder{color:#9AA5B0}
+  .field input:focus,.field select:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(154,123,79,.16)}
+  .field select{appearance:none;-webkit-appearance:none;padding-right:40px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23526071' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 15px center}
+  .field.invalid input,.field.invalid select{border-color:#A4462F}
+  .field-err{display:none;font-size:12px;font-weight:600;color:#A4462F;margin-top:6px}
+  .field.invalid .field-err{display:block}
+  .modal-submit{width:100%;margin-top:6px}
+  .modal-privacy{display:flex;align-items:flex-start;gap:7px;font-size:12px;color:var(--slate);line-height:1.65;margin:14px 0 0}
+  .modal-privacy svg{flex-shrink:0;margin-top:3px;color:var(--gold-ink)}
+  .done-view{text-align:center;padding:10px 0 2px}
+  .done-mark{width:60px;height:60px;margin:0 auto 18px;display:flex;align-items:center;justify-content:center;border:1.5px solid var(--gold);border-radius:50%;color:var(--gold-ink);animation:stampIn .45s cubic-bezier(.2,1.4,.4,1)}
+  @keyframes stampIn{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:scale(1)}}
+  .done-title{font-family:var(--serif);font-size:1.45rem;font-weight:600;letter-spacing:-.02em;margin:0 40px 8px 0;color:var(--ink)}
+  .done-sub{color:var(--slate);font-size:.9rem;line-height:1.7;margin:0 0 24px}
+  .done-table{text-align:left;border-top:1px solid var(--line);margin-bottom:18px}
+  .done-row{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:12px 2px;border-bottom:1px solid var(--line-2);font-size:.88rem}
+  .done-k{color:var(--slate);flex-shrink:0}
+  .done-v{color:var(--ink);font-weight:600;text-align:right;word-break:break-all;font-variant-numeric:tabular-nums}
+  .done-saved{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;letter-spacing:.02em;color:var(--gold-ink);border:1px solid rgba(154,123,79,.4);border-radius:2px;padding:6px 11px;margin-bottom:22px}
+  .modal-actions{display:flex;gap:10px}
+  .modal-actions .btn{flex:1;padding:0 12px}
+
+  /* ---------- Toast ---------- */
+  .toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%) translateY(12px);z-index:300;max-width:calc(100vw - 32px);background:var(--ink);color:#fff;border:1px solid rgba(255,255,255,.16);border-radius:3px;padding:12px 18px;font-size:13px;font-weight:600;text-align:center;opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:1024px){
+    .hero{padding:calc(var(--head-h) + 64px) 0 64px}
+    .hero-orbit{width:560px;right:-180px;top:-80px}
+    .hero-grid{grid-template-columns:minmax(0,1fr);gap:40px}
+    .glance{max-width:620px}
+    .pillars-grid{grid-template-columns:minmax(0,1fr)}
+    .pillar{padding:30px 26px 26px}
+    .app-grid,.loc-grid{grid-template-columns:minmax(0,1fr)}
+    .mem-grid{flex-direction:column;align-items:flex-start}
+    .mem-actions{min-width:0;width:100%;max-width:320px}
+  }
+  @media (max-width:960px){
+    .main-nav,.header-actions .btn-join{display:none}
+    .hamburger{display:inline-flex}
+    .header-actions{margin-left:auto}
+  }
+  @media (max-width:760px){
+    .section{padding:80px 0}
+    .sec-head{margin-bottom:40px}
+    .vision-grid{grid-template-columns:minmax(0,1fr);gap:20px;margin-bottom:44px}
+    .vision-cols{grid-template-columns:minmax(0,1fr)}
+    .vision-col{border-left:0;border-top:1px solid var(--line);padding:24px 0 26px}
+    .vision-col:first-child{border-top:0}
+    .vision-quote{padding-left:20px;margin-bottom:36px}
+    .disc-grid{grid-template-columns:minmax(0,1fr);gap:12px}
+    .footer-top{flex-direction:column;gap:22px}
+    .footer-nav{justify-content:flex-start}
+    .disclosures{padding:60px 0}
+    .membership{padding:68px 0}
+  }
+  @media (max-width:600px){
+    :root{--head-h:64px}
+    .wrap{padding:0 20px}
+    .header-inner{padding:0 16px;gap:10px}
+    .brand{gap:8px}
+    .brand-mark{width:30px;height:30px}
+    .brand-name{font-size:14.5px}
+    .brand-sub{display:none}
+    .header-actions{gap:6px}
+    .lang-toggle button{min-width:36px;min-height:34px;padding:0 6px}
+    .hamburger{width:40px;height:40px}
+    .mobile-menu{padding:6px 20px 40px}
+    .hero{padding:calc(var(--head-h) + 48px) 0 52px}
+    .hero-orbit{width:440px;right:-190px;top:-40px;opacity:.7}
+    .hero h1{margin-top:18px}
+    .hero-ctas{flex-direction:column;align-items:stretch}
+    .hero-ctas .btn{width:100%}
+    .glance{padding:2px 18px}
+    .glance-row{grid-template-columns:78px minmax(0,1fr);gap:10px;font-size:12.5px}
+    .section{padding:68px 0}
+    .vision-quote{padding-left:18px;font-size:1.22rem}
+    .pillar{padding:26px 22px 22px}
+    .geo-panel,.dist-card,.app-card,.share-card{padding:26px 22px}
+    .geo-top{flex-direction:column;gap:10px}
+    .map-links{gap:6px}
+    .map-link{font-size:12px;min-height:44px;padding:0 4px}
+    .modal-overlay{padding:14px}
+    .modal{padding:28px 22px 24px;max-height:calc(100vh - 28px);max-height:calc(100dvh - 28px)}
+    .done-title{margin-right:0}
+    .footer-bottom{flex-direction:column;align-items:flex-start;gap:6px}
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <a class="brand" href="#top" aria-label="정리학연구소 LJDT운용사">
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+        <rect width="40" height="40" rx="4" fill="#0B121C"/>
+        <ellipse cx="20" cy="20" rx="13" ry="5.5" fill="none" stroke="#9A7B4F" stroke-width="1.4" transform="rotate(-28 20 20)"/>
+        <ellipse cx="20" cy="20" rx="13" ry="5.5" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="1.2" transform="rotate(34 20 20)"/>
+        <circle cx="20" cy="20" r="2.6" fill="#fff"/>
+        <circle cx="30.5" cy="14" r="1.5" fill="#9A7B4F"/>
+      </svg>
+      <span class="brand-text">
+        <span class="brand-name" data-i18n="brand.name">정리학연구소 LJDT운용사</span>
+        <span class="brand-sub" data-i18n="brand.sub">금정버핏LDT운용사 부속 금융연구소</span>
+      </span>
+    </a>
+
+    <nav class="main-nav" id="mainNav" aria-label="주요 메뉴" data-i18n-aria="nav.aria">
+      <a href="#vision" data-i18n="nav.vision">연구 철학</a>
+      <a href="#pillars" data-i18n="nav.pillars">연구 분야</a>
+      <a href="#location" data-i18n="nav.location">거점</a>
+      <a href="#app" data-i18n="nav.app">앱 연결</a>
+    </nav>
+
+    <div class="header-actions">
+      <div class="lang-toggle" role="group" aria-label="Language / 언어">
+        <button type="button" data-lang="ko" class="active" aria-pressed="true">KR</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <button type="button" class="btn-join" id="headerJoinBtn" data-i18n="nav.join">회원가입</button>
+      <button type="button" class="hamburger" id="hamburgerBtn" aria-expanded="false" aria-controls="mobileMenu" aria-label="메뉴 열기" data-i18n-aria="nav.menuAria">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a class="mm-link" href="#vision" data-i18n="nav.vision">연구 철학</a>
+  <a class="mm-link" href="#pillars" data-i18n="nav.pillars">연구 분야</a>
+  <a class="mm-link" href="#location" data-i18n="nav.location">거점</a>
+  <a class="mm-link" href="#app" data-i18n="nav.app">앱 연결</a>
+  <button type="button" class="btn btn-dark mm-cta" id="mmJoinBtn" data-i18n="nav.join">회원가입</button>
+</div>
+
+<main id="main">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero" id="top">
+    <svg class="hero-orbit" viewBox="0 0 640 640" fill="none" aria-hidden="true">
+      <circle cx="320" cy="320" r="300" stroke="rgba(255,255,255,.06)" stroke-width="1"/>
+      <circle cx="320" cy="320" r="190" stroke="rgba(255,255,255,.07)" stroke-width="1"/>
+      <ellipse cx="320" cy="320" rx="292" ry="118" stroke="rgba(194,165,119,.38)" stroke-width="1" transform="rotate(-24 320 320)"/>
+      <ellipse cx="320" cy="320" rx="236" ry="84" stroke="rgba(255,255,255,.15)" stroke-width="1" transform="rotate(32 320 320)"/>
+      <ellipse cx="320" cy="320" rx="160" ry="58" stroke="rgba(194,165,119,.22)" stroke-width="1" transform="rotate(-62 320 320)"/>
+      <circle cx="320" cy="320" r="5" fill="#C2A577"/>
+      <circle cx="556" cy="190" r="4" fill="#C2A577"/>
+      <circle cx="142" cy="456" r="3" fill="rgba(255,255,255,.6)"/>
+      <circle cx="496" cy="474" r="2.5" fill="rgba(255,255,255,.45)"/>
+      <circle cx="214" cy="128" r="2" fill="rgba(255,255,255,.4)"/>
+    </svg>
+
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow" data-i18n="hero.eyebrow">금정버핏LDT운용사 부속 금융연구소</p>
+        <h1 data-i18n="hero.h1">정리학연구소<br>LJDT운용사</h1>
+        <p class="hero-brandline" data-i18n="hero.brandline">Jeongrihak Research Institute · LJDT Asset Management</p>
+        <p class="hero-lead" data-i18n="hero.lead">시장의 잡음을 정리하고, 검증된 원리만 남깁니다. 정리학연구소는 정량 시장 연구로 금정버핏LDT운용사를 뒷받침하는 부속 금융연구기관입니다.</p>
+        <div class="hero-ctas">
+          <button type="button" class="btn btn-light" data-open-modal data-i18n="hero.ctaJoin">회원가입</button>
+          <a class="btn btn-ghost-d" href="#vision" data-i18n="hero.ctaVision">대표의 철학 보기</a>
+        </div>
+      </div>
+
+      <aside class="glance reveal in" aria-label="연구소 개요" data-i18n-aria="glance.aria">
+        <div class="glance-title" data-i18n="glance.title">연구소 개요 · INSTITUTE AT A GLANCE</div>
+        <div class="glance-row">
+          <div class="glance-k" data-i18n="glance.k1">설립</div>
+          <div class="glance-v">2026</div>
+        </div>
+        <div class="glance-row">
+          <div class="glance-k" data-i18n="glance.k2">거점</div>
+          <div class="glance-v"><span data-i18n="glance.v2">부산 금정 · 경남 양산 동면</span><small>35.3230°N · 129.0663°E</small></div>
+        </div>
+        <div class="glance-row">
+          <div class="glance-k" data-i18n="glance.k3">소속</div>
+          <div class="glance-v" data-i18n="glance.v3">금정버핏LDT운용사 부속</div>
+        </div>
+        <div class="glance-row">
+          <div class="glance-k" data-i18n="glance.k4">연구 방법론</div>
+          <div class="glance-v">1H + 15m MTF · Sideways Filter · Net-of-Fee</div>
+        </div>
+        <div class="glance-row">
+          <div class="glance-k" data-i18n="glance.k5">운영 언어</div>
+          <div class="glance-v">KR / EN</div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ================= FOUNDER'S PHILOSOPHY & VISION ================= -->
+  <section class="section off" id="vision">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow" data-i18n="vision.eyebrow">FOUNDER'S PHILOSOPHY &amp; VISION</p>
+        <h2 data-i18n="vision.h2">개인의 이익을 넘어,<br>양자역학과 우주의 미래를 열다</h2>
+      </div>
+
+      <blockquote class="vision-quote reveal" data-i18n="vision.quote">개인의 이익을 넘어, 막대한 자본의 힘으로 양자역학과 우주의 미래를 열고, 사람들을 이롭게 하는 기관이 됩니다.</blockquote>
+
+      <div class="vision-grid reveal">
+        <p data-i18n="vision.p1">시장에서의 수익은 목적이 아니라 수단입니다. 정리학연구소는 데이트레이딩과 정량 리서치로 축적한 자본을 장기 연구와 기반 시설로 흘려보냅니다. 복리의 힘은 개인의 부를 넘어, 다음 세대의 과학을 떠받치는 자본이 됩니다.</p>
+        <p data-i18n="vision.p2">양자역학은 컴퓨팅·센서·소재의 문턱을 다시 쓰고, 우주는 인류가 살아갈 수 있는 범위를 넓힙니다. 두 분야는 긴 호흡과 감내할 수 있는 자본이 필요한 곳이며, 그것이 우리가 자본을 모으는 이유입니다.</p>
+      </div>
+
+      <div class="vision-cols reveal">
+        <div class="vision-col">
+          <div class="vc-num">01</div>
+          <h3 class="vc-title" data-i18n="vision.c1t">자본의 축적</h3>
+          <p class="vc-desc" data-i18n="vision.c1d">정량 시장 연구와 엄격한 리스크 관리로 자본을 복리로 키웁니다.</p>
+        </div>
+        <div class="vision-col">
+          <div class="vc-num">02</div>
+          <h3 class="vc-title" data-i18n="vision.c2t">양자역학</h3>
+          <p class="vc-desc" data-i18n="vision.c2d">양자 컴퓨팅·센서·소재 연구가 오래 버틸 수 있도록 장기 자본을 댑니다.</p>
+        </div>
+        <div class="vision-col">
+          <div class="vc-num">03</div>
+          <h3 class="vc-title" data-i18n="vision.c3t">우주</h3>
+          <p class="vc-desc" data-i18n="vision.c3d">우주 접근성과 기반 시설, 관측 기술의 미래를 지원합니다.</p>
+        </div>
+      </div>
+
+      <div class="vision-sig reveal">
+        <span class="sig-line" aria-hidden="true"></span>
+        <span data-i18n="vision.sig">대표, 정리학연구소 LJDT운용사</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= RESEARCH PILLARS ================= -->
+  <section class="section" id="pillars">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow" data-i18n="pillars.eyebrow">RESEARCH PILLARS</p>
+        <h2 data-i18n="pillars.h2">세 가지 연구 축</h2>
+        <p data-i18n="pillars.sub">시장의 노이즈를 걷어내고 검증 가능한 원리만 남깁니다. 모든 연구 성과는 본사 금정버핏LDT운용사로 환류됩니다.</p>
+      </div>
+
+      <div class="pillars-grid">
+        <article class="pillar reveal">
+          <div class="pillar-top">
+            <span class="pillar-num" aria-hidden="true">01</span>
+            <svg class="pillar-mark" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 30h28"/>
+              <path d="M6 25l7-8 6 4 9-12"/>
+              <path d="M23 9h5v5"/>
+            </svg>
+          </div>
+          <h3 data-i18n="p1.title">정량 시장 연구</h3>
+          <p data-i18n="p1.desc">1H 추세와 15m 타점을 결합한 멀티 타임프레임(MTF) 분석, 횡보 구간을 걸러내는 사이드웨이 필터, 수수료·세금을 차감한 순수익(Net-of-Fee) 기준의 성과 측정으로 시장을 연구합니다.</p>
+          <div class="pillar-tags">
+            <span class="tag">1H + 15m MTF</span>
+            <span class="tag">Sideways Filter</span>
+            <span class="tag">Net-of-Fee Analytics</span>
+          </div>
+          <div class="pillar-foot" data-i18n="p1.foot">연구 성과는 금정버핏LDT운용사로 공급됩니다</div>
+        </article>
+
+        <article class="pillar reveal">
+          <div class="pillar-top">
+            <span class="pillar-num" aria-hidden="true">02</span>
+            <svg class="pillar-mark" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 4l11 4v9c0 7-4.5 12-11 15-6.5-3-11-8-11-15V8l11-4z"/>
+              <path d="M12.5 18l4 4 7-8"/>
+            </svg>
+          </div>
+          <h3 data-i18n="p2.title">리스크 관리 · 자본 보전</h3>
+          <p data-i18n="p2.desc">포지션 규모, 손절 한도, 연속 손실 쿨다운을 규칙으로 고정해 어떤 장에서도 계좌가 살아남게 합니다. 수익률보다 먼저 지키는 것이 원칙입니다.</p>
+          <div class="pillar-tags">
+            <span class="tag">Position Sizing</span>
+            <span class="tag">Drawdown Control</span>
+            <span class="tag">Loss Cooldown</span>
+          </div>
+          <div class="pillar-foot" data-i18n="p2.foot">손실 한도를 먼저 정하고, 진입은 그다음입니다</div>
+        </article>
+
+        <article class="pillar reveal">
+          <div class="pillar-top">
+            <span class="pillar-num" aria-hidden="true">03</span>
+            <svg class="pillar-mark" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="18" cy="18" r="5"/>
+              <ellipse cx="18" cy="18" rx="15" ry="6" transform="rotate(-25 18 18)"/>
+              <circle cx="30.5" cy="9.5" r="1.6" fill="currentColor" stroke="none"/>
+            </svg>
+          </div>
+          <h3 data-i18n="p3.title">양자·우주 전선 자본</h3>
+          <p data-i18n="p3.desc">시장에서 얻은 이익을 양자역학과 우주 연구·기반 시설로 연결합니다. 단기 수익이 장기 기술 축적의 밑거름이 되도록 자본을 배분합니다.</p>
+          <div class="pillar-tags">
+            <span class="tag">Quantum Mechanics</span>
+            <span class="tag">Space Infrastructure</span>
+            <span class="tag">Long-Horizon Capital</span>
+          </div>
+          <div class="pillar-foot" data-i18n="p3.foot">단기 수익을 장기 기술 축적으로</div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= MEMBERSHIP BAND ================= -->
+  <section class="membership" id="membership">
+    <div class="wrap mem-grid">
+      <div class="mem-copy">
+        <p class="eyebrow" data-i18n="mem.eyebrow">MEMBERSHIP</p>
+        <h2 data-i18n="mem.h2">회원으로 참여하세요</h2>
+        <p data-i18n="mem.p">연구소 소식, 공개 연구 노트, 파트너십 논의에 참여하실 수 있습니다. 가입 정보는 서버가 아닌 지금 보고 있는 브라우저에만 저장됩니다.</p>
+      </div>
+      <div class="mem-actions">
+        <button type="button" class="btn btn-light" id="bandJoinBtn" data-open-modal><span data-i18n="mem.cta">회원가입</span></button>
+        <span class="mem-note">Quant Research · Quantum &amp; Space · Partnership</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= LOCATION ================= -->
+  <section class="section off" id="location">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow" data-i18n="loc.eyebrow">LOCATION</p>
+        <h2 data-i18n="loc.h2">연구 거점</h2>
+        <p data-i18n="loc.sub">부산 금정과 경남 양산 동면을 잇는 거점을 중심으로 연구와 운영을 이어갑니다.</p>
+      </div>
+
+      <div class="loc-grid">
+        <div class="geo-panel reveal">
+          <div class="geo-top">
+            <div class="geo-name" data-i18n="loc.geoName">정리학연구소 LJDT운용사 연구 거점</div>
+            <span class="geo-badge" data-i18n="loc.geoBadge">Research Base</span>
+          </div>
+          <div class="geo-addr" data-i18n="loc.addr">부산 금정 · 경남 양산 동면 거점</div>
+          <div class="geo-coord">
+            <span class="k" data-i18n="loc.coordLabel">좌표</span>
+            <span class="v">35.3230°N · 129.0663°E</span>
+          </div>
+          <p class="geo-note" data-i18n="loc.geoNote">표시 좌표는 거점 중심의 근사 위치입니다. 방문·협업 문의는 회원가입 또는 공식 앱을 통해 접수합니다.</p>
+          <div class="geo-figure" aria-hidden="true">
+            <svg viewBox="0 0 480 132" fill="none">
+              <rect x="0.5" y="0.5" width="479" height="131" fill="#F4F1EB" stroke="rgba(11,18,28,.1)"/>
+              <g stroke="rgba(11,18,28,.07)" stroke-width="1">
+                <path d="M60 0v132M120 0v132M180 0v132M240 0v132M300 0v132M360 0v132M420 0v132"/>
+                <path d="M0 33h480M0 66h480M0 99h480"/>
+              </g>
+              <circle cx="240" cy="66" r="26" stroke="rgba(154,123,79,.45)" stroke-width="1"/>
+              <circle cx="240" cy="66" r="48" stroke="rgba(154,123,79,.25)" stroke-width="1" stroke-dasharray="3 5"/>
+              <path d="M240 36v60M210 66h60" stroke="rgba(154,123,79,.5)" stroke-width="1"/>
+              <circle cx="240" cy="66" r="4.5" fill="#9A7B4F"/>
+              <text x="252" y="52" fill="#7A5F38" font-size="11" font-family="'Playfair Display',Georgia,serif" font-style="italic">35.3230°N</text>
+              <text x="252" y="88" fill="#7A5F38" font-size="11" font-family="'Playfair Display',Georgia,serif" font-style="italic">129.0663°E</text>
+              <text x="18" y="22" fill="#526071" font-size="10.5" letter-spacing="1.6" font-family="sans-serif">GEUMJEONG · BUSAN</text>
+              <text x="462" y="120" fill="#526071" font-size="10.5" letter-spacing="1.6" text-anchor="end" font-family="sans-serif">DONG-MYEON · YANGSAN</text>
+              <path d="M70 104h88" stroke="rgba(11,18,28,.25)" stroke-width="1"/>
+              <path d="M158 100l6 4-6 4" stroke="rgba(11,18,28,.35)" stroke-width="1" fill="none"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="dist-card reveal">
+          <h3 class="dist-title" data-i18n="loc.distTitle">내 위치에서 거리 확인</h3>
+          <p class="dist-desc" data-i18n="loc.distDesc">버튼을 누르면 브라우저가 현재 위치를 확인해 연구 거점까지의 직선거리를 계산합니다. 위치 정보는 어디에도 저장되지 않습니다.</p>
+          <button type="button" class="btn btn-dark dist-btn" id="distBtn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z"/>
+              <circle cx="12" cy="10" r="2.5"/>
+            </svg>
+            <span id="distBtnText" data-i18n="loc.btn">내 위치에서 거리 확인</span>
+          </button>
+
+          <div class="dist-result" id="distResult" role="status" aria-live="polite">
+            <div class="dist-km" id="distKm"></div>
+            <div class="dist-sub" id="distSub"></div>
+            <div class="dist-pos" id="distPos"></div>
+          </div>
+          <div class="dist-err" id="distErr" role="alert"></div>
+
+          <div class="map-links">
+            <a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=35.3230,129.0663" target="_blank" rel="noopener noreferrer" aria-label="Google Maps — 지도에서 거점 열기" data-i18n-aria="loc.mapAriaGoogle">
+              <span data-i18n="loc.mapGoogle">Google Maps</span><span aria-hidden="true">↗</span>
+            </a>
+            <a class="map-link" href="https://map.naver.com/p/?c=129.0663,35.3230,14" target="_blank" rel="noopener noreferrer" aria-label="네이버 지도 — 지도에서 거점 열기" data-i18n-aria="loc.mapAriaNaver">
+              <span data-i18n="loc.mapNaver">네이버 지도</span><span aria-hidden="true">↗</span>
+            </a>
+            <a class="map-link" href="https://map.kakao.com/link/map/%EC%A0%95%EB%A6%AC%ED%95%99%EC%97%B0%EA%B5%AC%EC%86%8C%20LJDT%EC%9A%B4%EC%9A%A9%EC%82%AC%20%EC%97%B0%EA%B5%AC%20%EA%B1%B0%EC%A0%90,35.3230,129.0663" target="_blank" rel="noopener noreferrer" aria-label="카카오맵 — 지도에서 거점 열기" data-i18n-aria="loc.mapAriaKakao">
+              <span data-i18n="loc.mapKakao">카카오맵</span><span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= APP & SHARE ================= -->
+  <section class="section" id="app">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow" data-i18n="app.eyebrow">OFFICIAL APP &amp; SHARE</p>
+        <h2 data-i18n="app.h2">공식 앱과 연결</h2>
+        <p data-i18n="app.sub">정리학연구소 LJDT운용사는 Pickle 앱 안에서 열리는 전용 미니앱으로 운영됩니다. 연구 기록과 제안은 이 앱에서 바로 이어집니다.</p>
+      </div>
+
+      <div class="app-grid">
+        <div class="app-card reveal">
+          <div class="app-card-inner">
+            <div class="app-top">
+              <span class="app-mark" aria-hidden="true">LJDT</span>
+              <span class="app-status" data-i18n="app.status">Pickle 미니앱</span>
+            </div>
+            <h3 data-i18n="app.cardTitle">정리학연구소 LJDT운용사 앱</h3>
+            <p class="app-desc" data-i18n="app.cardDesc">실험용 자동매매 설정, 수수료·세금을 차감한 순수익 기준의 매매일지, 본사 금정버핏LDT운용사로 올리는 수익 증대 제안란 — 세 개의 탭으로 구성되어 있습니다.</p>
+            <div class="app-tags">
+              <span class="tag tag-d" data-i18n="app.tag1">자동매매</span>
+              <span class="tag tag-d" data-i18n="app.tag2">매매일지</span>
+              <span class="tag tag-d" data-i18n="app.tag3">제안</span>
+            </div>
+            <div class="app-actions">
+              <a class="btn btn-light" href="pickle://mini-app?id=1cf4b74b-2b7c-4b8a-aca4-324181d25dd5" data-i18n="app.open">Pickle에서 앱 열기</a>
+            </div>
+            <p class="app-hint" data-i18n="app.hint">pickle:// 링크는 Pickle 앱이 설치된 기기에서만 열립니다.</p>
+          </div>
+        </div>
+
+        <div class="share-card reveal">
+          <h3 data-i18n="share.title">이 페이지 공유</h3>
+          <p data-i18n="share.desc">링크를 복사하거나 기기의 공유 시트로 보내세요.</p>
+          <div class="share-field">
+            <input id="shareUrl" type="text" readonly value="https://a29438923-design.github.io/yeoncheon-scrap/ljdt/" aria-label="공유 주소" data-i18n-aria="share.urlAria">
+          </div>
+          <div class="share-actions">
+            <button type="button" class="btn btn-dark" id="shareBtn">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/>
+                <path d="M8.2 10.8l7.6-4.6M8.2 13.2l7.6 4.6"/>
+              </svg>
+              <span data-i18n="share.btn">공유하기</span>
+            </button>
+            <button type="button" class="btn btn-outline" id="copyBtn" data-i18n="share.copy">링크 복사</button>
+          </div>
+          <p class="share-hint" id="shareHint" hidden data-i18n="share.copyFail">자동 복사가 막혀 있습니다. 위 주소를 길게 눌러 복사해 주세요.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= DISCLOSURES ================= -->
+  <section class="section off disclosures" id="disclosures">
+    <div class="wrap">
+      <h2 class="disc-title reveal" data-i18n="disc.title">투자 유의사항 및 고지</h2>
+      <div class="disc-grid reveal">
+        <p data-i18n="disc.1">본 홈페이지의 모든 내용은 정보 제공 목적으로만 작성되었으며, 어떠한 금융상품의 매수·매도 권유 또는 투자 자문이 아닙니다.</p>
+        <p data-i18n="disc.2">과거의 성과나 연구 결과는 미래의 수익을 보장하지 않으며, 투자에는 원금 손실의 위험이 있습니다.</p>
+        <p data-i18n="disc.3">정리학연구소 LJDT운용사는 금정버핏LDT운용사의 부속 금융연구기관입니다.</p>
+        <p data-i18n="disc.4">회원가입 시 입력한 정보는 서버로 전송되지 않으며, 사용자의 브라우저(localStorage)에만 저장됩니다.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+          <rect width="40" height="40" rx="4" fill="#131C28"/>
+          <ellipse cx="20" cy="20" rx="13" ry="5.5" fill="none" stroke="#9A7B4F" stroke-width="1.4" transform="rotate(-28 20 20)"/>
+          <ellipse cx="20" cy="20" rx="13" ry="5.5" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="1.2" transform="rotate(34 20 20)"/>
+          <circle cx="20" cy="20" r="2.6" fill="#fff"/>
+          <circle cx="30.5" cy="14" r="1.5" fill="#9A7B4F"/>
+        </svg>
+        <div>
+          <div class="footer-name" data-i18n="brand.name">정리학연구소 LJDT운용사</div>
+          <div class="footer-tag" data-i18n="footer.tag">금정버핏LDT운용사 부속 금융연구소</div>
+        </div>
+      </div>
+      <nav class="footer-nav" aria-label="푸터 메뉴" data-i18n-aria="nav.footerAria">
+        <a href="#vision" data-i18n="nav.vision">연구 철학</a>
+        <a href="#pillars" data-i18n="nav.pillars">연구 분야</a>
+        <a href="#location" data-i18n="nav.location">거점</a>
+        <a href="#app" data-i18n="nav.app">앱 연결</a>
+        <a href="#disclosures" data-i18n="nav.disc">고지</a>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <span data-i18n="footer.copy">© 2026 정리학연구소 LJDT운용사. All rights reserved.</span>
+      <span class="footer-coords">35.3230°N · 129.0663°E</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ================= MEMBERSHIP MODAL ================= -->
+<div class="modal-overlay" id="memberModal" role="dialog" aria-modal="true" aria-label="회원가입" aria-hidden="true">
+  <div class="modal" role="document">
+    <button type="button" class="modal-close" id="modalCloseBtn" aria-label="닫기" data-i18n-aria="modal.closeAria">
+      <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+        <path d="M3 3l12 12M15 3L3 15"/>
+      </svg>
+    </button>
+
+    <div id="modalFormView">
+      <h2 class="modal-title" data-i18n="modal.title">회원가입</h2>
+      <p class="modal-sub" data-i18n="modal.sub">정리학연구소 LJDT운용사 회원 신청</p>
+      <form id="memberForm" novalidate autocomplete="on">
+        <div class="field" id="fieldName">
+          <label for="mName" data-i18n="modal.name">이름</label>
+          <input id="mName" name="name" type="text" autocomplete="name" maxlength="60" placeholder="성함을 입력하세요" data-i18n-placeholder="modal.namePh">
+          <div class="field-err" data-i18n="modal.errName">이름을 입력해 주세요.</div>
+        </div>
+        <div class="field" id="fieldEmail">
+          <label for="mEmail" data-i18n="modal.email">이메일</label>
+          <input id="mEmail" name="email" type="email" autocomplete="email" inputmode="email" maxlength="120" placeholder="name@example.com" data-i18n-placeholder="modal.emailPh">
+          <div class="field-err" data-i18n="modal.errEmail">올바른 이메일 주소를 입력해 주세요.</div>
+        </div>
+        <div class="field">
+          <label for="mInterest" data-i18n="modal.interest">관심 분야</label>
+          <select id="mInterest" name="interest">
+            <option value="quant" data-i18n="modal.optQuant">정량 연구 (Quant Research)</option>
+            <option value="quantum" data-i18n="modal.optQuantum">양자·우주 (Quantum &amp; Space)</option>
+            <option value="partnership" data-i18n="modal.optPartner">파트너십 (Partnership)</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-dark modal-submit" data-i18n="modal.submit">가입 신청</button>
+        <p class="modal-privacy">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+            <rect x="5" y="11" width="14" height="9" rx="1.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>
+          </svg>
+          <span data-i18n="modal.privacy">입력한 정보는 이 브라우저(localStorage)에만 저장되며 외부로 전송되지 않습니다.</span>
+        </p>
+      </form>
+    </div>
+
+    <div id="modalDoneView" class="done-view" hidden>
+      <div class="done-mark" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>
+      </div>
+      <h2 class="done-title" data-i18n="modal.doneTitle">가입이 완료되었습니다</h2>
+      <p class="done-sub" data-i18n="modal.doneSub">정리학연구소 LJDT운용사의 회원으로 등록되었습니다.</p>
+      <div class="done-table">
+        <div class="done-row"><span class="done-k" data-i18n="modal.name">이름</span><span class="done-v" id="doneName"></span></div>
+        <div class="done-row"><span class="done-k" data-i18n="modal.email">이메일</span><span class="done-v" id="doneEmail"></span></div>
+        <div class="done-row"><span class="done-k" data-i18n="modal.interest">관심 분야</span><span class="done-v" id="doneInterest"></span></div>
+        <div class="done-row"><span class="done-k" data-i18n="modal.doneDate">등록일</span><span class="done-v" id="doneDate"></span></div>
+      </div>
+      <span class="done-saved">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+          <rect x="5" y="11" width="14" height="9" rx="1.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>
+        </svg>
+        <span data-i18n="modal.doneSaved">이 브라우저에만 저장됨</span>
+      </span>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline" id="editMemberBtn" data-i18n="modal.edit">정보 변경</button>
+        <button type="button" class="btn btn-dark" id="doneCloseBtn" data-i18n="modal.close">닫기</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ================= Constants ================= */
+  var BASE = { lat: 35.3230, lon: 129.0663 };
+  var SITE_URL = 'https://a29438923-design.github.io/yeoncheon-scrap/ljdt/';
+  var LANG_KEY = 'ljdt_site_lang';
+  var MEMBER_KEY = 'ljdt_site_member_v1';
+  var INTEREST_KEYS = { quant: 'modal.optQuant', quantum: 'modal.optQuantum', partnership: 'modal.optPartner' };
+
+  /* ================= i18n dictionary ================= */
+  var I18N = {
+    ko: {
+      'meta.title': '정리학연구소 LJDT운용사 | 금정버핏LDT운용사 부속 금융연구소',
+      'meta.desc': '정리학연구소 LJDT운용사 — 금정버핏LDT운용사의 부속 정량 금융연구소. 정량 시장 연구, 리스크 관리, 양자역학과 우주를 위한 전선 자본.',
+      'brand.name': '정리학연구소 LJDT운용사',
+      'brand.sub': '금정버핏LDT운용사 부속 금융연구소',
+      'nav.aria': '주요 메뉴',
+      'nav.footerAria': '푸터 메뉴',
+      'nav.vision': '연구 철학',
+      'nav.pillars': '연구 분야',
+      'nav.location': '거점',
+      'nav.app': '앱 연결',
+      'nav.disc': '고지',
+      'nav.join': '회원가입',
+      'nav.menuAria': '메뉴 열기',
+      'nav.memberPrefix': '회원 · ',
+      'hero.eyebrow': '금정버핏LDT운용사 부속 금융연구소',
+      'hero.h1': '정리학연구소<br>LJDT운용사',
+      'hero.brandline': 'Jeongrihak Research Institute · LJDT Asset Management',
+      'hero.lead': '시장의 잡음을 정리하고, 검증된 원리만 남깁니다. 정리학연구소는 정량 시장 연구로 금정버핏LDT운용사를 뒷받침하는 부속 금융연구기관입니다.',
+      'hero.ctaJoin': '회원가입',
+      'hero.ctaVision': '대표의 철학 보기',
+      'glance.aria': '연구소 개요',
+      'glance.title': '연구소 개요 · INSTITUTE AT A GLANCE',
+      'glance.k1': '설립',
+      'glance.k2': '거점',
+      'glance.v2': '부산 금정 · 경남 양산 동면',
+      'glance.k3': '소속',
+      'glance.v3': '금정버핏LDT운용사 부속',
+      'glance.k4': '연구 방법론',
+      'glance.k5': '운영 언어',
+      'vision.eyebrow': "FOUNDER'S PHILOSOPHY & VISION",
+      'vision.h2': '개인의 이익을 넘어,<br>양자역학과 우주의 미래를 열다',
+      'vision.quote': '개인의 이익을 넘어, 막대한 자본의 힘으로 양자역학과 우주의 미래를 열고, 사람들을 이롭게 하는 기관이 됩니다.',
+      'vision.p1': '시장에서의 수익은 목적이 아니라 수단입니다. 정리학연구소는 데이트레이딩과 정량 리서치로 축적한 자본을 장기 연구와 기반 시설로 흘려보냅니다. 복리의 힘은 개인의 부를 넘어, 다음 세대의 과학을 떠받치는 자본이 됩니다.',
+      'vision.p2': '양자역학은 컴퓨팅·센서·소재의 문턱을 다시 쓰고, 우주는 인류가 살아갈 수 있는 범위를 넓힙니다. 두 분야는 긴 호흡과 감내할 수 있는 자본이 필요한 곳이며, 그것이 우리가 자본을 모으는 이유입니다.',
+      'vision.c1t': '자본의 축적',
+      'vision.c1d': '정량 시장 연구와 엄격한 리스크 관리로 자본을 복리로 키웁니다.',
+      'vision.c2t': '양자역학',
+      'vision.c2d': '양자 컴퓨팅·센서·소재 연구가 오래 버틸 수 있도록 장기 자본을 댑니다.',
+      'vision.c3t': '우주',
+      'vision.c3d': '우주 접근성과 기반 시설, 관측 기술의 미래를 지원합니다.',
+      'vision.sig': '대표, 정리학연구소 LJDT운용사',
+      'pillars.eyebrow': 'RESEARCH PILLARS',
+      'pillars.h2': '세 가지 연구 축',
+      'pillars.sub': '시장의 노이즈를 걷어내고 검증 가능한 원리만 남깁니다. 모든 연구 성과는 본사 금정버핏LDT운용사로 환류됩니다.',
+      'p1.title': '정량 시장 연구',
+      'p1.desc': '1H 추세와 15m 타점을 결합한 멀티 타임프레임(MTF) 분석, 횡보 구간을 걸러내는 사이드웨이 필터, 수수료·세금을 차감한 순수익(Net-of-Fee) 기준의 성과 측정으로 시장을 연구합니다.',
+      'p1.foot': '연구 성과는 금정버핏LDT운용사로 공급됩니다',
+      'p2.title': '리스크 관리 · 자본 보전',
+      'p2.desc': '포지션 규모, 손절 한도, 연속 손실 쿨다운을 규칙으로 고정해 어떤 장에서도 계좌가 살아남게 합니다. 수익률보다 먼저 지키는 것이 원칙입니다.',
+      'p2.foot': '손실 한도를 먼저 정하고, 진입은 그다음입니다',
+      'p3.title': '양자·우주 전선 자본',
+      'p3.desc': '시장에서 얻은 이익을 양자역학과 우주 연구·기반 시설로 연결합니다. 단기 수익이 장기 기술 축적의 밑거름이 되도록 자본을 배분합니다.',
+      'p3.foot': '단기 수익을 장기 기술 축적으로',
+      'mem.eyebrow': 'MEMBERSHIP',
+      'mem.h2': '회원으로 참여하세요',
+      'mem.p': '연구소 소식, 공개 연구 노트, 파트너십 논의에 참여하실 수 있습니다. 가입 정보는 서버가 아닌 지금 보고 있는 브라우저에만 저장됩니다.',
+      'mem.cta': '회원가입',
+      'loc.eyebrow': 'LOCATION',
+      'loc.h2': '연구 거점',
+      'loc.sub': '부산 금정과 경남 양산 동면을 잇는 거점을 중심으로 연구와 운영을 이어갑니다.',
+      'loc.geoName': '정리학연구소 LJDT운용사 연구 거점',
+      'loc.geoBadge': 'Research Base',
+      'loc.addr': '부산 금정 · 경남 양산 동면 거점',
+      'loc.coordLabel': '좌표',
+      'loc.geoNote': '표시 좌표는 거점 중심의 근사 위치입니다. 방문·협업 문의는 회원가입 또는 공식 앱을 통해 접수합니다.',
+      'loc.distTitle': '내 위치에서 거리 확인',
+      'loc.distDesc': '버튼을 누르면 브라우저가 현재 위치를 확인해 연구 거점까지의 직선거리를 계산합니다. 위치 정보는 어디에도 저장되지 않습니다.',
+      'loc.btn': '내 위치에서 거리 확인',
+      'loc.btnLoading': '위치 확인 중…',
+      'loc.result': '현재 위치에서 직선거리 약 <b>{km}</b>',
+      'loc.resultSub': '직선거리 기준이며 실제 이동 거리와 다릅니다. 아래 지도에서 길찾기를 확인하세요.',
+      'loc.near': '현재 위치가 연구 거점 1 km 이내입니다.',
+      'loc.pos': '내 위치: {lat}°N, {lon}°E',
+      'loc.errDenied': '위치 권한이 거부되었습니다. 브라우저 설정에서 위치 권한을 허용해 주세요.',
+      'loc.errUnavailable': '현재 위치를 확인할 수 없습니다. 기기의 위치 서비스가 켜져 있는지 확인해 주세요.',
+      'loc.errTimeout': '위치 확인 시간이 초과되었습니다. 다시 시도해 주세요.',
+      'loc.errUnsupported': '이 브라우저는 위치 서비스를 지원하지 않습니다.',
+      'loc.mapGoogle': 'Google Maps',
+      'loc.mapNaver': '네이버 지도',
+      'loc.mapKakao': '카카오맵',
+      'loc.mapAriaGoogle': 'Google Maps — 지도에서 거점 열기',
+      'loc.mapAriaNaver': '네이버 지도 — 지도에서 거점 열기',
+      'loc.mapAriaKakao': '카카오맵 — 지도에서 거점 열기',
+      'app.eyebrow': 'OFFICIAL APP & SHARE',
+      'app.h2': '공식 앱과 연결',
+      'app.sub': '정리학연구소 LJDT운용사는 Pickle 앱 안에서 열리는 전용 미니앱으로 운영됩니다. 연구 기록과 제안은 이 앱에서 바로 이어집니다.',
+      'app.status': 'Pickle 미니앱',
+      'app.cardTitle': '정리학연구소 LJDT운용사 앱',
+      'app.cardDesc': '실험용 자동매매 설정, 수수료·세금을 차감한 순수익 기준의 매매일지, 본사 금정버핏LDT운용사로 올리는 수익 증대 제안란 — 세 개의 탭으로 구성되어 있습니다.',
+      'app.tag1': '자동매매',
+      'app.tag2': '매매일지',
+      'app.tag3': '제안',
+      'app.open': 'Pickle에서 앱 열기',
+      'app.hint': 'pickle:// 링크는 Pickle 앱이 설치된 기기에서만 열립니다.',
+      'share.title': '이 페이지 공유',
+      'share.desc': '링크를 복사하거나 기기의 공유 시트로 보내세요.',
+      'share.btn': '공유하기',
+      'share.copy': '링크 복사',
+      'share.copied': '링크를 복사했습니다.',
+      'share.copyFail': '자동 복사가 막혀 있습니다. 위 주소를 길게 눌러 복사해 주세요.',
+      'share.shareText': '정리학연구소 LJDT운용사 — 금정버핏LDT운용사 부속 금융연구소',
+      'share.urlAria': '공유 주소',
+      'disc.title': '투자 유의사항 및 고지',
+      'disc.1': '본 홈페이지의 모든 내용은 정보 제공 목적으로만 작성되었으며, 어떠한 금융상품의 매수·매도 권유 또는 투자 자문이 아닙니다.',
+      'disc.2': '과거의 성과나 연구 결과는 미래의 수익을 보장하지 않으며, 투자에는 원금 손실의 위험이 있습니다.',
+      'disc.3': '정리학연구소 LJDT운용사는 금정버핏LDT운용사의 부속 금융연구기관입니다.',
+      'disc.4': '회원가입 시 입력한 정보는 서버로 전송되지 않으며, 사용자의 브라우저(localStorage)에만 저장됩니다.',
+      'footer.tag': '금정버핏LDT운용사 부속 금융연구소',
+      'footer.copy': '© 2026 정리학연구소 LJDT운용사. All rights reserved.',
+      'modal.closeAria': '닫기',
+      'modal.title': '회원가입',
+      'modal.sub': '정리학연구소 LJDT운용사 회원 신청',
+      'modal.name': '이름',
+      'modal.namePh': '성함을 입력하세요',
+      'modal.email': '이메일',
+      'modal.emailPh': 'name@example.com',
+      'modal.interest': '관심 분야',
+      'modal.optQuant': '정량 연구 (Quant Research)',
+      'modal.optQuantum': '양자·우주 (Quantum & Space)',
+      'modal.optPartner': '파트너십 (Partnership)',
+      'modal.submit': '가입 신청',
+      'modal.privacy': '입력한 정보는 이 브라우저(localStorage)에만 저장되며 외부로 전송되지 않습니다.',
+      'modal.errName': '이름을 입력해 주세요.',
+      'modal.errEmail': '올바른 이메일 주소를 입력해 주세요.',
+      'modal.doneTitle': '가입이 완료되었습니다',
+      'modal.doneSub': '정리학연구소 LJDT운용사의 회원으로 등록되었습니다.',
+      'modal.doneDate': '등록일',
+      'modal.doneSaved': '이 브라우저에만 저장됨',
+      'modal.edit': '정보 변경',
+      'modal.close': '닫기'
+    },
+    en: {
+      'meta.title': 'Jeongrihak Research Institute · LJDT | Quantitative Research Affiliate of Geumjeong Buffett LDT',
+      'meta.desc': 'Jeongrihak Research Institute · LJDT — the quantitative financial research affiliate of Geumjeong Buffett LDT Asset Management. Quantitative market research, risk discipline, and frontier capital for quantum mechanics and space.',
+      'brand.name': 'Jeongrihak · LJDT',
+      'brand.sub': 'Research affiliate of Geumjeong Buffett LDT',
+      'nav.aria': 'Main navigation',
+      'nav.footerAria': 'Footer navigation',
+      'nav.vision': 'Philosophy',
+      'nav.pillars': 'Research',
+      'nav.location': 'Location',
+      'nav.app': 'App',
+      'nav.disc': 'Disclosures',
+      'nav.join': 'Membership',
+      'nav.menuAria': 'Open menu',
+      'nav.memberPrefix': 'Member · ',
+      'hero.eyebrow': 'Quantitative Financial Research Affiliate of Geumjeong Buffett LDT',
+      'hero.h1': 'Jeongrihak<br>Research Institute',
+      'hero.brandline': 'LJDT Asset Management · Geumjeong Buffett Affiliate',
+      'hero.lead': 'We clear the noise of the market and keep only what is proven. Jeongrihak Research Institute is the quantitative financial research affiliate that underpins Geumjeong Buffett LDT Asset Management.',
+      'hero.ctaJoin': 'Request Membership',
+      'hero.ctaVision': "Founder's Philosophy",
+      'glance.aria': 'Institute at a glance',
+      'glance.title': 'INSTITUTE AT A GLANCE',
+      'glance.k1': 'Established',
+      'glance.k2': 'Base',
+      'glance.v2': 'Geumjeong, Busan · Dong-myeon, Yangsan',
+      'glance.k3': 'Affiliation',
+      'glance.v3': 'Geumjeong Buffett LDT Asset Management',
+      'glance.k4': 'Methodology',
+      'glance.k5': 'Languages',
+      'vision.eyebrow': "FOUNDER'S PHILOSOPHY & VISION",
+      'vision.h2': 'Beyond personal profit —<br>opening the future of quantum mechanics and space',
+      'vision.quote': 'Beyond personal gain, we harness substantial capital to open the future of quantum mechanics and space — an institution that exists to benefit people.',
+      'vision.p1': 'Profit in the market is a means, not an end. Jeongrihak Research Institute channels capital accumulated through day trading and quantitative research into long-horizon science and infrastructure. Compounding reaches past personal wealth to become the capital that carries the next generation of science.',
+      'vision.p2': 'Quantum mechanics is rewriting the thresholds of computing, sensing, and materials; space is widening the reach of human life. Both demand patience and capital that can wait — and that is why we build capital.',
+      'vision.c1t': 'Compounding Capital',
+      'vision.c1d': 'We compound capital through quantitative market research and strict risk management.',
+      'vision.c2t': 'Quantum Mechanics',
+      'vision.c2d': 'We provide patient capital so quantum computing, sensing, and materials research can endure.',
+      'vision.c3t': 'Space',
+      'vision.c3d': 'We back the future of space access, infrastructure, and observation technology.',
+      'vision.sig': 'Founder, Jeongrihak Research Institute · LJDT',
+      'pillars.eyebrow': 'RESEARCH PILLARS',
+      'pillars.h2': 'Three Research Pillars',
+      'pillars.sub': 'We strip away market noise and keep only principles that can be verified. Every research output flows back to our parent, Geumjeong Buffett LDT Asset Management.',
+      'p1.title': 'Quantitative Market Research',
+      'p1.desc': 'We study markets through multi-timeframe (MTF) analysis pairing a 1H trend with 15m entries, a sideways filter that removes range-bound noise, and net-of-fee performance measurement after fees and taxes.',
+      'p1.foot': 'Research feeds Geumjeong Buffett LDT Asset Management',
+      'p2.title': 'Risk & Capital Preservation',
+      'p2.desc': 'Position sizing, stop limits, and consecutive-loss cooldowns are fixed as rules so the account survives any market. Preservation comes before return.',
+      'p2.foot': 'Set the loss limit first; entries come second',
+      'p3.title': 'Frontier Capital for Quantum & Space',
+      'p3.desc': 'We connect market profits to quantum mechanics and space research and infrastructure, allocating capital so short-term gains become the foundation of long-term technological progress.',
+      'p3.foot': 'Short-term returns into long-term technological progress',
+      'mem.eyebrow': 'MEMBERSHIP',
+      'mem.h2': 'Become a Member',
+      'mem.p': 'Receive institute updates and public research notes, and join partnership discussions. Your details stay only in this browser — they are never sent to a server.',
+      'mem.cta': 'Request Membership',
+      'loc.eyebrow': 'LOCATION',
+      'loc.h2': 'Our Research Base',
+      'loc.sub': 'Our research and operations are anchored in a base bridging Geumjeong, Busan and Dong-myeon, Yangsan.',
+      'loc.geoName': 'Jeongrihak Research Institute · LJDT Research Base',
+      'loc.geoBadge': 'Research Base',
+      'loc.addr': 'Geumjeong, Busan · Dong-myeon, Yangsan Base',
+      'loc.coordLabel': 'Coordinates',
+      'loc.geoNote': 'Coordinates indicate the approximate center of the base. Visit and partnership inquiries are received through membership or the official app.',
+      'loc.distTitle': 'Check Distance from My Location',
+      'loc.distDesc': 'Press the button and your browser will locate you and calculate the straight-line distance to the research base. Your location is not stored anywhere.',
+      'loc.btn': 'Check Distance from My Location',
+      'loc.btnLoading': 'Locating…',
+      'loc.result': 'Approximately <b>{km}</b> from your current location (straight line)',
+      'loc.resultSub': 'Straight-line distance; actual travel distance differs. See the maps below for directions.',
+      'loc.near': 'You are within 1 km of the research base.',
+      'loc.pos': 'Your position: {lat}°N, {lon}°E',
+      'loc.errDenied': 'Location permission was denied. Please allow location access in your browser settings.',
+      'loc.errUnavailable': 'Your location is unavailable. Please check that location services are on.',
+      'loc.errTimeout': 'The location request timed out. Please try again.',
+      'loc.errUnsupported': 'This browser does not support location services.',
+      'loc.mapGoogle': 'Google Maps',
+      'loc.mapNaver': 'Naver Map',
+      'loc.mapKakao': 'Kakao Map',
+      'loc.mapAriaGoogle': 'Google Maps — open the base in maps',
+      'loc.mapAriaNaver': 'Naver Map — open the base in maps',
+      'loc.mapAriaKakao': 'Kakao Map — open the base in maps',
+      'app.eyebrow': 'OFFICIAL APP & SHARE',
+      'app.h2': 'Connected to the Official App',
+      'app.sub': 'Jeongrihak Research Institute · LJDT operates as a dedicated mini-app inside the Pickle app. Research records and proposals continue right there.',
+      'app.status': 'Pickle mini-app',
+      'app.cardTitle': 'LJDT Research Institute App',
+      'app.cardDesc': 'Three tabs: experimental auto-trading settings, a trading journal measured net of fees and taxes, and a proposal board that feeds Geumjeong Buffett LDT Asset Management.',
+      'app.tag1': 'Auto-Trading',
+      'app.tag2': 'Trading Journal',
+      'app.tag3': 'Proposals',
+      'app.open': 'Open in Pickle',
+      'app.hint': 'pickle:// links open only on devices with the Pickle app installed.',
+      'share.title': 'Share this page',
+      'share.desc': 'Copy the link or send it with your device share sheet.',
+      'share.btn': 'Share',
+      'share.copy': 'Copy link',
+      'share.copied': 'Link copied.',
+      'share.copyFail': 'Automatic copy is blocked. Press and hold the address above to copy it.',
+      'share.shareText': 'Jeongrihak Research Institute · LJDT — quantitative financial research affiliate',
+      'share.urlAria': 'Share URL',
+      'disc.title': 'Important Disclosures',
+      'disc.1': 'All content on this website is provided for informational purposes only and does not constitute an offer, solicitation, or investment advice regarding any financial instrument.',
+      'disc.2': 'Past performance and research results do not guarantee future returns, and investing carries the risk of loss of principal.',
+      'disc.3': 'Jeongrihak Research Institute · LJDT is a financial research affiliate of Geumjeong Buffett LDT Asset Management.',
+      'disc.4': 'Membership details are not sent to any server; they are stored only in the user\u2019s browser (localStorage).',
+      'footer.tag': 'Financial research affiliate of Geumjeong Buffett LDT Asset Management',
+      'footer.copy': '© 2026 Jeongrihak Research Institute · LJDT. All rights reserved.',
+      'modal.closeAria': 'Close',
+      'modal.title': 'Membership Request',
+      'modal.sub': 'Join Jeongrihak Research Institute · LJDT',
+      'modal.name': 'Name',
+      'modal.namePh': 'Your full name',
+      'modal.email': 'Email',
+      'modal.emailPh': 'name@example.com',
+      'modal.interest': 'Affiliation / Interest',
+      'modal.optQuant': 'Quant Research',
+      'modal.optQuantum': 'Quantum & Space',
+      'modal.optPartner': 'Partnership',
+      'modal.submit': 'Submit Request',
+      'modal.privacy': 'Your details are saved only in this browser (localStorage) and are never transmitted.',
+      'modal.errName': 'Please enter your name.',
+      'modal.errEmail': 'Please enter a valid email address.',
+      'modal.doneTitle': 'Membership Confirmed',
+      'modal.doneSub': 'You are now registered as a member of Jeongrihak Research Institute · LJDT.',
+      'modal.doneDate': 'Registered',
+      'modal.doneSaved': 'Stored only in this browser',
+      'modal.edit': 'Edit details',
+      'modal.close': 'Close'
+    }
+  };
+
+  /* ================= State & helpers ================= */
+  var state = {
+    lang: 'ko',
+    locating: false,
+    distance: null,      /* { lat, lon, km } */
+    distErr: null,       /* i18n key */
+    modalView: 'form',   /* 'form' | 'done' */
+    pendingMember: null
+  };
+
+  function $(id) { return document.getElementById(id); }
+  function t(key) {
+    var dict = I18N[state.lang] || I18N.ko;
+    return Object.prototype.hasOwnProperty.call(dict, key) ? dict[key] : (I18N.ko[key] || '');
+  }
+  function storeGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function storeSet(k, v) { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } }
+
+  var toastEl = $('toast');
+  var toastTimer = null;
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2400);
+  }
+
+  /* ================= Language ================= */
+  function applyLang(lang) {
+    state.lang = (lang === 'en') ? 'en' : 'ko';
+    var dict = I18N[state.lang];
+    document.documentElement.lang = state.lang;
+    document.title = dict['meta.title'];
+    var md = $('metaDesc'); if (md) md.setAttribute('content', dict['meta.desc']);
+    var ot = $('ogTitle'); if (ot) ot.setAttribute('content', dict['meta.title']);
+    var od = $('ogDesc'); if (od) od.setAttribute('content', dict['meta.desc']);
+
+    document.querySelectorAll('[data-i18n]').forEach(function (el) {
+      var k = el.getAttribute('data-i18n');
+      if (dict[k] != null) el.innerHTML = dict[k];
+    });
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(function (el) {
+      var k = el.getAttribute('data-i18n-placeholder');
+      if (dict[k] != null) el.setAttribute('placeholder', dict[k]);
+    });
+    document.querySelectorAll('[data-i18n-aria]').forEach(function (el) {
+      var k = el.getAttribute('data-i18n-aria');
+      if (dict[k] != null) el.setAttribute('aria-label', dict[k]);
+    });
+    document.querySelectorAll('.lang-toggle button').forEach(function (b) {
+      var on = b.getAttribute('data-lang') === state.lang;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+
+    updateMemberUI();
+    renderDistBtn();
+    renderDistance();
+    renderModalState();
+    storeSet(LANG_KEY, state.lang);
+  }
+
+  document.querySelectorAll('.lang-toggle button').forEach(function (b) {
+    b.addEventListener('click', function () { applyLang(b.getAttribute('data-lang')); });
+  });
+
+  /* ================= Header: scroll, mobile menu, active nav ================= */
+  var header = $('siteHeader');
+  window.addEventListener('scroll', function () {
+    header.classList.toggle('scrolled', window.scrollY > 8);
+  }, { passive: true });
+
+  var hamburger = $('hamburgerBtn');
+  var mobileMenu = $('mobileMenu');
+  function setMenu(open) {
+    mobileMenu.classList.toggle('open', open);
+    hamburger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    hamburger.setAttribute('aria-label', open ? (state.lang === 'ko' ? '메뉴 닫기' : 'Close menu') : t('nav.menuAria'));
+    document.body.style.overflow = open ? 'hidden' : '';
+  }
+  hamburger.addEventListener('click', function () { setMenu(!mobileMenu.classList.contains('open')); });
+  mobileMenu.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
+
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('#mainNav a'));
+  if ('IntersectionObserver' in window) {
+    var navObs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        var id = en.target.id;
+        navLinks.forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === '#' + id); });
+      });
+    }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
+    ['vision', 'pillars', 'location', 'app'].forEach(function (id) {
+      var s = document.getElementById(id); if (s) navObs.observe(s);
+    });
+  }
+
+  /* ================= Reveal on scroll ================= */
+  var revealEls = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var revObs = new IntersectionObserver(function (entries, obs) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add('in'); obs.unobserve(en.target); }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
+    revealEls.forEach(function (el) { revObs.observe(el); });
+  } else {
+    revealEls.forEach(function (el) { el.classList.add('in'); });
+  }
+
+  /* ================= Membership (localStorage) ================= */
+  function getMember() {
+    var raw = storeGet(MEMBER_KEY);
+    if (!raw) return null;
+    try {
+      var m = JSON.parse(raw);
+      return (m && m.name && m.email) ? m : null;
+    } catch (e) { return null; }
+  }
+
+  function updateMemberUI() {
+    var m = getMember();
+    var label = m ? (t('nav.memberPrefix') + m.name) : t('nav.join');
+    var hb = $('headerJoinBtn');
+    if (hb) { hb.textContent = label; hb.classList.toggle('is-member', !!m); }
+    var mb = $('mmJoinBtn');
+    if (mb) mb.textContent = m ? label : t('nav.join');
+    var band = $('bandJoinBtn');
+    if (band) band.firstElementChild.textContent = m ? label : t('mem.cta');
+  }
+
+  var modal = $('memberModal');
+  var modalFormView = $('modalFormView');
+  var modalDoneView = $('modalDoneView');
+  var lastFocus = null;
+
+  function toggleInvalid(fieldId, invalid) {
+    var el = $(fieldId);
+    if (el) el.classList.toggle('invalid', !!invalid);
+  }
+
+  function prefillForm(m) {
+    $('mName').value = m ? (m.name || '') : '';
+    $('mEmail').value = m ? (m.email || '') : '';
+    $('mInterest').value = (m && INTEREST_KEYS[m.interest]) ? m.interest : 'quant';
+    toggleInvalid('fieldName', false);
+    toggleInvalid('fieldEmail', false);
+  }
+
+  function fmtDate(iso) {
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return iso || '';
+    try {
+      return d.toLocaleString(state.lang === 'ko' ? 'ko-KR' : 'en-US', { year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' });
+    } catch (e) { return d.toISOString().slice(0, 16).replace('T', ' '); }
+  }
+
+  function renderModalState() {
+    if (!modal) return;
+    var m = getMember() || state.pendingMember;
+    modal.setAttribute('aria-label', t(state.modalView === 'form' ? 'modal.title' : 'modal.doneTitle'));
+    if (state.modalView === 'form') {
+      modalFormView.hidden = false;
+      modalDoneView.hidden = true;
+    } else {
+      modalFormView.hidden = true;
+      modalDoneView.hidden = false;
+      if (m) {
+        $('doneName').textContent = m.name;
+        $('doneEmail').textContent = m.email;
+        $('doneInterest').textContent = t(INTEREST_KEYS[m.interest] || 'modal.optQuant');
+        $('doneDate').textContent = fmtDate(m.ts);
+      }
+    }
+  }
+
+  function openModal() {
+    if (!modal) return;
+    setMenu(false);
+    lastFocus = document.activeElement;
+    var m = getMember();
+    state.modalView = m ? 'done' : 'form';
+    if (state.modalView === 'form') prefillForm(m);
+    renderModalState();
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    setTimeout(function () {
+      if (state.modalView === 'form') $('mName').focus();
+      else $('doneCloseBtn').focus();
+    }, 60);
+  }
+
+  function closeModal() {
+    if (!modal || !modal.classList.contains('open')) return;
+    modal.classList.remove('open');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
+  }
+
+  document.querySelectorAll('[data-open-modal]').forEach(function (b) {
+    b.addEventListener('click', openModal);
+  });
+  if ($('mmJoinBtn')) $('mmJoinBtn').addEventListener('click', openModal);
+  if ($('bandJoinBtn')) $('bandJoinBtn').addEventListener('click', openModal);
+  if ($('modalCloseBtn')) $('modalCloseBtn').addEventListener('click', closeModal);
+  if ($('doneCloseBtn')) $('doneCloseBtn').addEventListener('click', closeModal);
+  if (modal) {
+    modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
+  }
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && modal && modal.classList.contains('open')) closeModal();
+  });
+  if (modal) {
+    modal.addEventListener('keydown', function (e) {
+      if (e.key !== 'Tab') return;
+      var focusables = Array.prototype.slice.call(modal.querySelectorAll('button, input, select, a[href]')).filter(function (el) {
+        return !el.disabled && el.offsetParent !== null;
+      });
+      if (!focusables.length) return;
+      var first = focusables[0];
+      var last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
+  }
+
+  if ($('editMemberBtn')) {
+    $('editMemberBtn').addEventListener('click', function () {
+      var m = getMember() || state.pendingMember;
+      state.modalView = 'form';
+      prefillForm(m);
+      renderModalState();
+      $('mName').focus();
+    });
+  }
+
+  ['mName', 'mEmail'].forEach(function (id) {
+    var el = $(id); if (!el) return;
+    el.addEventListener('input', function () {
+      toggleInvalid(id === 'mName' ? 'fieldName' : 'fieldEmail', false);
+    });
+  });
+
+  if ($('memberForm')) {
+    $('memberForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var name = $('mName').value.trim();
+      var email = $('mEmail').value.trim();
+      var interest = $('mInterest').value;
+      var emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
+      var nameOk = name.length > 0;
+      toggleInvalid('fieldName', !nameOk);
+      toggleInvalid('fieldEmail', !emailOk);
+      if (!nameOk) { $('mName').focus(); return; }
+      if (!emailOk) { $('mEmail').focus(); return; }
+      if (!INTEREST_KEYS[interest]) interest = 'quant';
+      var member = { name: name, email: email, interest: interest, ts: new Date().toISOString() };
+      var saved = storeSet(MEMBER_KEY, JSON.stringify(member));
+      state.pendingMember = saved ? null : member;
+      state.modalView = 'done';
+      updateMemberUI();
+      renderModalState();
+      $('doneCloseBtn').focus();
+    });
+  }
+
+  /* ================= Location & distance ================= */
+  function haversine(lat1, lon1, lat2, lon2) {
+    var R = 6371;
+    var toRad = function (d) { return d * Math.PI / 180; };
+    var dLat = toRad(lat2 - lat1);
+    var dLon = toRad(lon2 - lon1);
+    var a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+            Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) *
+            Math.sin(dLon / 2) * Math.sin(dLon / 2);
+    return 2 * R * Math.asin(Math.min(1, Math.sqrt(a)));
+  }
+
+  function fmtDistance(km) {
+    if (km < 1) {
+      var m = Math.round(km * 1000);
+      try { return m.toLocaleString(state.lang === 'ko' ? 'ko-KR' : 'en-US') + ' m'; }
+      catch (e) { return m + ' m'; }
+    }
+    return km.toFixed(1) + ' km';
+  }
+
+  var distBtn = $('distBtn');
+  var distBtnText = $('distBtnText');
+
+  function renderDistBtn() {
+    if (!distBtn || !distBtnText) return;
+    distBtn.disabled = !!state.locating;
+    distBtnText.textContent = state.locating ? t('loc.btnLoading') : t('loc.btn');
+  }
+
+  function renderDistance() {
+    var res = $('distResult');
+    var err = $('distErr');
+    if (!res || !err) return;
+    if (state.distance) {
+      var d = state.distance;
+      $('distKm').innerHTML = t('loc.result').replace('{km}', fmtDistance(d.km));
+      $('distSub').textContent = (d.km <= 1 ? t('loc.near') + ' ' : '') + t('loc.resultSub');
+      $('distPos').textContent = t('loc.pos').replace('{lat}', d.lat.toFixed(3)).replace('{lon}', d.lon.toFixed(3));
+      res.classList.add('show');
+      err.classList.remove('show');
+    } else {
+      res.classList.remove('show');
+      if (state.distErr) {
+        err.textContent = t(state.distErr);
+        err.classList.add('show');
+      } else {
+        err.classList.remove('show');
+      }
+    }
+  }
+
+  if (distBtn) {
+    distBtn.addEventListener('click', function () {
+      if (state.locating) return;
+      if (!('geolocation' in navigator) || !navigator.geolocation) {
+        state.distance = null; state.distErr = 'loc.errUnsupported';
+        renderDistance();
+        return;
+      }
+      state.locating = true;
+      state.distErr = null;
+      renderDistBtn();
+      renderDistance();
+      try {
+        navigator.geolocation.getCurrentPosition(function (pos) {
+          state.locating = false;
+          state.distErr = null;
+          var c = pos.coords;
+          state.distance = {
+            lat: c.latitude,
+            lon: c.longitude,
+            km: haversine(c.latitude, c.longitude, BASE.lat, BASE.lon)
+          };
+          renderDistBtn();
+          renderDistance();
+        }, function (error) {
+          state.locating = false;
+          state.distance = null;
+          var code = error && error.code;
+          state.distErr = (code === 1) ? 'loc.errDenied' : (code === 3 ? 'loc.errTimeout' : 'loc.errUnavailable');
+          renderDistBtn();
+          renderDistance();
+        }, { enableHighAccuracy: false, timeout: 12000, maximumAge: 60000 });
+      } catch (e) {
+        state.locating = false;
+        state.distance = null;
+        state.distErr = 'loc.errUnavailable';
+        renderDistBtn();
+        renderDistance();
+      }
+    });
+  }
+
+  /* ================= Share & copy ================= */
+  var shareHint = $('shareHint');
+  var shareInput = $('shareUrl');
+
+  function copyLink() {
+    var url = SITE_URL;
+    var done = function (ok) {
+      if (ok) {
+        if (shareHint) shareHint.hidden = true;
+        showToast(t('share.copied'));
+      } else {
+        if (shareHint) shareHint.hidden = false;
+        if (shareInput) { shareInput.focus(); try { shareInput.select(); shareInput.setSelectionRange(0, url.length); } catch (e) {} }
+      }
+    };
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(url).then(function () { done(true); }, function () { done(execCopy(url)); });
+    } else {
+      done(execCopy(url));
+    }
+  }
+
+  function execCopy(url) {
+    try {
+      if (shareInput) {
+        shareInput.focus();
+        shareInput.select();
+        try { shareInput.setSelectionRange(0, url.length); } catch (e) {}
+      }
+      return document.execCommand('copy');
+    } catch (e) { return false; }
+  }
+
+  function sharePage() {
+    var data = { title: document.title, text: t('share.shareText'), url: SITE_URL };
+    if (navigator.share) {
+      navigator.share(data).catch(function (err) {
+        if (err && err.name === 'AbortError') return;
+        copyLink();
+      });
+    } else {
+      copyLink();
+    }
+  }
+
+  if ($('shareBtn')) $('shareBtn').addEventListener('click', sharePage);
+  if ($('copyBtn')) $('copyBtn').addEventListener('click', copyLink);
+  if (shareInput) shareInput.addEventListener('focus', function () { shareInput.select(); });
+
+  /* ================= Init ================= */
+  var urlLang = null;
+  try { urlLang = new URLSearchParams(window.location.search).get('lang'); } catch (e) {}
+  var savedLang = storeGet(LANG_KEY);
+  var initialLang = (urlLang === 'en' || urlLang === 'ko') ? urlLang : (savedLang === 'en' ? 'en' : 'ko');
+  applyLang(initialLang);
+})();
+</script>
+</body>
+</html>
