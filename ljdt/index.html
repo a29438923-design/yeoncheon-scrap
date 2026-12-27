@@ -1317,8 +1317,8 @@
   document.querySelectorAll('[data-open-modal]').forEach(function (b) {
     b.addEventListener('click', openModal);
   });
+  if ($('headerJoinBtn')) $('headerJoinBtn').addEventListener('click', openModal);
   if ($('mmJoinBtn')) $('mmJoinBtn').addEventListener('click', openModal);
-  if ($('bandJoinBtn')) $('bandJoinBtn').addEventListener('click', openModal);
   if ($('modalCloseBtn')) $('modalCloseBtn').addEventListener('click', closeModal);
   if ($('doneCloseBtn')) $('doneCloseBtn').addEventListener('click', closeModal);
   if (modal) {
