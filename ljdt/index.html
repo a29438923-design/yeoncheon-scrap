@@ -393,7 +393,6 @@
       <a href="#vision" data-i18n="nav.vision">연구 철학</a>
       <a href="#pillars" data-i18n="nav.pillars">연구 분야</a>
       <a href="#location" data-i18n="nav.location">거점</a>
-      <a href="#app" data-i18n="nav.app">앱 연결</a>
     </nav>
 
     <div class="header-actions">
@@ -413,7 +412,6 @@
   <a class="mm-link" href="#vision" data-i18n="nav.vision">연구 철학</a>
   <a class="mm-link" href="#pillars" data-i18n="nav.pillars">연구 분야</a>
   <a class="mm-link" href="#location" data-i18n="nav.location">거점</a>
-  <a class="mm-link" href="#app" data-i18n="nav.app">앱 연결</a>
   <button type="button" class="btn btn-dark mm-cta" id="mmJoinBtn" data-i18n="nav.join">회원가입</button>
 </div>
 
@@ -672,54 +670,26 @@
     </div>
   </section>
 
-  <!-- ================= APP & SHARE ================= -->
-  <section class="section" id="app">
+  <!-- ================= SHARE ================= -->
+  <section class="section" id="share">
     <div class="wrap">
-      <div class="sec-head reveal">
-        <p class="eyebrow" data-i18n="app.eyebrow">OFFICIAL APP &amp; SHARE</p>
-        <h2 data-i18n="app.h2">공식 앱과 연결</h2>
-        <p data-i18n="app.sub">정리학연구소 LJDT운용사는 Pickle 앱 안에서 열리는 전용 미니앱으로 운영됩니다. 연구 기록과 제안은 이 앱에서 바로 이어집니다.</p>
-      </div>
-
-      <div class="app-grid">
-        <div class="app-card reveal">
-          <div class="app-card-inner">
-            <div class="app-top">
-              <span class="app-mark" aria-hidden="true">LJDT</span>
-              <span class="app-status" data-i18n="app.status">Pickle 미니앱</span>
-            </div>
-            <h3 data-i18n="app.cardTitle">정리학연구소 LJDT운용사 앱</h3>
-            <p class="app-desc" data-i18n="app.cardDesc">실험용 자동매매 설정, 수수료·세금을 차감한 순수익 기준의 매매일지, 본사 금정버핏LDT운용사로 올리는 수익 증대 제안란 — 세 개의 탭으로 구성되어 있습니다.</p>
-            <div class="app-tags">
-              <span class="tag tag-d" data-i18n="app.tag1">자동매매</span>
-              <span class="tag tag-d" data-i18n="app.tag2">매매일지</span>
-              <span class="tag tag-d" data-i18n="app.tag3">제안</span>
-            </div>
-            <div class="app-actions">
-              <a class="btn btn-light" href="pickle://mini-app?id=1cf4b74b-2b7c-4b8a-aca4-324181d25dd5" data-i18n="app.open">Pickle에서 앱 열기</a>
-            </div>
-            <p class="app-hint" data-i18n="app.hint">pickle:// 링크는 Pickle 앱이 설치된 기기에서만 열립니다.</p>
-          </div>
+      <div class="share-card reveal" style="max-width:680px">
+        <h3 data-i18n="share.title">이 페이지 공유</h3>
+        <p data-i18n="share.desc">링크를 복사하거나 기기의 공유 시트로 보내세요.</p>
+        <div class="share-field">
+          <input id="shareUrl" type="text" readonly value="https://a29438923-design.github.io/yeoncheon-scrap/ljdt/" aria-label="공유 주소" data-i18n-aria="share.urlAria">
         </div>
-
-        <div class="share-card reveal">
-          <h3 data-i18n="share.title">이 페이지 공유</h3>
-          <p data-i18n="share.desc">링크를 복사하거나 기기의 공유 시트로 보내세요.</p>
-          <div class="share-field">
-            <input id="shareUrl" type="text" readonly value="https://a29438923-design.github.io/yeoncheon-scrap/ljdt/" aria-label="공유 주소" data-i18n-aria="share.urlAria">
-          </div>
-          <div class="share-actions">
-            <button type="button" class="btn btn-dark" id="shareBtn">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/>
-                <path d="M8.2 10.8l7.6-4.6M8.2 13.2l7.6 4.6"/>
-              </svg>
-              <span data-i18n="share.btn">공유하기</span>
-            </button>
-            <button type="button" class="btn btn-outline" id="copyBtn" data-i18n="share.copy">링크 복사</button>
-          </div>
-          <p class="share-hint" id="shareHint" hidden data-i18n="share.copyFail">자동 복사가 막혀 있습니다. 위 주소를 길게 눌러 복사해 주세요.</p>
+        <div class="share-actions">
+          <button type="button" class="btn btn-dark" id="shareBtn">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/>
+              <path d="M8.2 10.8l7.6-4.6M8.2 13.2l7.6 4.6"/>
+            </svg>
+            <span data-i18n="share.btn">공유하기</span>
+          </button>
+          <button type="button" class="btn btn-outline" id="copyBtn" data-i18n="share.copy">링크 복사</button>
         </div>
+        <p class="share-hint" id="shareHint" hidden data-i18n="share.copyFail">자동 복사가 막혀 있습니다. 위 주소를 길게 눌러 복사해 주세요.</p>
       </div>
     </div>
   </section>
@@ -760,7 +730,6 @@
         <a href="#vision" data-i18n="nav.vision">연구 철학</a>
         <a href="#pillars" data-i18n="nav.pillars">연구 분야</a>
         <a href="#location" data-i18n="nav.location">거점</a>
-        <a href="#app" data-i18n="nav.app">앱 연결</a>
         <a href="#disclosures" data-i18n="nav.disc">고지</a>
       </nav>
     </div>
