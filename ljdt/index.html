@@ -335,11 +335,11 @@
     :root{--head-h:64px}
     .wrap{padding:0 20px}
     .header-inner{padding:0 16px;gap:10px}
-    .brand{gap:8px}
+    .brand{gap:8px;flex:1 1 auto;min-width:0}
     .brand-mark{width:30px;height:30px}
     .brand-name{font-size:14.5px}
     .brand-sub{display:none}
-    .header-actions{gap:6px}
+    .header-actions{gap:6px;flex:0 0 auto}
     .lang-toggle button{min-width:36px;min-height:34px;padding:0 6px}
     .hamburger{width:40px;height:40px}
     .mobile-menu{padding:6px 20px 40px}
@@ -362,7 +362,13 @@
     .done-title{margin-right:0}
     .footer-bottom{flex-direction:column;align-items:flex-start;gap:6px}
   }
+  @media (max-width:400px){
+    .map-links{gap:4px}
+    .map-link{font-size:11.5px;gap:3px;padding:0 2px}
+    .brand-name{font-size:13.5px}
+  }
 </style>
+<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
 </head>
 <body>
 
