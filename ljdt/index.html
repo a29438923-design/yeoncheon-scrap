@@ -167,6 +167,75 @@
   .pillar-foot{margin-top:auto;padding-top:16px;border-top:1px solid var(--line-2);font-size:12px;font-weight:600;letter-spacing:.01em;color:var(--gold-ink);line-height:1.6}
   .pillar-foot::before{content:"→ ";opacity:.8}
 
+  /* ---------- Portfolio ---------- */
+  .pf-kicker{font-family:var(--latin);font-style:italic;font-size:13px;letter-spacing:.08em;color:var(--gold-ink);margin:0 0 6px;line-height:1.35}
+  .pf-frame{border:1px solid var(--line);border-radius:var(--r);background:var(--white);padding:38px 36px 34px;margin-bottom:56px}
+  .pf-frame-head{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;flex-wrap:wrap;padding-bottom:22px;border-bottom:1px solid var(--line-2)}
+  .pf-frame-title{font-family:var(--serif);font-size:clamp(1.25rem,2.2vw,1.6rem);font-weight:600;letter-spacing:-.02em;line-height:1.35;margin:0;color:var(--ink)}
+  .pf-stamp{flex-shrink:0;font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-ink);border:1px solid rgba(154,123,79,.42);border-radius:2px;padding:5px 9px;line-height:1.2;white-space:nowrap}
+  .pf-bar-wrap{margin:30px 0 4px}
+  .pf-bar{display:flex;gap:3px;height:34px;border-radius:2px;overflow:hidden}
+  .pf-frame.in .pf-bar{animation:pfBarIn .85s cubic-bezier(.2,.8,.2,1) both}
+  @keyframes pfBarIn{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+  .pf-seg{display:flex;align-items:center;justify-content:center;min-width:0;font-size:12px;font-weight:700;letter-spacing:.04em;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .pf-seg-a{width:50%;background:linear-gradient(90deg,#0B121C,#1B2838);color:var(--gold-light)}
+  .pf-seg-b{width:30%;background:linear-gradient(90deg,#9A7B4F,#85683F);color:#fff}
+  .pf-seg-c{width:20%;background:linear-gradient(90deg,#C2A577,#D3BA92);color:var(--ink)}
+  .pf-scale{display:flex;justify-content:space-between;margin-top:8px;font-size:10.5px;letter-spacing:.06em;color:var(--slate);font-variant-numeric:tabular-nums}
+  .pf-axes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);margin-top:26px}
+  .pf-axis{padding:26px 26px 0;border-left:1px solid var(--line-2)}
+  .pf-axis:first-child{border-left:0;padding-left:0}
+  .pf-axis:last-child{padding-right:0}
+  .pf-axis-a{--dot:#0B121C}
+  .pf-axis-b{--dot:#9A7B4F}
+  .pf-axis-c{--dot:#C2A577}
+  .pf-axis-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:12px}
+  .pf-axis-pct{font-family:var(--latin);font-size:2.15rem;font-weight:600;line-height:1;color:var(--ink);letter-spacing:-.02em;white-space:nowrap}
+  .pf-axis-pct small{font-size:.95rem;font-weight:500;color:var(--gold-ink);margin-left:2px}
+  .pf-axis-code{font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--slate);text-align:right;line-height:1.4}
+  .pf-axis-code::before{content:"";display:inline-block;width:8px;height:8px;border-radius:1px;margin-right:6px;background:var(--dot,#9A7B4F)}
+  .pf-axis h4{font-family:var(--serif);font-size:1.12rem;font-weight:600;letter-spacing:-.01em;line-height:1.4;margin:0 0 10px;color:var(--ink)}
+  .pf-axis p{font-size:.88rem;color:var(--slate);line-height:1.85;margin:0 0 16px}
+  .pf-axis .pf-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:4px}
+  .pf-tracks-head{margin-bottom:24px}
+  .pf-tracks-sub{color:var(--slate);font-size:.94rem;line-height:1.85;margin:10px 0 0;max-width:720px}
+  .pf-tracks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+  .pf-track{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:var(--r);background:var(--white);padding:30px 28px 24px;transition:border-color .25s ease,box-shadow .25s ease,transform .25s ease}
+  .pf-track:hover{border-color:rgba(154,123,79,.6);box-shadow:0 20px 46px rgba(11,18,28,.08);transform:translateY(-3px)}
+  .pf-track-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:18px}
+  .pf-track-no{font-family:var(--latin);font-style:italic;font-size:13px;letter-spacing:.1em;color:var(--gold-ink);line-height:1}
+  .pf-track-badge{font-size:10.5px;font-weight:700;letter-spacing:.08em;color:#fff;background:var(--ink);border-radius:2px;padding:5px 9px;line-height:1.2;white-space:nowrap}
+  .pf-track:nth-child(2) .pf-track-badge{background:var(--gold)}
+  .pf-track:nth-child(3) .pf-track-badge{background:transparent;color:var(--gold-ink);border:1px solid rgba(154,123,79,.45)}
+  .pf-track-name{font-family:var(--serif);font-size:1.3rem;font-weight:600;letter-spacing:-.015em;line-height:1.35;margin:0 0 4px;color:var(--ink)}
+  .pf-track-sub{font-family:var(--latin);font-style:italic;font-size:12.5px;color:var(--slate);letter-spacing:.02em;margin:0 0 20px;line-height:1.5}
+  .pf-specs{margin:0 0 18px;border-top:1px solid var(--line)}
+  .pf-specs > div{display:grid;grid-template-columns:84px minmax(0,1fr);gap:10px;padding:9px 0;border-bottom:1px solid var(--line-2);font-size:12.5px;line-height:1.6}
+  .pf-specs dt{color:var(--slate);font-weight:600;font-size:11.5px;letter-spacing:.02em;margin:0}
+  .pf-specs dd{margin:0;color:var(--ink);font-weight:500;font-variant-numeric:tabular-nums}
+  .pf-track-desc{font-size:.88rem;color:var(--slate);line-height:1.85;margin:0 0 18px}
+  .pf-track-foot{margin-top:auto;padding-top:14px;border-top:1px solid var(--line-2);font-size:12px;font-weight:600;letter-spacing:.01em;color:var(--gold-ink);line-height:1.6}
+  .pf-track-foot::before{content:"→ ";opacity:.8}
+  .pf-risk{position:relative;overflow:hidden;margin-top:56px;background:var(--ink);color:#fff;border-radius:var(--r);padding:40px 38px 34px}
+  .pf-risk::after{content:"";position:absolute;right:-140px;top:-180px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(154,123,79,.26),rgba(154,123,79,0) 68%);pointer-events:none}
+  .pf-risk > *{position:relative;z-index:1}
+  .pf-risk .pf-kicker{color:var(--gold-light)}
+  .pf-risk .pf-frame-title{color:#fff}
+  .pf-risk-head{padding-bottom:22px;border-bottom:1px solid var(--line-d);margin-bottom:26px}
+  .pf-risk-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 36px;margin-bottom:30px}
+  .pf-risk-item{position:relative;padding-left:34px}
+  .pf-risk-no{position:absolute;left:0;top:1px;font-family:var(--latin);font-style:italic;font-size:14px;color:var(--gold-light);letter-spacing:.06em;line-height:1.5}
+  .pf-risk-item h4{font-family:var(--serif);font-size:1.06rem;font-weight:600;letter-spacing:-.01em;margin:0 0 6px;color:#fff;line-height:1.4}
+  .pf-risk-item p{margin:0;font-size:.86rem;line-height:1.8;color:rgba(255,255,255,.7)}
+  .pf-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line-d);border-bottom:1px solid var(--line-d);margin-bottom:24px}
+  .pf-step{padding:18px 20px;border-left:1px solid var(--line-d2)}
+  .pf-step:first-child{border-left:0;padding-left:0}
+  .pf-step-k{font-family:var(--latin);font-size:14px;letter-spacing:.04em;color:var(--gold-light);font-variant-numeric:tabular-nums;line-height:1.3}
+  .pf-step-t{font-size:.84rem;color:rgba(255,255,255,.82);line-height:1.6;margin-top:4px;font-weight:500}
+  .pf-step.is-target .pf-step-k{color:#fff}
+  .pf-step.is-target .pf-step-t{color:var(--gold-light);font-weight:600}
+  .pf-note{margin:0;font-size:.8rem;line-height:1.75;color:rgba(255,255,255,.52);border-left:2px solid var(--gold);padding-left:14px}
+
   /* ---------- Membership band ---------- */
   .membership{position:relative;background:var(--ink);color:#fff;padding:88px 0;overflow:hidden}
   .membership::after{content:"";position:absolute;right:-160px;bottom:-240px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(154,123,79,.28),rgba(154,123,79,0) 68%);pointer-events:none}
@@ -259,7 +328,8 @@
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
     .reveal{opacity:1;transform:none;transition:none}
-    .pillar,.btn,.mobile-menu.open{transition:none;animation:none}
+    .pillar,.pf-track,.btn,.mobile-menu.open{transition:none;animation:none}
+    .pf-bar{animation:none!important}
   }
 
   /* ---------- Modal ---------- */
@@ -308,6 +378,10 @@
     .glance{max-width:620px}
     .pillars-grid{grid-template-columns:minmax(0,1fr)}
     .pillar{padding:30px 26px 26px}
+    .pf-axes{grid-template-columns:minmax(0,1fr)}
+    .pf-axis{border-left:0;border-top:1px solid var(--line-2);padding:22px 0 20px}
+    .pf-axis:first-child{border-top:0;padding-top:22px}
+    .pf-tracks{grid-template-columns:minmax(0,1fr)}
     .app-grid,.loc-grid{grid-template-columns:minmax(0,1fr)}
     .mem-grid{flex-direction:column;align-items:flex-start}
     .mem-actions{min-width:0;width:100%;max-width:320px}
@@ -330,6 +404,15 @@
     .footer-nav{justify-content:flex-start}
     .disclosures{padding:60px 0}
     .membership{padding:68px 0}
+    .pf-frame{padding:28px 22px 24px}
+    .pf-risk{padding:30px 22px 26px}
+    .pf-risk-grid{grid-template-columns:minmax(0,1fr);gap:20px}
+    .pf-steps{grid-template-columns:minmax(0,1fr)}
+    .pf-step{border-left:0;border-top:1px solid var(--line-d2);padding:14px 0}
+    .pf-step:first-child{border-top:0;padding-top:14px}
+    .pf-bar{height:30px}
+    .pf-seg{font-size:11px}
+    .pf-specs > div{grid-template-columns:96px minmax(0,1fr)}
   }
   @media (max-width:600px){
     :root{--head-h:64px}
@@ -353,6 +436,8 @@
     .section{padding:68px 0}
     .vision-quote{padding-left:18px;font-size:1.22rem}
     .pillar{padding:26px 22px 22px}
+    .pf-track{padding:26px 22px 22px}
+    .pf-seg{font-size:10.5px}
     .geo-panel,.dist-card,.app-card,.share-card{padding:26px 22px}
     .geo-top{flex-direction:column;gap:10px}
     .map-links{gap:6px}
@@ -392,6 +477,7 @@
     <nav class="main-nav" id="mainNav" aria-label="주요 메뉴" data-i18n-aria="nav.aria">
       <a href="#vision" data-i18n="nav.vision">연구 철학</a>
       <a href="#pillars" data-i18n="nav.pillars">연구 분야</a>
+      <a href="#portfolio" data-i18n="nav.portfolio">포트폴리오</a>
       <a href="#location" data-i18n="nav.location">거점</a>
     </nav>
 
@@ -411,6 +497,7 @@
 <div class="mobile-menu" id="mobileMenu">
   <a class="mm-link" href="#vision" data-i18n="nav.vision">연구 철학</a>
   <a class="mm-link" href="#pillars" data-i18n="nav.pillars">연구 분야</a>
+  <a class="mm-link" href="#portfolio" data-i18n="nav.portfolio">포트폴리오</a>
   <a class="mm-link" href="#location" data-i18n="nav.location">거점</a>
   <button type="button" class="btn btn-dark mm-cta" id="mmJoinBtn" data-i18n="nav.join">회원가입</button>
 </div>
@@ -579,6 +666,190 @@
     </div>
   </section>
 
+  <!-- ================= PORTFOLIO ================= -->
+  <section class="section off" id="portfolio">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow" data-i18n="pf.eyebrow">PORTFOLIO · CAPITAL ALLOCATION</p>
+        <h2 data-i18n="pf.h2">자본 배분과 운용 포트폴리오</h2>
+        <p data-i18n="pf.sub">정리학연구소 LJDT운용사는 시장에서 얻은 수익을 단기 알파, 실물 인프라, 미래 과학의 세 축으로 배분합니다. 모든 운용은 수수료·거래세를 차감한 순손익 기준으로 검증합니다.</p>
+      </div>
+
+      <!-- Target Capital Framework -->
+      <div class="pf-frame reveal">
+        <div class="pf-frame-head">
+          <div>
+            <p class="pf-kicker" data-i18n="pf.frame.kicker">TARGET CAPITAL FRAMEWORK</p>
+            <h3 class="pf-frame-title" data-i18n="pf.frame.title">목표 자본 배분 프레임워크</h3>
+          </div>
+          <span class="pf-stamp" data-i18n="pf.frame.stamp">목표 비중</span>
+        </div>
+
+        <div class="pf-bar-wrap">
+          <div class="pf-bar" role="img" aria-label="목표 자본 배분: 정량 단기 알파 50%, 실물 인프라 30%, 미래 과학·공익 환원 20%" data-i18n-aria="pf.bar.aria">
+            <span class="pf-seg pf-seg-a" data-i18n="pf.bar.s1">50%</span>
+            <span class="pf-seg pf-seg-b" data-i18n="pf.bar.s2">30%</span>
+            <span class="pf-seg pf-seg-c" data-i18n="pf.bar.s3">20%</span>
+          </div>
+          <div class="pf-scale" aria-hidden="true">
+            <span>0</span><span>25</span><span>50</span><span>75</span><span>100%</span>
+          </div>
+        </div>
+
+        <div class="pf-axes">
+          <article class="pf-axis pf-axis-a">
+            <div class="pf-axis-head">
+              <span class="pf-axis-pct num"><span data-i18n="pf.a1.num">50</span><small>%</small></span>
+              <span class="pf-axis-code" data-i18n="pf.a1.code">CORE QUANT ALPHA</span>
+            </div>
+            <h4 data-i18n="pf.a1.title">정량 단기 알파 운용</h4>
+            <p data-i18n="pf.a1.desc">1H+15m 멀티 타임프레임 추세·횡보 돌파와 5m SMC 스캘핑으로 현금흐름을 창출하는 핵심 운용 축입니다. 국내 대형 우량주(005930 등)와 글로벌 유동성 자산(BTCUSDT)을 주요 대상으로 합니다.</p>
+            <div class="pf-tags">
+              <span class="tag" data-i18n="pf.a1.t1">1H + 15m MTF</span>
+              <span class="tag" data-i18n="pf.a1.t2">5m SMC Scalping</span>
+              <span class="tag" data-i18n="pf.a1.t3">005930 · BTCUSDT</span>
+            </div>
+          </article>
+
+          <article class="pf-axis pf-axis-b">
+            <div class="pf-axis-head">
+              <span class="pf-axis-pct num"><span data-i18n="pf.a2.num">30</span><small>%</small></span>
+              <span class="pf-axis-code" data-i18n="pf.a2.code">REAL-ECONOMY BASE</span>
+            </div>
+            <h4 data-i18n="pf.a2.title">실물 인프라 · 현금흐름</h4>
+            <p data-i18n="pf.a2.desc">그룹 내 실물 사업(F&amp;B 프랜차이즈·순환자원·환경 인프라)과의 안정적 현금흐름을 연계해 운용의 하방을 받치는 기반 축입니다.</p>
+            <div class="pf-tags">
+              <span class="tag" data-i18n="pf.a2.t1">F&amp;B Franchise</span>
+              <span class="tag" data-i18n="pf.a2.t2">Circular Resources</span>
+              <span class="tag" data-i18n="pf.a2.t3">Environmental Infrastructure</span>
+            </div>
+          </article>
+
+          <article class="pf-axis pf-axis-c">
+            <div class="pf-axis-head">
+              <span class="pf-axis-pct num"><span data-i18n="pf.a3.num">20</span><small>%</small></span>
+              <span class="pf-axis-code" data-i18n="pf.a3.code">QUANTUM &amp; SPACE ENDOWMENT</span>
+            </div>
+            <h4 data-i18n="pf.a3.title">미래 과학 · 공익 환원 기금</h4>
+            <p data-i18n="pf.a3.desc">대표의 철학에 따라 양자역학·우주 과학 연구와 사회적 가치 환원을 위해 장기로 적립하는 예비 자본입니다.</p>
+            <div class="pf-tags">
+              <span class="tag" data-i18n="pf.a3.t1">Quantum Mechanics</span>
+              <span class="tag" data-i18n="pf.a3.t2">Space Science</span>
+              <span class="tag" data-i18n="pf.a3.t3">Social Endowment</span>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- 3-Track Operating Portfolio -->
+      <div class="pf-tracks-head reveal">
+        <p class="pf-kicker" data-i18n="pf.tracks.kicker">OPERATING TRACKS</p>
+        <h3 class="pf-frame-title" data-i18n="pf.tracks.title">가동 중인 3-Track 정량 운용 포트폴리오</h3>
+        <p class="pf-tracks-sub" data-i18n="pf.tracks.sub">서로 다른 타임프레임과 리스크 한도로 운용되는 세 트랙이 같은 데이터 파이프라인 위에서 병렬로 검증됩니다.</p>
+      </div>
+
+      <div class="pf-tracks">
+        <article class="pf-track reveal">
+          <div class="pf-track-top">
+            <span class="pf-track-no" data-i18n="pf.t1.no">TRACK 01</span>
+            <span class="pf-track-badge" data-i18n="pf.t1.badge">본사 주력</span>
+          </div>
+          <h4 class="pf-track-name" data-i18n="pf.t1.name">금정버핏 운용사LDT</h4>
+          <p class="pf-track-sub" data-i18n="pf.t1.sub">Geumjeong Buffett LDT · Head Office</p>
+          <dl class="pf-specs">
+            <div><dt data-i18n="pf.lbl.tf">타임프레임</dt><dd data-i18n="pf.t1.tf">1H + 15m 멀티 타임프레임</dd></div>
+            <div><dt data-i18n="pf.lbl.entry">진입</dt><dd data-i18n="pf.t1.entry">1H+15m 통합 타점(올인원) · 횡보 구간 차단</dd></div>
+            <div><dt data-i18n="pf.lbl.exit">청산</dt><dd data-i18n="pf.t1.exit">지지선 기반 동적 손절 · +1% 본절 보호 / +2% 익절</dd></div>
+          </dl>
+          <p class="pf-track-desc" data-i18n="pf.t1.desc">1H 추세와 15m 타점을 결합한 통합 타점으로 진입합니다. 횡보 구간은 차단하고, 지지선 기반 동적 손절과 +1% 본절 보호, +2% 익절로 손실을 제한합니다.</p>
+          <div class="pf-track-foot" data-i18n="pf.t1.foot">본사 주력 · 실전 운용 트랙</div>
+        </article>
+
+        <article class="pf-track reveal">
+          <div class="pf-track-top">
+            <span class="pf-track-no" data-i18n="pf.t2.no">TRACK 02</span>
+            <span class="pf-track-badge" data-i18n="pf.t2.badge">전략 R&amp;D</span>
+          </div>
+          <h4 class="pf-track-name" data-i18n="pf.t2.name">정리학연구소 LJDT</h4>
+          <p class="pf-track-sub" data-i18n="pf.t2.sub">Jeongrihak Research Institute · LJDT R&amp;D</p>
+          <dl class="pf-specs">
+            <div><dt data-i18n="pf.lbl.tf">타임프레임</dt><dd data-i18n="pf.t2.tf">1H + 15m</dd></div>
+            <div><dt data-i18n="pf.lbl.size">비중</dt><dd data-i18n="pf.t2.size">리스크 최적 비중 20~75%</dd></div>
+            <div><dt data-i18n="pf.lbl.limit">1회 손실 한도</dt><dd data-i18n="pf.t2.limit">총자본의 0.60%</dd></div>
+            <div><dt data-i18n="pf.lbl.filter">필터</dt><dd data-i18n="pf.t2.filter">1H RSI &gt; 75 과열 구간 진입 차단</dd></div>
+            <div><dt data-i18n="pf.lbl.exit">청산</dt><dd data-i18n="pf.t2.exit">+1.2% 절반 익절 실험</dd></div>
+          </dl>
+          <p class="pf-track-desc" data-i18n="pf.t2.desc">1H+15m 기반 위에서 1회 손실 한도를 총자본의 0.60% 이내로 묶는 리스크 최적 비중(20~75%)을 적용합니다. 1H RSI 75 초과 과열 구간 차단, +1.2% 절반 익절 등 개선안을 실험하고 검증된 것만 본사 트랙으로 넘깁니다.</p>
+          <div class="pf-track-foot" data-i18n="pf.t2.foot">전략 R&amp;D · 검증된 개선안은 본사로 환류</div>
+        </article>
+
+        <article class="pf-track reveal">
+          <div class="pf-track-top">
+            <span class="pf-track-no" data-i18n="pf.t3.no">TRACK 03</span>
+            <span class="pf-track-badge" data-i18n="pf.t3.badge">초단기 스캘핑</span>
+          </div>
+          <h4 class="pf-track-name" data-i18n="pf.t3.name">단타운용사 일지</h4>
+          <p class="pf-track-sub" data-i18n="pf.t3.sub">Scalp Trading Desk · 5m Track</p>
+          <dl class="pf-specs">
+            <div><dt data-i18n="pf.lbl.tf">타임프레임</dt><dd data-i18n="pf.t3.tf">5m 봉</dd></div>
+            <div><dt data-i18n="pf.lbl.cond">진입 조건</dt><dd data-i18n="pf.t3.cond">LuxAlgo SMC(내부 BOS/CHoCH · 매수 오더블록) + 거래량·EMA·RSI 6조건 동시 충족</dd></div>
+            <div><dt data-i18n="pf.lbl.exit">청산</dt><dd data-i18n="pf.t3.exit">+0.8% 익절 / -0.4% 손절 · 6봉 타임스탑</dd></div>
+          </dl>
+          <p class="pf-track-desc" data-i18n="pf.t3.desc">5분봉에서 LuxAlgo SMC 내부 구조(BOS/CHoCH)와 매수 오더블록 지지를 확인하고, 15분봉 상위 추세·5m EMA 정배열·거래량 1.3배·RSI 모멘텀 돌파까지 6개 조건이 모두 충족될 때만 진입하는 초단기 트랙입니다.</p>
+          <div class="pf-track-foot" data-i18n="pf.t3.foot">초단기 스캘핑 · 5m 전용 일지 운영</div>
+        </article>
+      </div>
+
+      <!-- Validation & Risk Principles -->
+      <div class="pf-risk reveal">
+        <div class="pf-risk-head">
+          <p class="pf-kicker" data-i18n="pf.risk.kicker">VALIDATION &amp; RISK PRINCIPLES</p>
+          <h3 class="pf-frame-title" data-i18n="pf.risk.title">운용 검증 및 리스크 원칙</h3>
+        </div>
+
+        <div class="pf-risk-grid">
+          <div class="pf-risk-item">
+            <span class="pf-risk-no" aria-hidden="true">01</span>
+            <h4 data-i18n="pf.r1.t">순손익(Net-of-Fee) 기준 평가</h4>
+            <p data-i18n="pf.r1.d">모든 트랙의 성과는 왕복 수수료와 거래세를 차감한 순손익으로만 집계합니다. 비용 이후 남는 수익만 성과로 인정합니다.</p>
+          </div>
+          <div class="pf-risk-item">
+            <span class="pf-risk-no" aria-hidden="true">02</span>
+            <h4 data-i18n="pf.r2.t">1차 데이터 결산 · 2027-01-07</h4>
+            <p data-i18n="pf.r2.d">세 트랙 모두 2027-01-07 09:00까지 무음 모의 검증을 진행하고, 그 시점에 조건별 승률·R-배수·손익비를 결산합니다.</p>
+          </div>
+          <div class="pf-risk-item">
+            <span class="pf-risk-no" aria-hidden="true">03</span>
+            <h4 data-i18n="pf.r3.t">무음 모의 검증 진행 중</h4>
+            <p data-i18n="pf.r3.d">현재는 실주문 없이 신호와 모의 진입·청산만 자동 기록하는 검증 단계입니다. 공표할 실거래 수익률은 아직 없으며, 검증되지 않은 성과 수치를 제시하지 않습니다.</p>
+          </div>
+          <div class="pf-risk-item">
+            <span class="pf-risk-no" aria-hidden="true">04</span>
+            <h4 data-i18n="pf.r4.t">리스크 한도 우선</h4>
+            <p data-i18n="pf.r4.d">포지션 비중, 1회 손실 한도, 연속 손실 쿨다운을 규칙으로 고정하고 수익률보다 자본 보전을 먼저 둡니다.</p>
+          </div>
+        </div>
+
+        <div class="pf-steps">
+          <div class="pf-step">
+            <div class="pf-step-k">2026-12-24</div>
+            <div class="pf-step-t" data-i18n="pf.s1.t">무음 데이터 수집 개시</div>
+          </div>
+          <div class="pf-step">
+            <div class="pf-step-k">2026-12-27</div>
+            <div class="pf-step-t" data-i18n="pf.s2.t">3-Track 병렬 검증 체계 구축</div>
+          </div>
+          <div class="pf-step is-target">
+            <div class="pf-step-k">2027-01-07 09:00</div>
+            <div class="pf-step-t" data-i18n="pf.s3.t">1차 데이터 결산</div>
+          </div>
+        </div>
+
+        <p class="pf-note" data-i18n="pf.note">위 비중은 목표 배분 원칙이며, 운용 성과는 확정된 실적이 아닌 검증 중인 설계값입니다. 과거의 성과나 연구 결과가 미래의 수익을 보장하지 않습니다.</p>
+      </div>
+    </div>
+  </section>
+
   <!-- ================= MEMBERSHIP BAND ================= -->
   <section class="membership" id="membership">
     <div class="wrap mem-grid">
@@ -729,6 +1000,7 @@
       <nav class="footer-nav" aria-label="푸터 메뉴" data-i18n-aria="nav.footerAria">
         <a href="#vision" data-i18n="nav.vision">연구 철학</a>
         <a href="#pillars" data-i18n="nav.pillars">연구 분야</a>
+        <a href="#portfolio" data-i18n="nav.portfolio">포트폴리오</a>
         <a href="#location" data-i18n="nav.location">거점</a>
         <a href="#disclosures" data-i18n="nav.disc">고지</a>
       </nav>
@@ -831,6 +1103,7 @@
       'nav.footerAria': '푸터 메뉴',
       'nav.vision': '연구 철학',
       'nav.pillars': '연구 분야',
+      'nav.portfolio': '포트폴리오',
       'nav.location': '거점',
       'nav.app': '앱 연결',
       'nav.disc': '고지',
@@ -876,6 +1149,90 @@
       'p3.title': '양자·우주 전선 자본',
       'p3.desc': '시장에서 얻은 이익을 양자역학과 우주 연구·기반 시설로 연결합니다. 단기 수익이 장기 기술 축적의 밑거름이 되도록 자본을 배분합니다.',
       'p3.foot': '단기 수익을 장기 기술 축적으로',
+      'pf.eyebrow': 'PORTFOLIO · CAPITAL ALLOCATION',
+      'pf.h2': '자본 배분과 운용 포트폴리오',
+      'pf.sub': '정리학연구소 LJDT운용사는 시장에서 얻은 수익을 단기 알파, 실물 인프라, 미래 과학의 세 축으로 배분합니다. 모든 운용은 수수료·거래세를 차감한 순손익 기준으로 검증합니다.',
+      'pf.frame.kicker': 'TARGET CAPITAL FRAMEWORK',
+      'pf.frame.title': '목표 자본 배분 프레임워크',
+      'pf.frame.stamp': '목표 비중',
+      'pf.bar.aria': '목표 자본 배분: 정량 단기 알파 50%, 실물 인프라 30%, 미래 과학·공익 환원 20%',
+      'pf.bar.s1': '50%',
+      'pf.bar.s2': '30%',
+      'pf.bar.s3': '20%',
+      'pf.a1.num': '50',
+      'pf.a1.code': 'CORE QUANT ALPHA',
+      'pf.a1.title': '정량 단기 알파 운용',
+      'pf.a1.desc': '1H+15m 멀티 타임프레임 추세·횡보 돌파와 5m SMC 스캘핑으로 현금흐름을 창출하는 핵심 운용 축입니다. 국내 대형 우량주(005930 등)와 글로벌 유동성 자산(BTCUSDT)을 주요 대상으로 합니다.',
+      'pf.a1.t1': '1H + 15m MTF',
+      'pf.a1.t2': '5m SMC Scalping',
+      'pf.a1.t3': '005930 · BTCUSDT',
+      'pf.a2.num': '30',
+      'pf.a2.code': 'REAL-ECONOMY BASE',
+      'pf.a2.title': '실물 인프라 · 현금흐름',
+      'pf.a2.desc': '그룹 내 실물 사업(F&B 프랜차이즈·순환자원·환경 인프라)과의 안정적 현금흐름을 연계해 운용의 하방을 받치는 기반 축입니다.',
+      'pf.a2.t1': 'F&B Franchise',
+      'pf.a2.t2': 'Circular Resources',
+      'pf.a2.t3': 'Environmental Infrastructure',
+      'pf.a3.num': '20',
+      'pf.a3.code': 'QUANTUM & SPACE ENDOWMENT',
+      'pf.a3.title': '미래 과학 · 공익 환원 기금',
+      'pf.a3.desc': '대표의 철학에 따라 양자역학·우주 과학 연구와 사회적 가치 환원을 위해 장기로 적립하는 예비 자본입니다.',
+      'pf.a3.t1': 'Quantum Mechanics',
+      'pf.a3.t2': 'Space Science',
+      'pf.a3.t3': 'Social Endowment',
+      'pf.tracks.kicker': 'OPERATING TRACKS',
+      'pf.tracks.title': '가동 중인 3-Track 정량 운용 포트폴리오',
+      'pf.tracks.sub': '서로 다른 타임프레임과 리스크 한도로 운용되는 세 트랙이 같은 데이터 파이프라인 위에서 병렬로 검증됩니다.',
+      'pf.lbl.tf': '타임프레임',
+      'pf.lbl.entry': '진입',
+      'pf.lbl.exit': '청산',
+      'pf.lbl.size': '비중',
+      'pf.lbl.limit': '1회 손실 한도',
+      'pf.lbl.filter': '필터',
+      'pf.lbl.cond': '진입 조건',
+      'pf.t1.no': 'TRACK 01',
+      'pf.t1.badge': '본사 주력',
+      'pf.t1.name': '금정버핏 운용사LDT',
+      'pf.t1.sub': 'Geumjeong Buffett LDT · Head Office',
+      'pf.t1.tf': '1H + 15m 멀티 타임프레임',
+      'pf.t1.entry': '1H+15m 통합 타점(올인원) · 횡보 구간 차단',
+      'pf.t1.exit': '지지선 기반 동적 손절 · +1% 본절 보호 / +2% 익절',
+      'pf.t1.desc': '1H 추세와 15m 타점을 결합한 통합 타점으로 진입합니다. 횡보 구간은 차단하고, 지지선 기반 동적 손절과 +1% 본절 보호, +2% 익절로 손실을 제한합니다.',
+      'pf.t1.foot': '본사 주력 · 실전 운용 트랙',
+      'pf.t2.no': 'TRACK 02',
+      'pf.t2.badge': '전략 R&D',
+      'pf.t2.name': '정리학연구소 LJDT',
+      'pf.t2.sub': 'Jeongrihak Research Institute · LJDT R&D',
+      'pf.t2.tf': '1H + 15m',
+      'pf.t2.size': '리스크 최적 비중 20~75%',
+      'pf.t2.limit': '총자본의 0.60%',
+      'pf.t2.filter': '1H RSI > 75 과열 구간 진입 차단',
+      'pf.t2.exit': '+1.2% 절반 익절 실험',
+      'pf.t2.desc': '1H+15m 기반 위에서 1회 손실 한도를 총자본의 0.60% 이내로 묶는 리스크 최적 비중(20~75%)을 적용합니다. 1H RSI 75 초과 과열 구간 차단, +1.2% 절반 익절 등 개선안을 실험하고 검증된 것만 본사 트랙으로 넘깁니다.',
+      'pf.t2.foot': '전략 R&D · 검증된 개선안은 본사로 환류',
+      'pf.t3.no': 'TRACK 03',
+      'pf.t3.badge': '초단기 스캘핑',
+      'pf.t3.name': '단타운용사 일지',
+      'pf.t3.sub': 'Scalp Trading Desk · 5m Track',
+      'pf.t3.tf': '5m 봉',
+      'pf.t3.cond': 'LuxAlgo SMC(내부 BOS/CHoCH · 매수 오더블록) + 거래량·EMA·RSI 6조건 동시 충족',
+      'pf.t3.exit': '+0.8% 익절 / -0.4% 손절 · 6봉 타임스탑',
+      'pf.t3.desc': '5분봉에서 LuxAlgo SMC 내부 구조(BOS/CHoCH)와 매수 오더블록 지지를 확인하고, 15분봉 상위 추세·5m EMA 정배열·거래량 1.3배·RSI 모멘텀 돌파까지 6개 조건이 모두 충족될 때만 진입하는 초단기 트랙입니다.',
+      'pf.t3.foot': '초단기 스캘핑 · 5m 전용 일지 운영',
+      'pf.risk.kicker': 'VALIDATION & RISK PRINCIPLES',
+      'pf.risk.title': '운용 검증 및 리스크 원칙',
+      'pf.r1.t': '순손익(Net-of-Fee) 기준 평가',
+      'pf.r1.d': '모든 트랙의 성과는 왕복 수수료와 거래세를 차감한 순손익으로만 집계합니다. 비용 이후 남는 수익만 성과로 인정합니다.',
+      'pf.r2.t': '1차 데이터 결산 · 2027-01-07',
+      'pf.r2.d': '세 트랙 모두 2027-01-07 09:00까지 무음 모의 검증을 진행하고, 그 시점에 조건별 승률·R-배수·손익비를 결산합니다.',
+      'pf.r3.t': '무음 모의 검증 진행 중',
+      'pf.r3.d': '현재는 실주문 없이 신호와 모의 진입·청산만 자동 기록하는 검증 단계입니다. 공표할 실거래 수익률은 아직 없으며, 검증되지 않은 성과 수치를 제시하지 않습니다.',
+      'pf.r4.t': '리스크 한도 우선',
+      'pf.r4.d': '포지션 비중, 1회 손실 한도, 연속 손실 쿨다운을 규칙으로 고정하고 수익률보다 자본 보전을 먼저 둡니다.',
+      'pf.s1.t': '무음 데이터 수집 개시',
+      'pf.s2.t': '3-Track 병렬 검증 체계 구축',
+      'pf.s3.t': '1차 데이터 결산',
+      'pf.note': '위 비중은 목표 배분 원칙이며, 운용 성과는 확정된 실적이 아닌 검증 중인 설계값입니다. 과거의 성과나 연구 결과는 미래의 수익을 보장하지 않습니다.',
       'mem.eyebrow': 'MEMBERSHIP',
       'mem.h2': '회원으로 참여하세요',
       'mem.p': '연구소 소식, 공개 연구 노트, 파트너십 논의에 참여하실 수 있습니다. 가입 정보는 서버가 아닌 지금 보고 있는 브라우저에만 저장됩니다.',
@@ -963,6 +1320,7 @@
       'nav.footerAria': 'Footer navigation',
       'nav.vision': 'Philosophy',
       'nav.pillars': 'Research',
+      'nav.portfolio': 'Portfolio',
       'nav.location': 'Location',
       'nav.app': 'App',
       'nav.disc': 'Disclosures',
@@ -1008,6 +1366,90 @@
       'p3.title': 'Frontier Capital for Quantum & Space',
       'p3.desc': 'We connect market profits to quantum mechanics and space research and infrastructure, allocating capital so short-term gains become the foundation of long-term technological progress.',
       'p3.foot': 'Short-term returns into long-term technological progress',
+      'pf.eyebrow': 'PORTFOLIO · CAPITAL ALLOCATION',
+      'pf.h2': 'Capital Allocation & Operating Portfolio',
+      'pf.sub': 'Jeongrihak Research Institute · LJDT allocates market profits across three axes — short-horizon quant alpha, real-economy infrastructure, and frontier science. Every mandate is validated net of fees and taxes.',
+      'pf.frame.kicker': 'TARGET CAPITAL FRAMEWORK',
+      'pf.frame.title': 'Target Capital Framework',
+      'pf.frame.stamp': 'TARGET WEIGHTS',
+      'pf.bar.aria': 'Target capital allocation: Core Quant Alpha 50%, Real-Economy Base 30%, Quantum & Space Endowment 20%',
+      'pf.bar.s1': '50%',
+      'pf.bar.s2': '30%',
+      'pf.bar.s3': '20%',
+      'pf.a1.num': '50',
+      'pf.a1.code': 'CORE QUANT ALPHA',
+      'pf.a1.title': 'Quant Short-Horizon Alpha',
+      'pf.a1.desc': 'The core engine: 1H+15m multi-timeframe trend and range-breakout entries plus 5m SMC scalping generate cash flow. Targets are major Korean large caps (e.g., 005930) and the global liquidity asset BTCUSDT.',
+      'pf.a1.t1': '1H + 15m MTF',
+      'pf.a1.t2': '5m SMC Scalping',
+      'pf.a1.t3': '005930 · BTCUSDT',
+      'pf.a2.num': '30',
+      'pf.a2.code': 'REAL-ECONOMY BASE',
+      'pf.a2.title': 'Real-Economy Infrastructure & Cash Flow',
+      'pf.a2.desc': 'A foundational axis that links the stable cash flow of the group\u2019s real-economy businesses (F&B franchise, circular resources, environmental infrastructure) to support the downside of trading capital.',
+      'pf.a2.t1': 'F&B Franchise',
+      'pf.a2.t2': 'Circular Resources',
+      'pf.a2.t3': 'Environmental Infrastructure',
+      'pf.a3.num': '20',
+      'pf.a3.code': 'QUANTUM & SPACE ENDOWMENT',
+      'pf.a3.title': 'Quantum & Space Endowment',
+      'pf.a3.desc': 'Long-horizon reserve capital, set aside under the founder\u2019s philosophy for research in quantum mechanics and space science and for giving back to society.',
+      'pf.a3.t1': 'Quantum Mechanics',
+      'pf.a3.t2': 'Space Science',
+      'pf.a3.t3': 'Social Endowment',
+      'pf.tracks.kicker': 'OPERATING TRACKS',
+      'pf.tracks.title': 'Three Quantitative Tracks in Operation',
+      'pf.tracks.sub': 'Three tracks with distinct timeframes and risk limits are validated in parallel on the same data pipeline.',
+      'pf.lbl.tf': 'Timeframe',
+      'pf.lbl.entry': 'Entry',
+      'pf.lbl.exit': 'Exit',
+      'pf.lbl.size': 'Sizing',
+      'pf.lbl.limit': 'Per-Trade Loss Cap',
+      'pf.lbl.filter': 'Filter',
+      'pf.lbl.cond': 'Entry Conditions',
+      'pf.t1.no': 'TRACK 01',
+      'pf.t1.badge': 'Core Mandate',
+      'pf.t1.name': 'Geumjeong Buffett LDT',
+      'pf.t1.sub': 'Geumjeong Buffett LDT · Head Office',
+      'pf.t1.tf': '1H + 15m multi-timeframe',
+      'pf.t1.entry': 'Unified 1H+15m entry signal · sideways-range filter',
+      'pf.t1.exit': 'Support-based dynamic stop · breakeven protection at +1% / take-profit at +2%',
+      'pf.t1.desc': 'Enters on a unified signal combining the 1H trend with 15m timing. Sideways ranges are filtered out, and losses are capped with a support-based dynamic stop, breakeven protection at +1%, and take-profit at +2%.',
+      'pf.t1.foot': 'Head-office core · live-mandate track',
+      'pf.t2.no': 'TRACK 02',
+      'pf.t2.badge': 'Strategy R&D',
+      'pf.t2.name': 'Jeongrihak Research Institute · LJDT',
+      'pf.t2.sub': 'Jeongrihak Research Institute · LJDT R&D',
+      'pf.t2.tf': '1H + 15m',
+      'pf.t2.size': 'Risk-optimised sizing 20\u201375%',
+      'pf.t2.limit': '0.60% of total capital',
+      'pf.t2.filter': '1H RSI > 75 overheat entry block',
+      'pf.t2.exit': '+1.2% half take-profit experiment',
+      'pf.t2.desc': 'On the same 1H+15m base, position size is optimised between 20% and 75% so that a single stop-out costs no more than 0.60% of capital. Improvements — blocking entries when 1H RSI exceeds 75, taking half profit at +1.2% — are tested here, and only validated ones pass to the head-office track.',
+      'pf.t2.foot': 'Strategy R&D · validated improvements flow to head office',
+      'pf.t3.no': 'TRACK 03',
+      'pf.t3.badge': 'Ultra-Short Scalping',
+      'pf.t3.name': 'Scalp Trading Desk',
+      'pf.t3.sub': 'Scalp Trading Desk · 5m Track',
+      'pf.t3.tf': '5m bars',
+      'pf.t3.cond': 'LuxAlgo SMC (internal BOS/CHoCH · bullish order block) plus volume, EMA and RSI — six conditions must align',
+      'pf.t3.exit': '+0.8% take-profit / -0.4% stop · 6-bar time stop',
+      'pf.t3.desc': 'A 5-minute scalping track that enters only when all six conditions align: LuxAlgo SMC internal structure (BOS/CHoCH) and a defended bullish order block, the 15m higher-timeframe trend, 5m EMA alignment, volume at 1.3\u00d7 or more, and an RSI momentum breakout.',
+      'pf.t3.foot': 'Ultra-short scalping · dedicated 5m journal',
+      'pf.risk.kicker': 'VALIDATION & RISK PRINCIPLES',
+      'pf.risk.title': 'Validation & Risk Principles',
+      'pf.r1.t': 'Measured Net of Fees',
+      'pf.r1.d': 'Performance on every track is counted only net of round-trip fees and taxes. Only what remains after costs is treated as a result.',
+      'pf.r2.t': 'First Data Settlement · 2027-01-07',
+      'pf.r2.d': 'All three tracks run silent mock validation through 2027-01-07 09:00 KST, when win rates, R-multiples and payoff ratios by condition are settled.',
+      'pf.r3.t': 'Silent Mock Validation in Progress',
+      'pf.r3.d': 'The institute is in a validation phase: signals and simulated entries and exits are recorded automatically, with no live orders. There is no live track record to publish yet, and no unverified performance figures are shown.',
+      'pf.r4.t': 'Risk Limits First',
+      'pf.r4.d': 'Position size, per-trade loss caps and consecutive-loss cooldowns are fixed as rules; preserving capital comes before return.',
+      'pf.s1.t': 'Silent data collection begins',
+      'pf.s2.t': 'Three-track parallel validation launched',
+      'pf.s3.t': 'First data settlement',
+      'pf.note': 'The weights above are target allocation principles. Performance is not realised results but design values under validation. Past performance and research results do not guarantee future returns.',
       'mem.eyebrow': 'MEMBERSHIP',
       'mem.h2': 'Become a Member',
       'mem.p': 'Receive institute updates and public research notes, and join partnership discussions. Your details stay only in this browser — they are never sent to a server.',
@@ -1180,7 +1622,7 @@
         navLinks.forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === '#' + id); });
       });
     }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
-    ['vision', 'pillars', 'location', 'app'].forEach(function (id) {
+    ['vision', 'pillars', 'portfolio', 'location'].forEach(function (id) {
       var s = document.getElementById(id); if (s) navObs.observe(s);
     });
   }
