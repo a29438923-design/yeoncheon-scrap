@@ -417,6 +417,119 @@
   .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
   .reveal.in { opacity: 1; transform: none; }
 
+  /* ===== Company : customer center + partners ===== */
+  #company { scroll-margin-top: calc(var(--hd) + 12px); }
+  .cust-bar {
+    display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 1px;
+    background: var(--line-2); border: 1px solid var(--line-2); border-left: 4px solid var(--orange); margin-top: 16px;
+  }
+  .cust-main, .cust-side { background: var(--ink-3); padding: 24px 26px 22px; }
+  .cust-tag { display: inline-flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 900; letter-spacing: 0.18em; color: var(--orange); text-transform: uppercase; }
+  .cust-tag::before { content: ""; width: 18px; height: 3px; background: var(--orange); transform: skewX(-26deg); }
+  .cust-main h3 { margin: 8px 0 2px; font-size: 17px; font-weight: 800; color: #fff; letter-spacing: -0.01em; }
+  .cust-tel { display: inline-block; font-size: clamp(30px, 3.4vw, 42px); font-weight: 900; font-style: italic; letter-spacing: -0.02em; color: var(--orange); line-height: 1.15; transition: color 0.2s; }
+  .cust-tel:hover { color: #FF8A44; }
+  .cust-line { margin: 6px 0 0; font-size: 13.5px; color: var(--steel); font-weight: 700; letter-spacing: 0.01em; }
+  .cust-side { display: flex; flex-direction: column; justify-content: center; }
+  .cust-side small { display: block; font-size: 11px; font-weight: 800; letter-spacing: 0.14em; color: var(--muted); }
+  .cust-side strong { display: block; margin-top: 6px; font-size: 19px; font-weight: 900; color: #fff; letter-spacing: -0.01em; }
+  .cust-side strong a { color: var(--orange); }
+  .cust-side p { margin: 6px 0 0; font-size: 13px; color: var(--steel); line-height: 1.65; }
+  .partners { margin-top: 34px; }
+  .partners-head { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .partners-head h3 { margin: 0; font-size: 22px; font-weight: 900; letter-spacing: -0.02em; }
+  .partner-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 16px; }
+  .partner {
+    position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: center;
+    min-height: 108px; padding: 20px 22px 18px; background: var(--ink-3); border: 1px solid var(--line);
+    clip-path: var(--cut); transition: border-color 0.22s, transform 0.22s;
+  }
+  .partner::before { content: ""; position: absolute; left: 0; top: 0; width: 4px; height: 100%; background: var(--orange); }
+  .partner::after { content: ""; position: absolute; right: -22px; bottom: -22px; width: 76px; height: 76px; background: repeating-linear-gradient(115deg, rgba(255,106,19,0.24) 0 2px, transparent 2px 9px); transform: rotate(10deg); pointer-events: none; }
+  .partner:hover { border-color: rgba(255,106,19,0.55); transform: translateY(-2px); }
+  .partner-no { font-size: 11.5px; font-weight: 900; font-style: italic; letter-spacing: 0.14em; color: var(--orange); }
+  .partner-name { margin: 6px 0 0; font-size: clamp(22px, 2.4vw, 28px); font-weight: 900; letter-spacing: -0.02em; color: #fff; line-height: 1.2; word-break: keep-all; }
+  .partner-badge { display: inline-flex; align-self: flex-start; margin-top: 10px; padding: 4px 9px; font-size: 10.5px; font-weight: 900; letter-spacing: 0.1em; color: var(--orange); border: 1px solid rgba(255,106,19,0.45); background: var(--orange-soft); text-transform: uppercase; }
+
+  /* ===== Resources ===== */
+  .res-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 42px; }
+  .res-card {
+    position: relative; display: flex; flex-direction: column; text-align: left;
+    min-height: 244px; padding: 24px 22px 20px; color: var(--text); cursor: pointer;
+    background: linear-gradient(155deg, var(--ink-3) 0%, var(--ink-2) 100%);
+    border: 1px solid var(--line); clip-path: var(--cut);
+    transition: transform 0.22s, border-color 0.22s, background 0.22s;
+  }
+  .res-card::before { content: ""; position: absolute; left: 0; top: 0; width: 4px; height: 100%; background: var(--orange); transform: scaleY(0); transform-origin: bottom; transition: transform 0.25s; }
+  .res-card::after { content: ""; position: absolute; right: 16px; top: 0; width: 26px; height: 4px; background: var(--orange); transform: skewX(-30deg); opacity: 0; transition: opacity 0.2s; }
+  .res-card:hover, .res-card:focus-visible { transform: translateY(-4px); border-color: rgba(255,106,19,0.55); background: linear-gradient(155deg, #2A3645 0%, var(--ink-3) 100%); outline: none; }
+  .res-card:hover::before, .res-card:focus-visible::before { transform: scaleY(1); }
+  .res-card:hover::after, .res-card:focus-visible::after { opacity: 1; }
+  .res-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .res-no { font-size: 12.5px; font-weight: 900; font-style: italic; letter-spacing: 0.12em; color: var(--orange); }
+  .res-ico { display: inline-grid; place-items: center; width: 36px; height: 36px; font-size: 18px; line-height: 1; background: var(--orange-soft); border: 1px solid rgba(255,106,19,0.35); }
+  .res-name { margin: 16px 0 8px; font-size: 17px; font-weight: 900; letter-spacing: -0.02em; line-height: 1.4; }
+  .res-desc { margin: 0; font-size: 13.5px; color: var(--steel); line-height: 1.65; flex: 1; }
+  .res-more { margin-top: 16px; font-size: 12.5px; font-weight: 800; color: var(--orange); letter-spacing: 0.02em; }
+  .res-note { margin: 18px 0 0; font-size: 12.5px; color: var(--muted); line-height: 1.65; }
+  .res-note b { color: var(--orange); }
+
+  /* ===== Doc modal ===== */
+  .modal-card.doc-card { width: min(760px, 100%); }
+  .doc-body { margin-top: 16px; }
+  .doc-lead { margin: 0 0 2px; font-size: 14.5px; color: var(--steel); line-height: 1.7; }
+  .doc-sec { padding: 14px 0 12px; border-top: 1px solid var(--line); }
+  .doc-sec h4 { margin: 0 0 8px; font-size: 14px; font-weight: 900; letter-spacing: 0.02em; color: var(--orange); }
+  .doc-sec ul { margin: 0; padding: 0; list-style: none; }
+  .doc-sec li { position: relative; padding-left: 14px; margin: 0 0 5px; font-size: 14px; color: var(--steel); line-height: 1.7; }
+  .doc-sec li::before { content: ""; position: absolute; left: 0; top: 10px; width: 5px; height: 2px; background: var(--orange); }
+  .doc-foot { margin: 12px 0 0; padding-top: 12px; border-top: 1px solid var(--line-2); font-size: 12px; color: var(--muted); line-height: 1.65; }
+
+  /* ===== Partnership ===== */
+  .pt-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 28px; margin-top: 42px; align-items: start; }
+  .pt-info { display: grid; gap: 10px; }
+  .pt-item { display: grid; grid-template-columns: 40px 1fr; gap: 14px; padding: 18px 18px 16px; background: var(--ink-3); border: 1px solid var(--line); clip-path: var(--cut); }
+  .pt-item b { font-size: 18px; font-weight: 900; font-style: italic; color: var(--orange); line-height: 1.3; }
+  .pt-item strong { display: block; font-size: 16px; font-weight: 800; color: #fff; letter-spacing: -0.01em; }
+  .pt-item span { display: block; margin-top: 2px; font-size: 13px; color: var(--muted); line-height: 1.6; }
+  .pt-contact { margin: 4px 0 0; padding: 16px 18px; border: 1px solid rgba(255,106,19,0.35); background: var(--orange-soft); font-size: 13.5px; color: var(--steel); line-height: 1.8; }
+  .pt-contact b { color: #fff; }
+  .pt-contact a { color: var(--orange); font-weight: 800; word-break: break-all; }
+  .pt-form { background: var(--ink-3); border: 1px solid var(--line); border-top: 4px solid var(--orange); padding: 24px 22px 22px; clip-path: var(--cut); }
+  .pt-form > h3 { margin: 0 0 16px; font-size: 19px; font-weight: 900; letter-spacing: -0.02em; }
+  .field { margin-bottom: 14px; }
+  .field label { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 6px; font-size: 12.5px; font-weight: 800; color: var(--text); }
+  .field label em { font-style: normal; font-size: 11px; font-weight: 800; color: var(--orange); letter-spacing: 0.06em; }
+  .field input, .field select, .field textarea {
+    width: 100%; min-height: 50px; padding: 0 14px; background: var(--ink); color: var(--text);
+    border: 1px solid var(--line-2); border-radius: 0; font-family: inherit; font-size: 15px;
+    -webkit-appearance: none; appearance: none;
+  }
+  .field textarea { display: block; padding: 12px 14px; min-height: 116px; line-height: 1.6; resize: vertical; }
+  .field input::placeholder, .field textarea::placeholder { color: #6F7A87; opacity: 1; }
+  .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--orange); box-shadow: 0 0 0 3px rgba(255,106,19,0.18); }
+  .field select {
+    background-image: linear-gradient(45deg, transparent 50%, var(--orange) 50%), linear-gradient(135deg, var(--orange) 50%, transparent 50%);
+    background-position: calc(100% - 20px) 22px, calc(100% - 14px) 22px; background-size: 6px 6px, 6px 6px; background-repeat: no-repeat;
+    padding-right: 40px;
+  }
+  .field select option { background: var(--ink-2); color: var(--text); }
+  .pt-submit { width: 100%; margin-top: 4px; }
+  .pt-note { margin: 12px 0 0; font-size: 12px; color: var(--muted); line-height: 1.65; }
+  .pt-result { margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--line-2); }
+  .pt-result[hidden] { display: none; }
+  .pt-result-title { margin: 0; font-size: 16px; font-weight: 900; color: #fff; }
+  .pt-result-title::before { content: "✓ "; color: var(--orange); }
+  .pt-result-sub { margin: 4px 0 0; font-size: 13px; color: var(--steel); line-height: 1.65; }
+  .pt-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+  .pt-actions .btn { flex: 1 1 240px; white-space: normal; padding: 10px 14px; line-height: 1.35; }
+  .copy-box { margin-top: 14px; border: 1px solid var(--line); background: var(--ink); padding: 12px; }
+  .copy-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+  .copy-head label { font-size: 12px; font-weight: 800; color: var(--steel); }
+  .btn-sm { min-height: 38px; padding: 0 14px; font-size: 12.5px; flex: none; }
+  .copy-box textarea { width: 100%; min-height: 150px; padding: 10px 12px; background: var(--ink-2); color: var(--text); border: 1px solid var(--line); font-family: inherit; font-size: 13.5px; line-height: 1.65; resize: vertical; }
+  .copy-note { margin: 8px 0 0; font-size: 12px; color: var(--muted); line-height: 1.65; }
+
   /* ===== Responsive ===== */
   @media (min-width: 761px) {
     .modal { align-items: center; padding: 24px; }
@@ -432,6 +545,8 @@
     .proc-media { order: 2; }
     .proc-frame img { aspect-ratio: 16 / 10; }
     .sol-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .res-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .pt-grid { grid-template-columns: 1fr; gap: 22px; }
     .foot-top { grid-template-columns: 1fr; gap: 28px; }
     .contact-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
@@ -459,6 +574,16 @@
     .step .num { width: 50px; height: 50px; font-size: 18px; }
     .steps::before { left: 25px; }
     .net-grid { grid-template-columns: 1fr; }
+    .cust-bar { grid-template-columns: 1fr; }
+    .cust-main, .cust-side { padding: 20px 18px; }
+    .partner-grid { grid-template-columns: 1fr; gap: 10px; }
+    .partner { min-height: 0; padding: 18px 18px 16px; }
+    .res-grid { grid-template-columns: 1fr; gap: 10px; margin-top: 30px; }
+    .res-card { min-height: 0; padding: 20px 18px 18px; }
+    .pt-grid { margin-top: 30px; }
+    .pt-form { padding: 20px 16px 18px; }
+    .pt-actions .btn { flex-basis: 100%; }
+    .doc-sec li { font-size: 13.5px; }
     .cta-in { padding: 62px 0; }
     .cta-actions .btn { flex: 1 1 auto; min-height: 50px; padding: 0 16px; font-size: 14.5px; }
     .modal { align-items: flex-end; }
@@ -473,6 +598,30 @@
     html { scroll-behavior: auto; }
     * { animation: none !important; transition: none !important; }
     .reveal { opacity: 1; transform: none; }
+  }
+
+  /* ===== Print : resource document only ===== */
+  @media print {
+    @page { margin: 14mm; }
+    html, body { background: #fff !important; color: #111 !important; }
+    body > *:not(#docModal) { display: none !important; }
+    #docModal { display: block !important; position: static !important; inset: auto !important; background: #fff !important; padding: 0 !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+    #docModal .modal-card {
+      display: block !important; width: 100% !important; max-width: none !important; max-height: none !important;
+      overflow: visible !important; background: #fff !important; color: #111 !important;
+      border: none !important; border-top: 4px solid #FF6A13 !important; clip-path: none !important;
+      padding: 0 0 10px !important; animation: none !important;
+    }
+    #docModal .modal-close, #docModal .no-print { display: none !important; }
+    #docModal .modal-no { color: #E85A00 !important; }
+    #docModal .modal-title { color: #111 !important; }
+    #docModal .doc-lead { color: #222 !important; }
+    #docModal .doc-sec { border-top: 1px solid #C9CED4 !important; page-break-inside: avoid; }
+    #docModal .doc-sec h4 { color: #E85A00 !important; }
+    #docModal .doc-sec li { color: #222 !important; }
+    #docModal .doc-sec li::before { background: #E85A00 !important; }
+    #docModal .doc-foot { color: #555 !important; border-top: 1px solid #C9CED4 !important; }
+    #docModal a { color: inherit !important; text-decoration: none !important; }
   }
 </style>
 </head>
@@ -494,6 +643,8 @@
       <a href="#process" data-ko="처리공정" data-en="Process">처리공정</a>
       <a href="#network" data-ko="인프라·거점" data-en="Network">인프라·거점</a>
       <a href="#company" data-ko="기업정보" data-en="Company">기업정보</a>
+      <a href="#resources" data-ko="자료실" data-en="Resources">자료실</a>
+      <a href="#partnership" data-ko="제휴문의" data-en="Partnership">제휴문의</a>
     </nav>
     <div class="gact">
       <a class="gbtn" href="../" data-ko="📷 견적·방문 웹" data-en="📷 Quote &amp; Visit">📷 견적·방문 웹</a>
@@ -511,6 +662,8 @@
   <a class="mlink" href="#process" data-ko="처리공정" data-en="Process">처리공정</a>
   <a class="mlink" href="#network" data-ko="인프라·거점" data-en="Network">인프라·거점</a>
   <a class="mlink" href="#company" data-ko="기업정보" data-en="Company">기업정보</a>
+  <a class="mlink" href="#resources" data-ko="자료실" data-en="Resources">자료실</a>
+  <a class="mlink" href="#partnership" data-ko="제휴문의" data-en="Partnership">제휴문의</a>
   <div class="mbtns">
     <a class="primary" href="../" data-ko="📷 1차 사진 견적 · 견적·방문 웹" data-en="📷 Photo Quote · Quote &amp; Visit Web">📷 1차 사진 견적 · 견적·방문 웹</a>
     <a href="sms:01053703883?body=%5B%EA%B8%88%EC%98%A4%ED%99%98%EA%B2%BD%C2%B7%EC%A3%BC%EC%9B%90%EC%82%B0%EC%97%85%20%EC%A0%84%ED%99%94%EC%98%88%EC%95%BD%20%EB%AC%B8%EC%9E%90%5D%0A%EC%84%B1%ED%95%A8/%EC%97%85%EC%B2%B4%EB%AA%85%3A%20%0A%ED%86%B5%ED%99%94%20%ED%9D%AC%EB%A7%9D%20%EC%8B%9C%EA%B0%84%3A%20%0A%EB%AC%B8%EC%9D%98%20%ED%92%88%EB%AA%A9/%EB%AC%BC%EB%9F%89%3A%20%0A%EB%B0%B0%EC%B6%9C%EC%A7%80%20%EC%A3%BC%EC%86%8C%3A%20" data-ko="💬 전화예약문자" data-en="💬 SMS Booking">💬 전화예약문자</a>
@@ -781,10 +934,11 @@
         </div>
       </div>
     </div>
-    <div class="contact-bar reveal" id="company">
+    <div id="company" class="company-wrap">
+    <div class="contact-bar reveal">
       <div class="cbox">
         <small data-ko="T · 대표전화" data-en="T · PHONE">T · 대표전화</small>
-        <b>055-311-1378</b>
+        <b><a href="tel:0553111378">055-311-1378</a></b>
       </div>
       <div class="cbox">
         <small data-ko="F · 팩스" data-en="F · FAX">F · 팩스</small>
@@ -798,6 +952,168 @@
         <small data-ko="문자예약 · SMS" data-en="SMS BOOKING">문자예약 · SMS</small>
         <b><a href="sms:01053703883?body=%5B%EA%B8%88%EC%98%A4%ED%99%98%EA%B2%BD%C2%B7%EC%A3%BC%EC%9B%90%EC%82%B0%EC%97%85%20%EC%A0%84%ED%99%94%EC%98%88%EC%95%BD%20%EB%AC%B8%EC%9E%90%5D%0A%EC%84%B1%ED%95%A8/%EC%97%85%EC%B2%B4%EB%AA%85%3A%20%0A%ED%86%B5%ED%99%94%20%ED%9D%AC%EB%A7%9D%20%EC%8B%9C%EA%B0%84%3A%20%0A%EB%AC%B8%EC%9D%98%20%ED%92%88%EB%AA%A9/%EB%AC%BC%EB%9F%89%3A%20%0A%EB%B0%B0%EC%B6%9C%EC%A7%80%20%EC%A3%BC%EC%86%8C%3A%20">010-5370-3883</a></b>
       </div>
+    </div>
+    <!-- 고객센터 일반전화 -->
+    <div class="cust-bar reveal">
+      <div class="cust-main">
+        <span class="cust-tag" data-ko="CUSTOMER CENTER · 고객센터" data-en="CUSTOMER CENTER">CUSTOMER CENTER · 고객센터</span>
+        <h3 data-ko="고객센터 일반전화" data-en="Customer Center">고객센터 일반전화</h3>
+        <a class="cust-tel" href="tel:0553111378">055-311-1378</a>
+        <p class="cust-line">T 055-311-1378 / F 055-311-1379</p>
+      </div>
+      <div class="cust-side">
+        <small data-ko="평일 전화 문의 · 문자예약 병행" data-en="WEEKDAY PHONE INQUIRY · SMS BOOKING">평일 전화 문의 · 문자예약 병행</small>
+        <strong><a href="sms:01053703883?body=%5B%EA%B8%88%EC%98%A4%ED%99%98%EA%B2%BD%C2%B7%EC%A3%BC%EC%9B%90%EC%82%B0%EC%97%85%20%EC%A0%84%ED%99%94%EC%98%88%EC%95%BD%20%EB%AC%B8%EC%9E%90%5D%0A%EC%84%B1%ED%95%A8/%EC%97%85%EC%B2%B4%EB%AA%85%3A%20%0A%ED%86%B5%ED%99%94%20%ED%9D%AC%EB%A7%9D%20%EC%8B%9C%EA%B0%84%3A%20%0A%EB%AC%B8%EC%9D%98%20%ED%92%88%EB%AA%A9/%EB%AC%BC%EB%9F%89%3A%20%0A%EB%B0%B0%EC%B6%9C%EC%A7%80%20%EC%A3%BC%EC%86%8C%3A%20">010-5370-3883</a></strong>
+        <p data-ko="평일 전화 문의와 문자예약(010-5370-3883)을 함께 받습니다." data-en="Weekday phone inquiries and SMS bookings (010-5370-3883) are both available.">평일 전화 문의와 문자예약(010-5370-3883)을 함께 받습니다.</p>
+      </div>
+    </div>
+    <!-- 협력사 -->
+    <div class="partners reveal">
+      <div class="partners-head">
+        <span class="eyebrow">PARTNERS</span>
+        <h3 data-ko="협력사" data-en="Partners">협력사</h3>
+      </div>
+      <div class="partner-grid">
+        <div class="partner">
+          <span class="partner-no">01</span>
+          <strong class="partner-name" data-ko="SMC" data-en="SMC">SMC</strong>
+          <span class="partner-badge" data-ko="공식 협력사" data-en="Official Partner">공식 협력사</span>
+        </div>
+        <div class="partner">
+          <span class="partner-no">02</span>
+          <strong class="partner-name" data-ko="더에스엔티" data-en="The S&amp;T">더에스엔티</strong>
+          <span class="partner-badge" data-ko="공식 협력사" data-en="Official Partner">공식 협력사</span>
+        </div>
+        <div class="partner">
+          <span class="partner-no">03</span>
+          <strong class="partner-name" data-ko="청안엔코" data-en="Cheongan Enco">청안엔코</strong>
+          <span class="partner-badge" data-ko="공식 협력사" data-en="Official Partner">공식 협력사</span>
+        </div>
+      </div>
+    </div>
+    </div><!-- /company -->
+  </div>
+</section>
+
+<!-- ================= RESOURCES ================= -->
+<section class="block" id="resources">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <span class="eyebrow">RESOURCES · ARCHIVE</span>
+        <h2 class="sec-title" data-ko="자료실 <span class=&quot;o&quot;>ARCHIVE</span>" data-en="Resources <span class=&quot;o&quot;>Archive</span>">자료실 <span class="o">ARCHIVE</span></h2>
+        <p class="sec-sub" data-ko="현장에서 바로 쓰는 안내 자료입니다. 카드를 누르면 내용이 펼쳐지고, 인쇄하거나 PDF로 저장할 수 있습니다." data-en="Practical reference documents. Tap a card to view the details, then print or save as PDF.">현장에서 바로 쓰는 안내 자료입니다. 카드를 누르면 내용이 펼쳐지고, 인쇄하거나 PDF로 저장할 수 있습니다.</p>
+      </div>
+      <div class="sec-mark" aria-hidden="true">ARCHIVE</div>
+    </div>
+    <div class="res-grid">
+      <button type="button" class="res-card reveal" data-doc="guide">
+        <span class="res-top"><span class="res-no">01</span><span class="res-ico" aria-hidden="true">📘</span></span>
+        <h3 class="res-name" data-ko="(주)금오환경·(주)주원산업 회사·취급품목 안내서" data-en="Geumo Environment · Juwon Industry Company &amp; Waste Stream Guide">(주)금오환경·(주)주원산업 회사·취급품목 안내서</h3>
+        <p class="res-desc" data-ko="회사 소개, 취급 품목, 처리 절차를 한 장으로 정리" data-en="Company overview, waste streams and treatment process in one document">회사 소개, 취급 품목, 처리 절차를 한 장으로 정리</p>
+        <span class="res-more" data-ko="열람 · 인쇄 / PDF ›" data-en="View · Print / PDF ›">열람 · 인쇄 / PDF ›</span>
+      </button>
+      <button type="button" class="res-card reveal" data-doc="checklist">
+        <span class="res-top"><span class="res-no">02</span><span class="res-ico" aria-hidden="true">📋</span></span>
+        <h3 class="res-name" data-ko="폐기물 위탁처리 사전 체크리스트" data-en="Waste Consignment Pre-Check Checklist">폐기물 위탁처리 사전 체크리스트</h3>
+        <p class="res-desc" data-ko="위탁 전에 확인할 성상·물량·배출지 여건·준비 사항" data-en="Waste condition, volume, site access and documents to check before consigning">위탁 전에 확인할 성상·물량·배출지 여건·준비 사항</p>
+        <span class="res-more" data-ko="열람 · 인쇄 / PDF ›" data-en="View · Print / PDF ›">열람 · 인쇄 / PDF ›</span>
+      </button>
+      <button type="button" class="res-card reveal" data-doc="allbaro">
+        <span class="res-top"><span class="res-no">03</span><span class="res-ico" aria-hidden="true">🖥️</span></span>
+        <h3 class="res-name" data-ko="올바로(Allbaro) 시스템 인계 절차 가이드" data-en="Allbaro System Handover Guide">올바로(Allbaro) 시스템 인계 절차 가이드</h3>
+        <p class="res-desc" data-ko="올바로 등록부터 인계서 확인·처리 완료 확인까지" data-en="From Allbaro registration to handover and treatment confirmation">올바로 등록부터 인계서 확인·처리 완료 확인까지</p>
+        <span class="res-more" data-ko="열람 · 인쇄 / PDF ›" data-en="View · Print / PDF ›">열람 · 인쇄 / PDF ›</span>
+      </button>
+      <button type="button" class="res-card reveal" data-doc="photo">
+        <span class="res-top"><span class="res-no">04</span><span class="res-ico" aria-hidden="true">📷</span></span>
+        <h3 class="res-name" data-ko="1차 사진 촬영·현장 실사 가이드" data-en="First Photo &amp; Site Inspection Guide">1차 사진 촬영·현장 실사 가이드</h3>
+        <p class="res-desc" data-ko="1차 사진 촬영 요령과 2차 현장 실사 확인 항목" data-en="How to take first photos and what the site inspection covers">1차 사진 촬영 요령과 2차 현장 실사 확인 항목</p>
+        <span class="res-more" data-ko="열람 · 인쇄 / PDF ›" data-en="View · Print / PDF ›">열람 · 인쇄 / PDF ›</span>
+      </button>
+    </div>
+    <p class="res-note" data-ko="<b>안내</b> · 별도 파일 없이 이 페이지에서 바로 열람·인쇄하거나 PDF로 저장할 수 있습니다." data-en="<b>Note</b> · No separate files — each document opens right here for viewing, printing or saving as PDF."><b>안내</b> · 별도 파일 없이 이 페이지에서 바로 열람·인쇄하거나 PDF로 저장할 수 있습니다.</p>
+  </div>
+</section>
+
+<!-- ================= PARTNERSHIP ================= -->
+<section class="block alt" id="partnership">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <span class="eyebrow">PARTNERSHIP</span>
+        <h2 class="sec-title" data-ko="제휴 <span class=&quot;o&quot;>문의</span>" data-en="Partnership <span class=&quot;o&quot;>Inquiry</span>">제휴 <span class="o">문의</span></h2>
+        <p class="sec-sub" data-ko="운반·처리 협력, 사업장 정기 위탁, 현장 장기 계약 문의를 받습니다. 아래 내용을 작성해 제출하시면 이메일이나 문자로 바로 보내실 수 있습니다." data-en="For transport and treatment partnerships, recurring site consignment and long-term site contracts. Fill in the form below and submit to send it by email or SMS.">운반·처리 협력, 사업장 정기 위탁, 현장 장기 계약 문의를 받습니다. 아래 내용을 작성해 제출하시면 이메일이나 문자로 바로 보내실 수 있습니다.</p>
+      </div>
+      <div class="sec-mark" aria-hidden="true">PARTNER</div>
+    </div>
+    <div class="pt-grid">
+      <div class="pt-info reveal">
+        <div class="pt-item">
+          <b>01</b>
+          <div>
+            <strong data-ko="운반·처리 협력" data-en="Transport &amp; Treatment Partnership">운반·처리 협력</strong>
+            <span data-ko="운반 차량·장비 또는 처리 물량의 상호 협력 제안" data-en="Proposals for mutual cooperation on vehicles, equipment or treatment capacity">운반 차량·장비 또는 처리 물량의 상호 협력 제안</span>
+          </div>
+        </div>
+        <div class="pt-item">
+          <b>02</b>
+          <div>
+            <strong data-ko="사업장 정기 위탁" data-en="Recurring Site Consignment">사업장 정기 위탁</strong>
+            <span data-ko="정기적으로 발생하는 폐기물의 상시 위탁 문의" data-en="Ongoing consignment of waste generated on a regular basis">정기적으로 발생하는 폐기물의 상시 위탁 문의</span>
+          </div>
+        </div>
+        <div class="pt-item">
+          <b>03</b>
+          <div>
+            <strong data-ko="현장 장기 계약" data-en="Long-term Site Contract">현장 장기 계약</strong>
+            <span data-ko="현장 단위 장기 처리 계약 문의" data-en="Long-term treatment contracts for an individual site">현장 단위 장기 처리 계약 문의</span>
+          </div>
+        </div>
+        <p class="pt-contact" data-ko="<b>직접 문의</b> · T <a href=&quot;tel:0553111378&quot;>055-311-1378</a> · E <a href=&quot;mailto:1000yr@naver.com&quot;>1000yr@naver.com</a> · 문자 <a href=&quot;sms:01053703883&quot;>010-5370-3883</a>" data-en="<b>Direct contact</b> · T <a href=&quot;tel:0553111378&quot;>+82-55-311-1378</a> · E <a href=&quot;mailto:1000yr@naver.com&quot;>1000yr@naver.com</a> · SMS <a href=&quot;sms:01053703883&quot;>010-5370-3883</a>"><b>직접 문의</b> · T <a href="tel:0553111378">055-311-1378</a> · E <a href="mailto:1000yr@naver.com">1000yr@naver.com</a> · 문자 <a href="sms:01053703883">010-5370-3883</a></p>
+      </div>
+      <form class="pt-form reveal" id="ptForm" novalidate>
+        <h3 data-ko="제휴문의 작성" data-en="Partnership Inquiry Form">제휴문의 작성</h3>
+        <div class="field">
+          <label for="ptCompany"><span data-ko="업체명" data-en="Company name">업체명</span><em data-ko="필수" data-en="Required">필수</em></label>
+          <input id="ptCompany" name="company" type="text" autocomplete="organization" enterkeyhint="next" data-ph-ko="예) ○○산업(주)" data-ph-en="e.g. ABC Industry Co." placeholder="예) ○○산업(주)">
+        </div>
+        <div class="field">
+          <label for="ptContact"><span data-ko="연락처" data-en="Contact">연락처</span><em data-ko="필수" data-en="Required">필수</em></label>
+          <input id="ptContact" name="contact" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="next" data-ph-ko="예) 010-0000-0000 (담당자명)" data-ph-en="e.g. 010-0000-0000 (contact name)" placeholder="예) 010-0000-0000 (담당자명)">
+        </div>
+        <div class="field">
+          <label for="ptType"><span data-ko="문의유형" data-en="Inquiry type">문의유형</span></label>
+          <select id="ptType" name="type">
+            <option value="partner" data-ko="운반·처리 협력" data-en="Transport &amp; Treatment Partnership">운반·처리 협력</option>
+            <option value="regular" data-ko="사업장 정기 위탁" data-en="Recurring Site Consignment">사업장 정기 위탁</option>
+            <option value="contract" data-ko="현장 장기 계약" data-en="Long-term Site Contract">현장 장기 계약</option>
+            <option value="etc" data-ko="기타 문의" data-en="Other Inquiry">기타 문의</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="ptBody"><span data-ko="내용" data-en="Details">내용</span><em data-ko="필수" data-en="Required">필수</em></label>
+          <textarea id="ptBody" name="body" rows="4" data-ph-ko="현장 위치·물량·일정 등 문의 내용을 적어 주세요." data-ph-en="Site location, volume, schedule and other details." placeholder="현장 위치·물량·일정 등 문의 내용을 적어 주세요."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary pt-submit" data-ko="제휴문의 제출" data-en="Submit Inquiry">제휴문의 제출</button>
+        <p class="pt-note" data-ko="입력하신 내용은 서버에 저장되지 않고, 이메일·문자 앱에 채워지는 용도로만 쓰입니다." data-en="Nothing you enter is stored on a server; it is only placed into your email or SMS app.">입력하신 내용은 서버에 저장되지 않고, 이메일·문자 앱에 채워지는 용도로만 쓰입니다.</p>
+        <div class="pt-result" id="ptResult" hidden>
+          <p class="pt-result-title" data-ko="문의 내용이 준비되었습니다" data-en="Your inquiry is ready">문의 내용이 준비되었습니다</p>
+          <p class="pt-result-sub" data-ko="아래에서 원하시는 방법을 누르면 작성하신 내용이 그대로 채워진 이메일·문자 앱이 열립니다." data-en="Choose a method below — your email or SMS app opens with the message filled in.">아래에서 원하시는 방법을 누르면 작성하신 내용이 그대로 채워진 이메일·문자 앱이 열립니다.</p>
+          <div class="pt-actions">
+            <a class="btn btn-primary" id="ptMail" href="mailto:1000yr@naver.com" data-ko="📧 이메일 문의 (1000yr@naver.com)" data-en="📧 Email Inquiry (1000yr@naver.com)">📧 이메일 문의 (1000yr@naver.com)</a>
+            <a class="btn btn-outline" id="ptSms" href="sms:01053703883" data-ko="💬 문자 접수 (010-5370-3883)" data-en="💬 SMS Inquiry (010-5370-3883)">💬 문자 접수 (010-5370-3883)</a>
+          </div>
+          <div class="copy-box">
+            <div class="copy-head">
+              <label for="ptMsg" data-ko="보낼 문의 내용" data-en="Message to send">보낼 문의 내용</label>
+              <button type="button" class="btn btn-ghost btn-sm" id="ptCopy" data-ko="복사" data-en="Copy">복사</button>
+            </div>
+            <textarea id="ptMsg" rows="8" readonly aria-label="제휴문의 내용"></textarea>
+            <p class="copy-note" data-ko="앱이 내용을 자동으로 채우지 않는 기기라면, 위 내용을 복사해 이메일(1000yr@naver.com) 또는 문자(010-5370-3883)로 보내 주세요." data-en="If your mail or SMS app does not pre-fill the message, copy the text above and send it to 1000yr@naver.com or 010-5370-3883.">앱이 내용을 자동으로 채우지 않는 기기라면, 위 내용을 복사해 이메일(1000yr@naver.com) 또는 문자(010-5370-3883)로 보내 주세요.</p>
+          </div>
+        </div>
+      </form>
     </div>
   </div>
 </section>
@@ -873,6 +1189,24 @@
 
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
+<!-- ================= DOC MODAL ================= -->
+<div class="modal" id="docModal" role="dialog" aria-modal="true" aria-labelledby="docTitle">
+  <div class="modal-card doc-card" role="document">
+    <div class="modal-top">
+      <div>
+        <span class="modal-no" id="docNo">01</span>
+        <h3 class="modal-title" id="docTitle"></h3>
+      </div>
+      <button type="button" class="modal-close no-print" id="docClose" aria-label="닫기">✕</button>
+    </div>
+    <div class="doc-body" id="docBody"></div>
+    <div class="modal-actions no-print">
+      <button type="button" class="btn btn-primary" id="docPrint" data-ko="🖨️ 인쇄 / PDF 저장" data-en="🖨️ Print / Save PDF">🖨️ 인쇄 / PDF 저장</button>
+      <button type="button" class="btn btn-ghost" id="docClose2" data-ko="닫기" data-en="Close">닫기</button>
+    </div>
+  </div>
+</div>
+
 <script>
 (function () {
   "use strict";
@@ -919,9 +1253,125 @@
     }
   };
 
+  var EMAIL_TO = "1000yr@naver.com";
+  var SMS_TO = "01053703883";
+  var IS_IOS = /iPad|iPhone|iPod/.test(navigator.userAgent || "");
+
+  var DOCS = {
+    guide: {
+      no: "01",
+      ko: {
+        title: "(주)금오환경·(주)주원산업 회사·취급품목 안내서",
+        lead: "회사 정보, 취급 품목, 처리 절차를 한 장으로 정리한 기본 안내서입니다.",
+        secs: [
+          { h: "회사 개요", items: ["상호: (주)금오환경 · (주)주원산업", "업종: 폐기물 종합재활용업", "부산 본사: 부산광역시 사하구 비봉로21번길 31 더블오피스텔 512호", "김해 사업장: 경상남도 김해시 상동면 상동로 375번길 44-24", "서비스 권역: 부산 · 경남 · 울산"] },
+          { h: "취급 품목", items: ["정수처리오니 · 하수준설토 · 그 밖의 무기성오니 · 그 밖의 광재류", "그 밖의 분진 · 폐내화물 · 폐토사", "목록 외 폐기물도 성상에 따라 처리 가능 여부를 확인해 드립니다."] },
+          { h: "처리 프로세스", items: ["01 사진/물량 접수 → 02 현장 실사·톤당 단가 확정 → 03 전용 차량 배차·수거 → 04 적법 처리·인계서 완료", "올바로(Allbaro) 등록과 인계서로 처리 전 과정을 확인할 수 있습니다."] },
+          { h: "연락처", items: ["T 055-311-1378 / F 055-311-1379", "E 1000yr@naver.com", "문자예약 010-5370-3883", "1차 사진 견적: 홈페이지 상단 견적·방문 웹 메뉴"] }
+        ],
+        foot: "처리 단가는 톤(ton)당 기준의 변동 단가이며, 배출지 거리·운반 차량·예상 물량·폐기물 성상(수분·혼합 여부)과 현장 실사 결과에 따라 달라집니다."
+      },
+      en: {
+        title: "Geumo Environment · Juwon Industry Company & Waste Stream Guide",
+        lead: "A one-page reference covering our company profile, waste streams and treatment process.",
+        secs: [
+          { h: "Company Overview", items: ["Name: Geumo Environment · Juwon Industry", "Business: Waste recycling business", "Busan HQ: 512, The Blue Officetel, 31 Bibong-ro 21beon-gil, Saha-gu, Busan", "Gimhae Site: 44-24, Sangdong-ro 375beon-gil, Sangdong-myeon, Gimhae-si, Gyeongnam", "Service Area: Busan · Gyeongnam · Ulsan"] },
+          { h: "Waste Streams", items: ["Water treatment sludge · Dredged sewer soil · Other inorganic sludge · Other slag", "Other dust · Waste refractory · Waste soil", "We also check whether other waste can be treated based on its condition."] },
+          { h: "Treatment Process", items: ["01 Photo & volume intake → 02 Site inspection & unit price → 03 Dedicated vehicle dispatch & collection → 04 Compliant treatment & handover", "Allbaro registration and handover documents keep every step verifiable."] },
+          { h: "Contact", items: ["T +82-55-311-1378 / F +82-55-311-1379", "E 1000yr@naver.com", "SMS booking 010-5370-3883", "First photo quote: Quote & Visit web page in the top menu"] }
+        ],
+        foot: "Prices are quoted per ton and vary with distance, vehicle type, volume, waste condition (moisture, mixing) and site inspection results."
+      }
+    },
+    checklist: {
+      no: "02",
+      ko: {
+        title: "폐기물 위탁처리 사전 체크리스트",
+        lead: "위탁 문의 전에 아래 항목을 미리 확인해 두시면 상담과 견적이 빨라집니다.",
+        secs: [
+          { h: "1. 폐기물 성상·품목", items: ["☐ 어떤 공정에서 발생하는 폐기물인지 확인", "☐ 품목(정수처리오니, 폐토사 등)과 함수율·수분 상태 확인", "☐ 다른 폐기물과 섞여 있지 않은지 확인", "☐ 포장 상태(벌크·톤백·드럼·용기) 확인"] },
+          { h: "2. 예상 물량", items: ["☐ 톤(ton) 기준 예상 물량 확인", "☐ 1회성인지 정기 발생인지 확인", "☐ 필요 시 상차 차량(덤프·암롤 등) 대수 확인"] },
+          { h: "3. 배출지 여건", items: ["☐ 정확한 배출지 주소", "☐ 대형 차량 진입로 폭·높이 및 회전 공간", "☐ 상차 작업 공간과 작업 가능 시간대", "☐ 우천 시 작업 가능 여부"] },
+          { h: "4. 준비 서류·정보", items: ["☐ 담당자 연락처와 희망 처리 일정", "☐ 사업자 정보(상호·담당자)", "☐ 현장 사진(전경·근접·진입로)", "☐ 성적서 등 관련 자료(보유한 경우)"] },
+          { h: "미리 확인이 필요한 경우", items: ["☐ 유해성·악취·오염 여부가 불확실한 경우", "☐ 처리 가능 여부와 단가가 성상·현장 실사 후 확정되는 경우"] }
+        ],
+        foot: "정확한 처리 가능 여부와 톤당 단가는 성상 확인 및 현장 실사 후 확정됩니다. 궁금한 사항은 055-311-1378 또는 010-5370-3883으로 문의해 주세요."
+      },
+      en: {
+        title: "Waste Consignment Pre-Check Checklist",
+        lead: "Checking these items before you inquire speeds up consultation and quoting.",
+        secs: [
+          { h: "1. Waste Type & Condition", items: ["☐ Identify the process that generates the waste", "☐ Confirm the waste stream (water treatment sludge, waste soil, etc.) and moisture level", "☐ Check that it is not mixed with other waste", "☐ Check the packing (bulk · ton bag · drum · container)"] },
+          { h: "2. Estimated Volume", items: ["☐ Estimated volume in tons", "☐ One-time or recurring generation", "☐ Number of loads or vehicles if known (dump truck, hook-lift, etc.)"] },
+          { h: "3. Pickup Site", items: ["☐ Exact pickup address", "☐ Entry width/height limits and turning space for large vehicles", "☐ Loading space and available working hours", "☐ Whether work is possible in rain"] },
+          { h: "4. Documents & Details", items: ["☐ Contact person and desired schedule", "☐ Business details (company name, contact)", "☐ Site photos (overview, close-up, entry road)", "☐ Test reports or related documents, if available"] },
+          { h: "When to Confirm in Advance", items: ["☐ If hazards, odor or contamination are uncertain", "☐ When treatability and unit price are confirmed after material check and site inspection"] }
+        ],
+        foot: "Treatability and price per ton are confirmed after checking the material and inspecting the site. For questions, call 055-311-1378 or 010-5370-3883."
+      }
+    },
+    allbaro: {
+      no: "03",
+      ko: {
+        title: "올바로(Allbaro) 시스템 인계 절차 가이드",
+        lead: "폐기물 인계·인수가 올바로(Allbaro) 시스템에서 어떻게 진행되는지 정리한 안내입니다.",
+        secs: [
+          { h: "1. 배출자 정보 확인", items: ["폐기물 배출 사업장의 배출자 정보와 폐기물 정보를 올바로(Allbaro)에 등록·확인합니다."] },
+          { h: "2. 위탁·운반 확인", items: ["처리업체(금오환경·주원산업)와 위탁 내용을 확인하고, 품목·물량에 맞는 차량을 배차합니다.", "운반 전 폐기물의 성상과 물량을 다시 확인합니다."] },
+          { h: "3. 인계·인수", items: ["상차 현장에서 인계서(전자인계서 또는 종이 인계서) 내용을 확인합니다.", "품목·물량·일시 등이 실제와 일치하는지 확인한 뒤 서명·전송합니다."] },
+          { h: "4. 처리 완료·확인", items: ["반입·처리 완료 내역을 올바로(Allbaro)에서 확인합니다.", "필요한 경우 처리 확인 자료나 인계서 사본을 요청하실 수 있습니다."] },
+          { h: "5. 자료 보관", items: ["인계서와 처리 관련 자료는 관련 법령과 사내 기준에 따라 보관하시면 됩니다."] }
+        ],
+        foot: "세부 절차와 의무 사항은 폐기물관리법령 및 올바로(Allbaro) 시스템 안내를 따릅니다. 절차가 궁금하시면 담당자가 안내해 드립니다."
+      },
+      en: {
+        title: "Allbaro System Handover Guide",
+        lead: "How waste handover is processed in the Allbaro system.",
+        secs: [
+          { h: "1. Check Generator Information", items: ["Register and check the generator and waste information of your site in Allbaro."] },
+          { h: "2. Consignment & Transport", items: ["Confirm the consignment with the treatment company (Geumo Environment · Juwon Industry), and a vehicle is dispatched to match the waste and volume.", "The waste condition and volume are checked again before transport."] },
+          { h: "3. Handover", items: ["At loading, check the handover document (electronic or paper).", "Confirm that waste stream, volume and time match the actual load, then sign or transmit."] },
+          { h: "4. Treatment Confirmation", items: ["Check the intake and treatment completion records in Allbaro.", "You can request a treatment confirmation or a copy of the handover document if needed."] },
+          { h: "5. Record Keeping", items: ["Keep handover documents and treatment records according to applicable laws and your internal rules."] }
+        ],
+        foot: "Detailed procedures and obligations follow the waste management regulations and the Allbaro system guidance. Ask our staff if you need help with the process."
+      }
+    },
+    photo: {
+      no: "04",
+      ko: {
+        title: "1차 사진 촬영·현장 실사 가이드",
+        lead: "1차 사진 견적에 필요한 촬영 요령과 2차 현장 실사 때 확인하는 항목입니다.",
+        secs: [
+          { h: "1차 사진 촬영 요령", items: ["폐기물 전체가 드러나는 전경 1장", "성상(색·입자·수분)이 보이는 근접 사진 2~3장", "포장·용기 상태(톤백·드럼·벌크) 사진", "배출지 진입로와 상차 공간 사진", "물량을 가늠할 수 있도록 차량·사람 등 기준이 되는 물체와 함께 촬영", "밝은 곳에서 흔들림 없이 여러 각도로 촬영"] },
+          { h: "사진과 함께 보내면 좋은 정보", items: ["품목과 예상 물량(톤)", "배출지 주소", "희망 처리 시기", "담당자 연락처"] },
+          { h: "2차 현장 실사 확인 항목", items: ["성상·수분·이물질 혼합 여부", "진입로 폭·높이·회전 공간", "상차 작업 공간과 작업 가능 시간대", "악취·분진 여부", "톤당 단가 확정"] },
+          { h: "현장 실사 준비", items: ["현장 담당자 동석", "배출지 출입 가능 여부 사전 확인", "보유 서류(성적서 등)가 있다면 준비"] }
+        ],
+        foot: "사진은 문자(010-5370-3883) 또는 홈페이지의 견적·방문 웹으로 보내 주세요. 사진 접수 후 담당자가 현장 실사를 위해 방문합니다."
+      },
+      en: {
+        title: "First Photo & Site Inspection Guide",
+        lead: "Photo tips for the first quote and what we check during the on-site inspection.",
+        secs: [
+          { h: "Taking First Photos", items: ["One wide shot showing the whole waste pile", "Two or three close-ups showing texture, color and moisture", "Photos of packing or containers (ton bag, drum, bulk)", "Photos of the site entry road and loading area", "Include a vehicle or person for scale", "Shoot in good light, steady, from several angles"] },
+          { h: "Details to Send with Photos", items: ["Waste stream and estimated volume (tons)", "Pickup address", "Desired treatment timing", "Contact person and phone number"] },
+          { h: "What the Site Inspection Covers", items: ["Material condition, moisture and foreign matter", "Entry width/height limits and turning space", "Loading space and available working hours", "Odor and dust", "Confirmation of the price per ton"] },
+          { h: "Preparing for the Inspection", items: ["Site contact present", "Confirm access permission to the site", "Have any test reports or related documents ready"] }
+        ],
+        foot: "Send photos by SMS to 010-5370-3883 or through the Quote & Visit web page. After photos are received, our staff visits for the site inspection."
+      }
+    }
+  };
+
   var LBL = {
-    ko: { form: "배출 형태", proc: "처리 프로세스", fit: "적합 현장", copied: "링크를 복사했어요.", copyFail: "주소창의 링크를 복사해 주세요." },
-    en: { form: "Discharge Form", proc: "Treatment Process", fit: "Typical Sites", copied: "Link copied.", copyFail: "Please copy the link from the address bar." }
+    ko: { form: "배출 형태", proc: "처리 프로세스", fit: "적합 현장", copied: "링크를 복사했어요.", copyFail: "주소창의 링크를 복사해 주세요.", needCompany: "업체명을 입력해 주세요", needContact: "연락처를 입력해 주세요", needBody: "문의 내용을 입력해 주세요", copiedMsg: "문의 내용을 복사했어요.", copyFailMsg: "길게 눌러 직접 복사해 주세요." },
+    en: { form: "Discharge Form", proc: "Treatment Process", fit: "Typical Sites", copied: "Link copied.", copyFail: "Please copy the link from the address bar.", needCompany: "Please enter your company name.", needContact: "Please enter a contact number.", needBody: "Please enter the details of your inquiry.", copiedMsg: "Inquiry copied.", copyFailMsg: "Please press and hold to copy the text." }
+  };
+
+  var PT_LBL = {
+    ko: { head: "[금오환경·주원산업 제휴문의]", company: "· 업체명", contact: "· 연락처", type: "· 문의유형", body: "· 문의내용", empty: "(미입력)", subject: "[금오환경·주원산업 제휴문의]" },
+    en: { head: "[Geumo Environment · Juwon Industry Partnership Inquiry]", company: "· Company", contact: "· Contact", type: "· Inquiry type", body: "· Details", empty: "(not entered)", subject: "[Geumo Environment · Juwon Industry Partnership]" }
   };
 
   var ITEM_LABEL_KO = { sludge: "정수처리오니", dredge: "하수준설토", inorg: "그 밖의 무기성오니", slag: "그 밖의 광재류", dust: "그 밖의 분진", refractory: "폐내화물", soil: "폐토사" };
@@ -940,6 +1390,11 @@
       var val = el.getAttribute("data-" + lang);
       if (val !== null) el.innerHTML = val;
     }
+    var phs = document.querySelectorAll("[data-ph-ko][data-ph-en]");
+    for (var p = 0; p < phs.length; p++) {
+      var pv = phs[p].getAttribute("data-ph-" + lang);
+      if (pv !== null) phs[p].setAttribute("placeholder", pv);
+    }
     $("langKo").classList.toggle("on", lang === "ko");
     $("langEn").classList.toggle("on", lang === "en");
     $("langKo").setAttribute("aria-pressed", lang === "ko" ? "true" : "false");
@@ -947,6 +1402,8 @@
     document.documentElement.lang = lang;
     try { localStorage.setItem(STORE_KEY, lang); } catch (e) {}
     if (currentItem) fillModal(currentItem);
+    if (currentDoc) renderDoc(currentDoc);
+    if (ptReady) updatePartnerLinks();
   }
   $("langKo").addEventListener("click", function () { applyLang("ko"); });
   $("langEn").addEventListener("click", function () { applyLang("en"); });
@@ -1024,6 +1481,123 @@
     toastTimer = setTimeout(function () { t.classList.remove("show"); }, 2400);
   }
 
+  // ---------- Resource document modal ----------
+  var docModal = $("docModal"), currentDoc = null, docLastFocus = null;
+  function escHtml(s) {
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+  function renderDoc(key) {
+    var doc = DOCS[key]; if (!doc) return;
+    var d = doc[lang] || doc.ko;
+    $("docNo").textContent = doc.no;
+    $("docTitle").textContent = d.title;
+    var html = '<p class="doc-lead">' + escHtml(d.lead) + "</p>";
+    for (var i = 0; i < d.secs.length; i++) {
+      var sec = d.secs[i];
+      html += '<div class="doc-sec"><h4>' + escHtml(sec.h) + "</h4><ul>";
+      for (var j = 0; j < sec.items.length; j++) html += "<li>" + escHtml(sec.items[j]) + "</li>";
+      html += "</ul></div>";
+    }
+    html += '<p class="doc-foot">' + escHtml(d.foot) + "</p>";
+    $("docBody").innerHTML = html;
+  }
+  function openDoc(key, btn) {
+    if (!DOCS[key]) return;
+    currentDoc = key; docLastFocus = btn || null;
+    renderDoc(key);
+    docModal.classList.add("open");
+    document.body.style.overflow = "hidden";
+    $("docClose").focus();
+  }
+  function closeDoc() {
+    docModal.classList.remove("open");
+    document.body.style.overflow = "";
+    currentDoc = null;
+    if (docLastFocus && docLastFocus.focus) docLastFocus.focus();
+  }
+  document.addEventListener("click", function (e) {
+    var card = e.target.closest ? e.target.closest(".res-card[data-doc]") : null;
+    if (card) { openDoc(card.getAttribute("data-doc"), card); return; }
+    if (e.target === docModal) closeDoc();
+  });
+  $("docClose").addEventListener("click", closeDoc);
+  $("docClose2").addEventListener("click", closeDoc);
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && docModal.classList.contains("open")) closeDoc();
+  });
+  $("docPrint").addEventListener("click", function () {
+    if (!currentDoc || !DOCS[currentDoc]) return;
+    var d = DOCS[currentDoc][lang] || DOCS[currentDoc].ko;
+    var prevTitle = document.title;
+    document.title = d.title + " | (주)금오환경 · (주)주원산업";
+    function restore() {
+      if (document.title !== prevTitle) document.title = prevTitle;
+      window.removeEventListener("afterprint", restore);
+    }
+    window.addEventListener("afterprint", restore);
+    try { window.print(); } catch (err) {}
+    setTimeout(restore, 1200);
+  });
+
+  // ---------- Partnership inquiry ----------
+  var ptReady = false;
+  function ptTypeLabel() {
+    var sel = $("ptType");
+    var opt = sel.options[sel.selectedIndex];
+    if (!opt) return "";
+    return opt.getAttribute("data-" + lang) || opt.textContent || "";
+  }
+  function buildPartnerMessage() {
+    var l = PT_LBL[lang] || PT_LBL.ko;
+    var company = $("ptCompany").value.trim();
+    var contact = $("ptContact").value.trim();
+    var body = $("ptBody").value.trim();
+    var type = ptTypeLabel();
+    return [
+      l.head,
+      l.company + ": " + (company || l.empty),
+      l.contact + ": " + (contact || l.empty),
+      l.type + ": " + (type || l.empty),
+      l.body + ":",
+      body || l.empty
+    ].join("\n");
+  }
+  function updatePartnerLinks() {
+    var l = PT_LBL[lang] || PT_LBL.ko;
+    var msg = buildPartnerMessage();
+    var company = $("ptCompany").value.trim();
+    var subject = l.subject + " " + (company || l.empty) + " - " + ptTypeLabel();
+    $("ptMsg").value = msg;
+    $("ptMail").setAttribute("href", "mailto:" + EMAIL_TO + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(msg));
+    $("ptSms").setAttribute("href", "sms:" + SMS_TO + (IS_IOS ? "&body=" : "?body=") + encodeURIComponent(msg));
+  }
+  $("ptForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var l = LBL[lang] || LBL.ko;
+    if (!$("ptCompany").value.trim()) { toast(l.needCompany); $("ptCompany").focus(); return; }
+    if (!$("ptContact").value.trim()) { toast(l.needContact); $("ptContact").focus(); return; }
+    if (!$("ptBody").value.trim()) { toast(l.needBody); $("ptBody").focus(); return; }
+    ptReady = true;
+    updatePartnerLinks();
+    $("ptResult").hidden = false;
+    if ($("ptResult").scrollIntoView) $("ptResult").scrollIntoView({ behavior: "smooth", block: "nearest" });
+  });
+  var ptFields = ["ptCompany", "ptContact", "ptType", "ptBody"];
+  for (var pf = 0; pf < ptFields.length; pf++) {
+    $(ptFields[pf]).addEventListener("input", function () { if (ptReady) updatePartnerLinks(); });
+    $(ptFields[pf]).addEventListener("change", function () { if (ptReady) updatePartnerLinks(); });
+  }
+  $("ptCopy").addEventListener("click", function () {
+    var box = $("ptMsg"), text = box.value, l = LBL[lang] || LBL.ko;
+    var done = function () { toast(l.copiedMsg); };
+    var fail = function () { box.focus(); box.select(); toast(l.copyFailMsg); };
+    if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(done, function () { legacyCopy(text, done, fail); });
+    } else {
+      legacyCopy(text, done, fail);
+    }
+  });
+
   // ---------- Share (Web Share API + clipboard fallback) ----------
   function copyShareUrl() {
     var url = window.location.href;
@@ -1079,7 +1653,7 @@
   }
 
   // ---------- Active nav link ----------
-  var secIds = ["vision", "solutions", "process", "network", "company"];
+  var secIds = ["vision", "solutions", "process", "network", "company", "resources", "partnership"];
   var navLinks = document.querySelectorAll(".gnav a");
   if ("IntersectionObserver" in window) {
     var secIo = new IntersectionObserver(function (entries) {
