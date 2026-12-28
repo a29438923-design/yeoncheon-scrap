@@ -1,0 +1,1222 @@
+<!DOCTYPE html>
+<html lang="ko" data-mode="day">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="description" id="metaDesc" content="주식회사 동월 — 동월편의점 · 동월마트. 낮에는 동네 신선·간편식·로컬 마트(양지), 밤에는 무인 하이브리드 야식·주류·1인가구 편의점(음지)으로 전환되는 주야간 2모드 스마트 유통. 가맹비 0원·갱신비 0원, Type S(10~15평) / Type M(25~40평).">
+<meta name="theme-color" id="themeColor" content="#1E3932">
+<meta property="og:type" content="website">
+<meta property="og:title" id="ogTitle" content="동월편의점 · 동월마트 | 가맹비 0원 주야간 2모드 스마트 유통">
+<meta property="og:description" id="ogDesc" content="낮은 동네 마트, 밤은 무인 편의점. 가맹비 0원·갱신비 0원, Type S 동월편의점 / Type M 동월마트.">
+<title id="pageTitle">동월편의점 · 동월마트 | 가맹비 0원 주야간 2모드 스마트 유통</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%231E3932'/%3E%3Cpath d='M32 2a30 30 0 0 0 0 60z' fill='%2300704A'/%3E%3Ccircle cx='21' cy='24' r='6' fill='%23F2C14E'/%3E%3Cpath d='M44 18a11 11 0 1 0 7 19 9 9 0 1 1-7-19z' fill='%23E2C180'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+<script>
+  (function () {
+    var h = new Date().getHours();
+    document.documentElement.setAttribute('data-mode', (h >= 19 || h < 7) ? 'night' : 'day');
+  })();
+</script>
+<style>
+  /* ============================================================
+     동월편의점 · 동월마트 (DONGWOL MART & CONVENIENCE)
+     Starbucks-style deep green (#00704A / #1E3932) + cream · gold
+     ============================================================ */
+  :root{
+    --max:1180px;
+    --font:'Noto Sans KR',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Segoe UI',sans-serif;
+    --serif:'Playfair Display','Noto Sans KR',Georgia,serif;
+    --gold:#C9A15A;
+  }
+  html[data-mode="day"]{
+    color-scheme:light;
+    --bg:#FFFFFF;
+    --bg-alt:#F6F1E7;
+    --surface:#FFFFFF;
+    --surface-2:#F2ECDF;
+    --ink:#1E3932;
+    --ink-2:#3E5A51;
+    --muted:#5E7168;
+    --line:rgba(30,57,50,.16);
+    --line-2:rgba(30,57,50,.08);
+    --accent:#00704A;
+    --accent-deep:#1E3932;
+    --accent-soft:#E3F1EA;
+    --accent-on:#FFFFFF;
+    --btn-bg:#1E3932;
+    --btn-ink:#FFFFFF;
+    --head:rgba(255,255,255,.93);
+    --card-shadow:0 14px 36px rgba(30,57,50,.10);
+    --card-shadow-sm:0 4px 16px rgba(30,57,50,.07);
+    --hero-veil:linear-gradient(100deg, rgba(9,32,26,.94) 0%, rgba(13,50,40,.78) 46%, rgba(0,112,74,.35) 100%);
+  }
+  html[data-mode="night"]{
+    color-scheme:dark;
+    --bg:#0E2A22;
+    --bg-alt:#0A211A;
+    --surface:#153930;
+    --surface-2:#112F27;
+    --ink:#F4EFE1;
+    --ink-2:#CFDCD3;
+    --muted:#A3BAAF;
+    --line:rgba(244,239,225,.18);
+    --line-2:rgba(244,239,225,.09);
+    --accent:#E2C180;
+    --accent-deep:#E2C180;
+    --accent-soft:rgba(226,193,128,.16);
+    --accent-on:#1E3932;
+    --btn-bg:#E2C180;
+    --btn-ink:#1E3932;
+    --head:rgba(10,33,26,.92);
+    --card-shadow:0 14px 36px rgba(0,0,0,.4);
+    --card-shadow-sm:0 4px 16px rgba(0,0,0,.3);
+    --hero-veil:linear-gradient(100deg, rgba(5,22,17,.94) 0%, rgba(10,40,32,.8) 48%, rgba(30,57,50,.42) 100%);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:78px}
+  body{margin:0;font-family:var(--font);background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.55;transition:background .45s ease,color .45s ease;overflow-x:hidden}
+  [hidden]{display:none!important}
+  img{max-width:100%}
+  a{color:inherit;text-decoration:none}
+  button{font-family:inherit}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+  .eyebrow{font-size:12px;font-weight:800;letter-spacing:.16em;color:var(--accent);text-transform:uppercase;margin:0}
+  html[data-mode="night"] .eyebrow{color:var(--accent)}
+  .section{padding:84px 0}
+  .section.alt{background:var(--bg-alt)}
+  .sec-head{max-width:780px;margin-bottom:40px}
+  .sec-head h2{font-size:clamp(1.7rem,3.5vw,2.6rem);font-weight:900;letter-spacing:-.03em;line-height:1.16;margin:12px 0 14px}
+  .sec-head p{color:var(--ink-2);font-size:1.02rem;line-height:1.75;margin:0}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:14px 24px;font-weight:800;font-size:15px;cursor:pointer;white-space:nowrap;transition:transform .15s ease, filter .2s ease, background .3s;text-decoration:none}
+  .btn:active{transform:scale(.97)}
+  .btn-dark{background:var(--btn-bg);color:var(--btn-ink)}
+  .btn-dark:hover{filter:brightness(1.12)}
+  .btn-white{background:#FFFFFF;color:#1E3932}
+  .btn-white:hover{filter:brightness(.94)}
+  .btn-outline-w{background:rgba(255,255,255,.1);color:#FFFFFF;border:1.5px solid rgba(255,255,255,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+  .btn-outline-w:hover{background:rgba(255,255,255,.22)}
+  .btn-gold{background:var(--gold);color:#1E3932}
+  .btn-gold:hover{filter:brightness(1.08)}
+  .btn-ghost{border:1.5px solid var(--line);background:transparent;color:var(--ink)}
+
+  /* ---------- ① GNB ---------- */
+  .site-header{position:fixed;top:0;left:0;right:0;z-index:100;height:68px;background:var(--head);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line-2);transition:background .45s ease, box-shadow .25s ease}
+  .site-header.scrolled{box-shadow:0 8px 28px rgba(0,0,0,.12)}
+  .header-inner{max-width:1320px;margin:0 auto;height:68px;padding:0 24px;display:flex;align-items:center;gap:18px}
+  .logo{display:flex;align-items:center;gap:9px;font-weight:900;font-size:17px;letter-spacing:-.01em;white-space:nowrap;flex-shrink:0}
+  .logo-mark{width:30px;height:30px;border-radius:50%;background:linear-gradient(100deg,#F2C14E 0 49%,#1E3932 49% 100%);box-shadow:inset 0 0 0 2px rgba(255,255,255,.2);flex-shrink:0}
+  html[data-mode="night"] .logo-mark{background:linear-gradient(100deg,#E2C180 0 49%,#2C6B57 49% 100%)}
+  .logo .latin{font-weight:900;letter-spacing:.02em}
+  .logo .dot{opacity:.45}
+  .main-nav{flex:1;display:flex;justify-content:center;gap:2px}
+  .main-nav a{padding:9px 16px;font-size:15px;font-weight:700;border-radius:999px;color:var(--ink);opacity:.9;transition:background .2s, opacity .2s}
+  .main-nav a:hover{opacity:1;background:var(--surface-2)}
+  .header-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
+  .lang-toggle{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--surface)}
+  .lang-toggle button{border:0;background:transparent;color:var(--ink);padding:7px 9px;font-size:12.5px;font-weight:800;letter-spacing:.03em;cursor:pointer}
+  .lang-toggle button.active{background:var(--btn-bg);color:var(--btn-ink)}
+  .lang-toggle .sep{color:var(--muted);font-size:11px;padding:0 1px;opacity:.7}
+  .mode-toggle{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--surface-2)}
+  .mode-toggle button{border:0;background:transparent;color:var(--ink-2);font-size:12.5px;font-weight:800;padding:5px 10px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:background .25s, color .25s}
+  .mode-toggle button.active{background:var(--btn-bg);color:var(--btn-ink)}
+  .hamburger{display:none;width:42px;height:42px;border:1px solid var(--line);border-radius:12px;background:transparent;color:var(--ink);align-items:center;justify-content:center;flex-direction:column;gap:5px;cursor:pointer;flex-shrink:0}
+  .hamburger span{width:18px;height:2px;background:currentColor;border-radius:2px;transition:.25s}
+  .hamburger[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .hamburger[aria-expanded="true"] span:nth-child(2){opacity:0}
+  .hamburger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  .mobile-menu{position:fixed;top:68px;left:0;right:0;bottom:0;z-index:95;background:var(--bg);padding:14px 22px 44px;overflow-y:auto;display:none}
+  .mobile-menu.open{display:block;animation:mmIn .22s ease}
+  @keyframes mmIn{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+  .mm-nav a{display:block;padding:15px 4px;font-size:19px;font-weight:800;border-bottom:1px solid var(--line-2);letter-spacing:-.01em}
+  .mm-settings{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 4px 6px;flex-wrap:wrap}
+  .mm-cta{display:flex;gap:10px;margin-top:14px}
+  .mm-cta .btn{flex:1;padding:14px 12px}
+
+  /* ---------- ② HERO ---------- */
+  .hero{position:relative;min-height:clamp(560px,86vh,800px);display:flex;align-items:flex-end;overflow:hidden;color:#FFFFFF;isolation:isolate;background:#1E3932}
+  .hero-bg{position:absolute;inset:0;z-index:-3;transition:opacity .9s ease}
+  .hero-bg.day{background:
+      radial-gradient(circle at 84% 16%, rgba(242,193,78,.38) 0%, rgba(242,193,78,0) 34%),
+      radial-gradient(circle at 12% 88%, rgba(0,112,74,.55) 0%, rgba(0,112,74,0) 46%),
+      linear-gradient(140deg, #0B3D2E 0%, #00704A 48%, #1E3932 100%)}
+  .hero-bg.night{background:
+      radial-gradient(circle at 82% 18%, rgba(226,193,128,.28) 0%, rgba(226,193,128,0) 30%),
+      radial-gradient(circle at 18% 84%, rgba(0,112,74,.35) 0%, rgba(0,112,74,0) 46%),
+      linear-gradient(150deg, #071D17 0%, #133429 52%, #1E3932 100%)}
+  .hero-bg::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.10) 1px, transparent 1.4px);background-size:26px 26px;opacity:.5;mask-image:linear-gradient(180deg, rgba(0,0,0,.7), transparent 78%);-webkit-mask-image:linear-gradient(180deg, rgba(0,0,0,.7), transparent 78%)}
+  .hero::before{content:"";position:absolute;inset:0;background:var(--hero-veil);z-index:-2}
+  .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:42%;background:linear-gradient(180deg,transparent,rgba(6,18,14,.62));z-index:-1}
+  .hero-orb{position:absolute;right:5%;top:14%;width:min(30vw,300px);aspect-ratio:1;border-radius:50%;z-index:-1;pointer-events:none;opacity:.72;
+    background:radial-gradient(circle at 38% 34%, #FBE7B6 0%, #E2C180 38%, #B98A2E 100%);box-shadow:0 0 90px 18px rgba(226,193,128,.28);opacity:.9}
+  html[data-mode="night"] .hero-orb{background:radial-gradient(circle at 62% 34%, #E2C180 0%, #C9A15A 46%, #1E3932 100%);box-shadow:0 0 90px 22px rgba(226,193,128,.22)}
+  .hero-inner{width:100%;max-width:var(--max);margin:0 auto;padding:124px 24px 66px}
+  .hero-copy{max-width:840px}
+  .hero-copy.swap{animation:heroSwap .55s ease}
+  @keyframes heroSwap{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .hero-chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .hero-chip{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:rgba(4,20,15,.5);border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-size:13px;font-weight:800;letter-spacing:.01em}
+  .hero-status{display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border-radius:999px;background:rgba(4,20,15,.5);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-size:12.5px;font-weight:700}
+  .status-dot{width:8px;height:8px;border-radius:50%;background:#E2C180;box-shadow:0 0 0 4px rgba(226,193,128,.22)}
+  .hero h1{font-size:clamp(2.05rem,5.4vw,4.15rem);line-height:1.12;font-weight:900;letter-spacing:-.038em;margin:20px 0 16px;text-shadow:0 2px 26px rgba(0,0,0,.35)}
+  .hero-sub{font-size:clamp(.98rem,1.5vw,1.15rem);line-height:1.68;color:rgba(255,255,255,.92);max-width:620px;margin:0 0 30px;font-weight:500}
+  .hero-ctas{display:flex;flex-wrap:wrap;gap:12px}
+  .hero-share{position:absolute;top:92px;right:24px;display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(255,255,255,.45);background:rgba(4,20,15,.42);color:#FFFFFF;border-radius:999px;padding:10px 16px;font-size:12.5px;font-weight:800;cursor:pointer;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);z-index:5}
+  .hero-share:hover{background:rgba(4,20,15,.62)}
+
+  /* ---------- ③ NOTICE / PROMOTION BAND ---------- */
+  .band{position:relative;z-index:6}
+  .band-btns{display:grid;grid-template-columns:1fr 1fr}
+  .band-btn{display:flex;align-items:center;gap:14px;padding:19px clamp(20px,4vw,48px);border:0;cursor:pointer;text-align:left;color:#FFFFFF;min-height:70px;transition:filter .2s}
+  .band-btn:hover{filter:brightness(1.13)}
+  .band-btn.notice{background:#1E3932}
+  .band-btn.promo{background:#00704A}
+  .band-label{font-size:11px;font-weight:800;letter-spacing:.14em;opacity:.78;white-space:nowrap}
+  .band-title{font-size:15.5px;font-weight:800;letter-spacing:-.01em;flex:1;line-height:1.35}
+  .band-arrow{font-size:14px;transition:transform .3s;flex-shrink:0}
+  .band-btn[aria-expanded="true"] .band-arrow{transform:rotate(180deg)}
+  .band-panel{background:var(--surface);border-bottom:1px solid var(--line);max-height:0;opacity:0;overflow:hidden;transition:max-height .55s cubic-bezier(.25,.8,.3,1),opacity .35s ease}
+  .band-panel.open{max-height:900px;opacity:1}
+  .band-panel-inner{max-width:var(--max);margin:0 auto;padding:32px 24px 38px;display:grid;grid-template-columns:1fr;gap:24px}
+  .band-panel h3{font-size:clamp(1.15rem,2vw,1.4rem);font-weight:900;margin:0 0 10px;letter-spacing:-.02em}
+  .band-panel p{color:var(--ink-2);line-height:1.75;margin:0 0 10px;font-size:.95rem}
+  .bp-link{display:inline-block;margin-top:6px;color:var(--accent);font-weight:800;font-size:.93rem;cursor:pointer;background:none;border:0;padding:0}
+
+  /* ---------- ④ NUMBERS BAND ---------- */
+  .rewards{background:#1E3932;color:#FFFFFF;padding:80px 0 72px;position:relative;overflow:hidden}
+  html[data-mode="night"] .rewards{background:#0A211A}
+  .rewards::before{content:"";position:absolute;width:640px;height:640px;border-radius:50%;right:-180px;top:-280px;background:radial-gradient(circle,rgba(226,193,128,.2),rgba(226,193,128,0) 68%);pointer-events:none}
+  .rewards .eyebrow{color:#E2C180}
+  .rewards-head{margin-bottom:42px;max-width:820px}
+  .rewards h2{font-size:clamp(1.7rem,3.6vw,2.7rem);font-weight:900;letter-spacing:-.03em;margin:12px 0 10px;line-height:1.16}
+  .rewards-sub{color:rgba(255,255,255,.74);font-size:1rem;margin:0;line-height:1.68}
+  .numbers{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid rgba(255,255,255,.16);border-bottom:1px solid rgba(255,255,255,.16)}
+  .num-cell{padding:32px 28px 30px;border-left:1px solid rgba(255,255,255,.16)}
+  .num-cell:first-child{border-left:0;padding-left:0}
+  .num-label{font-size:12px;font-weight:800;letter-spacing:.15em;color:#E2C180}
+  .num-value{font-size:clamp(2.1rem,4.4vw,3.4rem);font-weight:900;letter-spacing:-.045em;line-height:1.14;margin:10px 0 8px;white-space:nowrap}
+  .num-sub{color:rgba(255,255,255,.66);font-size:.9rem;line-height:1.6}
+  .rewards-note{margin:24px 0 0;color:rgba(255,255,255,.52);font-size:12.5px;line-height:1.65}
+
+  /* ---------- ⑤ MODE SHOWCASE ---------- */
+  .showcase-grid{display:grid;grid-template-columns:1fr 1fr;border-radius:26px;overflow:hidden;box-shadow:var(--card-shadow)}
+  .show-card{position:relative;min-height:480px;display:flex;align-items:flex-end;color:#FFFFFF;isolation:isolate;padding:34px 32px}
+  .show-card.y{background:radial-gradient(circle at 78% 22%, rgba(242,193,78,.42) 0%, rgba(242,193,78,0) 36%), linear-gradient(160deg, #00704A 0%, #12513E 56%, #1E3932 100%)}
+  .show-card.e{background:radial-gradient(circle at 76% 20%, rgba(226,193,128,.3) 0%, rgba(226,193,128,0) 34%), linear-gradient(160deg, #0A211A 0%, #14382D 58%, #1E3932 100%)}
+  .show-card::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.02) 30%,rgba(4,18,14,.8) 100%);z-index:-1}
+  .show-deco{position:absolute;right:28px;top:28px;width:74px;height:74px;border-radius:50%;z-index:-1}
+  .show-card.y .show-deco{background:radial-gradient(circle at 38% 34%, #FBE7B6, #F2C14E 52%, #D99A2B);box-shadow:0 0 46px rgba(242,193,78,.42)}
+  .show-card.e .show-deco{background:radial-gradient(circle at 66% 34%, #F0DBAE, #C9A15A 58%, #6E5726);box-shadow:0 0 46px rgba(226,193,128,.32)}
+  .show-badge{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.12em;background:rgba(4,20,15,.5);border:1px solid rgba(255,255,255,.32);border-radius:999px;padding:6px 12px;margin-bottom:14px}
+  .show-card h3{font-size:clamp(1.5rem,2.6vw,2.1rem);font-weight:900;margin:0 0 6px;letter-spacing:-.025em}
+  .show-slogan{font-weight:800;font-size:.98rem;color:rgba(255,255,255,.95);margin:0}
+  .show-desc{margin:12px 0 0;color:rgba(255,255,255,.84);line-height:1.68;font-size:.92rem;max-width:440px}
+  .brand-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:22px}
+  .stat{background:var(--surface-2);border:1px solid var(--line-2);border-radius:16px;padding:20px 22px}
+  .stat b{display:block;font-size:clamp(1.25rem,2.1vw,1.55rem);font-weight:900;letter-spacing:-.03em;line-height:1.25}
+  .stat span{color:var(--muted);font-size:.83rem;font-weight:600;line-height:1.45;display:block;margin-top:4px}
+
+  /* ---------- ⑥ CORE ITEMS ---------- */
+  .item-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .item-card{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:26px 24px;box-shadow:var(--card-shadow-sm);display:flex;flex-direction:column;gap:10px}
+  .item-tag{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:var(--accent-soft);color:var(--accent-deep);font-weight:900;font-size:15px;flex-shrink:0}
+  html[data-mode="night"] .item-tag{color:var(--accent)}
+  .item-card h3{font-size:1.12rem;font-weight:900;letter-spacing:-.02em;margin:4px 0 0;line-height:1.4}
+  .item-card p{color:var(--ink-2);font-size:.92rem;line-height:1.72;margin:0}
+
+  /* ---------- ⑦ PB ---------- */
+  .pb-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .pb-card{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:26px 24px;box-shadow:var(--card-shadow-sm);display:flex;flex-direction:column;gap:8px}
+  .pb-kicker{font-size:12px;font-weight:800;letter-spacing:.1em;color:var(--accent);text-transform:uppercase}
+  .pb-card h3{font-size:1.2rem;font-weight:900;letter-spacing:-.02em;margin:2px 0 0}
+  .pb-card p{color:var(--ink-2);font-size:.92rem;line-height:1.7;margin:0;flex:1}
+  .pb-price{font-size:1rem;font-weight:900;color:var(--accent-deep);letter-spacing:-.01em;padding-top:12px;border-top:1px dashed var(--line)}
+  html[data-mode="night"] .pb-price{color:var(--accent)}
+  .pb-price small{display:block;font-size:11.5px;font-weight:600;color:var(--muted);letter-spacing:0;margin-top:2px}
+
+  /* ---------- ⑧ MODELS ---------- */
+  .route-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:34px}
+  .route{background:var(--surface-2);border:1px solid var(--line-2);border-radius:18px;padding:20px 22px}
+  .route b{display:block;font-size:1rem;font-weight:900;letter-spacing:-.01em;margin-bottom:4px}
+  .route span{color:var(--ink-2);font-size:.88rem;line-height:1.65;display:block}
+  .cmp-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:22px;background:var(--surface);box-shadow:var(--card-shadow)}
+  .cmp{width:100%;border-collapse:collapse;table-layout:fixed}
+  .cmp th,.cmp td{padding:15px 16px;text-align:left;font-size:.94rem;line-height:1.55;border-bottom:1px solid var(--line-2);vertical-align:top;word-break:keep-all}
+  .cmp thead th{font-size:.98rem;font-weight:900;letter-spacing:-.01em;background:var(--surface-2);border-bottom:1px solid var(--line)}
+  .cmp thead th:first-child{width:20%;font-size:.82rem;color:var(--muted);font-weight:800;letter-spacing:.04em;vertical-align:bottom}
+  .cmp tbody th{font-size:.84rem;font-weight:800;color:var(--muted);letter-spacing:.01em;background:var(--surface-2)}
+  .cmp td.s{color:var(--accent-deep);font-weight:800}
+  html[data-mode="night"] .cmp td.s{color:var(--accent)}
+  .cmp td.m{font-weight:700}
+  .cmp tr:last-child th,.cmp tr:last-child td{border-bottom:0}
+  .cmp td.span{color:var(--ink-2);font-weight:600}
+  .cmp .sms-link{display:inline-flex;align-items:center;justify-content:center;gap:5px;border:0;border-radius:999px;background:var(--accent);color:var(--accent-on);font-size:.83rem;font-weight:800;padding:9px 14px;white-space:nowrap;cursor:pointer;text-decoration:none}
+  .cmp-legend{margin:16px 0 0;font-size:12.5px;color:var(--muted);line-height:1.7}
+
+  /* ---------- ⑨ CONTACT ---------- */
+  .contact{display:grid;grid-template-columns:.92fr 1.08fr;gap:24px;align-items:start}
+  .contact-info,.contact-form{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:30px 28px;box-shadow:var(--card-shadow)}
+  .contact-info h3,.contact-form h3{font-size:1.25rem;font-weight:900;letter-spacing:-.02em;margin:0 0 8px}
+  .contact-info p{color:var(--ink-2);font-size:.93rem;line-height:1.7;margin:0 0 14px}
+  .phone-block{background:var(--surface-2);border-radius:16px;padding:18px;margin:6px 0 16px}
+  .phone-block .lbl{font-size:11px;font-weight:800;letter-spacing:.12em;color:var(--accent);margin-bottom:4px}
+  .phone-block .num{font-size:clamp(1.5rem,2.6vw,1.9rem);font-weight:900;letter-spacing:-.02em;color:var(--ink);display:block;line-height:1.25}
+  .phone-block .note{font-size:.82rem;color:var(--muted);margin-top:4px}
+  .contact-actions{display:flex;gap:10px;flex-wrap:wrap}
+  .contact-actions .btn{flex:1;min-width:0;padding:13px 16px;font-size:14px}
+  .fld{margin-bottom:16px}
+  .fld .flbl{display:block;font-size:.83rem;font-weight:800;color:var(--ink-2);margin-bottom:8px}
+  .model-opts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .model-opt input{position:absolute;opacity:0;pointer-events:none}
+  .model-opt label{display:flex;flex-direction:column;gap:2px;border:1.5px solid var(--line);border-radius:14px;padding:12px 12px;cursor:pointer;transition:border-color .2s, background .2s;min-height:64px;justify-content:center}
+  .model-opt label b{font-size:.92rem}
+  .model-opt label span{font-size:.74rem;color:var(--muted);line-height:1.35}
+  .model-opt input:checked + label{border-color:var(--accent);background:var(--accent-soft)}
+  .model-opt input:focus-visible + label{outline:2px solid var(--accent);outline-offset:2px}
+  .fld input[type=text]{width:100%;padding:13px 15px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-size:15px;font-family:inherit;min-height:48px}
+  .fld input[type=text]:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+  .sms-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+  .sms-head span{font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--muted)}
+  .sms-preview{background:var(--surface-2);border:1px dashed var(--line);border-radius:14px;padding:14px 16px;font-size:.87rem;white-space:pre-line;color:var(--ink-2);line-height:1.65;min-height:96px}
+  .sms-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+  .sms-actions .btn{padding:14px 12px;font-size:14.5px}
+  .sms-note{font-size:11.5px;color:var(--muted);line-height:1.65;margin:12px 0 0}
+
+  /* ---------- FOOTER ---------- */
+  .site-footer{background:#0A211A;color:#B9CBC1;padding:58px 0 34px}
+  .footer-top{display:flex;justify-content:space-between;gap:28px;flex-wrap:wrap;padding-bottom:28px;border-bottom:1px solid rgba(255,255,255,.12)}
+  .footer-brand b{color:#FFFFFF;font-size:1.25rem;font-weight:900}
+  .footer-brand p{margin:8px 0 0;font-size:.85rem;line-height:1.7;max-width:460px;color:#9FB8AC}
+  .footer-contact{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+  .footer-phone{color:#FFFFFF;font-weight:900;font-size:1.15rem}
+  .footer-share{border:1px solid rgba(255,255,255,.3);background:transparent;color:#FFFFFF;border-radius:999px;padding:10px 17px;font-weight:800;font-size:.85rem;cursor:pointer}
+  .footer-share:hover{background:rgba(255,255,255,.1)}
+  .footer-links{display:flex;gap:18px;flex-wrap:wrap;font-size:.85rem;font-weight:700;margin-top:22px}
+  .footer-links a{color:#D8E4DD}
+  .footer-links a:hover{text-decoration:underline}
+  .footer-legal{margin-top:20px;font-size:11.5px;line-height:1.75;color:#8BA398}
+  .footer-legal p{margin:0 0 4px}
+  .footer-copy{margin-top:16px;font-size:11.5px;color:#7C9589}
+
+  /* ---------- TOAST ---------- */
+  .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:#0A211A;color:#FFFFFF;padding:13px 20px;border-radius:999px;font-size:.87rem;font-weight:700;z-index:300;opacity:0;pointer-events:none;transition:.3s;box-shadow:0 10px 30px rgba(0,0,0,.3);max-width:calc(100vw - 32px);text-align:center}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:1080px){
+    .main-nav{display:none}
+    .hamburger{display:inline-flex}
+    .header-inner{padding:0 16px;gap:10px}
+    .header-actions .lang-toggle{display:none}
+    .mode-toggle .mode-label{display:none}
+    .mode-toggle button{padding:6px 8px}
+    .hero-share{top:82px;right:16px}
+  }
+  @media (max-width:980px){
+    .contact{grid-template-columns:1fr}
+    .item-grid{grid-template-columns:repeat(2,1fr)}
+    .pb-grid{grid-template-columns:1fr}
+    .route-grid{grid-template-columns:1fr}
+    .showcase-grid{grid-template-columns:1fr}
+    .brand-stats{grid-template-columns:repeat(2,1fr)}
+  }
+  @media (max-width:720px){
+    .section{padding:60px 0}
+    .wrap{padding:0 18px}
+    .hero-inner{padding:112px 18px 46px}
+    .hero{min-height:560px}
+    .hero-orb{display:none}
+    .hero-share{font-size:11.5px;padding:8px 12px;top:72px;right:14px}
+    .hero-ctas .btn{padding:13px 18px;font-size:14px}
+    .show-card{min-height:400px;padding:28px 24px}
+    .band-btn{flex-direction:column;align-items:flex-start;gap:4px;padding:14px 16px;min-height:76px;position:relative}
+    .band-title{font-size:13.5px;padding-right:18px}
+    .band-arrow{position:absolute;right:14px;top:50%;transform:translateY(-50%)}
+    .band-btn[aria-expanded="true"] .band-arrow{transform:translateY(-50%) rotate(180deg)}
+    .band-panel-inner{padding:22px 18px 28px}
+    .numbers{grid-template-columns:1fr}
+    .num-cell{border-left:0;border-top:1px solid rgba(255,255,255,.16);padding:20px 0}
+    .num-cell:first-child{border-top:0;padding-top:24px}
+    .num-value{font-size:2.4rem}
+    .rewards{padding:60px 0 54px}
+    .header-inner{padding:0 14px;gap:6px}
+    .header-actions{gap:6px}
+    .logo{font-size:14px;gap:6px}
+    .logo .latin,.logo .dot{display:none}
+    .logo-mark{width:24px;height:24px}
+    .mode-toggle{padding:2px}
+    .mode-toggle button{padding:6px 7px}
+    .hamburger{width:38px;height:38px}
+    .item-grid{grid-template-columns:1fr}
+    .item-card,.pb-card{padding:22px 20px}
+    .contact-info,.contact-form{padding:24px 20px}
+    .model-opts{grid-template-columns:1fr}
+    .sms-actions{grid-template-columns:1fr}
+    .footer-top{flex-direction:column;gap:20px}
+    .cmp th,.cmp td{padding:11px 10px;font-size:.85rem}
+    .cmp thead th{font-size:.86rem}
+    .cmp thead th:first-child{width:22%}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition-duration:.01ms!important;animation-duration:.01ms!important;scroll-behavior:auto!important}
+  }
+</style>
+</head>
+<body id="top">
+
+<!-- ============ ① 고정 GNB ============ -->
+<header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <a href="#top" class="logo" aria-label="동월편의점 · 동월마트 홈">
+      <span class="logo-mark" aria-hidden="true"></span>
+      <span class="latin">DONGWOL MART</span><span class="dot">·</span><span>동월편의점·마트</span>
+    </a>
+    <nav class="main-nav" aria-label="주요 메뉴">
+      <a href="#items" data-i18n="nav.items">핵심 아이템</a>
+      <a href="#pb" data-i18n="nav.pb">PB 라인업</a>
+      <a href="#models" data-i18n="nav.models">모델 비교</a>
+      <a href="#contact" data-i18n="nav.contact">가맹 상담</a>
+    </nav>
+    <div class="header-actions">
+      <div class="lang-toggle" role="group" aria-label="Language">
+        <button type="button" data-lang-btn="ko" class="active" aria-pressed="true">KR</button>
+        <span class="sep">|</span>
+        <button type="button" data-lang-btn="en" aria-pressed="false">EN</button>
+      </div>
+      <div class="mode-toggle" role="group" aria-label="양지/음지 모드" data-i18n-aria="hero.modeAria">
+        <button type="button" data-mode-btn="day" class="active" aria-pressed="true">☀️ <span class="mode-label" data-i18n="mode.day">양지</span></button>
+        <button type="button" data-mode-btn="night" aria-pressed="false">🌙 <span class="mode-label" data-i18n="mode.night">음지</span></button>
+      </div>
+      <button type="button" class="hamburger" id="hamburger" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mobileMenu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- 모바일 드로어 -->
+<div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+  <nav class="mm-nav" aria-label="모바일 메뉴">
+    <a href="#items" data-i18n="nav.items">핵심 아이템</a>
+    <a href="#pb" data-i18n="nav.pb">PB 라인업</a>
+    <a href="#models" data-i18n="nav.models">모델 비교</a>
+    <a href="#contact" data-i18n="nav.contact">가맹 상담</a>
+  </nav>
+  <div class="mm-settings">
+    <div class="lang-toggle" role="group" aria-label="Language">
+      <button type="button" data-lang-btn="ko" class="active" aria-pressed="true">KR</button>
+      <span class="sep">|</span>
+      <button type="button" data-lang-btn="en" aria-pressed="false">EN</button>
+    </div>
+    <div class="mode-toggle" role="group" aria-label="양지/음지 모드">
+      <button type="button" data-mode-btn="day" class="active" aria-pressed="true">☀️ <span data-i18n="mode.day">양지</span></button>
+      <button type="button" data-mode-btn="night" aria-pressed="false">🌙 <span data-i18n="mode.night">음지</span></button>
+    </div>
+  </div>
+  <div class="mm-cta">
+    <a href="#contact" class="btn btn-dark" data-i18n="hero.ctaFranchise">가맹비 0원 상담</a>
+  </div>
+</div>
+
+<!-- ============ ② 풀블리드 히어로 ============ -->
+<section class="hero" id="hero" aria-label="시그니처">
+  <div class="hero-bg day" aria-hidden="true"></div>
+  <div class="hero-bg night" aria-hidden="true"></div>
+  <div class="hero-orb" aria-hidden="true"></div>
+  <button type="button" class="hero-share" data-share><span aria-hidden="true">🔗</span> <span data-i18n="hero.share">페이지 공유</span></button>
+  <div class="hero-inner">
+    <div class="hero-copy" id="heroCopy">
+      <div class="hero-chips">
+        <span class="hero-chip" id="heroChip">☀️ 양지 마트 · 07:00–19:00</span>
+        <span class="hero-status"><i class="status-dot"></i><span id="statusText">24시간 스마트 운영</span></span>
+      </div>
+      <h1 id="heroTitle">낮에는 동네 마트,<br>밤에는 무인 편의점.</h1>
+      <p class="hero-sub" id="heroSub">동월마트(양지)와 동월편의점(음지)이 한 매장에서 시간대에 따라 바뀝니다. 가맹비 0원 · 갱신비 0원, 주야간 2모드 스마트 유통.</p>
+      <div class="hero-ctas">
+        <a href="#items" class="btn btn-white" data-i18n="hero.ctaItems">핵심 아이템 보기</a>
+        <a href="#models" class="btn btn-outline-w" data-i18n="hero.ctaFranchise">가맹비 0원 상담</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ③ 공지 & 프로모션 2분할 띠 ============ -->
+<section class="band" aria-label="공지 및 프로모션">
+  <div class="band-btns">
+    <button type="button" class="band-btn notice" data-band="notice" aria-expanded="false" aria-controls="panelNotice">
+      <span class="band-label" data-i18n="band.noticeLabel">NOTICE · 공지사항</span>
+      <span class="band-title" data-i18n="band.noticeTitle">가맹비 0원 · 갱신비 0원 — 1차 파트너 모집</span>
+      <span class="band-arrow" aria-hidden="true">▼</span>
+    </button>
+    <button type="button" class="band-btn promo" data-band="promo" aria-expanded="false" aria-controls="panelPromo">
+      <span class="band-label" data-i18n="band.promoLabel">PROMOTION · 동월 프로모션</span>
+      <span class="band-title" data-i18n="band.promoTitle">동월토스트 샵인샵 & PB HMR</span>
+      <span class="band-arrow" aria-hidden="true">▼</span>
+    </button>
+  </div>
+  <div class="band-panel" id="panelNotice" role="region" aria-label="공지사항">
+    <div class="band-panel-inner">
+      <div>
+        <h3 data-i18n="notice.panelTitle">가맹비 0원, 갱신비 0원 — 동월편의점·마트 1차 파트너 모집</h3>
+        <p data-i18n="notice.p1">대형 편의점은 매출의 20~35%를 로열티로 냅니다. 동월은 가맹비 0원·갱신비 0원으로 시작하고, 본사는 독점 PB와 산지 직송 공동구매 물류로 수익을 냅니다.</p>
+        <p data-i18n="notice.p2">Type S 동월편의점(10~15평)과 Type M 동월마트(25~40평) 중 상권에 맞는 모델을 고르세요. 세부 로열티·개설비는 상권 실사 후 상담에서 확정됩니다.</p>
+        <a href="#models" class="bp-link" data-i18n="notice.link">모델 비교 보기 →</a>
+      </div>
+    </div>
+  </div>
+  <div class="band-panel" id="panelPromo" role="region" aria-label="동월 프로모션">
+    <div class="band-panel-inner">
+      <div>
+        <h3 data-i18n="promo.panelTitle">매장 한쪽에 동월토스트, 진열대에는 동월 PB</h3>
+        <p data-i18n="promo.p1">동월토스트 샵인샵은 추가 주방 없이 기존 토스트 원재료를 그대로 쓰는 미니 카운터입니다. 낮에는 양지 토스트, 밤에는 음지 토스트와 야식 안주류를 함께 팝니다.</p>
+        <p data-i18n="promo.p2">'동월 토스트 밀키트', 냉동·즉석 토스트, '동월 RTD 커피', '동·월 야식 안주류'는 동월 가맹점에서만 만나는 독점 PB입니다.</p>
+        <a href="#pb" class="bp-link" data-i18n="promo.cta">PB 라인업 보기 →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ④ 숫자 밴드 ============ -->
+<section class="rewards" aria-label="무가맹비 핵심 수치">
+  <div class="wrap">
+    <div class="rewards-head">
+      <p class="eyebrow" data-i18n="reward.eyebrow">DONGWOL MART &amp; CONVENIENCE · 무가맹비</p>
+      <h2 data-i18n="reward.title">가맹비 0원, 갱신비 0원. 숫자로 증명합니다</h2>
+      <p class="rewards-sub" data-i18n="reward.sub">동월토스트와 같은 무가맹비 정책 — 대형 편의점의 20~35% 로열티 구조와 다릅니다.</p>
+    </div>
+    <div class="numbers">
+      <div class="num-cell">
+        <div class="num-label" data-i18n="reward.n1Label">가맹비</div>
+        <div class="num-value" data-i18n="reward.n1Value">0원</div>
+        <div class="num-sub" data-i18n="reward.n1Sub">갱신비도 0원 · Type S / M 공통</div>
+      </div>
+      <div class="num-cell">
+        <div class="num-label" data-i18n="reward.n2Label">2모드 전환</div>
+        <div class="num-value" data-i18n="reward.n2Value">양지 ↔ 음지</div>
+        <div class="num-sub" data-i18n="reward.n2Sub">낮 마트, 밤 무인 하이브리드 편의점</div>
+      </div>
+      <div class="num-cell">
+        <div class="num-label" data-i18n="reward.n3Label">운영</div>
+        <div class="num-value" data-i18n="reward.n3Value">24시간</div>
+        <div class="num-sub" data-i18n="reward.n3Sub">스마트 발주 · 재고 관리</div>
+      </div>
+    </div>
+    <p class="rewards-note" data-i18n="reward.note">* 로열티·개설비 등 세부 조건과 수치는 상권 실사 후 상담에서 확정되며, 상권·임대·원가에 따라 달라질 수 있습니다.</p>
+  </div>
+</section>
+
+<!-- ============ ⑤ 양지 / 음지 쇼케이스 ============ -->
+<section class="section" id="brand">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow" data-i18n="brand.eyebrow">BRAND · 브랜드</p>
+      <h2 data-i18n="brand.title">하나의 매장, 두 개의 얼굴</h2>
+      <p data-i18n="brand.lead">동월(東月) 편의점·마트는 낮(양지)에는 동네 신선·간편식·로컬 마트, 밤(음지)에는 무인 하이브리드 야식·주류·1인가구 편의점으로 전환되는 주야간 2모드 스마트 유통 모델입니다.</p>
+    </div>
+    <div class="showcase-grid">
+      <article class="show-card y">
+        <span class="show-deco" aria-hidden="true"></span>
+        <div>
+          <span class="show-badge" data-i18n="show.yBadge">☀️ DAY · 07:00–19:00 · TYPE M</span>
+          <h3 data-i18n="show.yTitle">동월마트 · 양지</h3>
+          <p class="show-slogan" data-i18n="show.ySlogan">“햇살 드는 동네의 신선한 마트”</p>
+          <p class="show-desc" data-i18n="show.yDesc">산지 직송 농산물, 간편식, 동월토스트 샵인샵과 PB 밀키트·RTD 커피를 진열하는 25~40평 동네 마트. 유인 운영으로 손님과 얼굴을 익힙니다.</p>
+        </div>
+      </article>
+      <article class="show-card e">
+        <span class="show-deco" aria-hidden="true"></span>
+        <div>
+          <span class="show-badge" data-i18n="show.eBadge">🌙 NIGHT · 19:00–07:00 · TYPE S</span>
+          <h3 data-i18n="show.eTitle">동월편의점 · 음지</h3>
+          <p class="show-slogan" data-i18n="show.eSlogan">“달빛 아래, 24시간 열린 우리 동네”</p>
+          <p class="show-desc" data-i18n="show.eDesc">무인 하이브리드로 전환해 야식 안주류, 주류, 1인 가구 간편식을 24시간 판매하는 10~15평 편의점. 무인 키오스크와 스마트 발주로 인건비를 줄입니다.</p>
+        </div>
+      </article>
+    </div>
+    <div class="brand-stats">
+      <div class="stat"><b data-i18n="brand.st1v">0원</b><span data-i18n="brand.st1k">가맹비 · 갱신비</span></div>
+      <div class="stat"><b data-i18n="brand.st2v">2모드</b><span data-i18n="brand.st2k">양지 마트 ↔ 음지 편의점</span></div>
+      <div class="stat"><b data-i18n="brand.st3v">PB 3종</b><span data-i18n="brand.st3k">밀키트 · RTD 커피 · 야식 안주류</span></div>
+      <div class="stat"><b data-i18n="brand.st4v">Type S · M</b><span data-i18n="brand.st4k">10~15평 / 25~40평 맞춤 모델</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ⑥ 핵심 아이템 6종 ============ -->
+<section class="section alt" id="items">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow" data-i18n="items.eyebrow">CORE · 핵심 차별화</p>
+      <h2 data-i18n="items.title">동월편의점·마트 6가지 차별화 아이템</h2>
+      <p data-i18n="items.sub">동월토스트 샵인샵부터 무인 하이브리드 전환, 동네 픽업 허브까지 — 기존 편의점·마트와 다른 여섯 가지 무기.</p>
+    </div>
+    <div class="item-grid">
+      <article class="item-card">
+        <span class="item-tag" aria-hidden="true">1</span>
+        <h3 data-i18n="items.i1t">동월토스트 샵인샵</h3>
+        <p data-i18n="items.i1d">매장 한쪽에 동월 양지·음지 토스트 미니 카운터를 둡니다. 토스트 원재료를 그대로 함께 써서 추가 주방 없이 매출을 더합니다.</p>
+      </article>
+      <article class="item-card">
+        <span class="item-tag" aria-hidden="true">2</span>
+        <h3 data-i18n="items.i2t">PB HMR — 냉동·즉석 토스트·커피</h3>
+        <p data-i18n="items.i2d">'동월 토스트 밀키트', 냉동 토스트, RTD 커피를 독점 판매합니다. 집에서 3분이면 완성되는 우리 브랜드 상품입니다.</p>
+      </article>
+      <article class="item-card">
+        <span class="item-tag" aria-hidden="true">3</span>
+        <h3 data-i18n="items.i3t">주야간 양지/음지 진열·무인 하이브리드 전환</h3>
+        <p data-i18n="items.i3d">낮에는 신선·간편식·로컬 마트, 밤에는 무인 하이브리드 편의점. 진열·조명·운영 인력을 시간대에 맞춰 바꿉니다.</p>
+      </article>
+      <article class="item-card">
+        <span class="item-tag" aria-hidden="true">4</span>
+        <h3 data-i18n="items.i4t">지역 농산물·소상공인 동네 픽업 허브</h3>
+        <p data-i18n="items.i4d">산지 직송 공동구매 상품과 소상공인 물건을 손님이 매장에서 픽업합니다. 로컬 밀착형 집객 포인트가 됩니다.</p>
+      </article>
+      <article class="item-card">
+        <span class="item-tag" aria-hidden="true">5</span>
+        <h3 data-i18n="items.i5t">24시간 스마트 발주·재고 관리</h3>
+        <p data-i18n="items.i5d">POS와 발주 앱으로 재고·발주를 24시간 관리합니다. 동월편의점·마트 운영 미니앱의 '물류 발주' 탭이 발주서를 바로 만들어 줍니다.</p>
+      </article>
+      <article class="item-card">
+        <span class="item-tag" aria-hidden="true">6</span>
+        <h3 data-i18n="items.i6t">Type S / Type M 맞춤 개설 모델</h3>
+        <p data-i18n="items.i6d">Type S 동월편의점(10~15평)과 Type M 동월마트(25~40평). 상권과 평수에 맞춰 골라 가맹비 0원으로 시작합니다.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ⑦ PB 라인업 ============ -->
+<section class="section" id="pb">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow" data-i18n="pb.eyebrow">PB · 독점 상품</p>
+      <h2 data-i18n="pb.title">동월 가맹점에서만 만나는 PB 라인업</h2>
+      <p data-i18n="pb.sub">본사는 독점 PB와 산지 직송 공동구매 물류로 수익을 만들고, 그만큼 가맹점의 로열티 부담을 낮춥니다.</p>
+    </div>
+    <div class="pb-grid">
+      <article class="pb-card">
+        <span class="pb-kicker" data-i18n="pb.p1k">PB · HMR</span>
+        <h3 data-i18n="pb.p1t">동월 토스트 밀키트</h3>
+        <p data-i18n="pb.p1d">양지·음지 시그니처 토스트를 집에서 3분 만에 완성하는 독점 냉동 밀키트. 샵인샵 카운터와 같은 원재료를 씁니다.</p>
+        <div class="pb-price"><span data-i18n="pb.p1p">2인분 · 6,900원</span><small data-i18n="pb.p1s">예시 소비자가</small></div>
+      </article>
+      <article class="pb-card">
+        <span class="pb-kicker" data-i18n="pb.p2k">PB · RTD</span>
+        <h3 data-i18n="pb.p2t">동월 RTD 커피</h3>
+        <p data-i18n="pb.p2d">동월 스페셜티 원두로 만든 즉석 커피. 편의점·마트 어느 모드에서도 사진처럼 팔리는 대표 상품입니다.</p>
+        <div class="pb-price"><span data-i18n="pb.p2p">470ml · 2,500원</span><small data-i18n="pb.p2s">예시 소비자가</small></div>
+      </article>
+      <article class="pb-card">
+        <span class="pb-kicker" data-i18n="pb.p3k">PB · 야식</span>
+        <h3 data-i18n="pb.p3t">동·월 야식 안주류</h3>
+        <p data-i18n="pb.p3d">음지 시간대 1인 가구를 위한 야식·안주 기획 상품. 저녁부터 무인 편의점 진열대 전면에 배치합니다.</p>
+        <div class="pb-price"><span data-i18n="pb.p3p">1팩 · 8,900원</span><small data-i18n="pb.p3s">예시 소비자가</small></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ⑧ Type S / Type M 비교 ============ -->
+<section class="section alt" id="models">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow" data-i18n="models.eyebrow">MODEL · 개설 모델 비교</p>
+      <h2 data-i18n="models.title">Type S · Type M 무가맹비 비교표</h2>
+      <p data-i18n="models.sub">평수와 운영 방식만 다릅니다. 가맹비와 갱신비는 두 모델 모두 0원입니다.</p>
+    </div>
+
+    <div class="route-grid">
+      <div class="route">
+        <b data-i18n="route.r1t">독점 PB</b>
+        <span data-i18n="route.r1d">동월 토스트 밀키트, 동월 RTD 커피, 동·월 야식 안주류 — 가맹점 전용 PB 공급.</span>
+      </div>
+      <div class="route">
+        <b data-i18n="route.r2t">산지 직송 공동구매</b>
+        <span data-i18n="route.r2d">지역 농산물·소상공인 상품을 공동구매 물류로 묶어 본사가 유통을 맡습니다.</span>
+      </div>
+      <div class="route">
+        <b data-i18n="route.r3t">24시간 스마트 발주</b>
+        <span data-i18n="route.r3d">발주 앱으로 재고·발주를 관리하고, 무인 시간대까지 매출을 이어 갑니다.</span>
+      </div>
+    </div>
+
+    <div class="cmp-wrap">
+      <table class="cmp" aria-label="Type S와 Type M 비교표">
+        <thead>
+          <tr>
+            <th data-i18n="cmp.item">구분</th>
+            <th data-i18n="cmp.sHead">Type S · 동월편의점</th>
+            <th data-i18n="cmp.mHead">Type M · 동월마트</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th data-i18n="cmp.size">평수</th>
+            <td class="s" data-i18n="cmp.sSize">10~15평</td>
+            <td class="m" data-i18n="cmp.mSize">25~40평</td>
+          </tr>
+          <tr>
+            <th data-i18n="cmp.fee">가맹비</th>
+            <td class="s" data-i18n="cmp.sFee">0원</td>
+            <td class="s" data-i18n="cmp.mFee">0원</td>
+          </tr>
+          <tr>
+            <th data-i18n="cmp.renew">갱신비</th>
+            <td class="s" data-i18n="cmp.sRenew">0원</td>
+            <td class="s" data-i18n="cmp.mRenew">0원</td>
+          </tr>
+          <tr>
+            <th data-i18n="cmp.ops">운영 방식</th>
+            <td data-i18n="cmp.sOps">무인 하이브리드 중심 · 야간 무인 전환</td>
+            <td data-i18n="cmp.mOps">낮 마트(유인) → 밤 편의점 전환</td>
+          </tr>
+          <tr>
+            <th data-i18n="cmp.main">주력 상품</th>
+            <td data-i18n="cmp.sMain">야식·주류·1인 간편식 + PB</td>
+            <td data-i18n="cmp.mMain">신선·로컬 농산물·간편식 + PB</td>
+          </tr>
+          <tr>
+            <th data-i18n="cmp.area">추천 상권</th>
+            <td data-i18n="cmp.sArea">오피스·원룸·역세권</td>
+            <td data-i18n="cmp.mArea">주거 밀집·아파트 단지</td>
+          </tr>
+          <tr>
+            <th data-i18n="cmp.royalty">로열티</th>
+            <td colspan="2" class="span" data-i18n="cmp.royaltyV">상담 협의 · 대형 편의점(20~35%) 대비 파격 구조</td>
+          </tr>
+          <tr>
+            <th data-i18n="cmp.setup">개설비</th>
+            <td colspan="2" class="span" data-i18n="cmp.setupV">상권 실사 후 상담 견적</td>
+          </tr>
+          <tr>
+            <th data-i18n="cmp.cta">상담</th>
+            <td><a class="sms-link" href="sms:01053703883" data-sms-model="S">💬 <span data-i18n="cmp.sCta">Type S 문자 상담</span></a></td>
+            <td><a class="sms-link" href="sms:01053703883" data-sms-model="M">💬 <span data-i18n="cmp.mCta">Type M 문자 상담</span></a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="cmp-legend" data-i18n="cmp.legend">* 평수 외의 세부 조건(로열티·개설비)은 상권 실사 후 상담에서 확정됩니다.</p>
+  </div>
+</section>
+
+<!-- ============ ⑨ 가맹 상담 ============ -->
+<section class="section" id="contact">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow" data-i18n="contact.eyebrow">CONTACT · 가맹 상담</p>
+      <h2 data-i18n="contact.title">가맹 상담 · 방문 문의</h2>
+      <p data-i18n="contact.sub">모델과 지역을 고르면 문자 문구가 자동으로 채워집니다. 가맹, 방문, 단체 구매 문의 모두 같은 번호로 받습니다.</p>
+    </div>
+    <div class="contact">
+      <div class="contact-info">
+        <h3 data-i18n="contact.infoTitle">동월편의점 · 동월마트 가맹 상담</h3>
+        <p data-i18n="contact.infoDesc">Type S(동월편의점 10~15평)와 Type M(동월마트 25~40평) 모두 가맹비 0원·갱신비 0원. 상권을 보고 맞는 모델을 함께 고릅니다.</p>
+        <div class="phone-block">
+          <div class="lbl" data-i18n="contact.phoneLabel">PHONE</div>
+          <a class="num" href="tel:01053703883">010-5370-3883</a>
+          <div class="note" data-i18n="contact.phoneNote">전화·문자 상담 · 상담부터 오픈까지 상권 실사 일정 협의</div>
+        </div>
+        <div class="contact-actions">
+          <a class="btn btn-dark" href="tel:01053703883" data-i18n="contact.call">📞 전화 상담</a>
+          <a class="btn btn-ghost" href="../dongwol/" data-i18n="contact.toastLink">🍞 동월토스트 홈페이지</a>
+        </div>
+      </div>
+
+      <div class="contact-form">
+        <h3 data-i18n="contact.smsTitle">문자 문구 만들기</h3>
+        <div class="fld">
+          <span class="flbl" data-i18n="contact.modelLabel">희망 모델</span>
+          <div class="model-opts" role="radiogroup" aria-label="희망 모델">
+            <div class="model-opt">
+              <input type="radio" name="model" id="mS" value="S" checked>
+              <label for="mS"><b data-i18n="model.S">Type S</b><span data-i18n="model.Sd">동월편의점 · 10~15평</span></label>
+            </div>
+            <div class="model-opt">
+              <input type="radio" name="model" id="mM" value="M">
+              <label for="mM"><b data-i18n="model.M">Type M</b><span data-i18n="model.Md">동월마트 · 25~40평</span></label>
+            </div>
+            <div class="model-opt">
+              <input type="radio" name="model" id="mD" value="D">
+              <label for="mD"><b data-i18n="model.D">미정</b><span data-i18n="model.Dd">상권 보고 상담 후 결정</span></label>
+            </div>
+          </div>
+        </div>
+        <div class="fld">
+          <label class="flbl" for="regionInput" data-i18n="contact.regionLabel">희망 지역</label>
+          <input type="text" id="regionInput" placeholder="예) 양산 동면, 부산 서면" data-i18n-ph="contact.regionPh" autocomplete="off">
+        </div>
+        <div class="sms-head">
+          <span data-i18n="contact.previewLabel">문자 미리보기</span>
+          <span data-i18n="contact.autoLabel">자동 입력</span>
+        </div>
+        <div class="sms-preview" id="smsPreview">[동월편의점·마트 가맹 상담] 안녕하세요, 동월편의점·마트 가맹 상담 문의드립니다.
+희망 모델: Type S · 동월편의점 (10~15평)
+희망 지역: 미정</div>
+        <div class="sms-actions">
+          <a class="btn btn-dark" id="smsBtn" href="sms:01053703883" data-i18n="contact.smsBtn">💬 문자 상담 보내기</a>
+          <a class="btn btn-gold" href="tel:01053703883" data-i18n="contact.callBtn">📞 010-5370-3883</a>
+        </div>
+        <p class="sms-note" data-i18n="contact.smsNote">'문자 상담 보내기'를 누르면 문자 앱이 열리며 위 문구가 채워집니다. (iPhone · Android 지원)</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <b>동월편의점 · 동월마트</b>
+        <p data-i18n="footer.tagline">DONGWOL 東月 — 하나의 달, 두 개의 얼굴. 낮의 양지 마트, 밤의 음지 무인편의점.</p>
+      </div>
+      <div class="footer-contact">
+        <a class="footer-phone" href="tel:01053703883">010-5370-3883</a>
+        <button type="button" class="footer-share" data-share data-i18n="footer.share">페이지 공유</button>
+      </div>
+    </div>
+    <div class="footer-links">
+      <a href="#items" data-i18n="nav.items">핵심 아이템</a>
+      <a href="#pb" data-i18n="nav.pb">PB 라인업</a>
+      <a href="#models" data-i18n="nav.models">모델 비교</a>
+      <a href="#contact" data-i18n="nav.contact">가맹 상담</a>
+      <a href="../dongwol/" data-i18n="footer.toastLink">동월 양지·음지바른토스트 →</a>
+    </div>
+    <div class="footer-legal">
+      <p data-i18n="footer.legal1">이 페이지의 PB 가격은 예시 소비자가이며, 로열티·개설비 등 가맹 조건은 상권 실사 후 상담에서 확정됩니다. 상권·임대·원가에 따라 달라질 수 있습니다.</p>
+      <p data-i18n="footer.legal2">가맹 계약은 가맹사업거래의 공정화에 관한 법률에 따라 정보공개서 제공 및 가맹점주 보호 절차를 따릅니다.</p>
+    </div>
+    <div class="footer-copy">© 2026 Dongwol Co., Ltd. DONGWOL MART &amp; CONVENIENCE. All rights reserved.</div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  "use strict";
+  var root = document.documentElement;
+  var PHONE = "01053703883";
+  var IS_IOS = /iP(hone|ad|od)/.test(navigator.userAgent) ||
+    (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  var IS_MOBILE_UA = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+  var K_LANG = "dongwol_mart_lang";
+
+  function $(id) { return document.getElementById(id); }
+
+  var state = {
+    lang: "ko",
+    mode: root.getAttribute("data-mode") === "night" ? "night" : "day",
+    lastPanel: null
+  };
+  try {
+    var savedLang = localStorage.getItem(K_LANG);
+    if (savedLang === "en" || savedLang === "ko") state.lang = savedLang;
+  } catch (e) {}
+
+  /* ============================================================
+     동적 문자열 (KO / EN)
+     ============================================================ */
+  var STR = {
+    ko: {
+      "hero.chip.day": "☀️ 양지 마트 · 07:00–19:00",
+      "hero.chip.night": "🌙 음지 무인편의점 · 19:00–07:00",
+      "hero.status.day": "24시간 스마트 운영",
+      "hero.status.night": "무인 하이브리드 운영 중",
+      "hero.title.day": "낮에는 동네 마트,|밤에는 무인 편의점.",
+      "hero.title.night": "달빛 아래,|24시간 열려 있는 우리 동네.",
+      "hero.sub.day": "동월마트(양지)와 동월편의점(음지)이 한 매장에서 시간대에 따라 바뀝니다. 가맹비 0원 · 갱신비 0원, 주야간 2모드 스마트 유통.",
+      "hero.sub.night": "문 닫은 가게 없이 — 양지의 신선함을 음지의 야식·주류·간편식으로 이어받습니다. 무인 하이브리드 편의점으로 24시간 운영.",
+      "model.S": "Type S · 동월편의점 (10~15평)",
+      "model.M": "Type M · 동월마트 (25~40평)",
+      "model.D": "상담 후 결정",
+      "sms.body": "[동월편의점·마트 가맹 상담] 안녕하세요, 동월편의점·마트 가맹 상담 문의드립니다.\n희망 모델: {model}\n희망 지역: {region}",
+      "sms.regionDefault": "미정",
+      "menu.open": "메뉴 열기", "menu.close": "메뉴 닫기",
+      "share.title": "동월편의점 · 동월마트 | 가맹비 0원 주야간 2모드 스마트 유통",
+      "share.text": "낮은 동네 마트, 밤은 무인 편의점. 가맹비 0원·갱신비 0원 — Type S 동월편의점 / Type M 동월마트.",
+      "toast.copied": "링크가 복사되었어요! 카톡이나 문자에 붙여넣어 보세요.",
+      "toast.copyManual": "주소창의 링크를 길게 눌러 복사해 주세요",
+      "title.page": "동월편의점 · 동월마트 | 가맹비 0원 주야간 2모드 스마트 유통",
+      "desc.page": "주식회사 동월 — 동월편의점 · 동월마트. 낮에는 동네 신선·간편식·로컬 마트(양지), 밤에는 무인 하이브리드 야식·주류·1인가구 편의점(음지)으로 전환되는 주야간 2모드 스마트 유통. 가맹비 0원·갱신비 0원, Type S(10~15평) / Type M(25~40평).",
+      "og.title": "동월편의점 · 동월마트 | 가맹비 0원 주야간 2모드 스마트 유통",
+      "og.desc": "낮은 동네 마트, 밤은 무인 편의점. 가맹비 0원·갱신비 0원, Type S 동월편의점 / Type M 동월마트."
+    },
+    en: {
+      "hero.chip.day": "☀️ Yangji Mart · 07:00–19:00",
+      "hero.chip.night": "🌙 Eumji Unmanned Convenience · 19:00–07:00",
+      "hero.status.day": "24-hour smart operations",
+      "hero.status.night": "Unmanned hybrid now open",
+      "hero.title.day": "A neighborhood mart by day,|an unmanned convenience store by night.",
+      "hero.title.night": "Under the moonlight,|a store that never closes.",
+      "hero.sub.day": "Dongwol Mart (Yangji) and Dongwol Convenience (Eumji) switch in the same store as the day turns. ₩0 franchise fee · ₩0 renewal, a two-mode smart retail model.",
+      "hero.sub.night": "No closed shutters — daytime freshness carries into late-night food, drinks and single-household essentials. A 24-hour unmanned hybrid convenience store.",
+      "model.S": "Type S · Dongwol Convenience (10–15 pyeong)",
+      "model.M": "Type M · Dongwol Mart (25–40 pyeong)",
+      "model.D": "Decide after consult",
+      "sms.body": "[Dongwol Mart & Convenience Franchise] Hello, I'd like to inquire about a Dongwol Mart & Convenience franchise.\nPreferred model: {model}\nArea: {region}",
+      "sms.regionDefault": "TBD",
+      "menu.open": "Open menu", "menu.close": "Close menu",
+      "share.title": "Dongwol Convenience & Mart — ₩0 fee, day–night two-mode retail",
+      "share.text": "A neighborhood mart by day, an unmanned convenience store by night. ₩0 franchise fee, ₩0 renewal — Type S / Type M.",
+      "toast.copied": "Link copied! Paste it into KakaoTalk or a text.",
+      "toast.copyManual": "Press and hold the address bar to copy the link.",
+      "title.page": "Dongwol Convenience · Dongwol Mart | ₩0 Fee Two-Mode Retail",
+      "desc.page": "Dongwol — Dongwol Convenience and Dongwol Mart: a neighborhood fresh-food mart by day (Yangji) and an unmanned hybrid convenience store for late-night food, drinks and single households by night (Eumji). ₩0 franchise fee, ₩0 renewal, Type S (10–15 pyeong) / Type M (25–40 pyeong).",
+      "og.title": "Dongwol Convenience · Dongwol Mart | ₩0 Fee Two-Mode Retail",
+      "og.desc": "A neighborhood mart by day, an unmanned convenience store by night. ₩0 franchise fee, ₩0 renewal — Type S / Type M."
+    }
+  };
+
+  function t(key) {
+    var d = STR[state.lang] || STR.ko;
+    return d[key] != null ? d[key] : (STR.ko[key] != null ? STR.ko[key] : key);
+  }
+  function tpl(key, vars) {
+    var s = t(key);
+    for (var k in vars) s = s.split("{" + k + "}").join(vars[k]);
+    return s;
+  }
+
+  /* ============================================================
+     DOM i18n (초기 한국어 텍스트를 기억)
+     ============================================================ */
+  var i18nText = [], i18nPh = [], i18nAria = [];
+  Array.prototype.forEach.call(document.querySelectorAll("[data-i18n]"), function (el) {
+    i18nText.push({ el: el, key: el.getAttribute("data-i18n"), ko: el.textContent });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-i18n-ph]"), function (el) {
+    i18nPh.push({ el: el, key: el.getAttribute("data-i18n-ph"), ko: el.getAttribute("placeholder") || "" });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-i18n-aria]"), function (el) {
+    i18nAria.push({ el: el, key: el.getAttribute("data-i18n-aria"), ko: el.getAttribute("aria-label") || "" });
+  });
+
+  var EN = {
+    "nav.items": "Core Items", "nav.pb": "PB Lineup", "nav.models": "Model Compare", "nav.contact": "Franchise",
+    "mode.day": "Yangji", "mode.night": "Eumji", "hero.modeAria": "Yangji / Eumji mode",
+    "hero.share": "Share Page", "hero.ctaItems": "View Core Items", "hero.ctaFranchise": "₩0 Fee Consult",
+    "band.noticeLabel": "NOTICE", "band.noticeTitle": "₩0 franchise fee · ₩0 renewal — 1st partners wanted",
+    "band.promoLabel": "PROMOTION", "band.promoTitle": "Dongwol Toast Shop-in-Shop & PB HMR",
+    "notice.panelTitle": "₩0 franchise fee, ₩0 renewal — first Dongwol Convenience & Mart partners",
+    "notice.p1": "Large convenience chains take 20–35% of sales as royalty. Dongwol starts with a ₩0 franchise fee and ₩0 renewal, while HQ earns from exclusive PB and farm-direct group-buy logistics.",
+    "notice.p2": "Choose Type S Dongwol Convenience (10–15 pyeong) or Type M Dongwol Mart (25–40 pyeong) to fit your trade area. Royalty and setup details are confirmed after a trade-area survey.",
+    "notice.link": "See model comparison →",
+    "promo.panelTitle": "A Dongwol Toast corner on one side, Dongwol PB on the shelves",
+    "promo.p1": "Dongwol Toast Shop-in-Shop is a mini counter that reuses the same toast ingredients — no extra kitchen. Yangji toast by day, Eumji toast and late-night snacks by night.",
+    "promo.p2": "Dongwol Toast Meal Kit, frozen and ready-to-heat toast, Dongwol RTD Coffee and Dong·Wol late-night snacks are exclusive PB found only at Dongwol stores.",
+    "promo.cta": "See PB lineup →",
+    "reward.eyebrow": "DONGWOL MART & CONVENIENCE · ZERO FEE",
+    "reward.title": "₩0 franchise fee, ₩0 renewal. Proven in numbers",
+    "reward.sub": "The same zero-fee policy as Dongwol Toast — unlike the 20–35% royalty structure of large convenience chains.",
+    "reward.n1Label": "FRANCHISE FEE", "reward.n1Value": "₩0", "reward.n1Sub": "₩0 renewal too · Type S / M alike",
+    "reward.n2Label": "TWO MODES", "reward.n2Value": "Yangji ↔ Eumji", "reward.n2Sub": "Mart by day, unmanned hybrid by night",
+    "reward.n3Label": "HOURS", "reward.n3Value": "24 hrs", "reward.n3Sub": "Smart ordering · inventory",
+    "reward.note": "* Royalty, setup cost and other terms are confirmed after a trade-area survey and may vary by area, rent and cost.",
+    "brand.eyebrow": "BRAND",
+    "brand.title": "One store, two faces",
+    "brand.lead": "Dongwol (東月) Convenience & Mart is a two-mode smart retail model: by day (Yangji) a neighborhood fresh-food, ready-meal and local-produce mart; by night (Eumji) an unmanned hybrid convenience store for late-night food, drinks and single households.",
+    "show.yBadge": "☀️ DAY · 07:00–19:00 · TYPE M", "show.yTitle": "Dongwol Mart · Yangji",
+    "show.ySlogan": "“A fresh neighborhood mart in the sunlight”",
+    "show.yDesc": "A 25–40 pyeong neighborhood mart stocking farm-direct produce, ready meals, the Dongwol Toast shop-in-shop and PB meal kits and RTD coffee. Staffed, so you get to know your neighbors.",
+    "show.eBadge": "🌙 NIGHT · 19:00–07:00 · TYPE S", "show.eTitle": "Dongwol Convenience · Eumji",
+    "show.eSlogan": "“Open 24 hours under the moonlight”",
+    "show.eDesc": "A 10–15 pyeong convenience store that flips to an unmanned hybrid at night, selling late-night snacks, drinks and single-household essentials 24 hours. Unmanned kiosks and smart ordering cut labor cost.",
+    "brand.st1v": "₩0", "brand.st1k": "franchise fee · renewal",
+    "brand.st2v": "2 modes", "brand.st2k": "Yangji Mart ↔ Eumji Convenience",
+    "brand.st3v": "3 PB lines", "brand.st3k": "Meal kit · RTD coffee · Late-night snacks",
+    "brand.st4v": "Type S · M", "brand.st4k": "10–15 / 25–40 pyeong models",
+    "items.eyebrow": "CORE · DIFFERENTIATORS",
+    "items.title": "Six things that set Dongwol Convenience & Mart apart",
+    "items.sub": "From the Dongwol Toast shop-in-shop to the unmanned hybrid switch and the neighborhood pickup hub — six weapons that set us apart from ordinary stores.",
+    "items.i1t": "Dongwol Toast shop-in-shop",
+    "items.i1d": "A mini Dongwol Yangji · Eumji toast counter in one corner of the store. It shares the same toast ingredients, adding sales with no extra kitchen.",
+    "items.i2t": "PB HMR — frozen & instant toast, coffee",
+    "items.i2d": "Exclusive sales of the Dongwol Toast Meal Kit, frozen toast and RTD coffee — our own brand, ready in three minutes at home.",
+    "items.i3t": "Day–night (Yangji/Eumji) display & unmanned hybrid switch",
+    "items.i3d": "A fresh-food and local-produce mart by day, an unmanned hybrid convenience store by night. Displays, lighting and staffing switch with the hours.",
+    "items.i4t": "Local produce & small-business neighborhood pickup hub",
+    "items.i4d": "Customers pick up farm-direct group-buy boxes and local small-business goods at the store — a hyper-local reason to visit.",
+    "items.i5t": "24-hour smart ordering & inventory",
+    "items.i5d": "POS and an ordering app track stock and orders around the clock. The 'Inventory Order' tab in the Dongwol Mart operations mini-app builds the order sheet instantly.",
+    "items.i6t": "Type S / Type M tailored opening models",
+    "items.i6d": "Type S Dongwol Convenience (10–15 pyeong) or Type M Dongwol Mart (25–40 pyeong). Pick the one for your area and start with a ₩0 franchise fee.",
+    "pb.eyebrow": "PB · EXCLUSIVE",
+    "pb.title": "PB you only find at Dongwol stores",
+    "pb.sub": "HQ makes its margin on exclusive PB and farm-direct group-buy logistics — which is how the store's royalty burden stays low.",
+    "pb.p1k": "PB · HMR", "pb.p1t": "Dongwol Toast Meal Kit",
+    "pb.p1d": "An exclusive frozen meal kit that finishes Yangji · Eumji signature toast in three minutes at home, using the same ingredients as the shop-in-shop counter.",
+    "pb.p1p": "2 servings · ₩6,900", "pb.p1s": "example retail price",
+    "pb.p2k": "PB · RTD", "pb.p2t": "Dongwol RTD Coffee",
+    "pb.p2d": "Instant coffee brewed from Dongwol specialty beans — a flagship that sells in both convenience and mart modes.",
+    "pb.p2p": "470 ml · ₩2,500", "pb.p2s": "example retail price",
+    "pb.p3k": "PB · LATE NIGHT", "pb.p3t": "Dong · Wol Late-night Snacks",
+    "pb.p3d": "Late-night food and snack pairings for single households in Eumji hours, displayed up front from early evening.",
+    "pb.p3p": "1 pack · ₩8,900", "pb.p3s": "example retail price",
+    "models.eyebrow": "MODEL · COMPARE",
+    "models.title": "Type S · Type M zero-fee comparison",
+    "models.sub": "Only the size and operations differ. The franchise fee and renewal are ₩0 on both models.",
+    "route.r1t": "Exclusive PB", "route.r1d": "Dongwol Toast Meal Kit, Dongwol RTD Coffee and Dong · Wol late-night snacks — supplied only to Dongwol stores.",
+    "route.r2t": "Farm-direct group buying", "route.r2d": "HQ bundles local produce and small-business goods into group-buy logistics and handles distribution.",
+    "route.r3t": "24-hour smart ordering", "route.r3d": "An ordering app manages stock and orders, keeping sales going through unmanned hours.",
+    "cmp.item": "Item", "cmp.sHead": "Type S · Dongwol Convenience", "cmp.mHead": "Type M · Dongwol Mart",
+    "cmp.size": "Size", "cmp.sSize": "10–15 pyeong", "cmp.mSize": "25–40 pyeong",
+    "cmp.fee": "Franchise fee", "cmp.sFee": "₩0", "cmp.mFee": "₩0",
+    "cmp.renew": "Renewal", "cmp.sRenew": "₩0", "cmp.mRenew": "₩0",
+    "cmp.ops": "Operations", "cmp.sOps": "Unmanned hybrid led · turns unmanned at night", "cmp.mOps": "Staffed mart by day → convenience store by night",
+    "cmp.main": "Focus", "cmp.sMain": "Late-night snacks · drinks · single meals + PB", "cmp.mMain": "Fresh · local produce · ready meals + PB",
+    "cmp.area": "Best area", "cmp.sArea": "Offices · studio apartments · stations", "cmp.mArea": "Residential · apartment complexes",
+    "cmp.royalty": "Royalty", "cmp.royaltyV": "Agreed on consult · far below the 20–35% of large chains",
+    "cmp.setup": "Setup cost", "cmp.setupV": "Quoted on consult after a trade-area survey",
+    "cmp.cta": "Inquire", "cmp.sCta": "Text about Type S", "cmp.mCta": "Text about Type M",
+    "cmp.legend": "* Royalty, setup cost and other terms are confirmed after a trade-area survey.",
+    "contact.eyebrow": "CONTACT · FRANCHISE",
+    "contact.title": "Franchise & visit inquiries",
+    "contact.sub": "Pick a model and area and your text message fills in automatically. Franchise, visit and group-buy inquiries all go to the same number.",
+    "contact.infoTitle": "Dongwol Convenience · Mart franchise",
+    "contact.infoDesc": "Type S (Dongwol Convenience, 10–15 pyeong) and Type M (Dongwol Mart, 25–40 pyeong) both come with a ₩0 franchise fee and ₩0 renewal. We look at your trade area and pick the right model together.",
+    "contact.phoneLabel": "PHONE", "contact.phoneNote": "Call or text · survey schedule arranged on consult",
+    "contact.call": "📞 Call us", "contact.toastLink": "🍞 Dongwol Toast website",
+    "contact.smsTitle": "Build your text message",
+    "contact.modelLabel": "Preferred model",
+    "model.S": "Type S", "model.Sd": "Dongwol Convenience · 10–15 pyeong",
+    "model.M": "Type M", "model.Md": "Dongwol Mart · 25–40 pyeong",
+    "model.D": "Not sure", "model.Dd": "Decide after consult",
+    "contact.regionLabel": "Your area", "contact.regionPh": "e.g. Dong-myeon Yangsan, Seomyeon Busan",
+    "contact.previewLabel": "Message preview", "contact.autoLabel": "AUTO-FILLED",
+    "contact.smsBtn": "💬 Send text inquiry", "contact.callBtn": "📞 010-5370-3883",
+    "contact.smsNote": "Tapping ‘Send text inquiry’ opens your messages app with this text filled in. (iPhone & Android supported)",
+    "footer.tagline": "DONGWOL 東月 — one moon, two faces. A Yangji mart by day, an Eumji unmanned convenience store by night.",
+    "footer.share": "Share Page",
+    "footer.toastLink": "Dongwol Yangji · Eumji Toast →",
+    "footer.legal1": "PB prices on this page are example retail prices. Franchise terms such as royalty and setup cost are confirmed after a trade-area survey and may vary by area, rent and cost.",
+    "footer.legal2": "Franchise contracts follow the Fair Transactions in Franchise Business Act, including disclosure and cooling-off periods."
+  };
+
+  function applyI18n() {
+    var en = state.lang === "en";
+    i18nText.forEach(function (o) { o.el.textContent = en ? (EN[o.key] != null ? EN[o.key] : o.ko) : o.ko; });
+    i18nPh.forEach(function (o) { o.el.setAttribute("placeholder", en ? (EN[o.key] != null ? EN[o.key] : o.ko) : o.ko); });
+    i18nAria.forEach(function (o) { o.el.setAttribute("aria-label", en ? (EN[o.key] != null ? EN[o.key] : o.ko) : o.ko); });
+    // lang toggle state
+    Array.prototype.forEach.call(document.querySelectorAll("[data-lang-btn]"), function (b) {
+      var on = b.getAttribute("data-lang-btn") === state.lang;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    document.title = t("title.page");
+    if ($("metaDesc")) $("metaDesc").setAttribute("content", t("desc.page"));
+    if ($("ogTitle")) $("ogTitle").setAttribute("content", t("og.title"));
+    if ($("ogDesc")) $("ogDesc").setAttribute("content", t("og.desc"));
+    if ($("pageTitle")) $("pageTitle").textContent = t("title.page");
+    root.setAttribute("lang", state.lang === "en" ? "en" : "ko");
+    updateHamburgerAria();
+    updateHero();
+    updateSms();
+  }
+
+  function setLang(lang) {
+    if (lang !== "en" && lang !== "ko") return;
+    state.lang = lang;
+    try { localStorage.setItem(K_LANG, lang); } catch (e) {}
+    applyI18n();
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-lang-btn]"), function (b) {
+    b.addEventListener("click", function () { setLang(b.getAttribute("data-lang-btn")); });
+  });
+
+  /* ============================================================
+     양지 / 음지 모드
+     ============================================================ */
+  var modeBtns = document.querySelectorAll("[data-mode-btn]");
+  function updateHero() {
+    var day = state.mode === "day";
+    $("heroChip").textContent = t(day ? "hero.chip.day" : "hero.chip.night");
+    $("statusText").textContent = t(day ? "hero.status.day" : "hero.status.night");
+    $("heroTitle").innerHTML = t(day ? "hero.title.day" : "hero.title.night").split("|").join("<br>");
+    $("heroSub").textContent = t(day ? "hero.sub.day" : "hero.sub.night");
+    var copy = $("heroCopy");
+    copy.classList.remove("swap");
+    void copy.offsetWidth;
+    copy.classList.add("swap");
+  }
+  function setMode(mode) {
+    state.mode = mode === "night" ? "night" : "day";
+    root.setAttribute("data-mode", state.mode);
+    Array.prototype.forEach.call(modeBtns, function (b) {
+      var on = b.getAttribute("data-mode-btn") === state.mode;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    var tc = $("themeColor");
+    if (tc) tc.setAttribute("content", state.mode === "night" ? "#0E2A22" : "#1E3932");
+    updateHero();
+  }
+  Array.prototype.forEach.call(modeBtns, function (b) {
+    b.addEventListener("click", function () { setMode(b.getAttribute("data-mode-btn")); });
+  });
+
+  /* ============================================================
+     공지 / 프로모션 2분할 띠
+     ============================================================ */
+  var panelNotice = $("panelNotice"), panelPromo = $("panelPromo");
+  var bandBtns = document.querySelectorAll("[data-band]");
+  function setPanel(which) {
+    var openNotice = which === "notice" && !panelNotice.classList.contains("open");
+    var openPromo = which === "promo" && !panelPromo.classList.contains("open");
+    panelNotice.classList.toggle("open", openNotice);
+    panelPromo.classList.toggle("open", openPromo);
+    Array.prototype.forEach.call(bandBtns, function (b) {
+      var open = (b.getAttribute("data-band") === "notice") ? openNotice : openPromo;
+      b.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+  }
+  Array.prototype.forEach.call(bandBtns, function (b) {
+    b.addEventListener("click", function () { setPanel(b.getAttribute("data-band")); });
+  });
+
+  /* ============================================================
+     모바일 메뉴
+     ============================================================ */
+  var hamburger = $("hamburger"), mobileMenu = $("mobileMenu");
+  function updateHamburgerAria() {
+    var open = mobileMenu.classList.contains("open");
+    hamburger.setAttribute("aria-label", t(open ? "menu.close" : "menu.open"));
+  }
+  function closeMobileMenu() {
+    mobileMenu.classList.remove("open");
+    mobileMenu.setAttribute("aria-hidden", "true");
+    hamburger.setAttribute("aria-expanded", "false");
+    updateHamburgerAria();
+  }
+  function toggleMobileMenu() {
+    var willOpen = !mobileMenu.classList.contains("open");
+    mobileMenu.classList.toggle("open", willOpen);
+    mobileMenu.setAttribute("aria-hidden", willOpen ? "false" : "true");
+    hamburger.setAttribute("aria-expanded", willOpen ? "true" : "false");
+    updateHamburgerAria();
+  }
+  hamburger.addEventListener("click", toggleMobileMenu);
+  Array.prototype.forEach.call(mobileMenu.querySelectorAll("a"), function (a) {
+    a.addEventListener("click", function () { closeMobileMenu(); });
+  });
+
+  /* ============================================================
+     스크롤 그림자
+     ============================================================ */
+  var siteHeader = $("siteHeader");
+  window.addEventListener("scroll", function () {
+    siteHeader.classList.toggle("scrolled", window.scrollY > 8);
+  }, { passive: true });
+
+  /* ============================================================
+     문자 상담 빌더
+     ============================================================ */
+  var smsBtn = $("smsBtn"), smsPreview = $("smsPreview"), regionInput = $("regionInput");
+  var modelRadios = document.querySelectorAll('input[name="model"]');
+  var cardSmsLinks = document.querySelectorAll("a[data-sms-model]");
+
+  function selectedModel() {
+    for (var i = 0; i < modelRadios.length; i++) if (modelRadios[i].checked) return modelRadios[i].value;
+    return "S";
+  }
+  function smsBody(model, region) {
+    var label = t("model." + model) || t("model.D");
+    return tpl("sms.body", { model: label, region: (region || "").trim() || t("sms.regionDefault") });
+  }
+  function smsHref(model, region) {
+    return "sms:" + PHONE + (IS_IOS ? "&body=" : "?body=") + encodeURIComponent(smsBody(model, region));
+  }
+  function updateSms() {
+    var model = selectedModel();
+    var region = regionInput ? regionInput.value : "";
+    if (smsPreview) smsPreview.textContent = smsBody(model, region);
+    if (smsBtn) smsBtn.setAttribute("href", smsHref(model, region));
+    for (var i = 0; i < cardSmsLinks.length; i++) {
+      var a = cardSmsLinks[i];
+      a.setAttribute("href", smsHref(a.getAttribute("data-sms-model"), region));
+    }
+  }
+  function pickModel(mv) {
+    for (var i = 0; i < modelRadios.length; i++) if (modelRadios[i].value === mv) modelRadios[i].checked = true;
+    updateSms();
+  }
+  for (var r = 0; r < modelRadios.length; r++) modelRadios[r].addEventListener("change", updateSms);
+  if (regionInput) regionInput.addEventListener("input", updateSms);
+  for (var c = 0; c < cardSmsLinks.length; c++) {
+    cardSmsLinks[c].addEventListener("click", function () {
+      pickModel(this.getAttribute("data-sms-model"));
+    });
+  }
+
+  /* ============================================================
+     페이지 공유
+     ============================================================ */
+  var toastTimer = null;
+  function toast(msg) {
+    var el = $("toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove("show"); }, 2800);
+  }
+  function copyShareUrl() {
+    var url = window.location.href;
+    function legacyCopy() {
+      var ta = document.createElement("textarea");
+      ta.value = url;
+      ta.setAttribute("readonly", "");
+      ta.setAttribute("aria-hidden", "true");
+      ta.style.position = "fixed";
+      ta.style.top = "-9999px";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.focus(); ta.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (err) { ok = false; }
+      document.body.removeChild(ta);
+      if (ok) toast(t("toast.copied"));
+      return ok;
+    }
+    function fallback() {
+      if (legacyCopy()) return;
+      toast(t("toast.copyManual"));
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) {
+      navigator.clipboard.writeText(url).then(function () { toast(t("toast.copied")); }, fallback);
+    } else {
+      fallback();
+    }
+  }
+  function sharePage() {
+    var data = { title: t("share.title"), text: t("share.text"), url: window.location.href };
+    if (navigator.share && IS_MOBILE_UA) {
+      var p = null, started = Date.now();
+      try { p = navigator.share(data); } catch (err) { p = null; }
+      if (p && typeof p.then === "function") {
+        p.then(function () {
+          if (Date.now() - started < 600) copyShareUrl();
+        }, function (err) {
+          if (err && err.name === "AbortError") return;
+          copyShareUrl();
+        });
+        return;
+      }
+    }
+    copyShareUrl();
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-share]"), function (b) {
+    b.addEventListener("click", sharePage);
+  });
+
+  /* ============================================================
+     초기화
+     ============================================================ */
+  applyI18n();
+  setMode(state.mode);
+})();
+</script>
+</body>
+</html>
