@@ -121,13 +121,13 @@
   }
   .brand-txt strong { display: block; font-size: 15px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; white-space: nowrap; }
   .brand-txt small { display: block; font-size: 9.5px; letter-spacing: 0.14em; color: var(--muted); font-weight: 700; white-space: nowrap; }
-  .gnav { display: flex; gap: 2px; margin-left: 8px; }
+  .gnav { display: flex; gap: 0; margin-left: 4px; }
   .gnav a {
-    position: relative; padding: 10px 12px; font-size: 14px; font-weight: 700;
+    position: relative; padding: 10px 10px; font-size: 14px; font-weight: 700;
     color: var(--steel); white-space: nowrap; transition: color 0.2s;
   }
   .gnav a::after {
-    content: ""; position: absolute; left: 12px; right: 12px; bottom: 3px; height: 2px;
+    content: ""; position: absolute; left: 10px; right: 10px; bottom: 3px; height: 2px;
     background: var(--orange); transform: scaleX(0); transform-origin: left; transition: transform 0.22s;
   }
   .gnav a:hover, .gnav a.on { color: #fff; }
@@ -535,7 +535,7 @@
     .modal { align-items: center; padding: 24px; }
     .modal-card { clip-path: polygon(0 0, calc(100% - 24px) 0, 100% 24px, 100% 100%, 0 100%); }
   }
-  @media (max-width: 1180px) {
+  @media (max-width: 1279px) {
     .gnav { display: none; }
     .menu-btn { display: inline-flex; }
   }
