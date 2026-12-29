@@ -199,7 +199,7 @@
   .pf-axis .pf-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:4px}
   .pf-tracks-head{margin-bottom:24px}
   .pf-tracks-sub{color:var(--slate);font-size:.94rem;line-height:1.85;margin:10px 0 0;max-width:720px}
-  .pf-tracks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+  .pf-tracks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
   .pf-track{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:var(--r);background:var(--white);padding:30px 28px 24px;transition:border-color .25s ease,box-shadow .25s ease,transform .25s ease}
   .pf-track:hover{border-color:rgba(154,123,79,.6);box-shadow:0 20px 46px rgba(11,18,28,.08);transform:translateY(-3px)}
   .pf-track-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:18px}
@@ -741,11 +741,11 @@
         </div>
       </div>
 
-      <!-- 3-Track Operating Portfolio -->
+      <!-- 2-Track Operating Portfolio -->
       <div class="pf-tracks-head reveal">
         <p class="pf-kicker" data-i18n="pf.tracks.kicker">OPERATING TRACKS</p>
-        <h3 class="pf-frame-title" data-i18n="pf.tracks.title">가동 중인 3-Track 정량 운용 포트폴리오</h3>
-        <p class="pf-tracks-sub" data-i18n="pf.tracks.sub">서로 다른 타임프레임과 리스크 한도로 운용되는 세 트랙이 같은 데이터 파이프라인 위에서 병렬로 검증됩니다.</p>
+        <h3 class="pf-frame-title" data-i18n="pf.tracks.title">가동 중인 2-Track 정량 운용 포트폴리오</h3>
+        <p class="pf-tracks-sub" data-i18n="pf.tracks.sub">서로 다른 타임프레임과 리스크 한도로 운용되는 두 트랙이 같은 데이터 파이프라인 위에서 병렬로 검증됩니다.</p>
       </div>
 
       <div class="pf-tracks">
@@ -782,22 +782,6 @@
           <p class="pf-track-desc" data-i18n="pf.t2.desc">1H+15m 기반 위에서 1회 손실 한도를 총자본의 0.60% 이내로 묶는 리스크 최적 비중(20~75%)을 적용합니다. 1H RSI 75 초과 과열 구간 차단, +1.2% 절반 익절 등 개선안을 실험하고 검증된 것만 본사 트랙으로 넘깁니다.</p>
           <div class="pf-track-foot" data-i18n="pf.t2.foot">전략 R&amp;D · 검증된 개선안은 본사로 환류</div>
         </article>
-
-        <article class="pf-track reveal">
-          <div class="pf-track-top">
-            <span class="pf-track-no" data-i18n="pf.t3.no">TRACK 03</span>
-            <span class="pf-track-badge" data-i18n="pf.t3.badge">초단기 스캘핑</span>
-          </div>
-          <h4 class="pf-track-name" data-i18n="pf.t3.name">단타운용사 일지</h4>
-          <p class="pf-track-sub" data-i18n="pf.t3.sub">Scalp Trading Desk · 5m Track</p>
-          <dl class="pf-specs">
-            <div><dt data-i18n="pf.lbl.tf">타임프레임</dt><dd data-i18n="pf.t3.tf">5m 봉</dd></div>
-            <div><dt data-i18n="pf.lbl.cond">진입 조건</dt><dd data-i18n="pf.t3.cond">LuxAlgo SMC(내부 BOS/CHoCH · 매수 오더블록) + 거래량·EMA·RSI 6조건 동시 충족</dd></div>
-            <div><dt data-i18n="pf.lbl.exit">청산</dt><dd data-i18n="pf.t3.exit">+0.8% 익절 / -0.4% 손절 · 6봉 타임스탑</dd></div>
-          </dl>
-          <p class="pf-track-desc" data-i18n="pf.t3.desc">5분봉에서 LuxAlgo SMC 내부 구조(BOS/CHoCH)와 매수 오더블록 지지를 확인하고, 15분봉 상위 추세·5m EMA 정배열·거래량 1.3배·RSI 모멘텀 돌파까지 6개 조건이 모두 충족될 때만 진입하는 초단기 트랙입니다.</p>
-          <div class="pf-track-foot" data-i18n="pf.t3.foot">초단기 스캘핑 · 5m 전용 일지 운영</div>
-        </article>
       </div>
 
       <!-- Validation & Risk Principles -->
@@ -816,7 +800,7 @@
           <div class="pf-risk-item">
             <span class="pf-risk-no" aria-hidden="true">02</span>
             <h4 data-i18n="pf.r2.t">1차 데이터 결산 · 2027-01-07</h4>
-            <p data-i18n="pf.r2.d">세 트랙 모두 2027-01-07 09:00까지 무음 모의 검증을 진행하고, 그 시점에 조건별 승률·R-배수·손익비를 결산합니다.</p>
+            <p data-i18n="pf.r2.d">두 트랙 모두 2027-01-07 09:00까지 무음 모의 검증을 진행하고, 그 시점에 조건별 승률·R-배수·손익비를 결산합니다.</p>
           </div>
           <div class="pf-risk-item">
             <span class="pf-risk-no" aria-hidden="true">03</span>
@@ -1181,8 +1165,8 @@
       'pf.a3.t2': 'Space Science',
       'pf.a3.t3': 'Social Endowment',
       'pf.tracks.kicker': 'OPERATING TRACKS',
-      'pf.tracks.title': '가동 중인 3-Track 정량 운용 포트폴리오',
-      'pf.tracks.sub': '서로 다른 타임프레임과 리스크 한도로 운용되는 세 트랙이 같은 데이터 파이프라인 위에서 병렬로 검증됩니다.',
+      'pf.tracks.title': '가동 중인 2-Track 정량 운용 포트폴리오',
+      'pf.tracks.sub': '서로 다른 타임프레임과 리스크 한도로 운용되는 두 트랙이 같은 데이터 파이프라인 위에서 병렬로 검증됩니다.',
       'pf.lbl.tf': '타임프레임',
       'pf.lbl.entry': '진입',
       'pf.lbl.exit': '청산',
@@ -1224,7 +1208,7 @@
       'pf.r1.t': '순손익(Net-of-Fee) 기준 평가',
       'pf.r1.d': '모든 트랙의 성과는 왕복 수수료와 거래세를 차감한 순손익으로만 집계합니다. 비용 이후 남는 수익만 성과로 인정합니다.',
       'pf.r2.t': '1차 데이터 결산 · 2027-01-07',
-      'pf.r2.d': '세 트랙 모두 2027-01-07 09:00까지 무음 모의 검증을 진행하고, 그 시점에 조건별 승률·R-배수·손익비를 결산합니다.',
+      'pf.r2.d': '두 트랙 모두 2027-01-07 09:00까지 무음 모의 검증을 진행하고, 그 시점에 조건별 승률·R-배수·손익비를 결산합니다.',
       'pf.r3.t': '무음 모의 검증 진행 중',
       'pf.r3.d': '현재는 실주문 없이 신호와 모의 진입·청산만 자동 기록하는 검증 단계입니다. 공표할 실거래 수익률은 아직 없으며, 검증되지 않은 성과 수치를 제시하지 않습니다.',
       'pf.r4.t': '리스크 한도 우선',
@@ -1398,8 +1382,8 @@
       'pf.a3.t2': 'Space Science',
       'pf.a3.t3': 'Social Endowment',
       'pf.tracks.kicker': 'OPERATING TRACKS',
-      'pf.tracks.title': 'Three Quantitative Tracks in Operation',
-      'pf.tracks.sub': 'Three tracks with distinct timeframes and risk limits are validated in parallel on the same data pipeline.',
+      'pf.tracks.title': 'Two Quantitative Tracks in Operation',
+      'pf.tracks.sub': 'Two tracks with distinct timeframes and risk limits are validated in parallel on the same data pipeline.',
       'pf.lbl.tf': 'Timeframe',
       'pf.lbl.entry': 'Entry',
       'pf.lbl.exit': 'Exit',
@@ -1441,7 +1425,7 @@
       'pf.r1.t': 'Measured Net of Fees',
       'pf.r1.d': 'Performance on every track is counted only net of round-trip fees and taxes. Only what remains after costs is treated as a result.',
       'pf.r2.t': 'First Data Settlement · 2027-01-07',
-      'pf.r2.d': 'All three tracks run silent mock validation through 2027-01-07 09:00 KST, when win rates, R-multiples and payoff ratios by condition are settled.',
+      'pf.r2.d': 'Both tracks run silent mock validation through 2027-01-07 09:00 KST, when win rates, R-multiples and payoff ratios by condition are settled.',
       'pf.r3.t': 'Silent Mock Validation in Progress',
       'pf.r3.d': 'The institute is in a validation phase: signals and simulated entries and exits are recorded automatically, with no live orders. There is no live track record to publish yet, and no unverified performance figures are shown.',
       'pf.r4.t': 'Risk Limits First',
