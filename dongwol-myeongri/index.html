@@ -801,7 +801,7 @@ html:not([data-miniapp]) #btnMember,html:not([data-miniapp]) #btnShare{display:n
         <button class="vm-btn on" type="button" id="vmPc">💻 PC</button>
         <button class="vm-btn" type="button" id="vmMob">📱 모바일</button>
       </div>
-      <button class="gnb-theme" type="button" id="btnTheme" aria-label="화면 테마 전환" title="라이트/다크 전환">☾</button>
+      <button class="gnb-theme" type="button" id="gnbTheme" aria-label="화면 테마 전환" title="라이트/다크 전환">☾</button>
       <button class="gnb-btn primary" type="button" id="gnbLoginBtn">👤 로그인</button>
       <button class="gnb-btn" type="button" id="gnbPayBtn">💳 결제</button>
       <button class="gnb-btn" type="button" data-share>🔗 공유</button>
@@ -2917,6 +2917,7 @@ var DWMyeongri = (function () {
   function applyTheme(t) {
     document.documentElement.setAttribute("data-theme", t);
     var b = $("btnTheme"); if (b) b.textContent = t === "dark" ? "☀" : "☾";
+    var g = $("gnbTheme"); if (g) g.textContent = t === "dark" ? "☀" : "☾";
   }
   function initTheme() {
     var saved = lsGet(K_THEME);
@@ -3984,11 +3985,13 @@ var DWMyeongri = (function () {
     $("btnTipJasi").addEventListener("click", function () { var t = $("tipJasi"); t.hidden = !t.hidden; });
     $("btnShare").addEventListener("click", shareLink);
     if ($("btnShare2")) $("btnShare2").addEventListener("click", shareLink);
-    $("btnTheme").addEventListener("click", function () {
+    function toggleTheme() {
       var cur = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
       var nx = cur === "dark" ? "light" : "dark";
       applyTheme(nx); lsSet(K_THEME, nx);
-    });
+    }
+    $("btnTheme").addEventListener("click", toggleTheme);
+    if ($("gnbTheme")) $("gnbTheme").addEventListener("click", toggleTheme);
 
     $("btnNoteSave").addEventListener("click", saveNote);
     $("btnNoteCancel").addEventListener("click", function () { resetNoteForm(); });
