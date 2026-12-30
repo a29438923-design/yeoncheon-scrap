@@ -720,6 +720,7 @@ html:not([data-miniapp]) #btnMember,html:not([data-miniapp]) #btnShare{display:n
     </nav>
     <div class="gnb-actions">
       <button class="gnb-btn primary" type="button" id="gnbLoginBtn">👤 로그인</button>
+      <button class="gnb-btn" type="button" id="gnbPayBtn">💳 결제</button>
       <button class="gnb-btn" type="button" data-share>🔗 공유</button>
     </div>
   </div>
@@ -3517,8 +3518,27 @@ var DWMyeongri = (function () {
     gnbLogin.addEventListener("click", function () {
       var tab = document.querySelector('#tabbar button[data-tab="member"]');
       if (tab) tab.click();
+      var loginSub = document.querySelector('[data-auth="login"]');
+      if (loginSub) loginSub.click();
+      var pc = document.getElementById("planCard");
+      if (pc) pc.open = false;
       var p = document.getElementById("portal");
       if (p) p.scrollIntoView({ behavior: "smooth" });
+    });
+  }
+  var gnbPay = document.getElementById("gnbPayBtn");
+  if (gnbPay) {
+    gnbPay.addEventListener("click", function () {
+      var tab = document.querySelector('#tabbar button[data-tab="member"]');
+      if (tab) tab.click();
+      var pc = document.getElementById("planCard");
+      if (pc) {
+        pc.open = true;
+        setTimeout(function () { pc.scrollIntoView({ behavior: "smooth", block: "start" }); }, 60);
+      } else {
+        var p = document.getElementById("portal");
+        if (p) p.scrollIntoView({ behavior: "smooth" });
+      }
     });
   }
   Array.prototype.forEach.call(document.querySelectorAll("[data-share]"), function (b) {
