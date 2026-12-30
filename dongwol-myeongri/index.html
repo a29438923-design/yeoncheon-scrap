@@ -460,6 +460,16 @@ html[data-theme="dark"] .rm .rmn{background:var(--gold-soft);color:var(--gold)}
 .dw-app.wide .sim-badge{margin:0;border-radius:0 0 12px 12px}
 .sim-badge b{color:var(--gold);font-weight:900}
 .hbtn.member{max-width:122px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;padding:0 10px}
+.hbtn:focus{outline:none}
+.hbtn:focus-visible{outline:2px solid rgba(230,199,119,.85);outline-offset:1px}
+@media(max-width:420px){
+  .brand-mark{width:36px;height:36px;font-size:19px}
+  .brand{gap:8px}
+  .brand-name{font-size:16.5px}
+  .hero-btns{gap:4px}
+  .hbtn{padding:0 8px;min-width:40px}
+  .hbtn.member{max-width:104px;padding:0 8px}
+}
 
 .form-grid .chk.wide{grid-column:1 / -1}
 .field .req{font-size:10px;font-weight:900;color:var(--gold);border:1px solid var(--gold-line);border-radius:999px;padding:0 6px;line-height:1.55}
@@ -2164,7 +2174,7 @@ var DWMyeongri = (function () {
         '<li>이메일: <span class="ph">[이메일 입력 예정]</span></li>' +
         '<li>전화: <span class="ph">[전화 입력 예정]</span></li>' +
       '</ul>' +
-      '<p class="doc-note">※ 법적 효력을 갖기 전 초안입니다. 실제 유료 오픈 전 사업자 정보 기입 및 법률 검토를 권장합니다.</p>';
+      '<p class="doc-note">※ 현재는 체험 · 설계 모드로, 결제가 진행되지 않으며 카드번호 입력칸도 없습니다.</p>';
   }
 
   function policyPanelHTML() {
@@ -3041,6 +3051,7 @@ var DWMyeongri = (function () {
     fallback();
   }
   function showErr(id, msg) { var el = $(id); if (!el) return; el.hidden = !msg; el.textContent = msg || ""; }
+  function fmtPhone(p) { var d = digitsOnly(p); if (d.length === 11) return d.slice(0, 3) + "-" + d.slice(3, 7) + "-" + d.slice(7); if (d.length === 10) return d.slice(0, 3) + "-" + d.slice(3, 6) + "-" + d.slice(6); return d; }
   function maskId(id) {
     var p = String(id).split("@");
     var local = p[0] || "", dom = p[1] ? "@" + p[1] : "";
@@ -3066,7 +3077,7 @@ var DWMyeongri = (function () {
     box.innerHTML = '<div class="card member-status logged"><div class="ms-ico" aria-hidden="true">' + esc((m.name || "회").charAt(0)) + '</div>' +
       '<div class="ms-body"><div class="ms-top"><b>' + esc(m.name || "회원") + '</b><span class="grade-chip g-' + g + '">' + (GRADE_LABEL[g] || g) + '</span></div>' +
       '<span class="ms-id">아이디 ' + esc(m.id) + '</span>' +
-      '<span class="ms-meta">가입일 ' + esc(m.joinedAt || "-") + (m.phone ? ' · 휴대폰 ' + esc(m.phone) : '') + '</span>' +
+      '<span class="ms-meta">가입일 ' + esc(m.joinedAt || "-") + (m.phone ? ' · 휴대폰 ' + esc(fmtPhone(m.phone)) : '') + '</span>' +
       '<div class="ms-act"><button type="button" class="btn ghost sm" id="btnLogout">로그아웃</button></div>' +
       '<p class="hint">체험 모드 · 이 브라우저에만 저장된 로컬 계정입니다. 실제 서버 회원이 아닙니다.</p></div></div>';
     var lo = $("btnLogout");
