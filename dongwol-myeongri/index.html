@@ -656,6 +656,7 @@ html[data-theme="dark"] .pw-rules span.ok{color:#6ee7b7}
 button.sw-item{cursor:pointer;font-family:inherit;color:inherit;text-align:center;width:100%;transition:transform .12s ease,border-color .15s ease,box-shadow .15s ease}
 button.sw-item:active{transform:scale(.97)}
 button.sw-item.on{border-color:var(--gold)!important;box-shadow:0 0 0 2px rgba(196,154,60,.32);background:rgba(196,154,60,.12)}
+button.sw-item.locked,button.sw-item:disabled{opacity:.66;cursor:not-allowed;transform:none!important}
 .sw-exp .ritem{padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface-2)}
 
 
@@ -3386,24 +3387,22 @@ var DWMyeongri = (function () {
 
     var activeSwYear = (selSewunYear === 0)
       ? null
-      : ((selSewunYear != null && sw.some(function (x) { return x.year === selSewunYear; }))
-        ? selSewunYear
-        : (sw.some(function (x) { return x.year === res.now.y; }) ? res.now.y : null));
+      : (sw.some(function (x) { return x.year === res.now.y; }) ? res.now.y : null);
 
-    h += '<div class="card"><h3>' + dsel.gan + dsel.zhiChar + ' 대운 기준 세운 10년 <small>' + dsel.startLabel + ' 시작 · ' + (activeSwYear ? (activeSwYear + '년 총운 표시 중') : '해당 연도 카드를 눌러 총운 확인') + '</small></h3><div class="sw-grid">';
+    h += '<div class="card"><h3>' + dsel.gan + dsel.zhiChar + ' 대운 기준 세운 10년 <small>' + dsel.startLabel + ' 시작 · 올해(' + res.now.y + '년) 세운만 열람 가능</small></h3><div class="sw-grid">';
     sw.forEach(function (swd) {
       var now = (swd.year === res.now.y);
       var on = (activeSwYear != null && swd.year === activeSwYear);
-      h += '<button type="button" class="sw-item' + (now ? " now" : "") + (on ? " on" : "") + '" data-sw-year="' + swd.year + '">' +
-        '<div class="sy">' + swd.year + ' · ' + swd.age + '세' + (now ? ' ●' : '') + '</div>' +
+      h += '<button type="button" class="sw-item' + (now ? " now" : " locked") + (on ? " on" : "") + '"' + (now ? (' data-sw-year="' + swd.year + '"') : ' disabled aria-disabled="true"') + '>' +
+        '<div class="sy">' + swd.year + ' · ' + swd.age + '세' + (now ? ' ● 올해' : ' 🔒') + '</div>' +
         '<div class="sgz">' + swd.gan + swd.zhiChar + '</div>' +
         '<div class="stg"><span class="tg-lbl">천간 십신</span> <b>' + swd.tenGod + '</b></div>' +
         '<div class="sst"><span class="tg-lbl">지지 십성</span> <b>' + swd.tenGodZhi + '</b></div>' +
         '<div class="ssg"><span class="tg-lbl">12운성</span> ' + swd.stage + '</div></button>';
     });
-    h += '</div><p class="hint">기본은 <b>올해(' + res.now.y + '년)</b> 대운일 때만 해당 연도 총운이 열립니다. 다른 연도 카드를 누르면 그 해 총운만 표시되며, 같은 카드를 다시 누르면 닫힙니다.</p></div>';
+    h += '</div><p class="hint">세운 총운 상세는 <b>올해(' + res.now.y + '년)</b>에만 열람할 수 있습니다. 다른 연도(과거·미래)는 간지·십신·12운성 요약만 표시됩니다.</p></div>';
 
-    var swSel = activeSwYear != null ? sw.filter(function (x) { return x.year === activeSwYear; })[0] : null;
+    var swSel = (activeSwYear === res.now.y) ? sw.filter(function (x) { return x.year === res.now.y; })[0] : null;
     if (swSel) {
       var swScore = 70;
       var swFactors = [];
