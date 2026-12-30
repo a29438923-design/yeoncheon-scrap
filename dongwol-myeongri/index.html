@@ -2278,7 +2278,7 @@ var DWMyeongri = (function () {
               '<div class="tipbox" id="tipJasi" hidden>조자시는 동양학의 전통 기준(한국 표준시 보정)대로 자시가 넘어가는 순간 일주도 다음 날로 넘기는 방식입니다. 야자시는 23:00~24:00 출생자의 일주를 그날로 둡니다. 자시 출생이 아니면 두 기준의 결과는 같습니다.</div>' +
             '</div>' +
           '</div>' +
-          '<div class="input-actions"><button class="btn ghost sm" id="btnSave" type="button">＋ 이 명식 저장</button><button class="btn ghost sm" id="btnReset" type="button">초기화</button></div>' +
+          '<div class="input-actions"><button class="btn gold" id="btnLookup" type="button" style="flex:1 1 180px;font-weight:800">🔮 사주 조회하기</button><button class="btn ghost sm" id="btnSave" type="button">＋ 이 명식 저장</button><button class="btn ghost sm" id="btnReset" type="button">초기화</button></div>' +
           '<p class="err" id="formErr" hidden></p>' +
         '</div>' +
         '<div id="resArea"></div>' +
@@ -3466,6 +3466,15 @@ var DWMyeongri = (function () {
       state.input = clone(DEFAULT_INPUT);
       syncFormFromInput(); saveProfile(); recalc(true); toast("입력을 초기화했어요");
     });
+    var btnLookup = $("btnLookup");
+    if (btnLookup) {
+      btnLookup.addEventListener("click", function () {
+        recalc(false);
+        var ra = $("resArea");
+        if (ra) ra.scrollIntoView({ behavior: "smooth", block: "start" });
+        toast("사주 명식을 조회했어요");
+      });
+    }
     $("btnSave").addEventListener("click", function () { if (state.res) saveChart(); else toast("먼저 명식을 계산해요"); });
     $("btnTipJasi").addEventListener("click", function () { var t = $("tipJasi"); t.hidden = !t.hidden; });
     $("btnShare").addEventListener("click", shareLink);
