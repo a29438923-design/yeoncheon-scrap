@@ -3,40 +3,40 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#101a30">
-<title>동월 명리학 | 무료 만세력 · 사주 명식 · 대운 · 4관점 자동 통변</title>
-<meta name="description" content="동월 명리학(東月命理學) 공식 홈페이지 — 정확한 절기·음력 변환 만세력으로 사주 명식표, 십신·지장간·12운성·신살, 10개 대운과 세운, 오행 분포·조후·신강약·격국, 그리고 정동찬·석우당·명지현·유진석 4관점 자동 통변 리포트까지 무료로 확인하세요.">
+<meta name="theme-color" content="#0f1930">
+<title>동월 명리학 | 무료 만세력 · 사주 명식 · 궁합 · 오늘의 일진 · 4대 통변</title>
+<meta name="description" content="동월 명리학(東月命理學) 공식 홈페이지 — 정확한 절기·음력 변환 만세력으로 사주 명식표, 십신·지장간·12운성·신살, 10개 대운과 세운, 오행 분포·조후·신강약·격국, 그리고 동월 명리학 자체 4대 통변 프레임(구조·논리 / 정통·십성궁합 / 인문·실천 경영 / 실전·시주·대운) 리포트와 두 사람 궁합 분석, 오늘의 일진·택일 참고까지 무료로 확인하세요.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="동월 명리학 | 무료 만세력 · 사주 명식 · 대운">
-<meta property="og:description" content="정확한 만세력 엔진 + 4관점(정동찬·석우당·명지현·유진석) 자동 통변 리포트. 학습실·스승님 5선 학습관 포함.">
+<meta property="og:title" content="동월 명리학 | 무료 만세력 · 사주 명식 · 궁합 · 일진">
+<meta property="og:description" content="정확한 만세력 엔진 + 동월 4대 통변 리포트 + 두 사람 궁합 분석 + 오늘의 일진 7일 캘린더.">
 <meta property="og:url" content="https://a29438923-design.github.io/yeoncheon-scrap/dongwol-myeongri/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23101a30'/%3E%3Cpath d='M32 6a26 26 0 0 1 0 52 13 13 0 0 1 0-26 13 13 0 0 0 0-26z' fill='%23e6c777'/%3E%3Ccircle cx='32' cy='19' r='6.5' fill='%23101a30'/%3E%3Ccircle cx='32' cy='45' r='6.5' fill='%23e6c777'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230f1930'/%3E%3Cpath d='M32 6a26 26 0 0 1 0 52 13 13 0 0 1 0-26 13 13 0 0 0 0-26z' fill='%23e6c777'/%3E%3Ccircle cx='32' cy='19' r='6.5' fill='%230f1930'/%3E%3Ccircle cx='32' cy='45' r='6.5' fill='%23e6c777'/%3E%3C/svg%3E">
 <style>
 /* ============================================================
    동월 명리학 · 공용 앱 스타일 (미니앱 + 웹앱)
-   다크 네이비/먹빛 + 한지 아이보리 + 금박 포인트 + 오행 5색
+   먹빛 네이비 + 한지 아이보리 + 금박 포인트 + 오행 5색
    ============================================================ */
 :root{
   color-scheme: light;
-  --bg:#f5f0e1;
+  --bg:#f6f1e3;
   --bg-2:#ece4cf;
-  --surface:#fffdf5;
+  --surface:#fffdf6;
   --surface-2:#f8f3e4;
   --ink:#18202f;
   --ink-2:#37435a;
   --muted:#5b6475;
   --line:rgba(24,32,47,.16);
   --line-2:rgba(24,32,47,.08);
-  --navy:#101a30;
+  --navy:#0f1930;
   --navy-2:#1a2946;
   --navy-ink:#f6efd9;
-  --gold:#8f6a22;
+  --gold:#8a6520;
   --gold-2:#b08a3e;
   --gold-line:rgba(176,138,62,.55);
   --gold-soft:#f4e7c5;
   --btn-bg:#101a30;
   --btn-ink:#f8f1dc;
-  --shadow:0 12px 30px rgba(16,26,48,.10);
+  --shadow:0 14px 34px rgba(16,26,48,.10);
   --shadow-sm:0 3px 10px rgba(16,26,48,.07);
   --ok:#0b6b63;
   --warn:#a4491b;
@@ -65,7 +65,7 @@ html[data-theme="dark"]{
   --gold-line:rgba(226,192,119,.5);
   --gold-soft:rgba(226,192,119,.14);
   --btn-bg:#e2c077;
-  --btn-ink:#101a30;
+  --btn-ink:#0f1930;
   --shadow:0 12px 34px rgba(0,0,0,.45);
   --shadow-sm:0 3px 10px rgba(0,0,0,.35);
   --ok:#5fd8cb;
@@ -98,25 +98,37 @@ a{color:var(--info)}
 .dw-app.wide{max-width:1180px;padding:0 24px 40px}
 
 /* ---------- 앱 헤더 ---------- */
-.dw-hero{position:relative;margin:0 -14px 0;padding:14px 16px 16px;background:linear-gradient(135deg,#0d1528 0%,#162645 62%,#1d3157 100%);color:var(--navy-ink);border-bottom:2px solid var(--gold-line);overflow:hidden}
-.dw-app.wide .dw-hero{margin:0 -24px;padding:20px 28px 22px;border-radius:0 0 22px 22px}
-.dw-hero:before{content:"";position:absolute;right:-40px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(230,199,119,.28),transparent 65%);pointer-events:none}
+.dw-hero{position:relative;margin:0 -14px 0;padding:14px 16px 15px;background:
+  radial-gradient(circle at 88% -20%,rgba(230,199,119,.30),transparent 46%),
+  linear-gradient(135deg,#081020 0%,#0f1c36 55%,#1b2f57 100%);
+  color:var(--navy-ink);border-bottom:2px solid var(--gold-line);overflow:hidden}
+.dw-app.wide .dw-hero{margin:0 -24px;padding:18px 28px 18px;border-radius:0 0 22px 22px}
+.dw-hero:before{content:"";position:absolute;right:-50px;top:-70px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(230,199,119,.26),transparent 66%);pointer-events:none}
+.dw-hero:after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,transparent,rgba(230,199,119,.75),transparent);pointer-events:none}
 .hero-top{display:flex;align-items:center;justify-content:space-between;gap:10px;position:relative}
-.brand{display:flex;align-items:center;gap:10px;min-width:0}
-.brand-mark{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;flex:none;font-size:22px;background:radial-gradient(circle at 35% 30%,#f2ddab,#b08a3e 70%);color:#101a30;box-shadow:0 0 0 1px rgba(255,255,255,.25) inset}
-.brand-name{font-family:var(--serif);font-weight:700;font-size:19px;letter-spacing:.04em;line-height:1.15;white-space:nowrap}
-.brand-sub{font-size:11.5px;color:#c9bb96;letter-spacing:.05em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand{display:flex;align-items:center;gap:11px;min-width:0}
+.brand-mark{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;flex:none;font-size:23px;background:radial-gradient(circle at 35% 30%,#f4e0af,#b08a3e 72%);color:#0c1526;box-shadow:0 0 0 1px rgba(255,255,255,.28) inset,0 4px 14px rgba(0,0,0,.35)}
+.brand-txt{min-width:0}
+.brand-name{font-family:var(--serif);font-weight:700;font-size:19.5px;letter-spacing:.05em;line-height:1.15;white-space:nowrap}
+.brand-sub{font-size:11.5px;color:#c9bb96;letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hero-btns{display:flex;gap:6px;flex:none}
 .hbtn{min-width:44px;height:44px;padding:0 12px;border-radius:12px;border:1px solid rgba(230,199,119,.45);background:rgba(255,255,255,.06);color:#f6efd9;font-weight:700;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:5px}
 .hbtn:active{transform:scale(.96)}
+.hero-chips{display:none;gap:6px;flex-wrap:wrap;margin-top:11px;position:relative}
+html[data-miniapp] .hero-chips{display:flex}
+.hero-chips span{font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;border:1px solid rgba(230,199,119,.32);color:#e3d8bb;background:rgba(255,255,255,.045);white-space:nowrap}
 
 /* ---------- 탭바 ---------- */
-.tabbar{position:sticky;top:0;z-index:30;display:flex;gap:4px;margin:0 -14px;padding:8px 10px;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line-2);overflow-x:auto;scrollbar-width:none}
-.tabbar::-webkit-scrollbar{display:none}
+.tabbar{position:sticky;top:0;z-index:30;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin:0 -14px;padding:8px 10px;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line-2)}
 .dw-app.wide .tabbar{margin:0;border-radius:0 0 14px 14px;padding:8px 4px}
-.tabbar button{flex:1 1 0;min-width:0;min-height:44px;border:0;border-radius:11px;background:transparent;color:var(--ink-2);font-weight:800;font-size:13px;letter-spacing:-.02em;cursor:pointer;padding:0 2px;white-space:nowrap}
+.tabbar button{min-width:0;min-height:44px;border:0;border-radius:11px;background:transparent;color:var(--ink-2);font-weight:800;font-size:13px;letter-spacing:-.02em;cursor:pointer;padding:0 4px;white-space:nowrap;transition:background .15s ease}
+.tabbar button:hover{background:var(--line-2)}
 .tabbar button.on{background:var(--navy);color:var(--navy-ink);box-shadow:var(--shadow-sm)}
 html[data-theme="dark"] .tabbar button.on{background:var(--gold-soft);color:var(--gold);border:1px solid var(--gold-line)}
+@media(max-width:640px){
+  .tabbar{grid-template-columns:repeat(3,minmax(0,1fr));padding:6px 8px;gap:4px}
+  .tabbar button{font-size:12.5px;min-height:40px}
+}
 .panel{display:none;padding-top:14px}
 .panel.on{display:block}
 
@@ -125,17 +137,18 @@ html[data-theme="dark"] .tabbar button.on{background:var(--gold-soft);color:var(
 .card h3{margin:0 0 10px;font-family:var(--serif);font-size:17px;letter-spacing:.02em;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .card h3 small{font-family:var(--sans);font-weight:600;font-size:12px;color:var(--muted)}
 .hint{font-size:12.5px;color:var(--muted);line-height:1.55;margin:6px 0 0}
+.mini-note{font-size:12px;color:var(--muted);font-weight:700}
 .err{color:var(--warn);font-weight:700;font-size:13.5px;margin:8px 0 0}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chip{display:inline-flex;align-items:center;gap:4px;min-height:28px;padding:3px 10px;border-radius:999px;border:1px solid var(--line);background:var(--surface-2);font-size:12.5px;font-weight:700;color:var(--ink-2)}
 .chip small{font-weight:600;color:var(--muted);font-size:11px}
 .chip.gold{border-color:var(--gold-line);background:var(--gold-soft);color:var(--gold)}
 .chip.ec{color:var(--ec);background:var(--ebg);border-color:color-mix(in srgb,var(--ec) 35%,transparent)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:0 18px;border-radius:12px;border:1px solid transparent;font-weight:800;font-size:14.5px;cursor:pointer;transition:transform .12s ease,filter .15s ease}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:0 18px;border-radius:12px;border:1px solid transparent;font-weight:800;font-size:14.5px;cursor:pointer;transition:transform .12s ease,filter .15s ease;text-decoration:none}
 .btn:active{transform:scale(.97)}
 .btn.primary{background:var(--btn-bg);color:var(--btn-ink)}
 .btn.gold{background:linear-gradient(135deg,#caa355,#9c7628);color:#fffdf5}
-html[data-theme="dark"] .btn.gold{color:#101a30}
+html[data-theme="dark"] .btn.gold{color:#0f1930}
 .btn.ghost{background:transparent;border-color:var(--line);color:var(--ink)}
 .btn.sm{min-height:38px;padding:0 12px;font-size:13px;border-radius:10px}
 .btn.danger{color:var(--warn);border-color:color-mix(in srgb,var(--warn) 45%,transparent);background:transparent}
@@ -152,9 +165,11 @@ html[data-theme="dark"] .btn.gold{color:#101a30}
   width:100%;min-height:44px;padding:8px 11px;border-radius:11px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);font-family:inherit;font-size:15px;font-weight:600;appearance:none;-webkit-appearance:none}
 .field textarea{min-height:96px;resize:vertical;line-height:1.55}
 .field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--gold-2);outline-offset:1px}
+.field input:disabled{opacity:.5}
 .seg{display:flex;gap:4px;padding:4px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line)}
 .seg button{flex:1;min-height:38px;border:0;border-radius:9px;background:transparent;color:var(--ink-2);font-weight:800;font-size:13px;cursor:pointer;white-space:nowrap;padding:0 6px}
 .seg button.on{background:var(--navy);color:var(--navy-ink)}
+html[data-theme="dark"] .seg button.on{background:var(--gold-soft);color:var(--gold);border:1px solid var(--gold-line)}
 .chk{display:inline-flex;align-items:center;gap:6px;min-height:34px;font-size:12.5px;font-weight:700;color:var(--ink-2);cursor:pointer}
 .chk input{width:18px;height:18px;accent-color:var(--gold-2)}
 .tip-btn{width:22px;height:22px;border-radius:50%;border:1px solid var(--line);background:var(--surface-2);color:var(--gold);font-weight:900;font-size:12px;cursor:pointer;line-height:1}
@@ -168,25 +183,23 @@ html[data-theme="dark"] .btn.gold{color:#101a30}
 .res-date{font-size:15px;font-weight:800}
 .res-date small{font-weight:600;color:var(--muted);font-size:12.5px;margin-left:4px}
 .pillars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:4px 0 10px}
-.pillar{--ec:var(--ink);--ebg:var(--surface-2);position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 3px 9px;border-radius:13px;border:1.5px solid color-mix(in srgb,var(--ec) 42%,transparent);background:linear-gradient(180deg,var(--ebg) 0%,color-mix(in srgb,var(--ebg) 45%,var(--surface)) 100%);min-width:0}
-.pillar .p-pos{font-size:11.5px;font-weight:800;color:var(--muted);letter-spacing:.02em}
-.pillar .p-pos small{font-size:10.5px;font-weight:700}
+.pillar{--ec:var(--ink);--ebg:var(--surface-2);position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 3px 9px;border-radius:13px;border:1.5px solid color-mix(in srgb,var(--ec) 42%,transparent);background:linear-gradient(180deg,var(--ebg) 0%,color-mix(in srgb,var(--ebg) 45%,var(--surface)) 100%);min-width:0}
+.pillar .p-head{display:flex;align-items:center;justify-content:space-between;gap:2px;flex-wrap:wrap;width:100%;padding:0 4px;min-height:20px;line-height:1.25}
+.pillar .p-pos{font-size:11px;font-weight:800;color:var(--muted);letter-spacing:.02em;white-space:nowrap;display:inline-flex;align-items:baseline;gap:3px}
+.pillar .p-pos small{font-size:10px;font-weight:700}
+.pillar .p-day{font-size:9px;font-weight:900;letter-spacing:.02em;color:var(--gold);border:1px solid var(--gold-line);border-radius:5px;padding:0 4px;background:var(--surface);white-space:nowrap;line-height:1.6;flex:none}
 .pillar .p-tg{font-size:11.5px;font-weight:800;color:var(--ec);white-space:nowrap}
 .pillar .p-char{font-family:var(--serif);font-weight:700;font-size:clamp(28px,8.2vw,40px);line-height:1.08;color:var(--ec);letter-spacing:0}
 .pillar .p-plus{height:2px;width:22px;background:color-mix(in srgb,var(--ec) 30%,transparent);border-radius:2px;margin:1px 0}
 .pillar .p-hidden{display:flex;gap:2px;flex-wrap:wrap;justify-content:center;min-height:18px}
-.pillar .p-hidden .hs{font-family:var(--serif);font-size:11.5px;font-weight:700;color:var(--ec);background:var(--surface);border:1px solid color-mix(in srgb,var(--ec) 30%,transparent);border-radius:6px;padding:0 2px;line-height:1.45}
+.pillar .p-hidden .hs{font-family:var(--serif);font-size:11.5px;font-weight:700;background:var(--surface);border:1px solid color-mix(in srgb,var(--ec) 30%,transparent);border-radius:6px;padding:0 2px;line-height:1.45;color:var(--ec)}
 .pillar .p-stage{margin-top:3px;font-size:11.5px;font-weight:800;padding:1px 8px;border-radius:999px;background:var(--surface);border:1px solid color-mix(in srgb,var(--ec) 32%,transparent);color:var(--ec)}
 .pillar.none{border-style:dashed;--ec:var(--muted);--ebg:var(--surface-2);justify-content:center}
 .pillar.none .p-empty{font-size:12px;font-weight:700;color:var(--muted);text-align:center;line-height:1.4;padding:14px 0}
-.pillar .p-day{position:absolute;top:6px;right:6px;font-size:9.5px;font-weight:900;color:var(--gold);border:1px solid var(--gold-line);border-radius:5px;padding:0 3px;background:var(--surface)}
 .dayline{font-size:13px;font-weight:700;color:var(--ink-2);margin:2px 0 8px}
 .dayline b{color:var(--ink)}
 .subhead{font-size:12.5px;font-weight:800;color:var(--gold);letter-spacing:.05em;margin:12px 0 6px;display:flex;align-items:center;gap:6px}
 .subhead:after{content:"";flex:1;height:1px;background:var(--line-2)}
-.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:13px}
-.kv dt{font-weight:800;color:var(--muted);font-size:12px;margin:0}
-.kv dd{margin:0;font-weight:600;color:var(--ink-2)}
 .sinsal-list{display:flex;flex-direction:column;gap:6px}
 .sinsal-item{display:flex;gap:8px;align-items:flex-start;font-size:13px;padding:7px 10px;border-radius:10px;background:var(--surface-2);border:1px solid var(--line-2)}
 .sinsal-item b{flex:none;color:var(--gold);font-size:13px;min-width:76px}
@@ -221,13 +234,13 @@ html[data-theme="dark"] .btn.gold{color:#101a30}
 .rel.hap{border-color:color-mix(in srgb,var(--ok) 45%,transparent);color:var(--ok)}
 .rel.none{color:var(--muted);font-weight:600}
 
-/* ---------- 4관점 통변 리포트 ---------- */
+/* ---------- 4대 통변 리포트 ---------- */
 .report-head{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:20px 0 4px}
 .report-head h2{margin:0;font-family:var(--serif);font-size:21px;letter-spacing:.02em}
 .report-head span{font-size:12px;color:var(--muted);font-weight:700}
-.report-intro{font-size:13px;color:var(--ink-2);font-weight:600;margin:0 0 12px;line-height:1.55}
+.report-intro{font-size:13px;color:var(--ink-2);font-weight:600;margin:0 0 12px;line-height:1.6}
 .rcard{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--rc,#b08a3e);border-radius:14px;margin-bottom:12px;box-shadow:var(--shadow-sm);overflow:hidden}
-.rcard-head{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:10px 14px;border:0;background:transparent;text-align:left;cursor:pointer;color:var(--ink)}
+.rcard-head{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:10px 14px;border:0;background:transparent;text-align:left;cursor:pointer;color:var(--ink);flex-wrap:wrap}
 .rcard-head .rdot{width:12px;height:12px;border-radius:50%;background:var(--rc);flex:none}
 .rcard-head .rname{font-family:var(--serif);font-weight:700;font-size:16.5px}
 .rcard-head .rstyle{font-size:11.5px;font-weight:800;color:var(--muted);letter-spacing:.02em}
@@ -265,14 +278,110 @@ html[data-theme="dark"] .btn.gold{color:#101a30}
 .sw-item .sgz{font-family:var(--serif);font-size:19px;font-weight:700;line-height:1.25}
 .sw-item .stg{font-size:11.5px;font-weight:800;color:var(--ink-2)}
 .sw-item .sst{font-size:10.5px;font-weight:700;color:var(--muted)}
-.section-title{font-family:var(--serif);font-size:19px;margin:4px 0 10px;display:flex;align-items:center;gap:8px}
-.section-title small{font-family:var(--sans);font-size:12px;font-weight:700;color:var(--muted)}
+
+/* ---------- 궁합 ---------- */
+.compat-grid{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:820px){.compat-grid{grid-template-columns:1fr 1fr}}
+.cp-box{border:1px solid var(--line);border-radius:14px;padding:12px;background:var(--surface-2);min-width:0}
+.cp-title{display:flex;align-items:center;gap:7px;margin-bottom:8px}
+.cp-title b{font-family:var(--serif);font-size:15.5px}
+.cp-badge{font-size:11px;font-weight:900;padding:2px 9px;border-radius:999px;background:var(--navy);color:var(--navy-ink)}
+.cp-badge.b{background:var(--gold-2);color:#0f1930}
+.cp-prev{display:flex;gap:10px;align-items:center;margin-top:10px;padding:10px;border-radius:12px;background:var(--surface);border:1px solid var(--line-2);min-height:74px}
+.cp-prev-gz{display:flex;flex-direction:column;font-family:var(--serif);font-size:24px;font-weight:700;line-height:1.12;flex:none}
+.cp-prev-t{display:flex;flex-direction:column;font-size:12px;color:var(--ink-2);font-weight:600;min-width:0;gap:1px}
+.cp-prev-t b{color:var(--ink);font-size:13.5px}
+.cp-vs{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:stretch}
+@media(max-width:520px){.cp-vs{grid-template-columns:1fr}.cp-mid{display:none}}
+.cp-person{border:1px solid var(--line);border-radius:14px;padding:12px;background:var(--surface-2);min-width:0}
+.cp-role{display:inline-block;font-size:10.5px;font-weight:900;padding:1px 8px;border-radius:999px;border:1px solid var(--gold-line);color:var(--gold);margin-bottom:4px}
+.cp-person>b{display:block;font-size:15px;font-weight:900;word-break:break-all}
+.cp-gz{display:flex;gap:4px;font-family:var(--serif);font-size:30px;font-weight:700;line-height:1.1;margin:4px 0 2px}
+.cp-meta{font-size:12px;color:var(--ink-2);font-weight:700}
+.cp-four{font-family:var(--serif);font-size:14px;color:var(--gold);font-weight:700;margin-top:2px;letter-spacing:.05em}
+.cp-mid{font-size:22px;font-weight:900;color:var(--gold);display:grid;place-items:center;padding:0 2px}
+.cp-score{display:flex;gap:14px;align-items:center;margin-top:14px;padding:12px 14px;border-radius:14px;border:1px solid var(--gold-line);background:linear-gradient(135deg,var(--gold-soft),transparent)}
+.cp-score.tone-warn{border-color:color-mix(in srgb,var(--warn) 45%,transparent)}
+.cps-num{font-family:var(--serif);font-size:36px;font-weight:700;line-height:1;color:var(--gold);flex:none}
+.cps-num small{font-size:13px;margin-left:2px;font-family:var(--sans)}
+.cps-body{flex:1;min-width:0}
+.cps-body>b{font-size:15px}
+.cps-bar{height:10px;border-radius:999px;background:var(--track);overflow:hidden;margin:5px 0 4px}
+.cps-bar span{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--gold-2),var(--gold))}
+.cps-sub{font-size:12px;color:var(--muted);font-weight:600;line-height:1.45}
+.cp-panel h3 .cpt-no{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--navy);color:var(--navy-ink);font-family:var(--sans);font-size:12px;flex:none}
+html[data-theme="dark"] .cp-panel h3 .cpt-no{background:var(--gold-soft);color:var(--gold)}
+.cp-big{display:flex;align-items:baseline;gap:6px;font-family:var(--serif);font-size:30px;font-weight:700;line-height:1.2;flex-wrap:wrap}
+.cp-big small{font-family:var(--sans);font-size:12px;color:var(--muted);font-weight:700}
+.cp-big em{font-style:normal;font-family:var(--sans);font-size:16px;color:var(--muted)}
+.cp-big-label{font-size:15px;font-weight:900;color:var(--ink);margin-top:4px}
+.cp-note{font-size:13px;color:var(--ink-2);font-weight:600;margin:5px 0 0;line-height:1.6;word-break:keep-all}
+.cp-rels{display:flex;flex-direction:column;gap:7px;margin-top:8px}
+.cp-rel{border:1px solid var(--line);border-radius:11px;padding:8px 11px;background:var(--surface-2)}
+.cp-rel b{display:block;font-size:13.5px;margin-bottom:2px}
+.cp-rel span{font-size:12.5px;color:var(--ink-2);font-weight:600;line-height:1.55}
+.cp-rel.hap{border-color:color-mix(in srgb,var(--ok) 45%,transparent)} .cp-rel.hap b{color:var(--ok)}
+.cp-rel.chung{border-color:color-mix(in srgb,var(--warn) 45%,transparent)} .cp-rel.chung b{color:var(--warn)}
+.comp-grid{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:720px){.comp-grid{grid-template-columns:1fr 1fr}}
+.comp-row{border:1px solid var(--line);border-radius:12px;padding:11px 12px;background:var(--surface-2);min-width:0}
+.cr-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px}
+.cr-head b{font-size:13.5px}
+.cr-score{font-family:var(--serif);font-size:20px;font-weight:700;color:var(--gold)}
+.cr-score small{font-size:11px;font-family:var(--sans)}
+.cr-note{font-size:12px;color:var(--ink-2);font-weight:600;margin:6px 0 0}
+.comp-row .chips{margin-top:7px}
+.tip-grid{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:820px){.tip-grid{grid-template-columns:repeat(3,1fr)}}
+.tip-box{border:1px solid var(--line);border-radius:12px;padding:11px 12px;background:var(--surface-2);min-width:0;border-top:3px solid var(--gold-2)}
+.tip-box.love{border-top-color:#d65d7e}
+.tip-box.conflict{border-top-color:var(--info)}
+.tip-box>b{display:flex;align-items:center;gap:5px;font-size:14px;margin-bottom:4px}
+.tip-box ul{margin:0;padding-left:17px;font-size:12.5px;color:var(--ink-2);line-height:1.6;font-weight:500}
+.tip-box li{margin:2px 0;word-break:keep-all}
+.cp-gz span,.cp-prev-gz span,.cp-big span,.ij-gz b,.ijt-gz b,.ijd-gz span,.cp-person .cp-gz span,.pillar .p-char,.pillar .p-tg,.bar-row .bl,.el-card b,.el-card span{color:var(--ec)}
+
+/* ---------- 오늘의 일진 ---------- */
+.ij-date small{display:block;font-size:12.5px;font-weight:800;color:var(--muted);margin-bottom:6px}
+.ij-main{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.ij-gz{display:flex;gap:2px;font-family:var(--serif);font-size:52px;font-weight:700;line-height:1}
+.ij-main-t b{display:block;font-size:17px}
+.ij-main-t span{font-size:13px;color:var(--ink-2);font-weight:700}
+.ij-tip{margin:10px 0 0;font-size:13.5px;font-weight:600;color:var(--ink-2);line-height:1.6;word-break:keep-all}
+.ij-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.ij-tile{border:1px solid var(--line);border-radius:13px;padding:10px 8px;text-align:center;background:var(--surface-2);min-width:0}
+.ijt-lab{font-size:11.5px;font-weight:800;color:var(--muted)}
+.ijt-gz{display:flex;justify-content:center;gap:2px;font-family:var(--serif);font-size:28px;font-weight:700;line-height:1.2}
+.ijt-el{font-size:11.5px;font-weight:700;color:var(--ink-2)}
+.ij-rel{display:flex;flex-direction:column;gap:8px}
+.ijr{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--surface-2)}
+.ijr .ijr-l{display:block;font-size:11px;font-weight:900;letter-spacing:.05em;color:var(--gold);margin-bottom:2px}
+.ijr b{display:block;font-size:14px;font-weight:900}
+.ijr span{display:block;font-size:12.5px;color:var(--ink-2);font-weight:600;line-height:1.55;margin-top:2px}
+.ijr.hap{border-color:color-mix(in srgb,var(--ok) 45%,transparent)}
+.ijr.chung{border-color:color-mix(in srgb,var(--warn) 45%,transparent)}
+.ij-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+@media(max-width:760px){.ij-week{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ij-day{border:1.5px solid var(--line);border-radius:13px;padding:9px 8px;background:var(--surface-2);text-align:center;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px}
+.ij-day.today{border-color:var(--gold);background:var(--gold-soft)}
+.ij-day.good{border-color:color-mix(in srgb,var(--ok) 45%,transparent)}
+.ij-day.caution{border-color:color-mix(in srgb,var(--warn) 42%,transparent)}
+.ijd-top{display:flex;align-items:center;gap:4px;font-size:11.5px;font-weight:800;color:var(--muted);flex-wrap:wrap;justify-content:center}
+.ijd-now{font-size:9.5px;font-weight:900;color:#0c1526;background:var(--gold-2);border-radius:999px;padding:0 6px;line-height:1.6}
+.ijd-gz{display:flex;gap:2px;font-family:var(--serif);font-size:26px;font-weight:700;line-height:1.15}
+.ijd-tg{font-size:12px;font-weight:800;color:var(--ink-2)}
+.ijd-rel{font-size:11px;font-weight:700;color:var(--muted);min-height:14px}
+.ijd-tag{font-size:10.5px;font-weight:900;padding:1px 8px;border-radius:999px;border:1px solid var(--line);margin-top:2px;background:var(--surface)}
+.ijd-tag.good{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 45%,transparent)}
+.ijd-tag.caution{color:var(--warn);border-color:color-mix(in srgb,var(--warn) 45%,transparent)}
+.ijd-tag.neutral{color:var(--muted)}
 
 /* ---------- 학습실 ---------- */
 .learn-sub{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin:0 -2px 10px;scrollbar-width:none}
 .learn-sub::-webkit-scrollbar{display:none}
 .learn-sub button{flex:0 0 auto;min-height:40px;padding:0 13px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);font-weight:800;font-size:13px;cursor:pointer;white-space:nowrap}
 .learn-sub button.on{background:var(--navy);color:var(--navy-ink);border-color:var(--navy)}
+html[data-theme="dark"] .learn-sub button.on{background:var(--gold-soft);color:var(--gold);border-color:var(--gold-line)}
 .learn-panel{display:none}
 .learn-panel.on{display:block}
 .learn-panel h4{font-family:var(--serif);font-size:15.5px;margin:14px 0 6px;color:var(--ink)}
@@ -290,8 +399,19 @@ table.tbl{width:100%;border-collapse:collapse;font-size:12.5px}
 table.tbl th,table.tbl td{padding:6px 6px;border-bottom:1px solid var(--line-2);text-align:left;vertical-align:top}
 table.tbl th{font-size:11.5px;color:var(--muted);font-weight:800;white-space:nowrap}
 table.tbl td b{font-family:var(--serif);font-size:14px}
+.frame-grid{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:760px){.frame-grid{grid-template-columns:1fr 1fr}}
+.frame-card{display:flex;gap:10px;border:1px solid var(--line);border-radius:14px;padding:13px;background:var(--surface-2);min-width:0;border-left:4px solid var(--fc,#b08a3e)}
+.frame-card.f-logic{--fc:#2ec4b6}.frame-card.f-classic{--fc:#3b82f6}.frame-card.f-human{--fc:#f59e0b}.frame-card.f-flow{--fc:#ef4444}
+.fc-no{font-family:var(--serif);font-size:26px;font-weight:700;color:var(--fc);line-height:1;flex:none;width:34px}
+.fc-body{min-width:0}
+.fc-body b{display:block;font-family:var(--serif);font-size:16px}
+.fc-sub{display:block;font-size:12px;font-weight:700;color:var(--muted);margin:2px 0 5px}
+.fc-body ul{margin:0;padding-left:16px;font-size:12.5px;color:var(--ink-2);line-height:1.55}
+.fc-body li{margin:1px 0}
 .note-form{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .note-form .wide{grid-column:1 / -1}
+.note-tools{margin:10px 0 4px;max-width:260px}
 .note-item{border:1px solid var(--line);border-radius:12px;background:var(--surface-2);padding:10px 12px;margin-top:8px}
 .note-item .nt{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .note-item .nt b{font-size:14px}
@@ -299,17 +419,6 @@ table.tbl td b{font-family:var(--serif);font-size:14px}
 .note-item p{font-size:13px;color:var(--ink-2);margin:5px 0 0;white-space:pre-wrap;word-break:break-word}
 .note-item .nmeta{font-size:11px;color:var(--muted);font-weight:600;margin-top:4px;word-break:break-all}
 .note-item .nact{display:flex;gap:6px;margin-top:8px}
-.teacher{border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:12px 13px;margin-bottom:10px}
-.teacher .th{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.teacher .th b{font-family:var(--serif);font-size:16.5px}
-.teacher .th .tsub{font-size:11.5px;font-weight:800;color:var(--muted)}
-.teacher .th .tlink{margin-left:auto;font-size:12px;font-weight:800;min-height:36px;display:inline-flex;align-items:center;padding:0 11px;border-radius:999px;border:1px solid var(--gold-line);color:var(--gold);text-decoration:none;white-space:nowrap}
-.teacher p{font-size:12.5px;font-weight:600;color:var(--ink-2);margin:6px 0 0;line-height:1.6}
-.teacher .tchips{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
-.teacher .tchips span{font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line-2);color:var(--ink-2)}
-.teacher .tact{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
-.teacher.waiting{border-style:dashed;border-color:var(--gold-line);background:var(--surface-2)}
-.teacher .tinline{display:grid;grid-template-columns:1fr;gap:6px;margin-top:8px}
 .roadmap{counter-reset:rm;display:flex;flex-direction:column;gap:8px}
 .rm{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line-2)}
 .rm .rmn{flex:none;width:30px;height:30px;border-radius:50%;background:var(--navy);color:var(--navy-ink);display:grid;place-items:center;font-weight:900;font-size:13px}
@@ -318,11 +427,12 @@ html[data-theme="dark"] .rm .rmn{background:var(--gold-soft);color:var(--gold)}
 .rm span{font-size:12.5px;color:var(--ink-2);font-weight:600;line-height:1.55;display:block}
 
 /* ---------- 저장된 명식 ---------- */
-.saved-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface-2);margin-bottom:8px}
-.saved-item .si-body{flex:1;min-width:0}
+.saved-item{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface-2);margin-bottom:8px}
+.saved-item .si-body{flex:1 1 180px;min-width:0}
 .saved-item .si-name{font-weight:900;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .saved-item .si-meta{font-size:12px;color:var(--muted);font-weight:600}
 .saved-item .si-gz{font-family:var(--serif);font-size:15px;font-weight:700;color:var(--gold);white-space:nowrap}
+.si-act{display:flex;gap:6px;flex-wrap:wrap}
 .empty{padding:26px 10px;text-align:center;color:var(--muted);font-size:13.5px;font-weight:600;line-height:1.6}
 
 /* ---------- 토스트·공유·배지 ---------- */
@@ -331,87 +441,115 @@ html[data-theme="dark"] .rm .rmn{background:var(--gold-soft);color:var(--gold)}
 .sharebox{margin-top:8px;padding:10px 12px;border-radius:10px;background:var(--surface-2);border:1px solid var(--line);font-size:12.5px;font-weight:600;color:var(--ink-2);word-break:break-all}
 .badge-wrap{max-width:1080px;margin:6px auto 0;padding:0 14px calc(6px + env(safe-area-inset-bottom));display:flex;justify-content:flex-end}
 .badge{font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);color:var(--muted)}
-.app-foot{max-width:1080px;margin:4px auto 0;padding:0 14px calc(16px + env(safe-area-inset-bottom));font-size:11.5px;color:var(--muted);font-weight:600;line-height:1.6}
+.foot-links{display:flex;gap:8px;flex-wrap:wrap;margin:0 2px 10px}
 
-/* ============ 공식 홈페이지 전용 ============ */
-html{scroll-behavior:smooth;scroll-padding-top:140px}
-/* 웹 페이지 고정 GNB(64px) 아래로 앱 탭바가 붙도록 */
+/* ============ 공식 홈페이지 전용 (고급 동양 에디토리얼) ============ */
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{background:var(--bg)}
 .dw-app .tabbar{top:64px}
-@media(max-width:900px){.dw-app .tabbar{top:64px}}
 @media(max-width:560px){
   .dw-app.wide{padding:0 10px 34px}
-  .dw-app.wide .dw-hero{margin:0 -10px;padding:18px 14px 16px;border-radius:0 0 18px 18px}
-  .dw-app.wide .tabbar{margin:0 -10px;border-radius:0;padding:8px 8px}
+  .dw-app.wide .dw-hero{margin:0 -10px;padding:16px 14px 14px;border-radius:0 0 18px 18px}
+  .dw-app.wide .tabbar{margin:0 -10px;border-radius:0;padding:6px 8px}
 }
-body{background:var(--bg)}
-.site-gnb{position:fixed;top:0;left:0;right:0;height:64px;z-index:100;background:rgba(12,19,36,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(226,192,119,.30);color:#f6efd9;transition:box-shadow .25s ease}
+
+/* GNB */
+.site-gnb{position:fixed;top:0;left:0;right:0;height:64px;z-index:100;background:rgba(10,17,34,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(226,192,119,.30);color:#f6efd9;transition:box-shadow .25s ease}
 .site-gnb.scrolled{box-shadow:0 10px 30px rgba(0,0,0,.35)}
 .site-gnb .in{max-width:1180px;margin:0 auto;height:64px;display:flex;align-items:center;gap:16px;padding:0 24px}
 .site-gnb .lg{display:flex;align-items:center;gap:10px;text-decoration:none;color:#f6efd9;min-width:0}
-.site-gnb .lg .mk{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:19px;background:radial-gradient(circle at 35% 30%,#f2ddab,#b08a3e 70%);color:#101a30;flex:none}
-.site-gnb .lg b{font-family:var(--serif);font-size:18px;letter-spacing:.05em;white-space:nowrap}
-.site-gnb .lg small{font-size:10.5px;color:#c9bb96;letter-spacing:.14em;display:block;line-height:1}
+.site-gnb .lg .mk{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-size:20px;background:radial-gradient(circle at 35% 30%,#f4e0af,#b08a3e 72%);color:#0c1526;flex:none;box-shadow:0 0 0 1px rgba(255,255,255,.22) inset}
+.site-gnb .lg b{font-family:var(--serif);font-size:18.5px;letter-spacing:.05em;white-space:nowrap;display:block;line-height:1.15}
+.site-gnb .lg small{font-size:10.5px;color:#c9bb96;letter-spacing:.14em;display:block;line-height:1.1}
 .site-gnb nav{display:flex;gap:2px;margin-left:auto}
 .site-gnb nav a{font-size:14px;font-weight:700;color:#dcd2b7;text-decoration:none;padding:8px 12px;border-radius:999px;white-space:nowrap}
 .site-gnb nav a:hover{background:rgba(255,255,255,.08);color:#fff}
-.site-gnb .cta{margin-left:8px;min-height:38px;padding:0 16px;border-radius:999px;background:linear-gradient(135deg,#d2aa5a,#a57e2e);color:#101a30;font-weight:900;font-size:13.5px;text-decoration:none;display:inline-flex;align-items:center;white-space:nowrap}
+.site-gnb .cta{margin-left:8px;min-height:38px;padding:0 16px;border-radius:999px;background:linear-gradient(135deg,#e2c077,#b08a3e);color:#0c1526;font-weight:900;font-size:13.5px;text-decoration:none;display:inline-flex;align-items:center;white-space:nowrap}
 .site-gnb .cta:hover{filter:brightness(1.08)}
 @media(max-width:900px){.site-gnb nav{display:none}.site-gnb .cta{margin-left:auto}}
 
-.hero{position:relative;overflow:hidden;padding:128px 24px 78px;color:#f8f1dc;background:
-  radial-gradient(circle at 82% 18%,rgba(230,199,119,.28),transparent 42%),
-  radial-gradient(circle at 12% 92%,rgba(46,196,182,.14),transparent 46%),
-  linear-gradient(140deg,#0a1120 0%,#101c35 46%,#1a2c52 100%)}
-.hero:after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,transparent,rgba(230,199,119,.7),transparent)}
-.hero .in{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1.18fr .82fr;gap:34px;align-items:center}
-@media(max-width:900px){.hero .in{grid-template-columns:1fr}}
-.hero .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.18em;color:#e6c777;margin:0 0 14px;text-transform:uppercase}
-.hero h1{font-family:var(--serif);font-weight:700;font-size:clamp(2.2rem,5.4vw,3.9rem);line-height:1.12;letter-spacing:.02em;margin:0 0 14px}
-.hero h1 .han{display:block;font-size:.42em;letter-spacing:.32em;color:#e6c777;font-weight:600;margin-top:8px}
-.hero p.lead{font-size:clamp(.98rem,1.6vw,1.1rem);color:#d6cbb0;line-height:1.75;margin:0 0 24px;font-weight:500;max-width:560px;word-break:keep-all}
+/* HERO */
+.hero{position:relative;overflow:hidden;padding:132px 24px 74px;color:#f8f1dc;background:
+  radial-gradient(circle at 80% 12%,rgba(230,199,119,.26),transparent 42%),
+  radial-gradient(circle at 10% 94%,rgba(46,196,182,.13),transparent 46%),
+  linear-gradient(140deg,#070e1c 0%,#0f1c36 48%,#1b2f57 100%)}
+.hero:before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px);background-size:26px 26px;opacity:.35;pointer-events:none}
+.hero:after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,transparent,rgba(230,199,119,.75),transparent)}
+.hero_in{position:relative;max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1.08fr .92fr;gap:30px;align-items:center}
+@media(max-width:900px){.hero_in{grid-template-columns:1fr;gap:22px}}
+.hero .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.2em;color:#e6c777;margin:0 0 14px}
+.hero h1{font-family:var(--serif);font-weight:700;font-size:clamp(2.5rem,6vw,4.3rem);line-height:1.08;letter-spacing:.04em;margin:0 0 16px;text-shadow:0 4px 24px rgba(0,0,0,.4)}
+.hero h1 .han{display:block;font-size:.32em;letter-spacing:.42em;color:#e6c777;font-weight:600;margin-top:12px}
+.hero p.lead{font-size:clamp(1rem,1.55vw,1.12rem);color:#d9cfb4;line-height:1.8;margin:0 0 24px;font-weight:500;max-width:560px;word-break:keep-all}
+.hero p.lead b{color:#f3e3b8}
 .hero .btns{display:flex;gap:10px;flex-wrap:wrap}
-.hero .btn{min-height:50px;padding:0 24px;font-size:15px}
-.hero .btn.white{background:#f8f1dc;color:#101a30}
-.hero .btn.golden{background:linear-gradient(135deg,#e2c077,#b08a3e);color:#101a30}
+.hero .btn{min-height:52px;padding:0 24px;font-size:15px}
+.hero .btn.golden{background:linear-gradient(135deg,#e8c885,#b08a3e);color:#0c1526;box-shadow:0 10px 26px rgba(176,138,62,.35)}
 .hero .btn.ghost-w{background:rgba(255,255,255,.06);border:1px solid rgba(230,199,119,.5);color:#f8f1dc}
-.hero .facts{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
-.hero .facts span{font-size:12px;font-weight:700;padding:5px 11px;border-radius:999px;border:1px solid rgba(230,199,119,.32);color:#e3d8bb;background:rgba(255,255,255,.04)}
-.hero .art{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.hero .art .el{--ec:#f6efd9;border-radius:16px;padding:14px 14px;background:rgba(255,255,255,.045);border:1px solid rgba(230,199,119,.22);min-width:0}
-.hero .art .el b{font-family:var(--serif);font-size:22px;display:block;line-height:1.2}
-.hero .art .el span{font-size:12px;font-weight:700;color:#cfc3a4}
-.hero .art .el:nth-child(1) b{color:#6fe0d3}.hero .art .el:nth-child(2) b{color:#ff9c92}.hero .art .el:nth-child(3) b{color:#f7c56c}.hero .art .el:nth-child(4) b{color:#dfe6f0}.hero .art .el:nth-child(5) b{color:#9bb9ff}
+.hero .btn.ghost-w:hover{background:rgba(255,255,255,.12)}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:28px;max-width:620px}
+@media(max-width:720px){.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.metric{border:1px solid rgba(230,199,119,.26);border-radius:14px;padding:11px 12px;background:rgba(255,255,255,.04);min-width:0}
+.metric b{display:block;font-family:var(--serif);font-size:17px;color:#f2ddab;letter-spacing:.02em;white-space:nowrap}
+.metric span{display:block;font-size:11.5px;font-weight:700;color:#c9bb96;margin-top:2px}
+.hero-art{display:grid;place-items:center;min-width:0}
+.ring{width:min(100%,430px);height:auto;filter:drop-shadow(0 20px 44px rgba(0,0,0,.4))}
+.ring .branches{transform-origin:220px 220px;animation:ringSpin 120s linear infinite}
+@keyframes ringSpin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion: reduce){.ring .branches{animation:none}}
+.share-msg{font-size:12px;font-weight:600;color:#d6cbb0;margin-top:10px;word-break:break-all}
 
-.section{padding:74px 0}
+/* SECTION */
+.section{padding:78px 0}
 .section.alt{background:linear-gradient(180deg,var(--bg-2),var(--bg))}
 .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
-.sec-head{max-width:760px;margin:0 auto 34px;text-align:center}
-.sec-head .eb{font-size:12px;font-weight:900;letter-spacing:.18em;color:var(--gold);text-transform:uppercase;margin:0 0 8px}
-.sec-head h2{font-family:var(--serif);font-size:clamp(1.6rem,3.4vw,2.3rem);margin:0 0 10px;letter-spacing:.01em}
-.sec-head p{margin:0;color:var(--ink-2);font-size:15px;font-weight:500;line-height:1.7;word-break:keep-all}
+.sec-head{max-width:780px;margin:0 auto 36px;text-align:center}
+.sec-head .eb{font-size:12px;font-weight:900;letter-spacing:.2em;color:var(--gold);margin:0 0 8px}
+.sec-head h2{font-family:var(--serif);font-size:clamp(1.65rem,3.4vw,2.35rem);margin:0 0 10px;letter-spacing:.01em}
+.sec-head p{margin:0;color:var(--ink-2);font-size:15px;font-weight:500;line-height:1.75;word-break:keep-all}
+
+/* 4대 통변 프레임 */
+.wframe-grid{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:820px){.wframe-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.wframe{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:24px 24px 22px 26px;box-shadow:var(--shadow-sm);overflow:hidden;min-width:0}
+.wframe:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--fc)}
+.wframe.f-logic{--fc:#1fa89b}.wframe.f-classic{--fc:#3b82f6}.wframe.f-human{--fc:#d98a12}.wframe.f-flow{--fc:#ef4444}
+html[data-theme="dark"] .wframe.f-logic{--fc:#5fd8cb} html[data-theme="dark"] .wframe.f-human{--fc:#f7bf63} html[data-theme="dark"] .wframe.f-classic{--fc:#93b4ff} html[data-theme="dark"] .wframe.f-flow{--fc:#ff9086}
+.wframe .no{font-family:var(--serif);font-size:36px;font-weight:700;color:var(--fc);line-height:1;letter-spacing:.02em}
+.wframe h3{font-family:var(--serif);font-size:21px;margin:8px 0 4px;letter-spacing:.01em}
+.wframe .sub{font-size:13px;font-weight:700;color:var(--muted);margin-bottom:11px}
+.wframe ul{margin:0;padding-left:18px;font-size:13.5px;color:var(--ink-2);line-height:1.75}
+.wframe li{margin:1px 0;word-break:keep-all}
+
+/* 이론 */
 .tgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 @media(min-width:900px){.tgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .tcard{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow-sm);min-width:0}
 .tcard h3{font-family:var(--serif);font-size:17px;margin:0 0 8px}
 .tcard p{font-size:13.5px;color:var(--ink-2);font-weight:500;line-height:1.65;margin:0 0 6px;word-break:keep-all}
-.tcard ul{margin:4px 0 0;padding-left:17px;font-size:13px;color:var(--ink-2);line-height:1.65}
-.elrow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:0 0 14px}
+.tcard ul{margin:4px 0 0;padding-left:17px;font-size:13px;color:var(--ink-2);line-height:1.7}
+.elrow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:0 0 16px}
 @media(max-width:700px){.elrow{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .elrow .el-card p{font-size:11.5px}
-.web-teachers{display:grid;grid-template-columns:1fr;gap:0}
-@media(min-width:860px){.web-teachers{grid-template-columns:1fr 1fr;gap:12px;align-items:start}.web-teachers .teacher{margin-bottom:0}}
-.web-teachers .teacher{background:var(--surface)}
-.cta-band{margin-top:10px;border-radius:20px;padding:30px 26px;text-align:center;color:#f8f1dc;background:radial-gradient(circle at 20% 20%,rgba(230,199,119,.25),transparent 50%),linear-gradient(135deg,#0d1628,#1a2c52);border:1px solid rgba(230,199,119,.35)}
-.cta-band h3{font-family:var(--serif);font-size:clamp(1.3rem,2.6vw,1.8rem);margin:0 0 8px}
-.cta-band p{margin:0 0 18px;color:#d6cbb0;font-size:14px;font-weight:500}
-.site-foot{background:#0a1120;color:#cfc3a4;padding:44px 24px 34px;border-top:1px solid rgba(230,199,119,.28)}
+
+/* CTA */
+.cta-band{margin-top:14px;border-radius:22px;padding:34px 26px;text-align:center;color:#f8f1dc;background:
+  radial-gradient(circle at 18% 16%,rgba(230,199,119,.28),transparent 50%),
+  linear-gradient(135deg,#0b1426,#1a2c52);border:1px solid rgba(230,199,119,.35);position:relative;overflow:hidden}
+.cta-band h3{font-family:var(--serif);font-size:clamp(1.35rem,2.6vw,1.9rem);margin:0 0 8px}
+.cta-band p{margin:0 0 18px;color:#d6cbb0;font-size:14px;font-weight:500;word-break:keep-all}
+.cta-band .btn{min-height:50px;padding:0 26px}
+.cta-band .btn.golden{background:linear-gradient(135deg,#e8c885,#b08a3e);color:#0c1526}
+
+/* FOOTER */
+.site-foot{background:#080f1e;color:#cfc3a4;padding:46px 24px 36px;border-top:1px solid rgba(230,199,119,.28)}
 .site-foot .in{max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
 .site-foot .fb{display:flex;align-items:center;gap:10px}
-.site-foot .fb b{font-family:var(--serif);font-size:18px;color:#f6efd9;letter-spacing:.05em}
+.site-foot .fb .mk{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:20px;background:radial-gradient(circle at 35% 30%,#f4e0af,#b08a3e 72%);color:#0c1526}
+.site-foot .fb b{font-family:var(--serif);font-size:18px;color:#f6efd9;letter-spacing:.05em;display:block;line-height:1.15}
 .site-foot .fb small{display:block;font-size:10.5px;letter-spacing:.14em;color:#9c9178}
-.site-foot p.disc{max-width:1180px;margin:18px auto 0;font-size:11.5px;line-height:1.65;color:#8f8773;font-weight:500}
-.site-foot .btn{min-height:42px}
-.share-msg{font-size:12px;font-weight:600;color:#d6cbb0;margin-top:8px;word-break:break-all}
+.site-foot p.disc{max-width:1180px;margin:18px auto 0;font-size:11.5px;line-height:1.7;color:#8f8773;font-weight:500}
+.site-foot .btn{min-height:44px}
 </style>
 </head>
 <body>
@@ -422,56 +560,101 @@ body{background:var(--bg)}
       <span><b>동월 명리학</b><small>DONGWOL MYEONGRIGAK</small></span>
     </a>
     <nav>
-      <a href="#theory">오행·격국</a>
-      <a href="#app">만세력 풀이</a>
-      <a href="#teachers">스승님 5선</a>
+      <a href="#frame">4대 통변</a>
+      <a href="#portal">만세력·궁합</a>
+      <a href="#theory">명리 아카데미</a>
       <a href="#guide">학습 가이드</a>
     </nav>
-    <a class="cta" href="#app">내 사주 보기</a>
+    <a class="cta" href="#portal">내 사주 보기</a>
   </div>
 </header>
 
 <section class="hero" id="top">
-  <div class="in">
+  <div class="hero_in">
     <div>
-      <p class="eyebrow">東月命理學 · MYEONGRIGAK</p>
+      <p class="eyebrow">東月命理學 · DONGWOL MYEONGRIGAK</p>
       <h1>동월 명리학<span class="han">東 月 命 理 學</span></h1>
-      <p class="lead">정확한 절기·음력 변환 만세력으로 사주 명식표를 풀고, 정동찬·석우당·명지현·유진석 4관점의 자동 통변 리포트까지. 배우고 기록하고, 내 명식으로 바로 복습하는 동월의 명리학 학습장입니다.</p>
+      <p class="lead">정확한 절기·음력 만세력으로 사주 명식을 풀고, <b>동월 4대 통변</b>과 두 사람 궁합·오늘의 일진·대운까지 한 화면에서. 배우고 기록하고, 내 명식으로 바로 복습하는 명리 포털입니다.</p>
       <div class="btns">
-        <a class="btn golden" href="#app">내 사주 명식 풀기</a>
+        <a class="btn golden" href="#portal">내 사주 명식 풀기</a>
+        <a class="btn ghost-w" href="#frame">4대 통변 보기</a>
         <button class="btn ghost-w" type="button" data-share>공유하기</button>
       </div>
-      <div class="facts"><span>오프라인 만세력 엔진</span><span>1900~2050 음력·윤달</span><span>정시 KOR-30 보정</span><span>조자시·야자시 비교</span><span>4관점 자동 통변</span></div>
+      <div class="metrics">
+        <div class="metric"><b>1900~2050</b><span>절기·음력 변환</span></div>
+        <div class="metric"><b>정시 KOR-30</b><span>태양시 보정</span></div>
+        <div class="metric"><b>4대 통변 엔진</b><span>자체 규칙 리포트</span></div>
+        <div class="metric"><b>궁합·택일 포함</b><span>일진 7일 캘린더</span></div>
+      </div>
       <div class="share-msg" id="heroShareMsg" hidden></div>
     </div>
-    <div class="art" aria-hidden="true">
-      <div class="el"><b>木</b><span>생장 · 시작</span></div>
-      <div class="el"><b>火</b><span>확산 · 표현</span></div>
-      <div class="el"><b>土</b><span>중재 · 안정</span></div>
-      <div class="el"><b>金</b><span>결단 · 수렴</span></div>
-      <div class="el"><b>水</b><span>지혜 · 휴식</span></div>
-      <div class="el"><b style="color:#e6c777">四柱</b><span>時 · 日 · 月 · 年</span></div>
+    <div class="hero-art" aria-hidden="true">
+      <svg class="ring" viewBox="0 0 440 440" role="img" aria-label="오행 상생상극 순환 그래픽">
+        <defs>
+          <radialGradient id="hGold" cx="35%" cy="30%" r="80%">
+            <stop offset="0%" stop-color="#f6e3b3"/><stop offset="68%" stop-color="#b58f42"/><stop offset="100%" stop-color="#8a6520"/>
+          </radialGradient>
+          <radialGradient id="hGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="rgba(230,199,119,.34)"/><stop offset="100%" stop-color="rgba(230,199,119,0)"/>
+          </radialGradient>
+        </defs>
+        <circle cx="220" cy="220" r="214" fill="url(#hGlow)"/>
+        <circle cx="220" cy="220" r="208" fill="none" stroke="rgba(230,199,119,.32)" stroke-width="1.4" stroke-dasharray="3 7"/>
+        <g class="branches" font-family="Hahmlet,serif" font-size="15" fill="#dcc78f" text-anchor="middle" dominant-baseline="central">
+          <text x="220" y="42">子</text><text x="309" y="66">丑</text><text x="374" y="131">寅</text><text x="398" y="220">卯</text>
+          <text x="374" y="309">辰</text><text x="309" y="374">巳</text><text x="220" y="398">午</text><text x="131" y="374">未</text>
+          <text x="66" y="309">申</text><text x="42" y="220">酉</text><text x="66" y="131">戌</text><text x="131" y="66">亥</text>
+        </g>
+        <circle cx="220" cy="220" r="152" fill="none" stroke="rgba(230,199,119,.28)" stroke-width="1.5"/>
+        <circle cx="220" cy="220" r="152" fill="none" stroke="rgba(240,214,150,.55)" stroke-width="2.4" stroke-dasharray="14 20"/>
+        <g stroke="rgba(255,255,255,.12)" stroke-width="1.2">
+          <line x1="220" y1="68" x2="309" y2="343"/><line x1="309" y1="343" x2="75" y2="173"/>
+          <line x1="75" y1="173" x2="365" y2="173"/><line x1="365" y1="173" x2="131" y2="343"/>
+          <line x1="131" y1="343" x2="220" y2="68"/>
+        </g>
+        <g font-family="Hahmlet,serif" font-size="25" font-weight="700" text-anchor="middle" dominant-baseline="central">
+          <g><circle cx="220" cy="68" r="29" fill="#0d1830" stroke="#6fe0d3" stroke-width="1.8"/><text x="220" y="68" fill="#6fe0d3">木</text></g>
+          <g><circle cx="365" cy="173" r="29" fill="#0d1830" stroke="#ff9c92" stroke-width="1.8"/><text x="365" y="173" fill="#ff9c92">火</text></g>
+          <g><circle cx="309" cy="343" r="29" fill="#0d1830" stroke="#f7c56c" stroke-width="1.8"/><text x="309" y="343" fill="#f7c56c">土</text></g>
+          <g><circle cx="131" cy="343" r="29" fill="#0d1830" stroke="#dfe6f0" stroke-width="1.8"/><text x="131" y="343" fill="#dfe6f0">金</text></g>
+          <g><circle cx="75" cy="173" r="29" fill="#0d1830" stroke="#9bb9ff" stroke-width="1.8"/><text x="75" y="173" fill="#9bb9ff">水</text></g>
+        </g>
+        <circle cx="220" cy="220" r="64" fill="none" stroke="rgba(230,199,119,.6)" stroke-width="1.2"/>
+        <circle cx="220" cy="220" r="55" fill="url(#hGold)"/>
+        <text x="220" y="220" font-size="46" fill="#0c1526" text-anchor="middle" dominant-baseline="central">☯</text>
+      </svg>
     </div>
   </div>
 </section>
 
-<section class="section" id="app">
+<section class="section" id="frame">
   <div class="wrap">
     <div class="sec-head">
-      <p class="eb">무료 만세력 · 사주 명식 풀이</p>
-      <h2>생년월일시만 넣으면 명식·대운·통변까지</h2>
-      <p>양력·음력(윤달) 입력, 정시(KOR-30) 보정, 자시 기준 선택. 명식표 바로 아래에 4관점 자동 통변 리포트가 즉시 펼쳐집니다.</p>
+      <p class="eb">DONGWOL 4 FRAMES</p>
+      <h2>동월 4대 통변 프레임</h2>
+      <p>같은 명식을 네 각도에서 유기적으로 읽습니다. 명식 풀이 결과의 <b>동월 4대 통변 리포트</b>는 이 네 프레임을 규칙으로 적용해 자동으로 풀어냅니다.</p>
+    </div>
+    <div class="wframe-grid" id="frameGrid"></div>
+  </div>
+</section>
+
+<section class="section alt" id="portal">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eb">무료 만세력 · 궁합 · 일진 포털</p>
+      <h2>생년월일시만 넣으면 명식·궁합·일진까지</h2>
+      <p>양력·음력(윤달) 입력, 정시(KOR-30) 보정, 조자시·야자시 비교. <b>만세력 풀이 · 궁합 분석 · 오늘의 일진 · 대운·세운 · 명리 아카데미 · 내 명식</b> 6개 탭이 한 화면에 모여 있습니다.</p>
     </div>
     <div class="dw-app wide" id="dwApp"></div>
   </div>
 </section>
 
-<section class="section alt" id="theory">
+<section class="section" id="theory">
   <div class="wrap">
     <div class="sec-head">
       <p class="eb">한눈에 보는 명리학</p>
       <h2>오행 · 십신 · 격국 · 용신</h2>
-      <p>만세력 결과를 읽는 데 꼭 필요한 핵심 개념을 다섯 색 오행과 함께 정리했습니다.</p>
+      <p>만세력 결과를 읽는 데 꼭 필요한 핵심 개념을 다섯 색 오행과 함께 정리했습니다. 앱의 <b>명리 아카데미</b> 탭에서 더 깊게 배울 수 있습니다.</p>
     </div>
     <div class="elrow">
       <div class="el-card e0"><b>木 목</b><span>생장·시작·기획 · 靑 · 봄</span><p>甲乙 · 寅卯 — 뻗어 나가는 기운</p></div>
@@ -496,7 +679,7 @@ body{background:var(--bg)}
         <li><b>통관</b> — 충·극 사이를 잇는 오행(金克木 → 水)</li></ul></div>
       <div class="tcard"><h3>지장간 · 12운성</h3>
         <p>지지는 속에 천간을 품고 있습니다(초기·중기·정기). 일수(합 30일)로 <b>사령</b>을 정합니다. 예: 寅 = 戊7·丙7·甲16.</p>
-        <p>12운성: 장생·목욕·관대·건록·제왕·쇠·병·사·묘·절·태·양 — 일간의 기세를 보는 참고 지표.</p></div>
+        <p>12운성: 장생·목욕·관대·건록·제왕·쇠·병·사·묘·절·태·양 — 일간의 기세를 보는 보조 지표.</p></div>
       <div class="tcard"><h3>합 · 충 · 형 · 파 · 해</h3>
         <ul><li><b>합</b> — 천간합(甲己·乙庚·丙辛·丁壬·戊癸), 육합(子丑·寅亥·卯戌·辰酉·巳申·午未), 삼합·방합</li>
         <li><b>충</b> — 子午·丑未·寅申·卯酉·辰戌·巳亥</li>
@@ -508,44 +691,33 @@ body{background:var(--bg)}
   </div>
 </section>
 
-<section class="section" id="teachers">
-  <div class="wrap">
-    <div class="sec-head">
-      <p class="eb">구독 스승님 5선 학습관</p>
-      <h2>손꼽아 듣는 명리 선생님 다섯 분</h2>
-      <p>공개 확인된 채널 정보만 정리했습니다. 채널을 열고, 배운 내용은 만세력 앱의 <b>학습실 → 내 학습 노트</b>에 스승님 태그로 저장하세요.</p>
-    </div>
-    <div class="js-teachers web-teachers"></div>
-  </div>
-</section>
-
 <section class="section alt" id="guide">
   <div class="wrap">
     <div class="sec-head">
       <p class="eb">학습 가이드</p>
       <h2>4주 추천 학습 로드맵</h2>
-      <p>같은 명식 하나를 매주 다른 관점으로 다시 풀어 보면 십신·격국·대운이 하나로 이어집니다.</p>
+      <p>같은 명식 하나를 매주 다른 프레임으로 다시 풀어 보면 십신·격국·대운이 하나로 이어집니다.</p>
     </div>
     <div class="roadmap">
       <div class="rm"><div class="rmn">1</div><div><b>1주차 · 기초</b><span>음양·오행·천간 10·지지 12를 손으로 써 보며 내 명식의 글자마다 음양·오행을 표시해 봅니다.</span></div></div>
-      <div class="rm"><div class="rmn">2</div><div><b>2주차 · 십신·12운성·지장간</b><span>내 일간 기준으로 십신을 정리하고, 지장간(초기·중기·정기)·사령·12운성을 확인합니다. 정동찬 선생님의 '진짜 시리즈'로 십신의 본질을 다집니다.</span></div></div>
-      <div class="rm"><div class="rmn">3</div><div><b>3주차 · 격국·용신·합충</b><span>석우당의 격국용신·사령 강의와 합·충 실전 해석을 보며 내 월지 사령·격국·용신 3법(조후·억부·통관)을 정리합니다.</span></div></div>
-      <div class="rm"><div class="rmn">4</div><div><b>4주차 · 대운·세운·통변 사례</b><span>유진석 선생님의 실전 사례(삼합·대운 전환기·시주)와 명지현 선생님의 인문명리 관점으로 내 대운·세운을 풀어 봅니다.</span></div></div>
+      <div class="rm"><div class="rmn">2</div><div><b>2주차 · 구조·논리 (01)</b><span>일간 외 월·연·시간 십신 구조와 지지 본기 십신을 정리합니다. 12운성·공망은 보조 참고로만 보고, 신강·신약은 단정하지 않고 참고값으로 둡니다.</span></div></div>
+      <div class="rm"><div class="rmn">3</div><div><b>3주차 · 정통·십성궁합 (02)</b><span>월지 사령·투출·격국과 식상생재·관인상생·식신제살·상관견관, 합·충 물상(午未合 드러남 / 子丑合 감춤)을 내 명식에 적용해 봅니다.</span></div></div>
+      <div class="rm"><div class="rmn">4</div><div><b>4주차 · 인문·실천 + 시주·대운 (03·04)</b><span>오행 편중과 부족 오행의 생활 보완, 왕지충의 전환 동력을 정리하고, 시주 영향과 현재 대운의 교운기·페이싱을 점검합니다.</span></div></div>
     </div>
     <div class="cta-band">
       <h3>오늘 바로 내 사주로 시작해 보세요</h3>
-      <p>명식 풀이 화면 아래에 정동찬 · 석우당 · 명지현 · 유진석 4관점 통변 리포트가 자동으로 펼쳐집니다.</p>
-      <a class="btn golden" href="#app">무료로 명식 풀기</a>
+      <p>명식 풀이 화면 아래에 동월 4대 통변 리포트가 자동으로 펼쳐지고, 궁합 분석과 오늘의 일진·7일 캘린더가 함께 열립니다.</p>
+      <a class="btn golden" href="#portal">무료로 명식 풀기</a>
     </div>
   </div>
 </section>
 
 <footer class="site-foot">
   <div class="in">
-    <div class="fb"><span class="brand-mark" aria-hidden="true" style="width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-size:19px;background:radial-gradient(circle at 35% 30%,#f2ddab,#b08a3e 70%);color:#101a30">☯</span><span><b>동월 명리학</b><small>東月命理學 · DONGWOL MYEONGRIGAK</small></span></div>
+    <div class="fb"><span class="mk" aria-hidden="true">☯</span><span><b>동월 명리학</b><small>東月命理學 · DONGWOL MYEONGRIGAK</small></span></div>
     <div><button class="btn golden" type="button" data-share>공유하기</button></div>
   </div>
-  <p class="disc">※ 동월 명리학은 전통 명리 규칙을 구현한 참고·학습용 도구입니다. 미래를 단정하지 않으며, 중요한 결정은 본인의 판단과 전문가 상담을 함께 하세요. 음력 변환·절기 시각은 1900~2050년 범위를 지원합니다(음력 데이터: 한국 천문연구원 기반 lunar table, 절기: 寿星天文历 기반 고정밀 계산). © 2026 동월 명리학.</p>
+  <p class="disc">※ 동월 명리학은 전통 명리 규칙을 구현한 참고·학습용 도구입니다. 미래를 단정하지 않으며, 중요한 결정은 본인의 판단과 전문가 상담을 함께 하세요. 음력 변환·절기 시각은 1900~2050년 범위를 지원합니다(음력: 한국 음력 테이블, 절기: 고정밀 천문 계산 기반). © 2026 동월 명리학.</p>
 </footer>
 
 <div class="toast" id="dwToast" role="status" aria-live="polite"></div>
@@ -1088,7 +1260,7 @@ var DWMyeongri = (function () {
     }
   }
 
-  /* ------------------------- 4관점 자동 통변 리포트 ------------------------- */
+  /* ------------------------- 4대 통변 프레임 ------------------------- */
   function buildReports(c) {
     var out = [];
     var P = c.pillars;
@@ -1102,21 +1274,20 @@ var DWMyeongri = (function () {
     var godOf = function (g) { return tgCount[g].stem + tgCount[g].zhi; };
     var hasStem = function (g) { return ganPos.some(function (p) { return p.tenGod === g; }); };
     var hasAll = function (g) { return allGods.some(function (x) { return x.god === g; }); };
-    var elemName = function (e) { return ELEM[e] + "(" + ELEM_KR[e] + ")"; };
 
-    /* ===== 1. 정동찬 — 현대·논리형 ===== */
+    /* ===== 01 · 구조·논리 분석 ===== */
     (function () {
       var items = [];
-      // 자시 체크
+      // 자시 기준 체크
       if (c.timeKnown) {
         var tH = c.trueSolar.h;
         if (tH === 23 || tH === 0) {
           if (c.jasi === "joja") {
             var altTxt = c.altDayPillar ? "야자시로 보면 일주가 " + c.altDayPillar.gan + c.altDayPillar.zhi + "로 달라짐" : "";
-            items.push({ t: "자시 기준 체크", s: "ok", text: "정시 " + pad2(c.trueSolar.h) + ":" + pad2(c.trueSolar.mi) + "는 자시(23:00~01:00) 영역 — 현재 조자시 적용 중. 정동찬 선생님 기준(자시가 넘으면 일주도 다음 날로)과 일치." + (altTxt ? " (" + altTxt + ")" : "") });
+            items.push({ t: "자시 기준 체크", s: "ok", text: "정시 " + pad2(c.trueSolar.h) + ":" + pad2(c.trueSolar.mi) + "는 자시(23:00~01:00) 영역 — 현재 조자시 적용 중. 조자시 기준(자시가 넘으면 일주도 다음 날로)과 일치." + (altTxt ? " (" + altTxt + ")" : "") });
           } else {
             var altTxt2 = c.altDayPillar ? "조자시로 보면 일주 " + c.altDayPillar.gan + c.altDayPillar.zhi + "로 달라짐" : "";
-            items.push({ t: "자시 기준 체크", s: "warn", text: "정시 " + pad2(c.trueSolar.h) + ":" + pad2(c.trueSolar.mi) + "는 자시(23:00~01:00) 영역 — 현재 야자시 적용 중. 정동찬 선생님은 조자시를 강력히 지지(동양학 기준 자시가 넘으면 일주가 다음 날로 넘어가야 논리적). " + altTxt2 });
+            items.push({ t: "자시 기준 체크", s: "warn", text: "정시 " + pad2(c.trueSolar.h) + ":" + pad2(c.trueSolar.mi) + "는 자시(23:00~01:00) 영역 — 현재 야자시 적용 중. 조자시 기준이면 자시가 넘어가는 순간 일주도 다음 날로 넘어가는 것이 논리적으로 일관됩니다. " + altTxt2 });
           }
         } else {
           items.push({ t: "자시 기준 체크", s: "info", text: "정시 " + pad2(c.trueSolar.h) + ":" + pad2(c.trueSolar.mi) + "는 자시(23:00~01:00) 영역 밖 — 조자시/야자시 차이가 없는 시간대." });
@@ -1136,13 +1307,13 @@ var DWMyeongri = (function () {
       items.push({ t: "지지 본기 십신", s: "info", text: zhiLine + ". — 지지는 겉으로 드러난 십신이 아니라 내면·환경·생활 기반의 작동으로 봅니다." });
       // 12운성·공망 참고
       var stLine = ["년", "월", "일", "시"].map(function (pos) { var p = P.filter(function (x) { return x && x.pos === pos; })[0]; return p ? p.pos + " " + p.stage : null; }).filter(Boolean).join(" · ");
-      items.push({ t: "12운성·공망 — 참고 지표", s: "muted", text: "12운성: " + stLine + " / 공망: " + c.gongmangStr + ". — 정동찬 선생님 관점에서 12운성·12신살·공망은 고법에서 온 보조·참고 요소이며 해석의 주축으로 쓰지 않습니다." });
+      items.push({ t: "12운성·공망 — 보조 참고", s: "muted", text: "12운성: " + stLine + " / 공망: " + c.gongmangStr + ". — 12운성·12신살·공망은 고법에서 온 보조·참고 요소이며, 해석의 주축으로 삼지 않습니다." });
       // 신강약 단정 금지
       items.push({ t: "신강·신약은 참고값", s: "info", text: "자체 억부 점수 " + c.strength.score + "/100 → " + c.strength.label + " (득령 " + (c.strength.deukryeong ? "○" : "×") + "·득지 " + (c.strength.deukji ? "○" : "×") + "·득세 " + c.strength.deukse + "). 신약해도 성취·부가 큰 명조가 많으므로 강약만으로 길흉을 단정하지 않습니다." });
-      out.push({ key: "jeong", master: "정동찬", style: "현대·논리형", color: "#2ec4b6", items: items });
+      out.push({ key: "logic", title: "01 · 구조·논리 분석", style: "일간·천간·지지 전체 유기 구조", color: "#2ec4b6", items: items });
     })();
 
-    /* ===== 2. 석우당 — 정통·체계형 ===== */
+    /* ===== 02 · 정통·십성궁합 ===== */
     (function () {
       var items = [];
       var sr = c.saryeong;
@@ -1172,10 +1343,10 @@ var DWMyeongri = (function () {
       if (rel.chung.length) relLines.push("지지충 " + rel.chung.map(function (x) { return x.a.zhiChar + x.b.zhiChar + "(" + x.a.pos + "·" + x.b.pos + ")"; }).join(", ") + " — 합이 있어도 충이 겹치면 실제 작동이 약화·반전될 수 있음");
       if (!relLines.length) relLines.push("원국 천간·지지에 두드러진 합·충 없음 — 글자 각각의 작동을 중심으로 읽음");
       items.push({ t: "합·충 실제 작동", s: "info", text: relLines.join(" / ") + "." });
-      out.push({ key: "seok", master: "석우당", style: "정통·체계형", color: "#3b82f6", items: items });
+      out.push({ key: "classic", title: "02 · 정통·십성궁합", style: "월지 사령·투출·격국 · 십성 생극", color: "#3b82f6", items: items });
     })();
 
-    /* ===== 3. 명지현 — 인문·심리 실천형 ===== */
+    /* ===== 03 · 인문·실천 경영 ===== */
     (function () {
       var items = [];
       var cs = c.count8, es = [0, 1, 2, 3, 4].map(function (e) { return { e: e, n: cs[e], p: c.weightedPct[e] }; });
@@ -1189,7 +1360,7 @@ var DWMyeongri = (function () {
         items.push({ t: "오행 분포 — 균형형", s: "info", text: c.count8Total + "글자 기준 " + es.map(function (x) { return ELEM[x.e] + " " + x.n; }).join("·") + (c.timeKnown ? "" : " (시주 미입력 — 6글자 기준)") + ". 여러 오행이 고르게 섞인 구조 — 강점은 분산·응용력, 다만 한 우물의 특화를 의식적으로 만들면 좋음." });
       }
       // 없는/약한 오행 보완 전략
-      var weakness = [], strictMissing = [];
+      var strictMissing = [];
       [0, 1, 2, 3, 4].forEach(function (e) { if (cs[e] === 0) strictMissing.push(e); });
       var weakList = strictMissing.length ? strictMissing : es.filter(function (x) { return x.n <= 1; }).map(function (x) { return x.e; });
       var tips = {
@@ -1221,12 +1392,12 @@ var DWMyeongri = (function () {
       if (hasStem("상관")) heung.push("상관 — 기존 틀을 깨는 표현·비판·창의, 전문성으로 다듬으면 강점");
       if (hasStem("편인")) heung.push("편인 — 직관·독창적 학습·틀 밖의 전문성");
       if (hasStem("겁재")) heung.push("겁재 — 경쟁 속 추진력·동료와의 힘");
-      if (heung.length) items.push({ t: "천간 흉신의 쓰임", s: "info", text: heung.join(" / ") + ". — 명지현 선생님 관점: 이들은 흉이 아니라 위기를 감지·방어하며 성장을 만드는 동력." });
+      if (heung.length) items.push({ t: "천간 흉신의 추진력", s: "info", text: heung.join(" / ") + ". — 이들은 흉이 아니라 위기를 감지·방어하며 성장을 만드는 동력으로 읽습니다." });
       else items.push({ t: "천간 흉신 점검", s: "info", text: "천간에 편관·상관·편인·겁재 없음 — 드러난 십신이 순한 편. 지지·대운의 흉신 작동을 보면 됨." });
-      out.push({ key: "myeong", master: "명지현(이승남)", style: "인문·심리 실천형", color: "#f59e0b", items: items });
+      out.push({ key: "human", title: "03 · 인문·실천 경영", style: "오행 편중 재해석 · 주술 없는 보완", color: "#f59e0b", items: items });
     })();
 
-    /* ===== 4. 유진석 — 실전·대운·시주형 ===== */
+    /* ===== 04 · 실전·시주/대운 흐름 ===== */
     (function () {
       var items = [];
       // 시주
@@ -1236,7 +1407,7 @@ var DWMyeongri = (function () {
         var hourAdds = (hp.stemElem === strongElem || hp.zhiElem === strongElem);
         items.push({ t: "시주(時柱) 영향", s: "info", text: "시주 " + hp.gan + hp.zhiChar + "(" + hp.tenGod + "·" + hp.stage + ") — 시간·말년·결과의 영역. 원국의 최다 오행 " + ELEM[strongElem] + "(" + c.count8[strongElem] + "개)에 대해 시주는 " + (hourAdds ? "같은 기운을 보강 — 강점은 더 날카롭지만 과열 주의, 대운에서 반대 기운이 균형을 맞추는 시기가 중요" : "보완하는 기운 — 극단적 오행 구성을 시주가 완충/반전시키는 역할") + "." });
       } else {
-        items.push({ t: "시주(時柱) 확인 필요", s: "warn", text: "태어난 시간 미입력 — 유진석 선생님 관점에서 시주는 결정적: 극단적 오행 구성도 태어난 시간 하나로 성패가 갈리므로, 시간을 입력하면 해석 범위가 넓어집니다." });
+        items.push({ t: "시주(時柱) 확인 필요", s: "warn", text: "태어난 시간 미입력 — 시주는 결정적 변수입니다: 극단적 오행 구성도 태어난 시간 하나로 성패가 갈릴 수 있으므로, 시간을 입력하면 해석 범위가 넓어집니다." });
       }
       // 삼합·반합·핵심 지지
       var rel = c.relations, bLines = [];
@@ -1273,15 +1444,223 @@ var DWMyeongri = (function () {
         phaseTxt = "현재 " + cur.gan + cur.zhiChar + " 대운(" + cur.startLabel + " 시작, " + yearsIn + "년 경과, " + cur.tenGod + "·" + cur.stage + ") 진행 중" + (toNext !== null ? " — 다음 대운 전환까지 " + toNext + "년(" + nextDw.startYear + "년 " + nextDw.gan + nextDw.zhiChar + " 대운)" : "");
       }
       items.push({ t: "대운 전환기·페이싱", s: warn ? "warn" : "info", text: phaseTxt + ". " + pace + ". 40·50·60대 교운기는 국면 전환의 분기점으로 봅니다." });
-      out.push({ key: "yu", master: "유진석", style: "실전·대운·시주형", color: "#ef4444", items: items });
+      out.push({ key: "flow", title: "04 · 실전·시주/대운 흐름", style: "시주 영향 · 삼합 · 교운기 페이싱", color: "#ef4444", items: items });
     })();
 
+    return out;
+  }
+
+  /* ------------------------- 궁합 분석 ------------------------- */
+  var ELEM_GEN = [1, 2, 3, 4, 0]; // 木→火→土→金→水→木
+  var ELEM_CTL = [2, 3, 4, 0, 1]; // 木→土→水→火→金→木
+  var HYEONG_GROUPS = [[2, 5, 8], [1, 10, 7]]; // 寅巳申 · 丑戌未
+  var JAHYEONG = [4, 6, 9, 11]; // 辰辰 午午 酉酉 亥亥
+
+  function elemRelation(ea, eb) {
+    if (ea === eb) return { key: "same", label: "비화 — 같은 오행", short: ELEM[ea] + " × " + ELEM[eb] + " · 같은 기운: 공감은 크지만 경쟁·고집은 조절", adj: 2 };
+    if (ELEM_GEN[ea] === eb) return { key: "saeng-out", label: "상생 — 내가 상대를 생함", short: ELEM[ea] + "→" + ELEM[eb] + " · 내가 베풀고 이끄는 관계 (내 기운 소모에 주의)", adj: 8 };
+    if (ELEM_GEN[eb] === ea) return { key: "saeng-in", label: "상생 — 상대가 나를 생함", short: ELEM[eb] + "→" + ELEM[ea] + " · 상대가 나를 돕고 채워 주는 관계", adj: 8 };
+    if (ELEM_CTL[ea] === eb) return { key: "geuk-out", label: "상극 — 내가 상대를 제어", short: ELEM[ea] + "→" + ELEM[eb] + " · 내가 주도하되 조절이 필요", adj: -4 };
+    return { key: "geuk-in", label: "상극 — 상대가 나를 제어", short: ELEM[eb] + "→" + ELEM[ea] + " · 압박을 성장으로 바꾸는 조율이 필요", adj: -4 };
+  }
+
+  function zhiRelationsOf(za, zb) {
+    var out = [];
+    if (za === zb) {
+      if (JAHYEONG.indexOf(za) >= 0) out.push({ type: "hyeong", label: "자형 " + ZHI[za] + ZHI[zb], note: "같은 글자끼리 부딪히는 자형 — 비슷한 고집·성향이 부딪히니 한발씩 양보", adj: -4 });
+      else out.push({ type: "same", label: ZHI[za] + ZHI[zb] + " 같은 지지", note: "같은 지지 — 공감대가 크지만 같은 약점·고집이 겹칠 수 있음", adj: 2 });
+    }
+    if (YUKHAP[za] === zb) out.push({ type: "yukhap", label: "육합 " + ZHI[za] + ZHI[zb] + " (" + ELEM[YUKHAP_ELEM[Math.min(za, zb)]] + ")", note: YUKHAP_NOTE[Math.min(za, zb)] || "가까운 결합·협력 — 서로 끌리고 맞물리는 관계", adj: 12 });
+    var ga = -1, gb = -1;
+    for (var i = 0; i < SAMHAP.length; i++) { if (SAMHAP[i].zhi.indexOf(za) >= 0) ga = i; if (SAMHAP[i].zhi.indexOf(zb) >= 0) gb = i; }
+    if (ga >= 0 && ga === gb && za !== zb) out.push({ type: "samhap", label: "삼합 " + SAMHAP[ga].name, note: "같은 국의 두 글자 — 반합을 이루어 " + ELEM[SAMHAP[ga].elem] + " 기운이 결집", adj: 8 });
+    if (CHUNG[za] === zb) out.push({ type: "chung", label: "충 " + ZHI[za] + ZHI[zb], note: (WANGJI.indexOf(za) >= 0 && WANGJI.indexOf(zb) >= 0 ? "왕지충 — 반대 계절 기운의 충돌. " : "") + "정면 충돌·변화·이동 — 솔직한 대화와 거리 조절로 전환 동력이 됨", adj: -8 });
+    if (za !== zb) {
+      for (var h = 0; h < HYEONG_GROUPS.length; h++) {
+        if (HYEONG_GROUPS[h].indexOf(za) >= 0 && HYEONG_GROUPS[h].indexOf(zb) >= 0) out.push({ type: "hyeong", label: "형 " + ZHI[za] + ZHI[zb], note: "서로 예의·규칙을 따지다 피로해지기 쉬움 — 기대치와 분담을 명확히", adj: -5 });
+      }
+      if ((za === 0 && zb === 3) || (za === 3 && zb === 0)) out.push({ type: "hyeong", label: "상형 子卯", note: "예의·표현에서 오해가 생기기 쉬움 — 확인 질문 습관", adj: -4 });
+    }
+    if (HAE[za] === zb) out.push({ type: "hae", label: "해 " + ZHI[za] + ZHI[zb], note: "표현 방식 차이에서 오해가 쌓이기 쉬움 — 확인 질문 습관", adj: -4 });
+    if (PA[za] === zb) out.push({ type: "pa", label: "파 " + ZHI[za] + ZHI[zb], note: "사소한 약속 어김에서 균열 — 작은 약속부터 지키기", adj: -3 });
+    return out;
+  }
+
+  function compatBrief(res) {
+    return {
+      name: res.input.name || "",
+      gender: res.input.gender,
+      solar: res.solar.y + "." + pad2(res.solar.m) + "." + pad2(res.solar.d) + " (" + res.solar.weekday + ")",
+      timeKnown: res.timeKnown,
+      dayGan: GAN[res.dayStem], dayZhiChar: ZHI[res.dayZhi],
+      dayElem: res.dayElem, dayZhiElem: ZHI_ELEM[res.dayZhi],
+      dayGZ: GAN[res.dayStem] + ZHI[res.dayZhi],
+      ganZhiLine: [res.yearPillar.gan + res.yearPillar.zhiChar, res.monthPillar.gan + res.monthPillar.zhiChar, res.dayPillar.gan + res.dayPillar.zhiChar].concat(res.hourPillar ? [res.hourPillar.gan + res.hourPillar.zhiChar] : ["시주 미상"]).join(" "),
+      count8: res.count8.slice(), count8Total: res.count8Total, weightedPct: res.weightedPct.slice()
+    };
+  }
+
+  function computeCompat(inputA, inputB) {
+    try {
+      var A = compute(inputA), B = compute(inputB);
+      if (!A.ok) return { ok: false, err: "본인 명식: " + A.err };
+      if (!B.ok) return { ok: false, err: "상대 명식: " + B.err };
+      var aD = A.dayStem, bD = B.dayStem, aZ = A.dayZhi, bZ = B.dayZhi;
+      var ea = A.dayElem, eb = B.dayElem;
+      var gan;
+      if (GAN_HAP[aD] === bD) {
+        var he = GAN_HAP_ELEM[Math.min(aD, bD)];
+        gan = { type: "hap", label: "천간합 " + GAN[aD] + GAN[bD] + " · " + ELEM[he] + "化", note: "일간이 천간합을 이룬 강한 끌림 — 합화 " + ELEM[he] + " 기운이 두 사람 관계의 색을 만듭니다", adj: 12 };
+      } else if (GAN_CHUNG[aD] === bD) {
+        gan = { type: "chung", label: "천간충 " + GAN[aD] + GAN[bD], note: "일간이 정면으로 충 — 생각·표현 방식이 달라 자극과 성장은 크지만 말다툼 조절이 필요", adj: -6 };
+      } else {
+        var er = elemRelation(ea, eb);
+        gan = { type: er.key, label: er.label + " · " + ELEM[ea] + " × " + ELEM[eb], note: er.short, adj: er.adj };
+      }
+      var zrei = zhiRelationsOf(aZ, bZ);
+      var zAdj = 0; zrei.forEach(function (r) { zAdj += r.adj; });
+      zAdj = Math.max(-14, Math.min(14, zAdj));
+      function compMe(me, other) {
+        var o = { filled: [], missing: [], weak: [], score: 0, balanced: false };
+        var have = 0, total = 0;
+        for (var e = 0; e < 5; e++) {
+          if (me.count8[e] === 0) o.missing.push(e);
+          else if (me.count8[e] === 1) o.weak.push(e);
+          if (me.count8[e] <= 1) {
+            total++;
+            if (other.count8[e] >= 2) { o.filled.push({ e: e, level: "채움" }); have += 1; }
+            else if (other.count8[e] === 1) { o.filled.push({ e: e, level: "약하게 보탬" }); have += 0.5; }
+            else if (other.weightedPct[e] >= 20) { o.filled.push({ e: e, level: "기운 보탬" }); have += 0.5; }
+          }
+        }
+        o.balanced = (total === 0);
+        o.score = total ? Math.round(Math.min(100, (have / total) * 100)) : 60;
+        return o;
+      }
+      var cA = compMe(A, B), cB = compMe(B, A);
+      var compScore = Math.round((cA.score + cB.score) / 2);
+      var overallScore = Math.max(20, Math.min(98, Math.round(55 + gan.adj + zAdj + (compScore - 55) * 0.35)));
+      var level = overallScore >= 80 ? { label: "매우 조화로운 궁합", tone: "good" } : overallScore >= 65 ? { label: "잘 맞는 궁합", tone: "good" } : overallScore >= 50 ? { label: "무난한 조합 · 노력형", tone: "mid" } : overallScore >= 35 ? { label: "조율이 필요한 궁합", tone: "warn" } : { label: "상극이 강해 신중한 접근", tone: "warn" };
+      var zTypes = zrei.map(function (r) { return r.type; });
+      var el = function (e) { return ELEM[e]; };
+
+      /* 관계 팁 — 연애·결혼 */
+      var love = [];
+      if (gan.type === "hap") love.push("천간합의 끌림 — 첫인상부터 강하게 통하는 인연, 감정 표현을 아끼지 않으면 오래갑니다");
+      else if (gan.type === "saeng-in") love.push("상대가 나를 채워 주는 구조 — 받는 데 익숙해지지 말고 고마움을 말로 표현하세요");
+      else if (gan.type === "saeng-out") love.push("내가 상대를 살리는 구조 — 내 페이스가 지칠 수 있으니 나를 돌보는 시간을 확보하세요");
+      else if (gan.type === "geuk-in") love.push("상대 기운이 나를 누르는 상극 — 결정권을 번갈아 갖고, 지적보다 요청으로 말하세요");
+      else if (gan.type === "geuk-out") love.push("내가 상대를 누르는 상극 — 주도권을 내려놓고 상대 의견을 먼저 묻는 습관이 필요");
+      else if (gan.type === "chung") love.push("일간 충 — 서로 달라서 끌리지만 말다툼이 잦을 수 있어요. 사실과 감정을 분리해 말하세요");
+      else if (gan.type === "same") love.push("같은 오행 — 친구처럼 편안하지만 권태가 오기 쉬움. 새로운 경험을 함께 만드세요");
+      if (zTypes.indexOf("yukhap") >= 0) love.push("일지 육합 — 생활 리듬·가치관이 잘 맞아 오래가는 안정감이 큽니다");
+      if (zTypes.indexOf("samhap") >= 0) love.push("일지 반합 — 목표를 함께 세우면 시너지가 크고 공동 프로젝트가 인연을 깊게 합니다");
+      if (zTypes.indexOf("chung") >= 0) love.push("일지 충 — 생활 방식 차이가 크니 각자의 공간과 시간을 존중하고 큰 결정은 하루 두고 내리세요");
+      if (zTypes.indexOf("hyeong") >= 0) love.push("일지 형 — 기대치를 낮추고 규칙·분담을 말로 분명히 하세요");
+      if (zTypes.indexOf("hae") >= 0 || zTypes.indexOf("pa") >= 0) love.push("일지 해·파 — 말의 뉘앙스에서 오해가 생기기 쉬움, 추측 대신 확인 질문");
+      if (!love.length) love.push("두드러진 충돌·합 없이 무난한 조합 — 편안함에 안주하지 말고 정기적인 대화로 관계를 관리하세요");
+      if (compScore >= 70) love.push("오행 보완이 좋음 — 상대와 함께 있을 때 내가 약한 기운이 채워집니다");
+
+      /* 관계 팁 — 비즈니스·동업 */
+      var biz = [];
+      if (cA.filled.length) biz.push("상대가 내 부족한 " + cA.filled.map(function (f) { return el(f.e); }).join("·") + " 기운을 챙겨 주는 구조 — 그 영역의 일을 상대에게 넘기면 동업 효율이 좋습니다");
+      if (cB.filled.length) biz.push("내가 상대의 부족한 " + cB.filled.map(function (f) { return el(f.e); }).join("·") + " 기운을 채워 줍니다 — 내가 맡는 역할을 문서로 정해 두면 신뢰가 쌓입니다");
+      if (zTypes.indexOf("yukhap") >= 0 || zTypes.indexOf("samhap") >= 0 || gan.type === "hap") biz.push("합이 있어 계약·신뢰 형성에 유리 — 다만 합은 책임 고리가 생기므로 역할·정산 규칙을 먼저 문서화하세요");
+      if (gan.type === "geuk-in" || gan.type === "geuk-out" || gan.type === "chung" || zTypes.indexOf("chung") >= 0) biz.push("기운의 제어·충 관계 — 의사결정 속도와 리스크 성향이 다르니 의사결정권·출자·정산 규칙을 문서로 정하세요");
+      if (compScore < 40) biz.push("오행 보완이 낮은 편 — 같은 기운이 겹쳐 경쟁·충돌이 생기기 쉬우니 담당 영역을 분리하세요");
+      if (!biz.length) biz.push("무난한 동업 조합 — 각자 강점인 영역을 분담하고 정기적인 조율 시간을 두세요");
+
+      /* 관계 팁 — 갈등 관리 */
+      var conflict = [];
+      zrei.forEach(function (r) { if (r.type !== "yukhap" && r.type !== "samhap" && r.type !== "same") conflict.push(r.label + " — " + r.note); });
+      if (gan.type === "chung" || gan.type === "geuk-in" || gan.type === "geuk-out") conflict.push(gan.label + " — " + gan.note);
+      if (!conflict.length) conflict.push("일지·일간에 큰 충·형이 없음 — 갈등이 생기면 감정이 식은 뒤 사실 중심으로 정리하면 잘 풀립니다");
+      if (compScore >= 70) conflict.push("오행 보완이 좋아 상대가 지쳤을 때 내가 받쳐 줄 수 있습니다");
+
+      return {
+        ok: true, a: compatBrief(A), b: compatBrief(B),
+        gan: gan, zhi: { rels: zrei, adj: zAdj },
+        comp: { a: cA, b: cB, score: compScore },
+        combined: [0, 1, 2, 3, 4].map(function (e) { return A.count8[e] + B.count8[e]; }),
+        overall: { score: overallScore, label: level.label, tone: level.tone },
+        tips: { love: love, biz: biz, conflict: conflict }
+      };
+    } catch (e) { return { ok: false, err: "궁합 계산 중 오류: " + (e && e.message ? e.message : e) }; }
+  }
+
+  /* ------------------------- 일진 · 택일 참고 ------------------------- */
+  var ILJIN_GOD_TIP = {
+    "비견": "내 일·내 판단에 집중하기 좋은 날. 공동 작업은 역할 분담부터",
+    "겁재": "경쟁·지출이 커지기 쉬운 날. 충동 소비·보증을 조심",
+    "식신": "표현·생산·먹을 복이 따르는 부드러운 날. 새 시도에 적합",
+    "상관": "재기와 비판이 살아나는 날. 말이 앞서지 않게만 조절",
+    "편재": "기회·거래·활동에 유리한 날. 다만 과욕·레버리지는 경계",
+    "정재": "안정적 수입·관리·정리에 좋은 날. 계획대로 돌아감",
+    "편관": "압박·경쟁·결단이 필요한 날. 급한 결정 전 한 호흡",
+    "정관": "책임·명예·조직 일이 잘 풀리는 날. 규칙을 지키면 유리",
+    "편인": "직관·공부·정리 아이디어가 잘 나는 날. 생각 과잉은 주의",
+    "정인": "학습·자격·후원·휴식에 좋은 날. 문서·공부 일을 하기 적합"
+  };
+
+  function gzOfIdx(idx) { idx = ((idx % 60) + 60) % 60; return { idx: idx, stem: idx % 10, zhi: idx % 12, gan: GAN[idx % 10], zhiChar: ZHI[idx % 12] }; }
+
+  function iljinInfo(y, m, d, myStem, myZhi) {
+    var j = jdn(y, m, d);
+    var dayIdx = ((j + 49) % 60 + 60) % 60;
+    var tm = findTerm(toMin(y, m, d, 12, 0));
+    var prev = tm.prev;
+    var sajuYear = prev.jq === 1 ? prev.y - 1 : prev.y;
+    var yIdx = ((sajuYear - 4) % 60 + 60) % 60;
+    var yearStem = yIdx % 10;
+    var mIdx = JIE_MONTH_IDX[prev.jq];
+    var mStem = (yearStem * 2 + 2 + mIdx) % 10, mZhi = (2 + mIdx) % 12;
+    var monthIdx = -1;
+    for (var n = 0; n < 60; n++) if (n % 10 === mStem && n % 12 === mZhi) { monthIdx = n; break; }
+    var dgz = gzOfIdx(dayIdx), ygz = gzOfIdx(yIdx), mgz = gzOfIdx(monthIdx);
+    var info = {
+      y: y, m: m, d: d, weekday: weekday(y, m, d),
+      yearGZ: ygz.gan + ygz.zhiChar, monthGZ: mgz.gan + mgz.zhiChar, dayGZ: dgz.gan + dgz.zhiChar,
+      yearStem: ygz.stem, yearZhi: ygz.zhi, monthStem: mgz.stem, monthZhi: mgz.zhi,
+      dayStem: dgz.stem, dayZhi: dgz.zhi, dayGan: dgz.gan, dayZhiChar: dgz.zhiChar,
+      dayElem: GAN_ELEM[dgz.stem], dayZhiElem: ZHI_ELEM[dgz.zhi],
+      termName: prev.name, termLabel: termLabel(prev),
+      tenGod: null, tenGodZhi: null,
+      stemRel: null, zhiRels: [], tip: "", kind: "neutral", isToday: false, relTag: "무"
+    };
+    if (myStem != null) {
+      info.tenGod = tenGod(myStem, dgz.stem);
+      info.tenGodZhi = tenGod(myStem, mainStemOf(dgz.zhi));
+      info.tip = ILJIN_GOD_TIP[info.tenGod] || "";
+      if (GAN_HAP[myStem] === dgz.stem) info.stemRel = "천간합 " + GAN[myStem] + dgz.gan + " (" + ELEM[GAN_HAP_ELEM[Math.min(myStem, dgz.stem)]] + "化)";
+      else if (GAN_CHUNG[myStem] === dgz.stem) info.stemRel = "천간충 " + GAN[myStem] + dgz.gan;
+      if (myZhi != null) {
+        info.zhiRels = zhiRelationsOf(myZhi, dgz.zhi);
+        var hasGood = false, hasBad = false;
+        info.zhiRels.forEach(function (r) { if (r.type === "yukhap" || r.type === "samhap") hasGood = true; if (r.type === "chung" || r.type === "hyeong") hasBad = true; });
+        info.kind = hasBad ? "caution" : hasGood ? "good" : "neutral";
+        if (hasGood && !hasBad) info.relTag = "길";
+        else if (hasBad) info.relTag = "주의";
+      }
+    }
+    return info;
+  }
+
+  function iljinWeek(y, m, d, n, myStem, myZhi) {
+    var out = [], j0 = jdn(y, m, d);
+    n = n || 7;
+    for (var i = 0; i < n; i++) {
+      var dt = jdnToDate(j0 + i);
+      out.push(iljinInfo(dt.y, dt.m, dt.d, myStem, myZhi));
+    }
     return out;
   }
 
   /* ------------------------- export ------------------------- */
   return {
     compute: compute,
+    computeCompat: computeCompat,
+    iljinInfo: iljinInfo,
+    iljinWeek: iljinWeek,
     solarToLunar: function (y, m, d) { return solarToLunar(jdn(y, m, d)); },
     lunarToSolar: function (y, m, d, leap) { var j = lunarToJdn(y, m, d, leap); return j == null ? null : jdnToDate(j); },
     leapMonth: leapMonth,
@@ -1297,13 +1676,14 @@ var DWMyeongri = (function () {
 <script>
 /* ============================================================
    동월 명리학 · 앱 UI (미니앱/웹앱 공용)
+   탭: 만세력 풀이 · 궁합 분석 · 오늘의 일진 · 대운·세운 · 명리 아카데미 · 내 명식
    ============================================================ */
 (function () {
   "use strict";
   var DW = window.DWMyeongri || (typeof DWMyeongri !== "undefined" ? DWMyeongri : null);
   var T = DW.tables;
   var WEB_URL = "https://a29438923-design.github.io/yeoncheon-scrap/dongwol-myeongri/";
-  var K_PROFILE = "mr_profile", K_THEME = "mr_theme", K_CHART = "mr_chart_", K_NOTE = "mr_note_", K_SAJUSEO = "mr_teacher_sajuseo";
+  var K_PROFILE = "mr_profile", K_THEME = "mr_theme", K_CHART = "mr_chart_", K_NOTE = "mr_note_", K_PARTNER = "mr_partner";
 
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function $(id) { return document.getElementById(id); }
@@ -1312,43 +1692,60 @@ var DWMyeongri = (function () {
   function lsDel(k) { try { window.localStorage.removeItem(k); } catch (e) {} }
   function lsKeys() { var a = []; try { for (var i = 0; i < window.localStorage.length; i++) a.push(window.localStorage.key(i)); } catch (e) {} return a; }
   function pad2(n) { return (n < 10 ? "0" : "") + n; }
-  function todayStr() { var d = new Date(); return d.getFullYear() + "." + pad2(d.getMonth() + 1) + "." + pad2(d.getDate()); }
+  function clone(o) { return JSON.parse(JSON.stringify(o)); }
 
   var POS_HAN = { "시": "時", "일": "日", "월": "月", "년": "年" };
 
-  /* ---------- 스승님 5선 (공개 확인 정보만) ---------- */
-  var TEACHERS = [
+  /* ---------- 동월 4대 통변 프레임 ---------- */
+  var FRAMES = [
     {
-      key: "jeong", name: "정동찬", sub: "현대·논리형 · 구독자 약 10만",
-      url: "https://www.youtube.com/channel/UCJRxH4bVacAhwefTrql1XWw",
-      desc: "일간 하나에 매몰되지 않고 팔자 글자 전체를 유기적으로 보는 현대적·논리적 접근. 십신 심화 '진짜 시리즈'(진짜 정관·편관·정인·편인·정재·편재·식신·상관 등 2부작), 오행별 연간 운세(2027 정미년).",
-      chips: ["진짜 시리즈(십신 심화)", "오행별 연간 운세", "조자시 강력 지지(야자시 반대)", "12운성·12신살·공망은 참고 요소"]
+      no: "01", key: "logic", title: "구조·논리 분석", sub: "일간 하나에 매몰되지 않고 팔자 전체를 유기적으로",
+      points: [
+        "조자시 기준 일주 비교 — 자시(23~01시)에 일주가 다음 날로 넘어가는지 확인",
+        "일간 외 월·연·시간 십신 구조로 글자 사이 작동을 읽음",
+        "지지 본기 십신 — 내면·환경·생활 기반의 작동",
+        "12운성·공망·12신살은 보조·참고 (해석 주축 아님)",
+        "신강·신약은 참고값으로만 — 강약으로 길흉 단정 경계"
+      ]
     },
     {
-      key: "seok", name: "석우당", sub: "정통·체계형 · 구독자 약 5.3만",
-      url: "https://www.youtube.com/channel/UCSQ1z-JoCBZXMuXWsFtGhOA",
-      desc: "『신 생활명리학 초급』 → 『신 육십갑자 일주론』 → 『명리상담사 고급과정(격국용신·사령·연월일시 통변)』 커리큘럼. 천간합·육합 실전 해석(午未合 vs 子丑合)과 십성궁합을 체계적으로 다룹니다.",
-      chips: ["생활명리학 초급", "육십갑자 일주론", "격국용신·사령·통변", "십성궁합"]
+      no: "02", key: "classic", title: "정통·십성궁합", sub: "월지 사령·투출·격국과 십성 생극 구조",
+      points: [
+        "월지 사령·투출·격국으로 명식의 틀을 세움",
+        "식상생재 · 새는 재성 · 관인상생 · 식신제살 · 상관견관",
+        "천간합·육합 물상 — 午未合 드러남 · 子丑合 감춤",
+        "합이 있어도 충이 겹치면 작동이 약화·반전될 수 있음"
+      ]
     },
     {
-      key: "myeong", name: "명지현 (이승남)", sub: "인문·심리 실천형 · 『명리학의 정석, 명지현 풀다』 저자",
-      url: "https://www.youtube.com/watch?v=4OgvRwZqM9c",
-      desc: "\"인문학에 명리를 입힌\" 생활·인문명리학. 오행 편중과 충(왕지충)을 현대적 성취·전환 동력으로 해석하고, 부족한 기운은 주술 없이 환경·인간관계·습관으로 보완하는 실천형 통변.",
-      chips: ["인문명리", "오행 편중 재해석", "왕지충 = 전환 동력", "환경·습관으로 보완"]
+      no: "03", key: "human", title: "인문·실천 경영", sub: "오행 편중을 재능으로, 부족함은 습관으로",
+      points: [
+        "오행 편중 재해석 — 특화 강점과 과열 경계",
+        "주술 없는 부족 오행 보완 — 환경·습관·사람",
+        "왕지충·지지충을 전환 동력으로",
+        "천간 흉신(편관·상관·편인·겁재)의 추진력"
+      ]
     },
     {
-      key: "yu", name: "유진석 (오상유진석명리학)", sub: "실전·대운·시주형 · 구독자 약 6.3만",
-      url: "https://www.youtube.com/channel/UCcQlSfBOTONfcCYG65AIIJQ",
-      desc: "30년+ 임상 기반 『오상유진석명리학강의』. 글자별·지지별 실전 사례 — 삼합·특정 지지/천간 보유자 운세, 대운 전환기, 시주(時柱)의 중요성, 등라계갑, 재성·관성 강약 해석.",
-      chips: ["30년+ 임상 실전", "삼합·지지별 작용", "대운 전환기", "시주(時柱)의 중요성"]
-    },
-    {
-      key: "sajuseo", name: "사주세요", sub: "미확인 · 입력 대기",
-      url: "", waiting: true,
-      desc: "웹에서 동명 채널의 정확한 URL·프로필이 아직 확인되지 않았습니다. 강의 링크와 메모를 붙여 넣으면 아래에 바로 저장되고, 학습 노트에 연결할 수 있습니다.",
-      chips: ["링크·핵심 주제 입력 대기"]
+      no: "04", key: "flow", title: "실전·시주/대운 흐름", sub: "시주 영향과 대운 전환기 페이싱",
+      points: [
+        "시주(時柱) 영향과 시간 미입력 주의",
+        "삼합·반합과 핵심 지지(월지·일지·시지) 작용",
+        "현재 나이 기준 교운기·새 대운 초입 구간 판별",
+        "대운 십신에 맞춘 확장·방어 페이싱"
+      ]
     }
   ];
+  var NOTE_TAGS = ["구조·논리", "정통·궁합", "인문·실천", "시주·대운", "기타"];
+
+  function frameCardsHTML() {
+    var s = '<div class="frame-grid">';
+    FRAMES.forEach(function (f) {
+      s += '<div class="frame-card f-' + f.key + '"><div class="fc-no">' + f.no + '</div><div class="fc-body"><b>' + f.title + '</b><span class="fc-sub">' + f.sub + '</span><ul>' +
+        f.points.map(function (p) { return '<li>' + p + '</li>'; }).join("") + '</ul></div></div>';
+    });
+    return s + '</div>';
+  }
 
   /* ---------- 학습실 이론 콘텐츠 ---------- */
   function learnBasicHTML() {
@@ -1365,17 +1762,17 @@ var DWMyeongri = (function () {
     s += '</div><p><b>상생</b> 木→火→土→金→水→木 · <b>상극</b> 木→土→水→火→金→木</p>';
     var gan = [["甲", "큰 나무"], ["乙", "풀·덩굴"], ["丙", "태양"], ["丁", "등불·촛불"], ["戊", "산·대지"], ["己", "논밭·흙"], ["庚", "바위·쇠"], ["辛", "보석·칼"], ["壬", "바다·큰물"], ["癸", "비·이슬"]];
     s += '<h4>천간 10</h4><table class="tbl"><tr><th>천간</th><th>음양</th><th>오행</th><th>상징</th></tr>';
-    gan.forEach(function (g, i) { var e = T.GAN_ELEM[i]; s += '<tr><td><b class="' + ("e" + e) + '" style="color:var(--ec)">' + g[0] + '</b></td><td>' + (i % 2 === 0 ? "양" : "음") + '</td><td>' + T.ELEM[e] + '·' + T.ELEM_KR[e] + '</td><td>' + g[1] + '</td></tr>'; });
+    gan.forEach(function (g, i) { var e = T.GAN_ELEM[i]; s += '<tr><td><b class="' + ("e" + e) + '">' + g[0] + '</b></td><td>' + (i % 2 === 0 ? "양" : "음") + '</td><td>' + T.ELEM[e] + '·' + T.ELEM_KR[e] + '</td><td>' + g[1] + '</td></tr>'; });
     s += '</table>';
     var zhi = [["子", "쥐", "23–01", "겨울(수)"], ["丑", "소", "01–03", "겨울(토)"], ["寅", "범", "03–05", "봄(목)"], ["卯", "토끼", "05–07", "봄(목)"], ["辰", "용", "07–09", "봄(토)"], ["巳", "뱀", "09–11", "여름(화)"], ["午", "말", "11–13", "여름(화)"], ["未", "양", "13–15", "여름(토)"], ["申", "원숭이", "15–17", "가을(금)"], ["酉", "닭", "17–19", "가을(금)"], ["戌", "개", "19–21", "가을(토)"], ["亥", "돼지", "21–23", "겨울(수)"]];
     s += '<h4>지지 12</h4><table class="tbl"><tr><th>지지</th><th>동물</th><th>시간대</th><th>계절·오행</th></tr>';
-    zhi.forEach(function (z, i) { var e = T.ZHI_ELEM[i]; s += '<tr><td><b class="' + ("e" + e) + '" style="color:var(--ec)">' + z[0] + '</b></td><td>' + z[1] + '</td><td>' + z[2] + '시</td><td>' + z[3] + '</td></tr>'; });
+    zhi.forEach(function (z, i) { var e = T.ZHI_ELEM[i]; s += '<tr><td><b class="' + ("e" + e) + '">' + z[0] + '</b></td><td>' + z[1] + '</td><td>' + z[2] + '시</td><td>' + z[3] + '</td></tr>'; });
     s += '</table>';
     s += '<h4>지장간(藏干)</h4><p>지지 속에 숨은 천간. <b>초기·중기·정기</b>로 나뉘고 각 글자의 일수(합 30일)로 <b>사령</b>(그 시기에 실제로 힘을 쓰는 기운)을 정합니다. 예: 寅 = 戊(7일)·丙(7일)·甲(16일), 午 = 丙(10)·己(9)·丁(11), 子 = 壬(10)·癸(20).</p>';
     s += '<h4>12운성(十二運星)</h4><table class="tbl"><tr><th>운성</th><th>뜻</th><th>운성</th><th>뜻</th></tr>';
     var st = [["장생", "시작·싹"], ["목욕", "노출·변화"], ["관대", "관·성장"], ["건록", "자립·녹"], ["제왕", "정점"], ["쇠", "기울기"], ["병", "약화"], ["사", "소멸"], ["묘", "저장"], ["절", "단절·전환"], ["태", "잉태"], ["양", "양육"]];
     for (var i = 0; i < 12; i += 2) s += '<tr><td><b>' + st[i][0] + '</b></td><td>' + st[i][1] + '</td><td><b>' + st[i + 1][0] + '</b></td><td>' + st[i + 1][1] + '</td></tr>';
-    s += '</table><p class="hint">일간이 각 지지에서 어떤 기세인지 보여주는 <b>참고 지표</b>입니다(정동찬 관점: 해석 주축 아님).</p>';
+    s += '</table><p class="hint">일간이 각 지지에서 어떤 기세인지 보여주는 <b>보조·참고 지표</b>입니다(해석의 주축으로 쓰지 않습니다).</p>';
     return s;
   }
   function learnSipsinHTML() {
@@ -1415,13 +1812,13 @@ var DWMyeongri = (function () {
   function learnRoadmapHTML() {
     var steps = [
       ["1주차 · 기초", "음양·오행·천간 10·지지 12를 손으로 써 보며 내 명식의 8글자에 음양·오행을 표시해 봅니다."],
-      ["2주차 · 십신·12운성·지장간", "내 일간 기준으로 8글자의 십신을 정리하고, 지장간(초기·중기·정기)과 12운성을 확인합니다. 정동찬 선생님의 '진짜 시리즈'로 십신 본질을 다져요."],
-      ["3주차 · 격국·용신·합충", "석우당의 격국용신·사령 강의와 합·충 실전 해석을 보며 내 월지 사령·격국·용신 3법을 정리합니다."],
-      ["4주차 · 대운·세운·통변 사례", "유진석 선생님의 실전 사례(삼합·대운 전환기·시주)와 명지현 선생님의 인문명리 관점으로 내 대운·세운을 풀어 봅니다."]
+      ["2주차 · 구조·논리 (01)", "일간 외 월·연·시간 십신 구조와 지지 본기 십신을 정리합니다. 12운성·공망은 보조 참고로만 보고, 신강·신약은 단정하지 않고 참고값으로 둡니다."],
+      ["3주차 · 정통·십성궁합 (02)", "월지 사령·투출·격국과 식상생재·관인상생·식신제살·상관견관, 합·충 물상(午未合 드러남 / 子丑合 감춤)을 내 명식에 적용해 봅니다."],
+      ["4주차 · 인문·실천 + 시주·대운 (03·04)", "오행 편중과 부족 오행의 생활 보완, 왕지충의 전환 동력을 정리하고, 시주 영향과 현재 대운의 교운기·페이싱을 점검합니다."]
     ];
     var s = '<h4>추천 학습 로드맵 (4주)</h4><div class="roadmap">';
     steps.forEach(function (x, i) { s += '<div class="rm"><div class="rmn">' + (i + 1) + '</div><div><b>' + x[0] + '</b><span>' + x[1] + '</span></div></div>'; });
-    s += '</div><p class="hint">매주 같은 명식(내 명식 또는 기준 예시 2026-12-30 21:10)으로 복습하면 십신·격국·대운이 연결되어 기억에 남습니다. 배운 내용은 <b>내 학습 노트</b>에 스승님 태그와 함께 저장해 두세요.</p>';
+    s += '</div><p class="hint">매주 같은 명식(내 명식 또는 기준 예시 2026-12-30 21:10)으로 복습하면 십신·격국·대운이 연결되어 기억에 남습니다. 배운 내용은 <b>내 학습 노트</b>에 주제 태그와 함께 저장해 두세요.</p>';
     return s;
   }
 
@@ -1431,15 +1828,18 @@ var DWMyeongri = (function () {
       '<header class="dw-hero">' +
         '<div class="hero-top">' +
           '<div class="brand"><div class="brand-mark" aria-hidden="true">☯</div>' +
-            '<div style="min-width:0"><div class="brand-name">동월 명리학</div><div class="brand-sub">東月命理學 · 만세력 · 대운 · 4관점 자동 통변</div></div></div>' +
+            '<div class="brand-txt"><div class="brand-name">동월 명리학</div><div class="brand-sub">東月命理學 · 만세력 · 궁합 · 일진 · 4대 통변</div></div></div>' +
           '<div class="hero-btns"><button class="hbtn" id="btnTheme" type="button" aria-label="낮/밤 테마">☾</button><button class="hbtn" id="btnShare" type="button">공유</button></div>' +
         '</div>' +
+        '<div class="hero-chips"><span>1900~2050 절기·음력</span><span>정시 KOR-30 보정</span><span>4대 통변 엔진</span><span>궁합·택일 포함</span></div>' +
       '</header>' +
       '<div class="sharebox" id="shareBox" hidden></div>' +
       '<nav class="tabbar" id="tabbar" role="tablist" aria-label="동월 명리학 메뉴">' +
-        '<button type="button" data-tab="chart" class="on" role="tab">명식 풀이</button>' +
+        '<button type="button" data-tab="chart" class="on" role="tab">만세력 풀이</button>' +
+        '<button type="button" data-tab="compat" role="tab">궁합 분석</button>' +
+        '<button type="button" data-tab="iljin" role="tab">오늘의 일진</button>' +
         '<button type="button" data-tab="daeun" role="tab">대운·세운</button>' +
-        '<button type="button" data-tab="learn" role="tab">학습실</button>' +
+        '<button type="button" data-tab="learn" role="tab">명리 아카데미</button>' +
         '<button type="button" data-tab="saved" role="tab">내 명식</button>' +
       '</nav>' +
 
@@ -1458,8 +1858,8 @@ var DWMyeongri = (function () {
               '<p class="jasi-tip">표준시(135°E) − 30분 = 실제 태양시(약 127.5°E)</p></div>' +
             '<div class="field wide"><span>자시 기준 <button type="button" class="tip-btn" id="btnTipJasi" aria-label="자시 기준 안내">?</button></span>' +
               '<div class="seg" id="segJasi"><button type="button" data-v="joja" class="on">조자시</button><button type="button" data-v="yaja">야자시</button></div>' +
-              '<p class="jasi-tip">전통·정동찬 기준: <b>조자시 권장</b> — 자시(23:00~01:00)가 지나면 일주도 다음 날로. 야자시는 일주를 그날로 두고 시주만 다음 날 자시로 계산.</p>' +
-              '<div class="tipbox" id="tipJasi" hidden>정동찬 선생님은 <b>조자시를 강력히 지지</b>합니다: "동양학 기준 자시(한국 동경시 보정)가 넘으면 일주도 다음 날로 넘어가야 논리적". 반대로 야자시는 23:00~24:00 사이 태어난 사람의 일주를 그날로 둡니다. 자시 출생이 아니면 두 기준의 결과는 같습니다.</div>' +
+              '<p class="jasi-tip">전통 기준: <b>조자시 권장</b> — 자시(23:00~01:00)가 지나면 일주도 다음 날로. 야자시는 일주를 그날로 두고 시주만 다음 날 자시로 계산.</p>' +
+              '<div class="tipbox" id="tipJasi" hidden>조자시는 동양학의 전통 기준(한국 표준시 보정)대로 자시가 넘어가는 순간 일주도 다음 날로 넘기는 방식입니다. 야자시는 23:00~24:00 출생자의 일주를 그날로 둡니다. 자시 출생이 아니면 두 기준의 결과는 같습니다.</div>' +
             '</div>' +
           '</div>' +
           '<div class="input-actions"><button class="btn ghost sm" id="btnSave" type="button">＋ 이 명식 저장</button><button class="btn ghost sm" id="btnReset" type="button">초기화</button></div>' +
@@ -1468,58 +1868,96 @@ var DWMyeongri = (function () {
         '<div id="resArea"></div>' +
       '</section>' +
 
+      '<section class="panel" id="panel-compat">' +
+        '<div class="card" id="compatInputCard">' +
+          '<div class="input-head"><h2>두 사람 궁합 분석</h2><span class="mini-note">입력 즉시 자동 계산</span></div>' +
+          '<div class="compat-grid">' +
+            '<div class="cp-box a">' +
+              '<div class="cp-title"><span class="cp-badge">나</span><b>본인 명식</b></div>' +
+              '<label class="field"><span>어떤 명식으로 볼까요</span><select id="cASource"></select></label>' +
+              '<div class="cp-preview" id="cAPreview"></div>' +
+            '</div>' +
+            '<div class="cp-box b">' +
+              '<div class="cp-title"><span class="cp-badge b">상대</span><b>상대방 명식</b></div>' +
+              '<div class="form-grid">' +
+                '<label class="field wide"><span>이름·메모 <small style="font-weight:600;color:var(--muted)">(선택)</small></span><input id="cBName" type="text" maxlength="24" placeholder="예: 배우자, 동업자" autocomplete="off"></label>' +
+                '<div class="field"><span>성별</span><div class="seg" id="segBG"><button type="button" data-v="F" class="on">여</button><button type="button" data-v="M">남</button></div></div>' +
+                '<div class="field"><span>력(달력)</span><div class="seg" id="segBCal"><button type="button" data-v="solar" class="on">양력</button><button type="button" data-v="lunar">음력</button></div></div>' +
+                '<label class="field wide"><span>생년월일</span><input id="cBDate" type="date" min="1900-01-01" max="2050-12-31"></label>' +
+                '<div class="field"><span>출생 시간</span><input id="cBTime" type="time" value="12:00"><label class="chk" id="cBWrapLeap" hidden><input type="checkbox" id="cBLeap"><span>윤달</span></label></div>' +
+                '<div class="field"><span>시간 모름</span><label class="chk"><input type="checkbox" id="cBUnknown"><span>시간 모름 (시주 제외)</span></label></div>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+          '<p class="err" id="compatErr" hidden></p>' +
+        '</div>' +
+        '<div id="compatArea"></div>' +
+      '</section>' +
+
+      '<section class="panel" id="panel-iljin"><div id="iljinArea"></div></section>' +
+
       '<section class="panel" id="panel-daeun"><div id="dwArea"></div></section>' +
 
       '<section class="panel" id="panel-learn">' +
         '<div class="learn-sub" id="learnSub">' +
-          '<button type="button" data-ls="basic" class="on">① 기초</button>' +
-          '<button type="button" data-ls="sipsin">② 십신·격국·용신</button>' +
-          '<button type="button" data-ls="hapchung">③ 합충형파해</button>' +
-          '<button type="button" data-ls="notes">④ 내 학습 노트</button>' +
-          '<button type="button" data-ls="roadmap">⑤ 추천 로드맵</button>' +
-          '<button type="button" data-ls="teachers">⑥ 스승님 5선</button>' +
+          '<button type="button" data-ls="frame" class="on">① 4대 통변</button>' +
+          '<button type="button" data-ls="basic">② 기초</button>' +
+          '<button type="button" data-ls="sipsin">③ 십신·격국·용신</button>' +
+          '<button type="button" data-ls="hapchung">④ 합충형파해</button>' +
+          '<button type="button" data-ls="roadmap">⑤ 학습 로드맵</button>' +
+          '<button type="button" data-ls="notes">⑥ 내 학습 노트</button>' +
         '</div>' +
-        '<div class="card learn-panel on" id="ls-basic">' + learnBasicHTML() + '</div>' +
+        '<div class="card learn-panel on" id="ls-frame">' +
+          '<h3>동월 4대 통변 프레임 <small>같은 명식을 네 각도에서 읽는 자체 규칙</small></h3>' +
+          '<p class="hint">명식 풀이 결과의 <b>동월 4대 통변 리포트</b>는 아래 네 프레임을 그대로 적용해 자동으로 풀어냅니다.</p>' +
+          frameCardsHTML() +
+        '</div>' +
+        '<div class="card learn-panel" id="ls-basic">' + learnBasicHTML() + '</div>' +
         '<div class="card learn-panel" id="ls-sipsin">' + learnSipsinHTML() + '</div>' +
         '<div class="card learn-panel" id="ls-hapchung">' + learnHapchungHTML() + '</div>' +
+        '<div class="card learn-panel" id="ls-roadmap">' + learnRoadmapHTML() + '</div>' +
         '<div class="card learn-panel" id="ls-notes">' +
-          '<h3>내 학습 노트 <small>내 자료·강의 요약을 스승님 태그와 함께 저장</small></h3>' +
+          '<h3>내 학습 노트 <small>주제 태그와 함께 저장 — 이 기기에 보관</small></h3>' +
           '<div class="note-form">' +
-            '<label class="field wide"><span>제목</span><input id="nTitle" type="text" maxlength="80" placeholder="예: 진짜 편관 강의 요약"></label>' +
-            '<label class="field"><span>스승님·태그</span><select id="nTag"><option value="">선택 안 함</option><option>정동찬</option><option>석우당</option><option>명지현</option><option>유진석</option><option>사주세요</option><option>내 자료</option><option>기타</option></select></label>' +
-            '<label class="field"><span>출처 (링크·강의명)</span><input id="nSrc" type="text" maxlength="120" placeholder="유튜브 링크 또는 강의 제목"></label>' +
-            '<label class="field wide"><span>내용</span><textarea id="nBody" placeholder="강의에서 배운 핵심·내 자료 요약을 적어 두세요."></textarea></label>' +
+            '<label class="field wide"><span>제목</span><input id="nTitle" type="text" maxlength="80" placeholder="예: 식상생재 사례 정리"></label>' +
+            '<label class="field"><span>주제 태그</span><select id="nTag"><option value="">선택 안 함</option>' + NOTE_TAGS.map(function (t) { return '<option>' + t + '</option>'; }).join("") + '</select></label>' +
+            '<label class="field"><span>출처 (링크·강의명)</span><input id="nSrc" type="text" maxlength="120" placeholder="출처 링크 또는 메모"></label>' +
+            '<label class="field wide"><span>내용</span><textarea id="nBody" placeholder="배운 핵심·내 명식에 적용한 내용을 적어 두세요."></textarea></label>' +
           '</div>' +
           '<div class="input-actions"><button class="btn primary sm" id="btnNoteSave" type="button">노트 저장</button><button class="btn ghost sm" id="btnNoteCancel" type="button" hidden>수정 취소</button></div>' +
-          '<div id="noteList" style="margin-top:10px"></div>' +
-        '</div>' +
-        '<div class="card learn-panel" id="ls-roadmap">' + learnRoadmapHTML() + '</div>' +
-        '<div class="card learn-panel" id="ls-teachers">' +
-          '<h3>구독 스승님 5선 학습관 <small>공개 확인 정보 · 노트 연결</small></h3>' +
-          '<div class="js-teachers" id="teacherList"></div>' +
+          '<div class="note-tools"><label class="field"><span>태그 필터</span><select id="noteFilter"><option value="">전체</option>' + NOTE_TAGS.map(function (t) { return '<option>' + t + '</option>'; }).join("") + '</select></label></div>' +
+          '<div id="noteList" class="js-notes" style="margin-top:6px"></div>' +
         '</div>' +
       '</section>' +
 
       '<section class="panel" id="panel-saved">' +
-        '<div class="card"><h3>저장한 명식 <small>이 기기에 영구 보관(localStorage)</small></h3><div id="savedList"></div></div>' +
+        '<div class="card"><h3>저장한 명식 <small>이 기기에 보관 · 불러오기 / 궁합 상대로 보내기</small></h3><div id="savedList"></div></div>' +
+        '<div class="card"><h3>내 학습 노트 <small>주제 태그별 정리</small></h3><div id="savedNotes" class="js-notes"></div></div>' +
       '</section>' +
       '<p class="disclaimer">※ 동월 명리학은 전통 명리 규칙을 구현한 <b>참고·학습용</b> 도구입니다. 미래를 단정하지 않으며, 중요한 결정은 본인의 판단과 전문가 상담을 함께 하세요. 음력 변환·절기 시각은 1900~2050년 범위를 지원합니다.</p>' +
-      '<div style="display:flex;gap:8px;flex-wrap:wrap;margin:0 2px 10px"><button class="btn ghost sm" id="btnShare2" type="button">🔗 동월 명리학 공유하기</button><a class="btn ghost sm" href="' + WEB_URL + '" target="_blank" rel="noopener">🌐 공식 홈페이지</a></div>' +
+      '<div class="foot-links"><button class="btn ghost sm" id="btnShare2" type="button">🔗 동월 명리학 공유하기</button><a class="btn ghost sm" href="' + WEB_URL + '" target="_blank" rel="noopener">🌐 공식 홈페이지</a></div>' +
       '<div class="toast" id="dwToast" role="status" aria-live="polite"></div>';
   }
 
   /* ---------- 상태 ---------- */
   var state = {
-    input: null, res: null, curDw: null, tab: "chart", learnSub: "basic",
-    editingNote: null, deleteArm: null, deleteChartArm: null, mounted: false
+    input: null, res: null, curDw: null, tab: "chart", learnSub: "frame",
+    editingNote: null, deleteArm: null, deleteChartArm: null, mounted: false,
+    partner: null, compatSource: "__current__", compatRes: null, noteFilter: ""
   };
   var DEFAULT_INPUT = { name: "", gender: "M", cal: "solar", y: 1978, m: 5, d: 23, hh: 12, mm: 0, timeKnown: false, kor30: true, jasi: "joja" };
   var EXAMPLE_INPUT = { name: "기준 예시", gender: "M", cal: "solar", y: 2026, m: 12, d: 30, hh: 21, mm: 10, timeKnown: true, kor30: true, jasi: "joja" };
+  var DEFAULT_PARTNER = { name: "", gender: "F", cal: "solar", y: 1990, m: 1, d: 1, hh: 12, mm: 0, timeKnown: false, kor30: true, jasi: "joja", leap: false };
 
   function loadProfile() {
     var raw = lsGet(K_PROFILE);
     if (raw) { try { var o = JSON.parse(raw); if (o && o.y) return o; } catch (e) {} }
-    return JSON.parse(JSON.stringify(DEFAULT_INPUT));
+    return clone(DEFAULT_INPUT);
+  }
+  function loadPartner() {
+    var raw = lsGet(K_PARTNER);
+    if (raw) { try { var o = JSON.parse(raw); if (o && o.y) return o; } catch (e) {} }
+    return clone(DEFAULT_PARTNER);
   }
   function saveProfile() { lsSet(K_PROFILE, JSON.stringify(state.input)); }
 
@@ -1587,20 +2025,20 @@ var DWMyeongri = (function () {
     if (!res.ok) { errEl.hidden = false; errEl.textContent = res.err || "계산할 수 없습니다."; $("resArea").innerHTML = ""; $("dwArea").innerHTML = ""; state.res = null; return; }
     errEl.hidden = true;
     state.res = res;
-    // 현재 대운 유지 (명식이 바뀌면 curDw = 현재 대운)
     state.curDw = res.curDw;
     renderResult(res);
     renderDaewun(res, state.curDw);
+    renderIljin();
+    if ($("compatArea")) recalcCompat(true);
   }
   function scheduleRecalc() { clearTimeout(calcTimer); calcTimer = setTimeout(function () { recalc(false); }, 140); }
 
   function pillarHTML(p) {
-    if (!p) return '<div class="pillar none"><div class="p-pos">時 <small>시</small></div><div class="p-empty">시간<br>미상</div></div>';
-    var e1 = p.stemElem, e2 = p.zhiElem;
+    if (!p) return '<div class="pillar none"><div class="p-head"><span class="p-pos">時 <small>시</small></span></div><div class="p-empty">시간<br>미상</div></div>';
+    var e1 = p.stemElem;
     var hid = p.hidden.map(function (h) { return '<span class="hs e' + T.GAN_ELEM[h.stem] + '">' + h.char + '</span>'; }).join("");
     return '<div class="pillar e' + e1 + '">' +
-      (p.key === "day" ? '<span class="p-day">일간</span>' : '') +
-      '<div class="p-pos">' + POS_HAN[p.pos] + ' <small>' + p.pos + '</small></div>' +
+      '<div class="p-head"><span class="p-pos">' + POS_HAN[p.pos] + ' <small>' + p.pos + '</small></span>' + (p.key === "day" ? '<span class="p-day">일간</span>' : '') + '</div>' +
       '<div class="p-tg">' + esc(p.tenGod) + '</div>' +
       '<div class="p-char">' + p.gan + '</div>' +
       '<div class="p-plus"></div>' +
@@ -1644,11 +2082,11 @@ var DWMyeongri = (function () {
   var TAG_LABEL = { ok: "확인", warn: "주의", info: "해석", muted: "참고" };
 
   function reportHTML(res) {
-    var h = '<div class="report-head"><h2>4관점 자동 통변 리포트</h2><span>규칙 기반 · 사주 명식 바로 아래에 즉시 표시</span></div>' +
-      '<p class="report-intro">같은 명식을 <b>정동찬</b>(현대·논리) · <b>석우당</b>(정통·체계) · <b>명지현</b>(인문·실천) · <b>유진석</b>(실전·시주·대운) 네 관점의 규칙으로 각각 풀었습니다. 사주세요 선생님은 공개 자료가 확인되면 추가됩니다.</p>';
+    var h = '<div class="report-head"><h2>동월 4대 통변 리포트</h2><span>규칙 기반 자동 통변 · 명식 바로 아래 즉시 표시</span></div>' +
+      '<p class="report-intro"><b>동월 명리학</b> 자체 4대 프레임으로 같은 명식을 네 각도에서 풀었습니다 — <b>01 구조·논리 분석</b> · <b>02 정통·십성궁합</b> · <b>03 인문·실천 경영</b> · <b>04 실전·시주/대운 흐름</b>.</p>';
     res.reports.forEach(function (blk) {
       h += '<div class="rcard" style="--rc:' + blk.color + '" data-rkey="' + blk.key + '">' +
-        '<button type="button" class="rcard-head"><span class="rdot"></span><span class="rname">' + esc(blk.master) + '</span><span class="rstyle">' + esc(blk.style) + '</span><span class="rarrow">▾</span></button>' +
+        '<button type="button" class="rcard-head"><span class="rdot"></span><span class="rname">' + esc(blk.title) + '</span><span class="rstyle">' + esc(blk.style) + '</span><span class="rarrow">▾</span></button>' +
         '<div class="rcard-body">';
       blk.items.forEach(function (it) {
         h += '<div class="ritem"><div class="rt"><span class="rtag ' + it.s + '">' + (TAG_LABEL[it.s] || "해석") + '</span>' + esc(it.t) + '</div><p>' + esc(it.text) + '</p></div>';
@@ -1664,7 +2102,6 @@ var DWMyeongri = (function () {
     var lunStr = lun ? ("음력 " + lun.y + "." + pad2(lun.m) + "." + pad2(lun.d) + (lun.leap ? " (윤달)" : "")) : "음력 —";
     var age = (res.now.y - res.solar.y);
     var s = "";
-    // 헤더 카드
     s += '<div class="card res-head">' +
       '<div class="res-date">' + (I.name ? '<span style="color:var(--gold)">' + esc(I.name) + '</span> · ' : '') + '양력 ' + res.solar.y + '.' + pad2(res.solar.m) + '.' + pad2(res.solar.d) + ' (' + res.solar.weekday + ') <small>' + lunStr + '</small></div>' +
       '<div class="chips">' +
@@ -1675,7 +2112,6 @@ var DWMyeongri = (function () {
         '<span class="chip">자시 ' + (I.jasi === "joja" ? "조자시" : "야자시") + '</span>' +
       '</div></div>';
 
-    // 명식표
     s += '<div class="card">' +
       '<h3>사주 명식표 <small>時 · 日 · 月 · 年 — 일간 기준 십신</small></h3>' +
       '<div class="pillars">' + pillarHTML(res.hourPillar) + pillarHTML(res.dayPillar) + pillarHTML(res.monthPillar) + pillarHTML(res.yearPillar) + '</div>' +
@@ -1692,7 +2128,6 @@ var DWMyeongri = (function () {
     }
     s += '</div>';
 
-    // 오행 + 조후/신강약/격국
     var total = res.count8Total;
     s += '<div class="two-col">';
     s += '<div class="card"><h3>오행 분포 <small>' + total + '글자 기준 · 가중치는 지장간 일수 반영</small></h3>' +
@@ -1702,7 +2137,7 @@ var DWMyeongri = (function () {
       s += '<div class="bar-row e' + e + '"><span class="bl">' + T.ELEM[e] + '</span><div class="bar-track"><div class="bar-fill" style="width:' + pct + '%"></div></div><span class="bv">' + res.count8[e] + '개 · ' + pct + '%</span></div>';
     }
     s += '</div></div>' +
-      '<p class="hint">가중치: ' + [0, 1, 2, 3, 4].map(function (e) { return T.ELEM[e] + ' ' + res.weightedPct[e] + '%'; }).join(' · ') + '</p></div>';
+      '<p class="hint">가중치: ' + [0, 1, 2, 3, 4].map(function (e2) { return T.ELEM[e2] + ' ' + res.weightedPct[e2] + '%'; }).join(' · ') + '</p></div>';
 
     s += '<div class="card"><h3>조후 · 신강약 · 격국 <small>간이 규칙 기반 참고 지표</small></h3>' +
       '<div class="gv">' + res.johoo.label + ' <small>조후 점수 ' + res.johoo.score + ' (냉습 ↔ 조열)</small></div>' +
@@ -1721,16 +2156,13 @@ var DWMyeongri = (function () {
       '</div>';
     s += '</div>';
 
-    // 합충
     s += '<div class="card"><h3>합 · 충 · 형 · 파 · 해 <small>원국 4기둥 기준</small></h3><div class="rel-list">' + relationChips(res) + '</div></div>';
 
-    // 4관점 리포트
     s += reportHTML(res);
 
-    s += '<p class="disclaimer">이 리포트는 위 명리 규칙을 자동 적용한 참고 자료입니다. 같은 명식이라도 해석 관점(학파)에 따라 달라질 수 있습니다.</p>';
+    s += '<p class="disclaimer">이 리포트는 위 명리 규칙을 자동 적용한 참고 자료입니다. 같은 명식이라도 해석 관점에 따라 달라질 수 있습니다.</p>';
 
     $("resArea").innerHTML = s;
-    // 아코디언 토글
     Array.prototype.forEach.call($("resArea").querySelectorAll(".rcard-head"), function (btn) {
       btn.addEventListener("click", function () { btn.parentNode.classList.toggle("closed"); });
     });
@@ -1765,13 +2197,13 @@ var DWMyeongri = (function () {
     var dsel = dw.list[curIdx];
     var sw = dw.sewoonFor(curIdx);
     h += '<div class="card"><h3>' + dsel.gan + dsel.zhiChar + ' 대운 기준 세운 10년 <small>' + dsel.startLabel + ' 시작 · ' + dsel.tenGod + ' · ' + dsel.stage + '</small></h3><div class="sw-grid">';
-    sw.forEach(function (s) {
-      var now = (s.year === res.now.y);
+    sw.forEach(function (swd) {
+      var now = (swd.year === res.now.y);
       h += '<div class="sw-item' + (now ? " now" : "") + '">' +
-        '<div class="sy">' + s.year + ' · ' + s.age + '세' + (now ? ' ●' : '') + '</div>' +
-        '<div class="sgz">' + s.gan + s.zhiChar + '</div>' +
-        '<div class="stg">' + s.tenGod + '</div>' +
-        '<div class="sst">' + s.tenGodZhi + ' · ' + s.stage + '</div></div>';
+        '<div class="sy">' + swd.year + ' · ' + swd.age + '세' + (now ? ' ●' : '') + '</div>' +
+        '<div class="sgz">' + swd.gan + swd.zhiChar + '</div>' +
+        '<div class="stg">' + swd.tenGod + '</div>' +
+        '<div class="sst">' + swd.tenGodZhi + ' · ' + swd.stage + '</div></div>';
     });
     h += '</div><p class="hint">세운은 선택한 대운의 시작 연도부터 10년입니다. 대운 카드를 누르면 그 대운 기준 세운으로 바뀝니다.</p></div>';
     $("dwArea").innerHTML = h;
@@ -1780,58 +2212,202 @@ var DWMyeongri = (function () {
     });
   }
 
-  /* ---------- 스승님 5선 ---------- */
-  function renderTeachers() {
-    var boxes = document.querySelectorAll(".js-teachers");
-    if (!boxes.length) return;
-    var sj = { url: "", memo: "" };
-    var raw = lsGet(K_SAJUSEO); if (raw) { try { sj = JSON.parse(raw) || sj; } catch (e) {} }
+  /* ---------- 궁합 ---------- */
+  var compatTimer = null;
+  function scheduleCompat() { clearTimeout(compatTimer); compatTimer = setTimeout(function () { recalcCompat(false); }, 140); }
+
+  function buildCompatSource() {
+    var sel = $("cASource"); if (!sel) return;
+    var cur = state.input;
+    var opts = [{ v: "__current__", t: "지금 입력한 명식" + (cur.name ? " · " + cur.name : "") + " (" + cur.y + "." + pad2(cur.m) + "." + pad2(cur.d) + ")" }];
+    getCharts().forEach(function (c) { opts.push({ v: "chart:" + c._key, t: "저장 · " + c.name + " (" + c.summary + ")" }); });
+    var found = false;
+    opts.forEach(function (o) { if (o.v === state.compatSource) found = true; });
+    if (!found) state.compatSource = "__current__";
+    sel.innerHTML = opts.map(function (o) { return '<option value="' + esc(o.v) + '"' + (o.v === state.compatSource ? " selected" : "") + '>' + esc(o.t) + '</option>'; }).join("");
+  }
+  function getCompatAInput() {
+    if (state.compatSource && state.compatSource.indexOf("chart:") === 0) {
+      var key = state.compatSource.slice(6);
+      try { var o = JSON.parse(lsGet(key)); if (o && o.input) return clone(o.input); } catch (e) {}
+    }
+    return clone(state.input);
+  }
+  function syncCompatForm(rebuild) {
+    var P = state.partner;
+    if (rebuild || !$("cASource").options.length) buildCompatSource();
+    $("cBName").value = P.name || "";
+    $("cBDate").value = P.y + "-" + pad2(P.m) + "-" + pad2(P.d);
+    $("cBTime").value = pad2(P.hh || 0) + ":" + pad2(P.mm || 0);
+    $("cBUnknown").checked = !P.timeKnown;
+    $("cBLeap").checked = !!P.leap;
+    setSeg("segBG", P.gender);
+    setSeg("segBCal", P.cal);
+    $("cBTime").disabled = !P.timeKnown;
+    $("cBWrapLeap").hidden = P.cal !== "lunar";
+  }
+  function readCompatB() {
+    var P = state.partner;
+    P.name = $("cBName").value.trim();
+    var dv = $("cBDate").value;
+    if (dv && /^\d{4}-\d{2}-\d{2}$/.test(dv)) { var p = dv.split("-"); P.y = +p[0]; P.m = +p[1]; P.d = +p[2]; }
+    var tv = $("cBTime").value;
+    if (tv && /^\d{2}:\d{2}/.test(tv)) { var q = tv.split(":"); P.hh = +q[0]; P.mm = +q[1]; }
+    P.timeKnown = !$("cBUnknown").checked;
+    P.leap = $("cBLeap").checked;
+    return P;
+  }
+
+  function recalcCompat(skipSave) {
+    var area = $("compatArea"); if (!area) return;
+    var P = readCompatB();
+    if (!skipSave) lsSet(K_PARTNER, JSON.stringify(P));
+    var errEl = $("compatErr");
+    if (P.y < 1900 || P.y > 2050) { errEl.hidden = false; errEl.textContent = "상대방 생년월일은 1900~2050년 범위에서 입력해 주세요."; area.innerHTML = ""; return; }
+    var A = getCompatAInput();
+    var c = DW.computeCompat(A, P);
+    if (!c.ok) { errEl.hidden = false; errEl.textContent = c.err || "궁합을 계산할 수 없습니다."; area.innerHTML = ""; state.compatRes = null; return; }
+    errEl.hidden = true;
+    state.compatRes = c;
+    var ap = $("cAPreview");
+    if (ap) ap.innerHTML = '<div class="cp-prev-gz"><span class="e' + c.a.dayElem + '">' + c.a.dayGan + '</span><span class="e' + c.a.dayZhiElem + '">' + c.a.dayZhiChar + '</span></div><div class="cp-prev-t"><b>일간 ' + c.a.dayGan + '(' + T.ELEM[c.a.dayElem] + ')</b><span>' + esc(c.a.solar) + '</span><span>四柱 ' + esc(c.a.ganZhiLine) + '</span><span>오행 ' + [0, 1, 2, 3, 4].map(function (e) { return T.ELEM[e] + c.a.count8[e]; }).join(" ") + '</span></div>';
+    renderCompatResult(c);
+  }
+
+  function compRowHTML(title, me, other, otherName) {
+    var h = '<div class="comp-row"><div class="cr-head"><b>' + title + '</b><span class="cr-score">' + me.score + '<small>%</small></span></div><div class="cps-bar"><span style="width:' + me.score + '%"></span></div>';
+    if (me.balanced) h += '<p class="cr-note">원국 오행이 이미 고루 갖춰짐 — 상대와의 보완보다 균형을 유지하는 것이 관건</p>';
+    else {
+      var def = [];
+      if (me.missing.length) def.push("없는 오행 " + me.missing.map(function (e) { return T.ELEM[e]; }).join("·"));
+      if (me.weak.length) def.push("약한 오행 " + me.weak.map(function (e) { return T.ELEM[e]; }).join("·"));
+      h += '<p class="cr-note">' + def.join(" · ") + '</p>';
+      if (me.filled.length) h += '<div class="chips">' + me.filled.map(function (f) { return '<span class="chip ec e' + f.e + '">' + otherName + '가 ' + T.ELEM[f.e] + ' ' + f.level + '</span>'; }).join("") + '</div>';
+      else h += '<p class="cr-note">' + otherName + '에게도 보완되는 오행이 없음 — 습관·환경으로 보완하세요</p>';
+    }
+    return h + '</div>';
+  }
+
+  function tipList(arr) { return '<ul>' + arr.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join("") + '</ul>'; }
+
+  function renderCompatResult(c) {
+    var area = $("compatArea"); if (!area) return;
+    var a = c.a, b = c.b;
+    var aName = a.name || "나", bName = b.name || "상대";
+    var h = '';
+    h += '<div class="card cp-result">' +
+      '<div class="cp-vs">' +
+        '<div class="cp-person a"><span class="cp-role">나</span><b>' + esc(aName) + '</b><div class="cp-gz"><span class="e' + a.dayElem + '">' + a.dayGan + '</span><span class="e' + a.dayZhiElem + '">' + a.dayZhiChar + '</span></div><div class="cp-meta">' + esc(a.solar) + ' · 일주 ' + a.dayGZ + ' · 일간 ' + T.ELEM[a.dayElem] + '</div><div class="cp-four">' + esc(a.ganZhiLine) + '</div></div>' +
+        '<div class="cp-mid" aria-hidden="true">×</div>' +
+        '<div class="cp-person b"><span class="cp-role">상대</span><b>' + esc(bName) + '</b><div class="cp-gz"><span class="e' + b.dayElem + '">' + b.dayGan + '</span><span class="e' + b.dayZhiElem + '">' + b.dayZhiChar + '</span></div><div class="cp-meta">' + esc(b.solar) + ' · 일주 ' + b.dayGZ + ' · 일간 ' + T.ELEM[b.dayElem] + '</div><div class="cp-four">' + esc(b.ganZhiLine) + '</div></div>' +
+      '</div>' +
+      '<div class="cp-score tone-' + c.overall.tone + '"><div class="cps-num">' + c.overall.score + '<small>점</small></div><div class="cps-body"><b>' + esc(c.overall.label) + '</b><div class="cps-bar"><span style="width:' + c.overall.score + '%"></span></div><div class="cps-sub">일간 ' + esc(c.gan.label) + ' · 일지 ' + (c.zhi.rels.length ? esc(c.zhi.rels.map(function (r) { return r.label; }).join(", ")) : "두드러진 관계 없음") + ' · 오행 보완 ' + c.comp.score + '%</div></div></div>' +
+      '</div>';
+
+    h += '<div class="card cp-panel"><h3><span class="cpt-no">①</span> 일간 오행 상생·상극 · 천간합/충</h3>' +
+      '<div class="cp-big"><span class="e' + a.dayElem + '">' + a.dayGan + '</span><small>' + T.ELEM[a.dayElem] + '</small><em>×</em><span class="e' + b.dayElem + '">' + b.dayGan + '</span><small>' + T.ELEM[b.dayElem] + '</small></div>' +
+      '<div class="cp-big-label">' + esc(c.gan.label) + '</div><p class="cp-note">' + esc(c.gan.note) + '</p></div>';
+
+    h += '<div class="card cp-panel"><h3><span class="cpt-no">②</span> 일지 육합·삼합·충·형·해</h3>' +
+      '<div class="cp-big"><span class="e' + a.dayZhiElem + '">' + a.dayZhiChar + '</span><em>×</em><span class="e' + b.dayZhiElem + '">' + b.dayZhiChar + '</span></div>';
+    if (c.zhi.rels.length) {
+      h += '<div class="cp-rels">';
+      c.zhi.rels.forEach(function (r) {
+        var cls = (r.type === "yukhap" || r.type === "samhap") ? "hap" : (r.type === "chung" || r.type === "hyeong") ? "chung" : "";
+        h += '<div class="cp-rel ' + cls + '"><b>' + esc(r.label) + '</b><span>' + esc(r.note) + '</span></div>';
+      });
+      h += '</div>';
+    } else h += '<p class="cp-note">일지에 육합·삼합·충·형·해·파가 없음 — 두드러진 마찰이나 강한 끌림 없이 담백한 조합입니다.</p>';
+    h += '</div>';
+
+    h += '<div class="card cp-panel"><h3><span class="cpt-no">③</span> 두 사람 오행 보완도 <small>부족한 오행을 상대가 채워 주는지</small></h3>' +
+      '<div class="comp-grid">' +
+        compRowHTML(bName + ' → ' + aName, c.comp.a, b, bName) +
+        compRowHTML(aName + ' → ' + bName, c.comp.b, a, aName) +
+      '</div>' +
+      '<div class="subhead">두 사람 합산 오행 분포</div><div class="bars">';
+    var combTotal = c.combined.reduce(function (x, y) { return x + y; }, 0) || 1;
+    for (var e = 0; e < 5; e++) {
+      var pct = Math.round(c.combined[e] / combTotal * 100);
+      h += '<div class="bar-row e' + e + '"><span class="bl">' + T.ELEM[e] + '</span><div class="bar-track"><div class="bar-fill" style="width:' + pct + '%"></div></div><span class="bv">' + c.combined[e] + '개 · ' + pct + '%</span></div>';
+    }
+    h += '</div></div>';
+
+    h += '<div class="card cp-panel"><h3><span class="cpt-no">④</span> 관계 팁 <small>연애·비즈니스·동업</small></h3><div class="tip-grid">' +
+      '<div class="tip-box love"><b>💞 연애·결혼</b>' + tipList(c.tips.love) + '</div>' +
+      '<div class="tip-box biz"><b>🤝 비즈니스·동업</b>' + tipList(c.tips.biz) + '</div>' +
+      '<div class="tip-box conflict"><b>⚖️ 갈등 관리</b>' + tipList(c.tips.conflict) + '</div>' +
+      '</div></div>';
+
+    h += '<p class="disclaimer">※ 궁합 지표는 일간 오행·천간합충, 일지 합충형해, 오행 보완도 규칙으로 계산한 <b>참고용</b> 지표입니다. 관계의 실제는 대화와 선택에 달려 있습니다.</p>';
+    area.innerHTML = h;
+  }
+
+  /* ---------- 오늘의 일진 ---------- */
+  function iljinDayHTML(it) {
+    var relTag = it.relTag || "무";
+    var tagClass = relTag === "길" ? "good" : relTag === "주의" ? "caution" : "neutral";
+    var tagTxt = relTag === "길" ? "합 · 길일 참고" : relTag === "주의" ? "충형 · 주의" : "무난";
+    var rels = (it.zhiRels || []).map(function (r) { return r.label; }).join(" · ");
+    return '<div class="ij-day ' + tagClass + (it.isToday ? ' today' : '') + '">' +
+      '<div class="ijd-top"><b>' + it.m + '.' + it.d + ' (' + it.weekday + ')</b>' + (it.isToday ? '<span class="ijd-now">오늘</span>' : '') + '</div>' +
+      '<div class="ijd-gz"><span class="e' + it.dayElem + '">' + it.dayGan + '</span><span class="e' + it.dayZhiElem + '">' + it.dayZhiChar + '</span></div>' +
+      '<div class="ijd-tg">' + esc(it.tenGod || "") + '</div>' +
+      '<div class="ijd-rel">' + esc(rels || "—") + '</div>' +
+      '<span class="ijd-tag ' + tagClass + '">' + tagTxt + '</span>' +
+      '</div>';
+  }
+
+  function renderIljin() {
+    var box = $("iljinArea"); if (!box) return;
+    var res = state.res;
+    var myStem = res ? res.dayStem : null, myZhi = res ? res.dayZhi : null;
+    var now = new Date();
+    var ty = now.getFullYear(), tm = now.getMonth() + 1, td = now.getDate();
+    var today = DW.iljinInfo(ty, tm, td, myStem, myZhi);
+    today.isToday = true;
+    var week = DW.iljinWeek(ty, tm, td, 7, myStem, myZhi);
+    week[0].isToday = true;
+    var myLabel = res ? (T.GAN[res.dayStem] + T.ZHI[res.dayZhi] + " 일주 · 일간 " + T.GAN[res.dayStem] + "(" + T.ELEM[res.dayStem] + ") · 일지 " + T.ZHI[res.dayZhi] + "(" + T.ZHI_ELEM[res.dayZhi] + ")") : "내 명식 미입력";
     var h = "";
-    TEACHERS.forEach(function (t) {
-      if (t.waiting) {
-        h += '<div class="teacher waiting" data-tkey="' + t.key + '">' +
-          '<div class="th"><b>' + esc(t.name) + '</b><span class="tsub">' + esc(t.sub) + '</span></div>' +
-          '<p>' + esc(t.desc) + '</p>' +
-          '<div class="tinline">' +
-            '<label class="field"><span>채널·영상 URL</span><input type="url" data-sj-url placeholder="https://www.youtube.com/..." value="' + esc(sj.url || "") + '"></label>' +
-            '<label class="field"><span>핵심 주제·메모</span><input type="text" data-sj-memo maxlength="200" placeholder="예: 일주론 중심, 신살 강의 등" value="' + esc(sj.memo || "") + '"></label>' +
-          '</div>' +
-          '<div class="tact"><button type="button" class="btn ghost sm" data-sj-save>저장</button><button type="button" class="btn ghost sm" data-note-teacher="사주세요">노트 연결</button></div>' +
-          '</div>';
-      } else {
-        h += '<div class="teacher" data-tkey="' + t.key + '">' +
-          '<div class="th"><b>' + esc(t.name) + '</b><span class="tsub">' + esc(t.sub) + '</span><a class="tlink" href="' + esc(t.url) + '" target="_blank" rel="noopener">유튜브 열기 ↗</a></div>' +
-          '<p>' + esc(t.desc) + '</p>' +
-          '<div class="tchips">' + t.chips.map(function (c) { return '<span>' + esc(c) + '</span>'; }).join("") + '</div>' +
-          '<div class="tact"><button type="button" class="btn ghost sm" data-note-teacher="' + esc(t.name.split(" ")[0]) + '">＋ 이 스승님 강의 노트 쓰기</button></div>' +
-          '</div>';
-      }
+    h += '<div class="card ij-hero">' +
+      '<div class="ij-date"><small>오늘의 일진 · ' + ty + '년 ' + tm + '월 ' + td + '일 ' + today.weekday + '요일 · 절기 ' + esc(today.termName) + ' 이후</small>' +
+      '<div class="ij-main"><span class="ij-gz"><b class="e' + today.dayElem + '">' + today.dayGan + '</b><b class="e' + today.dayZhiElem + '">' + today.dayZhiChar + '</b></span>' +
+      '<div class="ij-main-t"><b>' + T.ELEM[today.dayElem] + ' · ' + T.ELEM[today.dayZhiElem] + ' 일진</b><span>' + (today.tenGod ? '내 일간 기준 <b>' + esc(today.tenGod) + '</b> · 지지 <b>' + esc(today.tenGodZhi) + '</b>' : '') + '</span></div></div>' +
+      '<p class="ij-tip">' + esc(today.tip || "") + '</p></div></div>';
+
+    var tiles = [
+      { lab: "년주", gan: T.GAN[today.yearStem], zhi: T.ZHI[today.yearZhi], ge: T.GAN_ELEM[today.yearStem], ze: T.ZHI_ELEM[today.yearZhi] },
+      { lab: "월주", gan: T.GAN[today.monthStem], zhi: T.ZHI[today.monthZhi], ge: T.GAN_ELEM[today.monthStem], ze: T.ZHI_ELEM[today.monthZhi] },
+      { lab: "일주", gan: today.dayGan, zhi: today.dayZhiChar, ge: today.dayElem, ze: today.dayZhiElem }
+    ];
+    h += '<div class="card"><h3>오늘의 사주 3주 <small>절기 기준 년·월 + 태양력 일진</small></h3><div class="ij-tiles">';
+    tiles.forEach(function (t) {
+      h += '<div class="ij-tile"><span class="ijt-lab">' + t.lab + '</span><div class="ijt-gz"><b class="e' + t.ge + '">' + t.gan + '</b><b class="e' + t.ze + '">' + t.zhi + '</b></div><span class="ijt-el">' + T.ELEM[t.ge] + ' · ' + T.ELEM[t.ze] + '</span></div>';
     });
-    Array.prototype.forEach.call(boxes, function (box) {
-      box.innerHTML = h;
-      var btnSj = box.querySelector("[data-sj-save]");
-      if (btnSj) btnSj.addEventListener("click", function () {
-        var u = box.querySelector("[data-sj-url]").value.trim(), m = box.querySelector("[data-sj-memo]").value.trim();
-        lsSet(K_SAJUSEO, JSON.stringify({ url: u, memo: m }));
-        toast(u || m ? "사주세요 정보를 저장했어요" : "비워 두었어요");
-        renderTeachers();
-      });
-      Array.prototype.forEach.call(box.querySelectorAll("[data-note-teacher]"), function (b) {
-        b.addEventListener("click", function () {
-          var nm = b.getAttribute("data-note-teacher");
-          var appEl = document.getElementById("dwApp");
-          if (appEl) {
-            switchTab("learn"); switchLearn("notes");
-            var sel = $("nTag");
-            for (var i = 0; i < sel.options.length; i++) if (sel.options[i].text === nm) sel.selectedIndex = i;
-            $("nTitle").focus();
-            appEl.scrollIntoView({ behavior: "smooth", block: "start" });
-          } else {
-            toast("학습 노트는 만세력 앱의 '학습실' 탭에서 작성할 수 있어요");
-          }
+    h += '</div></div>';
+
+    h += '<div class="card"><h3>오늘 일진 × 내 명식 <small>' + esc(myLabel) + '</small></h3>';
+    if (res) {
+      h += '<div class="ij-rel">' +
+        '<div class="ijr"><span class="ijr-l">일간 작용</span><b>' + T.GAN[res.dayStem] + ' × ' + today.dayGan + ' → ' + esc(today.tenGod || "") + '</b><span>' + esc(today.tip || "") + '</span></div>';
+      if (today.stemRel) h += '<div class="ijr"><span class="ijr-l">천간</span><b>' + esc(today.stemRel) + '</b></div>';
+      if (today.zhiRels.length) {
+        today.zhiRels.forEach(function (r) {
+          var cls = (r.type === "yukhap" || r.type === "samhap") ? "hap" : (r.type === "chung" || r.type === "hyeong") ? "chung" : "";
+          h += '<div class="ijr ' + cls + '"><span class="ijr-l">일지 ' + T.ZHI[res.dayZhi] + ' × ' + today.dayZhiChar + '</span><b>' + esc(r.label) + '</b><span>' + esc(r.note) + '</span></div>';
         });
-      });
-    });
+      } else {
+        h += '<div class="ijr"><span class="ijr-l">일지 ' + T.ZHI[res.dayZhi] + ' × ' + today.dayZhiChar + '</span><b>두드러진 합·충 없음</b><span>무난한 날 — 일상 리듬을 유지하기 좋습니다</span></div>';
+      }
+      h += '</div>';
+    } else h += '<p class="hint">명식 풀이에서 생년월일시를 입력하면 내 일간·일지와의 작용을 함께 보여 드립니다.</p>';
+    h += '</div>';
+
+    h += '<div class="card"><h3>향후 7일 간지 캘린더 <small>택일 참고 · 오늘부터 7일</small></h3><div class="ij-week">';
+    week.forEach(function (it) { h += iljinDayHTML(it); });
+    h += '</div><p class="hint">날짜·간지는 절기와 태양력 날짜 기준으로 계산합니다. 합(육합·삼합)이 드는 날은 약속·계약·관계에, 충·형이 드는 날은 이동·변화·충돌에 주의하는 <b>참고 표시</b>로만 보세요. 절기·음력 범위는 1900~2050년입니다.</p></div>';
+    box.innerHTML = h;
   }
 
   /* ---------- 학습 노트 ---------- */
@@ -1846,39 +2422,48 @@ var DWMyeongri = (function () {
     return out;
   }
   function renderNotes() {
-    var box = $("noteList"); if (!box) return;
-    var list = getNotes();
-    if (!list.length) { box.innerHTML = '<div class="empty">아직 저장한 노트가 없어요.<br>강의에서 배운 핵심을 위에 적어 스승님 태그와 함께 저장해 보세요.</div>'; return; }
+    var boxes = document.querySelectorAll(".js-notes");
+    if (!boxes.length) return;
+    var all = getNotes();
+    var list = state.noteFilter ? all.filter(function (n) { return (n.tag || "") === state.noteFilter; }) : all;
     var h = "";
-    list.forEach(function (n) {
-      var armed = (state.deleteArm === n._key);
-      h += '<div class="note-item"><div class="nt"><b>' + esc(n.t || "(제목 없음)") + '</b>' + (n.tag ? '<span class="ntag">' + esc(n.tag) + '</span>' : '') + '</div>' +
-        '<p>' + esc(n.c || "") + '</p>' +
-        '<div class="nmeta">' + (n.src ? "출처: " + esc(n.src) + " · " : "") + (n.ts ? new Date(n.ts).toLocaleDateString("ko-KR") : "") + '</div>' +
-        '<div class="nact"><button type="button" class="btn ghost sm" data-note-edit="' + esc(n._key) + '">수정</button>' +
-        '<button type="button" class="btn sm ' + (armed ? "danger" : "ghost") + '" data-note-del="' + esc(n._key) + '">' + (armed ? "한 번 더 누르면 삭제" : "삭제") + '</button></div></div>';
-    });
-    box.innerHTML = h;
-    Array.prototype.forEach.call(box.querySelectorAll("[data-note-edit]"), function (b) {
-      b.addEventListener("click", function () {
-        var key = b.getAttribute("data-note-edit"), o = null;
-        try { o = JSON.parse(lsGet(key)); } catch (e) {}
-        if (!o) return;
-        state.editingNote = key;
-        $("nTitle").value = o.t || ""; $("nBody").value = o.c || ""; $("nSrc").value = o.src || "";
-        var sel = $("nTag"); sel.value = o.tag || ""; if (sel.value !== (o.tag || "")) sel.selectedIndex = 0;
-        $("btnNoteSave").textContent = "노트 수정 저장";
-        $("btnNoteCancel").hidden = false;
-        $("nTitle").focus();
+    if (!list.length) {
+      h = '<div class="empty">' + (all.length ? "이 태그로 저장한 노트가 없어요." : "아직 저장한 노트가 없어요.<br>배운 핵심을 <b>명리 아카데미 → ⑥ 내 학습 노트</b>에 적어 주제 태그와 함께 저장해 보세요.") + '</div>';
+    } else {
+      list.forEach(function (n) {
+        var armed = (state.deleteArm === n._key);
+        h += '<div class="note-item"><div class="nt"><b>' + esc(n.t || "(제목 없음)") + '</b>' + (n.tag ? '<span class="ntag">' + esc(n.tag) + '</span>' : '') + '</div>' +
+          '<p>' + esc(n.c || "") + '</p>' +
+          '<div class="nmeta">' + (n.src ? "출처: " + esc(n.src) + " · " : "") + (n.ts ? new Date(n.ts).toLocaleDateString("ko-KR") : "") + '</div>' +
+          '<div class="nact"><button type="button" class="btn ghost sm" data-note-edit="' + esc(n._key) + '">수정</button>' +
+          '<button type="button" class="btn sm ' + (armed ? "danger" : "ghost") + '" data-note-del="' + esc(n._key) + '">' + (armed ? "한 번 더 누르면 삭제" : "삭제") + '</button></div></div>';
+      });
+    }
+    Array.prototype.forEach.call(boxes, function (box) {
+      box.innerHTML = h;
+      Array.prototype.forEach.call(box.querySelectorAll("[data-note-edit]"), function (b) {
+        b.addEventListener("click", function () { startEditNote(b.getAttribute("data-note-edit")); });
+      });
+      Array.prototype.forEach.call(box.querySelectorAll("[data-note-del]"), function (b) {
+        b.addEventListener("click", function () {
+          var key = b.getAttribute("data-note-del");
+          if (state.deleteArm !== key) { state.deleteArm = key; renderNotes(); return; }
+          lsDel(key); state.deleteArm = null; renderNotes(); toast("노트를 삭제했어요");
+        });
       });
     });
-    Array.prototype.forEach.call(box.querySelectorAll("[data-note-del]"), function (b) {
-      b.addEventListener("click", function () {
-        var key = b.getAttribute("data-note-del");
-        if (state.deleteArm !== key) { state.deleteArm = key; renderNotes(); return; }
-        lsDel(key); state.deleteArm = null; renderNotes(); toast("노트를 삭제했어요");
-      });
-    });
+  }
+  function startEditNote(key) {
+    var o = null;
+    try { o = JSON.parse(lsGet(key)); } catch (e) {}
+    if (!o) return;
+    switchTab("learn"); switchLearn("notes");
+    state.editingNote = key;
+    $("nTitle").value = o.t || ""; $("nBody").value = o.c || ""; $("nSrc").value = o.src || "";
+    var sel = $("nTag"); sel.value = o.tag || ""; if (sel.value !== (o.tag || "")) sel.selectedIndex = 0;
+    $("btnNoteSave").textContent = "노트 수정 저장";
+    $("btnNoteCancel").hidden = false;
+    $("nTitle").focus();
   }
   function resetNoteForm() {
     state.editingNote = null;
@@ -1911,11 +2496,11 @@ var DWMyeongri = (function () {
     var key = K_CHART + Date.now();
     var obj = {
       ts: Date.now(), name: res.input.name || "이름 없음",
-      input: JSON.parse(JSON.stringify(state.input)),
+      input: clone(state.input),
       summary: res.solar.y + "." + pad2(res.solar.m) + "." + pad2(res.solar.d) + (res.timeKnown ? " " + pad2(res.input.hh) + ":" + pad2(res.input.mm) : " 시간 모름"),
       gz: res.yearPillar.gan + res.yearPillar.zhiChar + " " + res.monthPillar.gan + res.monthPillar.zhiChar + " " + res.dayPillar.gan + res.dayPillar.zhiChar + (res.hourPillar ? " " + res.hourPillar.gan + res.hourPillar.zhiChar : "")
     };
-    if (lsSet(key, JSON.stringify(obj))) { toast("명식을 저장했어요 — '내 명식' 탭에서 볼 수 있어요"); renderSaved(); }
+    if (lsSet(key, JSON.stringify(obj))) { toast("명식을 저장했어요 — '내 명식' 탭에서 볼 수 있어요"); renderSaved(); if ($("cASource")) buildCompatSource(); }
     else toast("이 브라우저에서는 저장이 막혀 있어요");
   }
   function renderSaved() {
@@ -1926,8 +2511,9 @@ var DWMyeongri = (function () {
     list.forEach(function (c) {
       var armed = state.deleteChartArm === c._key;
       h += '<div class="saved-item"><div class="si-body"><div class="si-name">' + esc(c.name) + '</div><div class="si-meta">' + esc(c.summary) + '</div><div class="si-gz">' + esc(c.gz) + '</div></div>' +
-        '<button type="button" class="btn gold sm" data-chart-load="' + esc(c._key) + '">불러오기</button>' +
-        '<button type="button" class="btn sm ' + (armed ? "danger" : "ghost") + '" data-chart-del="' + esc(c._key) + '">' + (armed ? "확정" : "삭제") + '</button></div>';
+        '<div class="si-act"><button type="button" class="btn gold sm" data-chart-load="' + esc(c._key) + '">불러오기</button>' +
+        '<button type="button" class="btn ghost sm" data-chart-compat="' + esc(c._key) + '">💑 궁합 보내기</button>' +
+        '<button type="button" class="btn sm ' + (armed ? "danger" : "ghost") + '" data-chart-del="' + esc(c._key) + '">' + (armed ? "확정" : "삭제") + '</button></div></div>';
     });
     box.innerHTML = h;
     Array.prototype.forEach.call(box.querySelectorAll("[data-chart-load]"), function (b) {
@@ -1935,40 +2521,57 @@ var DWMyeongri = (function () {
         var key = b.getAttribute("data-chart-load"); var o = null;
         try { o = JSON.parse(lsGet(key)); } catch (e) {}
         if (!o || !o.input) return;
-        state.input = JSON.parse(JSON.stringify(o.input));
+        state.input = clone(o.input);
         syncFormFromInput(); saveProfile();
         switchTab("chart"); recalc(true); window.scrollTo({ top: 0, behavior: "smooth" });
         toast("저장한 명식을 불러왔어요");
+      });
+    });
+    Array.prototype.forEach.call(box.querySelectorAll("[data-chart-compat]"), function (b) {
+      b.addEventListener("click", function () {
+        var key = b.getAttribute("data-chart-compat"); var o = null;
+        try { o = JSON.parse(lsGet(key)); } catch (e) {}
+        if (!o || !o.input) return;
+        state.partner = clone(o.input);
+        if (state.partner.leap == null) state.partner.leap = false;
+        state.compatSource = "__current__";
+        syncCompatForm(true); recalcCompat(false);
+        switchTab("compat"); window.scrollTo({ top: 0, behavior: "smooth" });
+        toast("'" + o.name + "' 명식을 궁합 상대로 불러왔어요");
       });
     });
     Array.prototype.forEach.call(box.querySelectorAll("[data-chart-del]"), function (b) {
       b.addEventListener("click", function () {
         var key = b.getAttribute("data-chart-del");
         if (state.deleteChartArm !== key) { state.deleteChartArm = key; renderSaved(); return; }
-        lsDel(key); state.deleteChartArm = null; renderSaved(); toast("저장한 명식을 삭제했어요");
+        lsDel(key); state.deleteChartArm = null; renderSaved(); if ($("cASource")) buildCompatSource(); toast("저장한 명식을 삭제했어요");
       });
     });
   }
 
   /* ---------- 탭 ---------- */
+  var PANELS = ["chart", "compat", "iljin", "daeun", "learn", "saved"];
   function switchTab(name) {
     state.tab = name;
     Array.prototype.forEach.call($("tabbar").querySelectorAll("button"), function (b) { b.classList.toggle("on", b.getAttribute("data-tab") === name); });
-    ["chart", "daeun", "learn", "saved"].forEach(function (t) { $("panel-" + t).classList.toggle("on", t === name); });
-    if (name === "saved") renderSaved();
-    if (name === "learn") { renderNotes(); renderTeachers(); }
+    PANELS.forEach(function (t) { var p = $("panel-" + t); if (p) p.classList.toggle("on", t === name); });
+    if (name === "saved") { renderSaved(); renderNotes(); }
+    if (name === "learn") { renderNotes(); }
+    if (name === "compat") { buildCompatSource(); recalcCompat(true); }
+    if (name === "iljin") renderIljin();
   }
   function switchLearn(name) {
     state.learnSub = name;
     Array.prototype.forEach.call($("learnSub").querySelectorAll("button"), function (b) { b.classList.toggle("on", b.getAttribute("data-ls") === name); });
-    ["basic", "sipsin", "hapchung", "notes", "roadmap", "teachers"].forEach(function (n) { $("ls-" + n).classList.toggle("on", n === name); });
+    ["frame", "basic", "sipsin", "hapchung", "roadmap", "notes"].forEach(function (n) { var el = $("ls-" + n); if (el) el.classList.toggle("on", n === name); });
+    if (name === "notes") renderNotes();
   }
 
   /* ---------- 공유 ---------- */
   function shareLink() {
     var isMini = document.documentElement.hasAttribute("data-miniapp");
     var url = isMini ? WEB_URL : (location.href.split("#")[0]);
-    var payload = { title: "동월 명리학 — 사주 명식 · 대운 · 4관점 자동 통변", text: "동월 명리학에서 내 사주 명식과 대운, 4관점 통변을 무료로 확인해 보세요.", url: url };
+    var payload = { title: "동월 명리학 — 만세력 · 궁합 · 오늘의 일진 · 4대 통변", text: "동월 명리학에서 내 사주 명식, 궁합, 오늘의 일진과 4대 통변을 무료로 확인해 보세요.", url: url };
     var box = $("shareBox");
     function fallback() {
       box.hidden = false;
@@ -1983,15 +2586,13 @@ var DWMyeongri = (function () {
 
   /* ---------- 초기화 & 마운트 ---------- */
   function initEmptyPanels() {
-    $("dwArea").innerHTML = '<div class="card"><div class="empty">먼저 <b>명식 풀이</b> 탭에서 생년월일시를 입력하면<br>10개 대운과 대운별 세운 10년이 여기에 나옵니다.</div></div>';
+    $("dwArea").innerHTML = '<div class="card"><div class="empty">먼저 <b>만세력 풀이</b> 탭에서 생년월일시를 입력하면<br>10개 대운과 대운별 세운 10년이 여기에 나옵니다.</div></div>';
   }
 
   function bindEvents() {
-    // 탭
     Array.prototype.forEach.call($("tabbar").querySelectorAll("button"), function (b) { b.addEventListener("click", function () { switchTab(b.getAttribute("data-tab")); }); });
     Array.prototype.forEach.call($("learnSub").querySelectorAll("button"), function (b) { b.addEventListener("click", function () { switchLearn(b.getAttribute("data-ls")); }); });
 
-    // 폼 — 즉시 반영(자동 저장)
     $("fName").addEventListener("input", scheduleRecalc);
     $("fDate").addEventListener("change", function () { scheduleRecalc(); });
     $("fDate").addEventListener("input", function () { scheduleRecalc(); });
@@ -2015,11 +2616,11 @@ var DWMyeongri = (function () {
     segHandler("segJasi", "jasi");
 
     $("btnExample").addEventListener("click", function () {
-      state.input = JSON.parse(JSON.stringify(EXAMPLE_INPUT));
+      state.input = clone(EXAMPLE_INPUT);
       syncFormFromInput(); saveProfile(); recalc(true); toast("기준 예시 명식을 불러왔어요");
     });
     $("btnReset").addEventListener("click", function () {
-      state.input = JSON.parse(JSON.stringify(DEFAULT_INPUT));
+      state.input = clone(DEFAULT_INPUT);
       syncFormFromInput(); saveProfile(); recalc(true); toast("입력을 초기화했어요");
     });
     $("btnSave").addEventListener("click", function () { if (state.res) saveChart(); else toast("먼저 명식을 계산해요"); });
@@ -2032,9 +2633,31 @@ var DWMyeongri = (function () {
       applyTheme(nx); lsSet(K_THEME, nx);
     });
 
-    // 노트
     $("btnNoteSave").addEventListener("click", saveNote);
     $("btnNoteCancel").addEventListener("click", function () { resetNoteForm(); });
+    $("noteFilter").addEventListener("change", function () { state.noteFilter = $("noteFilter").value; renderNotes(); });
+
+    // 궁합 입력
+    $("cASource").addEventListener("change", function () { state.compatSource = $("cASource").value; recalcCompat(false); });
+    $("cBName").addEventListener("input", scheduleCompat);
+    $("cBDate").addEventListener("change", scheduleCompat);
+    $("cBDate").addEventListener("input", scheduleCompat);
+    $("cBTime").addEventListener("change", scheduleCompat);
+    $("cBUnknown").addEventListener("change", function () { $("cBTime").disabled = $("cBUnknown").checked; scheduleCompat(); });
+    $("cBLeap").addEventListener("change", scheduleCompat);
+    function segHandlerCompat(id, key) {
+      var box = $(id);
+      Array.prototype.forEach.call(box.querySelectorAll("button"), function (b) {
+        b.addEventListener("click", function () {
+          setSeg(id, b.getAttribute("data-v"));
+          state.partner[key] = b.getAttribute("data-v");
+          if (key === "cal") { $("cBWrapLeap").hidden = state.partner.cal !== "lunar"; if (state.partner.cal !== "lunar") $("cBLeap").checked = false; }
+          recalcCompat(false);
+        });
+      });
+    }
+    segHandlerCompat("segBG", "gender");
+    segHandlerCompat("segBCal", "cal");
   }
 
   function mount(rootId) {
@@ -2045,14 +2668,18 @@ var DWMyeongri = (function () {
     initTheme();
     state.input = loadProfile();
     if (state.input.jasi !== "joja" && state.input.jasi !== "yaja") state.input.jasi = "joja";
+    state.partner = loadPartner();
+    if (state.partner.jasi !== "joja" && state.partner.jasi !== "yaja") state.partner.jasi = "joja";
+    if (state.partner.kor30 == null) state.partner.kor30 = true;
+    if (state.partner.gender !== "M" && state.partner.gender !== "F") state.partner.gender = "F";
+    if (state.partner.cal !== "lunar") state.partner.cal = "solar";
     syncFormFromInput();
+    syncCompatForm(true);
     bindEvents();
     initEmptyPanels();
-    renderTeachers();
     renderNotes();
     renderSaved();
     recalc(true);
-    // 공유 배지
     try {
       var d = JSON.parse(lsGet("share_status") || "{}");
       var el = $("shareStatusBadge");
@@ -2060,12 +2687,19 @@ var DWMyeongri = (function () {
     } catch (e) {}
   }
 
-  window.DWApp = { mount: mount, WEB_URL: WEB_URL, share: shareLink, teachers: TEACHERS };
+  window.DWApp = { mount: mount, WEB_URL: WEB_URL, share: shareLink, frames: FRAMES };
 })();
 
 </script>
 <script>
 (function () {
+  // 4대 통변 카드 렌더 (앱과 같은 FRAMES 데이터)
+  var fg = document.getElementById("frameGrid");
+  if (fg && window.DWApp && DWApp.frames) {
+    fg.innerHTML = DWApp.frames.map(function (f) {
+      return '<div class="wframe f-' + f.key + '"><div class="no">' + f.no + '</div><h3>' + f.title + '</h3><div class="sub">' + f.sub + '</div><ul>' + f.points.map(function (p) { return '<li>' + p + '</li>'; }).join("") + '</ul></div>';
+    }).join("");
+  }
   DWApp.mount("dwApp");
   var gnb = document.getElementById("gnb");
   function onScroll() { if (gnb) gnb.classList.toggle("scrolled", window.scrollY > 8); }
@@ -2075,13 +2709,10 @@ var DWMyeongri = (function () {
       var msg = document.getElementById("heroShareMsg");
       var url = location.href.split("#")[0];
       if (navigator.share) {
-        navigator.share({ title: "동월 명리학 — 무료 만세력 · 사주 명식 · 대운", text: "동월 명리학에서 내 사주 명식과 4관점 통변을 확인해 보세요.", url: url }).catch(function () {});
+        navigator.share({ title: "동월 명리학 — 무료 만세력 · 궁합 · 오늘의 일진", text: "동월 명리학에서 내 사주 명식과 궁합, 오늘의 일진을 확인해 보세요.", url: url }).catch(function () {});
         return;
       }
-      try {
-        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(function () { if (msg) { msg.hidden = false; msg.textContent = "링크를 복사했어요: " + url; } }).catch(function () { if (msg) { msg.hidden = false; msg.textContent = "공유 링크: " + url; } });
-        else if (msg) { msg.hidden = false; msg.textContent = "공유 링크: " + url; }
-      } catch (e) { if (msg) { msg.hidden = false; msg.textContent = "공유 링크: " + url; } }
+      if (msg) { msg.hidden = false; msg.textContent = "공유 링크 (길게 눌러 복사해 주세요): " + url; }
     });
   });
 })();
