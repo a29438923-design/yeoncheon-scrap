@@ -448,8 +448,13 @@ html[data-theme="dark"] .rm .rmn{background:var(--gold-soft);color:var(--gold)}
 
 /* ============ 공식 홈페이지 전용 (고급 동양 에디토리얼) ============ */
 html{scroll-behavior:smooth;scroll-padding-top:84px}
-body{background:var(--bg)}
-.dw-app .tabbar{top:64px}
+body{background:var(--bg);overflow-x:clip}
+html:not([data-miniapp]) .foot-links{display:none!important}
+.dw-app .tabbar{position:sticky;top:64px;z-index:80;background:var(--bg)}
+@media(max-width:640px){
+  .dw-app .tabbar{top:64px;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:6px 8px;background:var(--bg)}
+  .dw-app .tabbar button{font-size:12px;min-height:38px;padding:0 2px}
+}
 @media(max-width:560px){
   .dw-app.wide{padding:0 10px 34px}
   .dw-app.wide .dw-hero{margin:0 -10px;padding:16px 14px 14px;border-radius:0 0 18px 18px}
