@@ -698,6 +698,13 @@ html[data-theme="dark"] .wframe.f-logic{--fc:#5fd8cb} html[data-theme="dark"] .w
 .vb-sep{width:1px;height:14px;background:rgba(226,192,119,.28)}
 .foot-vc{display:inline-flex;align-items:center;gap:10px;font-size:12px;color:#b8ad94;font-variant-numeric:tabular-nums}
 .foot-vc b{color:#f0d68a;font-weight:800}
+.vm-toggle{display:inline-flex;padding:2px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(226,192,119,.32)}
+.vm-btn{border:0;background:transparent;color:#d8ceb5;font-size:11.5px;font-weight:700;padding:5px 10px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.vm-btn.on{background:linear-gradient(135deg,#e6c87a,#b8923e);color:#0c1526}
+html.view-mobile .wrap,html.view-mobile .site-wrap,html.view-mobile .portal-wrap{max-width:480px!important}
+html.view-mobile .hero-grid{grid-template-columns:1fr!important}
+html.view-mobile .gnb-links{display:none!important}
+html.view-mobile .metrics{grid-template-columns:repeat(2,1fr)!important}
 html:not([data-miniapp]) #btnMember,html:not([data-miniapp]) #btnShare{display:none!important}
 @media(max-width:480px){
   .site-gnb .lg b{font-size:14.5px}
@@ -720,6 +727,10 @@ html:not([data-miniapp]) #btnMember,html:not([data-miniapp]) #btnShare{display:n
       <a href="#guide">학습 가이드</a>
     </nav>
     <div class="gnb-actions">
+      <div class="vm-toggle" role="group" aria-label="화면 모드 전환">
+        <button class="vm-btn on" type="button" id="vmPc">💻 PC</button>
+        <button class="vm-btn" type="button" id="vmMob">📱 모바일</button>
+      </div>
       <button class="gnb-btn primary" type="button" id="gnbLoginBtn">👤 로그인</button>
       <button class="gnb-btn" type="button" id="gnbPayBtn">💳 결제</button>
       <button class="gnb-btn" type="button" data-share>🔗 공유</button>
@@ -1095,51 +1106,128 @@ var DWMyeongri = (function () {
   var DOHWA = [9, 6, 3, 0];   // group 0 申子辰→酉, 1 亥卯未→子, 2 寅午戌→卯, 3 巳酉丑→午  (index by SAMHAP order)
   var YEOKMA = [2, 5, 8, 11]; // 申子辰→寅, 亥卯未→巳, 寅午戌→申, 巳酉丑→亥
   var HWAGAE = [4, 7, 10, 1]; // 申子辰→辰, 亥卯未→未, 寅午戌→戌, 巳酉丑→丑
+  var GEOPSAL = [5, 8, 11, 2]; // 겁살: 申子辰→巳, 亥卯未→申, 寅午戌→亥, 巳酉丑→寅
+  var JAESAL = [6, 9, 0, 3];   // 재살(수옥살): 申子辰→午, 亥卯未→酉, 寅午戌→子, 巳酉丑→卯
+  var CHEONSAL = [7, 10, 1, 4]; // 천살: 申子辰→未, 亥卯未→戌, 寅午戌→丑, 巳酉丑→辰
+  var JISAL = [8, 11, 2, 5];   // 지살: 申子辰→申, 亥卯未→亥, 寅午戌→寅, 巳酉丑→巳
+  var WOLSAL = [10, 1, 4, 7];  // 월살(고초살): 申子辰→戌, 亥卯未→丑, 寅午戌→辰, 巳酉丑→未
+  var MANGSIN = [11, 2, 5, 8]; // 망신살: 申子辰→亥, 亥卯未→寅, 寅午戌→巳, 巳酉丑→申
+  var JANGSUNG = [0, 3, 6, 9]; // 장성살: 申子辰→子, 亥卯未→卯, 寅午戌→午, 巳酉丑→酉
+  var BANAN = [1, 4, 7, 10];   // 반안살: 申子辰→丑, 亥卯未→辰, 寅午戌→未, 巳酉丑→戌
+  var YUKHAE = [3, 0, 9, 6];   // 육해살: 申子辰→卯, 亥卯未→子, 寅午戌→酉, 巳酉丑→午
+  var HAKDANG = [11, 6, 2, 9, 2, 9, 5, 0, 8, 3]; // 학당귀인(장생지): 甲亥 乙午 丙寅 丁酉 戊寅 己酉 庚巳 辛子 壬申 癸卯
+  var TAEGEUK = [[0, 6], [0, 6], [3, 9], [3, 9], [1, 4, 7, 10], [1, 4, 7, 10], [2, 11], [2, 11], [5, 8], [5, 8]]; // 태극귀인
+  var BOKSEONG = [[2, 0], [3, 1], [2, 0], [11, 9], [8], [7], [6], [5], [4], [3]]; // 복성귀인(대표)
+  var GEONROK = [2, 3, 5, 6, 5, 6, 8, 9, 11, 0]; // 건록: 甲寅 乙卯 丙巳 丁午 戊巳 己午 庚申 辛酉 壬亥 癸子
+  var AMROK = [11, 10, 8, 7, 8, 7, 5, 4, 2, 1];  // 암록(건록과 육합): 甲亥 乙戌 丙申 丁未 戊申 己未 庚巳 辛辰 壬寅 癸丑
+  var GEUMYEO = [4, 5, 7, 8, 7, 8, 10, 11, 1, 2]; // 금여록: 甲辰 乙巳 丙未 丁申 戊未 己申 庚戌 辛亥 壬丑 癸寅
   var GOEGANG = [16, 46, 28, 34]; // 庚辰 庚戌 壬辰 戊戌
   var BAEKHO = [40, 31, 22, 13, 4, 16, 37, 58, 49]; // 甲辰 乙未 丙戌 丁丑 戊辰 庚辰 辛丑 壬戌 癸丑
+  var GORAN = [41, 53, 47, 44, 50, 48, 42, 54]; // 고란살 일주(乙巳 丁巳 辛亥 戊申 甲寅 壬子 丙午 戊午) — 인덱스 정정
+  var GWIMUN = [[0, 9], [1, 6], [2, 7], [3, 8], [4, 11], [5, 10]]; // 귀문관살: 子酉 丑午 寅未 卯申 辰亥 巳戌
+  var WONJIN = [[0, 7], [1, 6], [2, 9], [3, 8], [4, 11], [5, 10]]; // 원진살: 子未 丑午 寅酉 卯申 辰亥 巳戌
+  var HYEONCHIM_GAN = [0, 7]; // 甲 辛
+  var HYEONCHIM_ZHI = [3, 6, 8]; // 卯 午 申
+  function gosinGwasuk(yz) {
+    if ([11, 0, 1].indexOf(yz) >= 0) return { gosin: 2, gwasuk: 10 }; // 亥子丑 → 寅 戌
+    if ([2, 3, 4].indexOf(yz) >= 0) return { gosin: 5, gwasuk: 1 };   // 寅卯辰 → 巳 丑
+    if ([5, 6, 7].indexOf(yz) >= 0) return { gosin: 8, gwasuk: 4 };   // 巳午未 → 申 辰
+    return { gosin: 11, gwasuk: 7 };                                   // 申酉戌 → 亥 未
+  }
 
   function findSinsal(dayStem, dayIdx, monthZhi, pillars) {
-    var out = [], i, p;
-    var branches = []; // {pos, zhi}
+    var out = [];
+    var branches = [];
     var stems = [];
     pillars.forEach(function (pl) { if (!pl) return; stems.push({ pos: pl.pos, stem: pl.stem }); branches.push({ pos: pl.pos, zhi: pl.zhi }); });
     function whereZhi(z) { return branches.filter(function (b) { return b.zhi === z; }).map(function (b) { return b.pos + "지"; }); }
     function whereStem(s) { return stems.filter(function (b) { return b.stem === s; }).map(function (b) { return b.pos + "간"; }); }
-    // 천을귀인
-    var w = [];
-    CHEONEUL[dayStem].forEach(function (z) { w = w.concat(whereZhi(z)); });
+    function addPairSal(name, pairs, desc) {
+      var hits = [];
+      for (var i = 0; i < branches.length; i++) {
+        for (var j = i + 1; j < branches.length; j++) {
+          var a = branches[i].zhi, b = branches[j].zhi;
+          for (var p = 0; p < pairs.length; p++) {
+            if ((a === pairs[p][0] && b === pairs[p][1]) || (a === pairs[p][1] && b === pairs[p][0])) {
+              hits.push(branches[i].pos + "·" + branches[j].pos);
+            }
+          }
+        }
+      }
+      if (hits.length) out.push({ name: name, where: hits, desc: desc });
+    }
+    var w;
+    // 길신·귀인
+    w = []; CHEONEUL[dayStem].forEach(function (z) { w = w.concat(whereZhi(z)); });
     if (w.length) out.push({ name: "천을귀인", where: w, desc: "가장 큰 길신 — 어려울 때 돕는 귀인·후원" });
-    // 문창귀인
     w = whereZhi(MUNCHANG[dayStem]);
     if (w.length) out.push({ name: "문창귀인", where: w, desc: "학문·글·시험·표현의 재능" });
-    // 도화·역마·화개 (년지·일지 기준)
-    var yz = pillars[3] ? pillars[3].zhi : null, dz = pillars[1] ? pillars[1].zhi : null;
-    var baseZ = [];
-    if (yz != null) baseZ.push(yz);
-    if (dz != null && dz !== yz) baseZ.push(dz);
-    var names = ["도화살(년살)", "역마살", "화개살"], tbl = [DOHWA, YEOKMA, HWAGAE], descs = ["이성·인기·표현의 끼 — 관계의 화려함", "이동·변동·여행·해외 — 몸이 움직이는 기운", "예술·종교·학문·몰입 — 한 우물에 깊이 파는 기운"];
-    for (var k = 0; k < 3; k++) {
-      var hit = [], seen = {};
-      baseZ.forEach(function (bz) {
-        var z = tbl[k][samhapGroup(bz)];
-        if (!seen[z]) { seen[z] = 1; var ww = whereZhi(z); hit = hit.concat(ww); }
-      });
-      if (hit.length) out.push({ name: names[k], where: hit, desc: descs[k] });
-    }
-    // 양인살
-    w = whereZhi(YANGIN[dayStem]);
-    if (w.length) out.push({ name: "양인살", where: w, desc: "강한 추진력·고집·칼의 기운 — 결단력으로 쓰면 강점" });
-    // 홍염살
-    w = whereZhi(HONGYEOM[dayStem]);
-    if (w.length) out.push({ name: "홍염살", where: w, desc: "매력·분위기·이성 인연" });
-    // 괴강·백호 (일주)
-    if (GOEGANG.indexOf(dayIdx) >= 0) out.push({ name: "괴강살", where: ["일주"], desc: "강렬한 리더 기질·극단을 오가는 에너지" });
-    if (BAEKHO.indexOf(dayIdx) >= 0) out.push({ name: "백호살", where: ["일주"], desc: "강한 기세·수술/사고 주의 — 직면하면 돌파력" });
-    // 천덕·월덕
+    w = whereZhi(HAKDANG[dayStem]);
+    if (w.length) out.push({ name: "학당귀인", where: w, desc: "배움의 열정·전문 지식·교육 인연" });
+    w = []; TAEGEUK[dayStem].forEach(function (z) { w = w.concat(whereZhi(z)); });
+    if (w.length) out.push({ name: "태극귀인", where: w, desc: "초지일관·위기 극복·만년의 안정" });
+    w = []; BOKSEONG[dayStem].forEach(function (z) { w = w.concat(whereZhi(z)); });
+    if (w.length) out.push({ name: "복성귀인", where: w, desc: "의식주 복·여유와 안정감" });
+    w = whereZhi(GEONROK[dayStem]);
+    if (w.length) out.push({ name: "건록(록신)", where: w, desc: "자립심·안정된 직장·스스로 일구는 복" });
+    w = whereZhi(AMROK[dayStem]);
+    if (w.length) out.push({ name: "암록", where: w, desc: "보이지 않는 재물·위기 속 숨은 조력" });
+    w = whereZhi(GEUMYEO[dayStem]);
+    if (w.length) out.push({ name: "금여록", where: w, desc: "배우자 덕·안락한 생활·품격 있는 인연" });
     var cd = CHEONDEOK_MAP[monthZhi];
     if (cd) { w = cd.t === "gan" ? whereStem(cd.v) : whereZhi(cd.v); if (w.length) out.push({ name: "천덕귀인", where: w, desc: "덕·복·위기에서의 보호" }); }
     w = whereStem(woldeokStem(monthZhi));
     if (w.length) out.push({ name: "월덕귀인", where: w, desc: "월덕 — 사람을 살리는 덕과 복" });
+
+    // 12신살 전체 (년지·일지 삼합 기준)
+    var yz = pillars[3] ? pillars[3].zhi : null, dz = pillars[1] ? pillars[1].zhi : null;
+    var baseZ = [];
+    if (yz != null) baseZ.push(yz);
+    if (dz != null && dz !== yz) baseZ.push(dz);
+    var s12 = [
+      ["도화살(년살)", DOHWA, "이성·인기·표현의 끼 — 관계의 화려함"],
+      ["역마살", YEOKMA, "이동·변동·여행·해외 — 몸이 움직이는 기운"],
+      ["화개살", HWAGAE, "예술·종교·학문·몰입 — 한 우물에 깊이 파는 기운"],
+      ["장성살", JANGSUNG, "주도권·리더십·조직의 중심 기운"],
+      ["반안살", BANAN, "안정·승진·말안장에 올라타는 길신"],
+      ["지살", JISAL, "새 출발·이동·현장 활동력"],
+      ["겁살", GEOPSAL, "강한 승부욕·경쟁·돌발 변수 주의"],
+      ["재살(수옥살)", JAESAL, "제약·신중함·규칙 준수가 필요한 시기"],
+      ["천살", CHEONSAL, "하늘의 시험·불가항력 변수 — 겸허함 유리"],
+      ["월살(고초살)", WOLSAL, "건조·고독감·내실 다지기에 좋은 기운"],
+      ["망신살", MANGSIN, "과신·노출 주의 — 언행 절제하면 반전"],
+      ["육해살", YUKHAE, "잔피로·인간관계 마찰 — 건강·컨디션 관리"]
+    ];
+    s12.forEach(function (it) {
+      var hit = [], seen = {};
+      baseZ.forEach(function (bz) {
+        var z = it[1][samhapGroup(bz)];
+        if (!seen[z]) { seen[z] = 1; hit = hit.concat(whereZhi(z)); }
+      });
+      if (hit.length) out.push({ name: it[0], where: hit, desc: it[2] });
+    });
+
+    // 특수 신살·살성
+    w = whereZhi(YANGIN[dayStem]);
+    if (w.length) out.push({ name: "양인살", where: w, desc: "강한 추진력·고집·칼의 기운 — 결단력으로 쓰면 강점" });
+    w = whereZhi(HONGYEOM[dayStem]);
+    if (w.length) out.push({ name: "홍염살", where: w, desc: "매력·분위기·이성 인연" });
+    if (GOEGANG.indexOf(dayIdx) >= 0) out.push({ name: "괴강살", where: ["일주"], desc: "강렬한 리더 기질·극단을 오가는 에너지" });
+    if (BAEKHO.indexOf(dayIdx) >= 0) out.push({ name: "백호대살", where: ["일주"], desc: "강한 기세·수술/사고 주의 — 직면하면 돌파력" });
+    if (GORAN.indexOf(dayIdx) >= 0) out.push({ name: "고란살", where: ["일주"], desc: "독립성·혼자만의 시간 중시 — 배우자 소통 핵심" });
+    if (yz != null) {
+      var gg = gosinGwasuk(yz);
+      w = whereZhi(gg.gosin);
+      if (w.length) out.push({ name: "고신살", where: w, desc: "스스로 해내는 독립 기질·내면의 고독감" });
+      w = whereZhi(gg.gwasuk);
+      if (w.length) out.push({ name: "과숙살", where: w, desc: "조용한 몰입·개인 공간과 자립 중시" });
+    }
+    var hc = [];
+    stems.forEach(function (st) { if (HYEONCHIM_GAN.indexOf(st.stem) >= 0) hc.push(st.pos + "간"); });
+    branches.forEach(function (br) { if (HYEONCHIM_ZHI.indexOf(br.zhi) >= 0) hc.push(br.pos + "지"); });
+    if (hc.length) out.push({ name: "현침살", where: hc, desc: "예리한 감각·분석력·정밀 분야(의료·IT·디자인) 적성" });
+    addPairSal("귀문관살", GWIMUN, "예민한 직감·몰입·예술성과 신경 과민 양면");
+    addPairSal("원진살", WONJIN, "애증·오해·심리적 거리감 — 소통으로 풀기");
     return out;
   }
 
@@ -3663,6 +3751,25 @@ var DWMyeongri = (function () {
     }
     fetchCount(dayKey, "dw_vc_" + dayKey, ["vcToday", "vcTodayFoot"]);
     fetchCount("total", "dw_vc_total_" + dayKey, ["vcTotal", "vcTotalFoot"]);
+  })();
+
+  // PC / 모바일 보기 전환 탭
+  (function () {
+    var vp = document.querySelector('meta[name="viewport"]');
+    var bPc = document.getElementById("vmPc"), bMob = document.getElementById("vmMob");
+    function applyView(mode) {
+      var mob = mode === "mobile";
+      document.documentElement.classList.toggle("view-mobile", mob);
+      if (vp) vp.setAttribute("content", mob ? "width=device-width, initial-scale=1.0, maximum-scale=3.0, user-scalable=yes" : "width=1200, minimum-scale=0.25, maximum-scale=3.0, user-scalable=yes");
+      if (bPc) bPc.classList.toggle("on", !mob);
+      if (bMob) bMob.classList.toggle("on", mob);
+      try { localStorage.setItem("dw_view_mode", mob ? "mobile" : "pc"); } catch (e) {}
+    }
+    var saved = "pc";
+    try { saved = localStorage.getItem("dw_view_mode") || "pc"; } catch (e) {}
+    applyView(saved);
+    if (bPc) bPc.addEventListener("click", function () { applyView("pc"); });
+    if (bMob) bMob.addEventListener("click", function () { applyView("mobile"); });
   })();
 })();
 </script>
