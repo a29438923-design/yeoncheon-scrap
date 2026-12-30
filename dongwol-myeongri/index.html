@@ -2294,6 +2294,7 @@ var DWMyeongri = (function () {
             '</div>' +
             '<div class="cp-box b">' +
               '<div class="cp-title"><span class="cp-badge b">상대</span><b>상대방 명식</b></div>' +
+              '<label class="field wide" style="margin-bottom:8px"><span>저장 명식에서 불러오기</span><select id="cBSource"></select></label>' +
               '<div class="form-grid">' +
                 '<label class="field wide"><span>이름·메모 <small style="font-weight:600;color:var(--muted)">(선택)</small></span><input id="cBName" type="text" maxlength="24" placeholder="예: 배우자, 동업자" autocomplete="off"></label>' +
                 '<div class="field"><span>성별</span><div class="seg" id="segBG"><button type="button" data-v="F" class="on">여</button><button type="button" data-v="M">남</button></div></div>' +
@@ -2368,17 +2369,38 @@ var DWMyeongri = (function () {
   var EXAMPLE_INPUT = { name: "기준 예시", gender: "M", cal: "solar", y: 2026, m: 12, d: 30, hh: 21, mm: 10, timeKnown: true, kor30: true, jasi: "joja" };
   var DEFAULT_PARTNER = { name: "", gender: "F", cal: "solar", y: 1990, m: 1, d: 1, hh: 12, mm: 0, timeKnown: false, kor30: true, jasi: "joja", leap: false };
 
+  function memberScopedKey(base) {
+    var m = getMember();
+    return (m && m.id) ? (base + "::" + m.id) : null;
+  }
+  function memberChartPrefix() {
+    var m = getMember();
+    return (m && m.id) ? (K_CHART + m.id + "::") : null;
+  }
   function loadProfile() {
-    var raw = lsGet(K_PROFILE);
+    var k = memberScopedKey(K_PROFILE);
+    if (!k) return clone(DEFAULT_INPUT);
+    var raw = lsGet(k);
     if (raw) { try { var o = JSON.parse(raw); if (o && o.y) return o; } catch (e) {} }
     return clone(DEFAULT_INPUT);
   }
   function loadPartner() {
-    var raw = lsGet(K_PARTNER);
+    var k = memberScopedKey(K_PARTNER);
+    if (!k) return clone(DEFAULT_PARTNER);
+    var raw = lsGet(k);
     if (raw) { try { var o = JSON.parse(raw); if (o && o.y) return o; } catch (e) {} }
     return clone(DEFAULT_PARTNER);
   }
-  function saveProfile() { lsSet(K_PROFILE, JSON.stringify(state.input)); }
+  function saveProfile() {
+    var k = memberScopedKey(K_PROFILE);
+    if (!k) return;
+    lsSet(k, JSON.stringify(state.input));
+  }
+  function savePartner() {
+    var k = memberScopedKey(K_PARTNER);
+    if (!k) return;
+    lsSet(k, JSON.stringify(state.partner));
+  }
 
   /* ---------- 토스트 ---------- */
   var toastTimer = null;
@@ -2528,7 +2550,14 @@ var DWMyeongri = (function () {
     });
   }
   function refreshAuthViews() {
-    if (state.res) { renderResult(state.res); renderDaewun(state.res, state.curDw); }
+    state.input = loadProfile();
+    state.partner = loadPartner();
+    state.compatSource = "__current__";
+    state.compatRes = null;
+    syncFormFromInput();
+    if ($("cBName")) syncCompatForm(true);
+    recalc(true);
+    if ($("compatArea")) recalcCompat(true);
     renderSaved();
     renderIljin();
   }
@@ -2740,14 +2769,23 @@ var DWMyeongri = (function () {
   function scheduleCompat() { clearTimeout(compatTimer); compatTimer = setTimeout(function () { recalcCompat(false); }, 140); }
 
   function buildCompatSource() {
-    var sel = $("cASource"); if (!sel) return;
+    var sel = $("cASource");
+    var selB = $("cBSource");
     var cur = state.input;
-    var opts = [{ v: "__current__", t: "지금 입력한 명식" + (cur.name ? " · " + cur.name : "") + " (" + cur.y + "." + pad2(cur.m) + "." + pad2(cur.d) + ")" }];
-    getCharts().forEach(function (c) { opts.push({ v: "chart:" + c._key, t: "저장 · " + c.name + " (" + c.summary + ")" }); });
-    var found = false;
-    opts.forEach(function (o) { if (o.v === state.compatSource) found = true; });
-    if (!found) state.compatSource = "__current__";
-    sel.innerHTML = opts.map(function (o) { return '<option value="' + esc(o.v) + '"' + (o.v === state.compatSource ? " selected" : "") + '>' + esc(o.t) + '</option>'; }).join("");
+    var charts = getMember() ? getCharts() : [];
+    if (sel) {
+      var opts = [{ v: "__current__", t: "지금 입력한 명식" + (cur.name ? " · " + cur.name : "") + " (" + cur.y + "." + pad2(cur.m) + "." + pad2(cur.d) + ")" }];
+      charts.forEach(function (c) { opts.push({ v: "chart:" + c._key, t: "저장 · " + c.name + " (" + c.summary + ")" }); });
+      var found = false;
+      opts.forEach(function (o) { if (o.v === state.compatSource) found = true; });
+      if (!found) state.compatSource = "__current__";
+      sel.innerHTML = opts.map(function (o) { return '<option value="' + esc(o.v) + '"' + (o.v === state.compatSource ? " selected" : "") + '>' + esc(o.t) + '</option>'; }).join("");
+    }
+    if (selB) {
+      var bOpts = [{ v: "", t: "직접 입력" }];
+      charts.forEach(function (c) { bOpts.push({ v: c._key, t: "저장 · " + c.name + " (" + c.summary + ")" }); });
+      selB.innerHTML = bOpts.map(function (o) { return '<option value="' + esc(o.v) + '">' + esc(o.t) + '</option>'; }).join("");
+    }
   }
   function getCompatAInput() {
     if (state.compatSource && state.compatSource.indexOf("chart:") === 0) {
@@ -2783,8 +2821,13 @@ var DWMyeongri = (function () {
 
   function recalcCompat(skipSave) {
     var area = $("compatArea"); if (!area) return;
+    if (!getMember()) {
+      area.innerHTML = authGateHTML("궁합 분석 · 상대방 명식은 로그인 후 이용할 수 있어요");
+      bindAuthGate(area);
+      return;
+    }
     var P = readCompatB();
-    if (!skipSave) lsSet(K_PARTNER, JSON.stringify(P));
+    if (!skipSave) savePartner();
     var errEl = $("compatErr");
     if (P.y < 1900 || P.y > 2050) { errEl.hidden = false; errEl.textContent = "상대방 생년월일은 1900~2050년 범위에서 입력해 주세요."; area.innerHTML = ""; return; }
     var A = getCompatAInput();
@@ -3008,14 +3051,18 @@ var DWMyeongri = (function () {
 
   /* ---------- 저장 명식 ---------- */
   function getCharts() {
+    var pref = memberChartPrefix();
+    if (!pref) return [];
     var out = [];
-    lsKeys().forEach(function (k) { if (k && k.indexOf(K_CHART) === 0) { try { var o = JSON.parse(lsGet(k)); o._key = k; out.push(o); } catch (e) {} } });
+    lsKeys().forEach(function (k) { if (k && k.indexOf(pref) === 0) { try { var o = JSON.parse(lsGet(k)); o._key = k; out.push(o); } catch (e) {} } });
     out.sort(function (a, b) { return (b.ts || 0) - (a.ts || 0); });
     return out;
   }
   function saveChart() {
-    var res = state.res; if (!res) return;
-    var key = K_CHART + Date.now();
+    if (!getMember()) { toast("로그인 후 명식을 저장할 수 있어요"); switchTab("member"); switchAuth("login"); return; }
+    var pref = memberChartPrefix();
+    var res = state.res; if (!res || !pref) return;
+    var key = pref + Date.now();
     var obj = {
       ts: Date.now(), name: res.input.name || "이름 없음",
       input: clone(state.input),
@@ -3039,10 +3086,22 @@ var DWMyeongri = (function () {
       var armed = state.deleteChartArm === c._key;
       h += '<div class="saved-item"><div class="si-body"><div class="si-name">' + esc(c.name) + '</div><div class="si-meta">' + esc(c.summary) + '</div><div class="si-gz">' + esc(c.gz) + '</div></div>' +
         '<div class="si-act"><button type="button" class="btn gold sm" data-chart-load="' + esc(c._key) + '">불러오기</button>' +
-        '<button type="button" class="btn ghost sm" data-chart-compat="' + esc(c._key) + '">💑 궁합 보내기</button>' +
+        '<button type="button" class="btn ghost sm" data-chart-compat-a="' + esc(c._key) + '">궁합 A로</button>' +
+        '<button type="button" class="btn ghost sm" data-chart-compat="' + esc(c._key) + '">상대 B로</button>' +
         '<button type="button" class="btn sm ' + (armed ? "danger" : "ghost") + '" data-chart-del="' + esc(c._key) + '">' + (armed ? "확정" : "삭제") + '</button></div></div>';
     });
     box.innerHTML = h;
+    Array.prototype.forEach.call(box.querySelectorAll("[data-chart-compat-a]"), function (b) {
+      b.addEventListener("click", function () {
+        var key = b.getAttribute("data-chart-compat-a"); var o = null;
+        try { o = JSON.parse(lsGet(key)); } catch (e) {}
+        if (!o || !o.input) return;
+        state.compatSource = "chart:" + key;
+        syncCompatForm(true); recalcCompat(true);
+        switchTab("compat"); window.scrollTo({ top: 0, behavior: "smooth" });
+        toast("'" + o.name + "' 명식을 궁합 본인(A)으로 넣었어요");
+      });
+    });
     Array.prototype.forEach.call(box.querySelectorAll("[data-chart-load]"), function (b) {
       b.addEventListener("click", function () {
         var key = b.getAttribute("data-chart-load"); var o = null;
@@ -3418,6 +3477,19 @@ var DWMyeongri = (function () {
 
     // 궁합 입력
     $("cASource").addEventListener("change", function () { state.compatSource = $("cASource").value; recalcCompat(false); });
+    if ($("cBSource")) {
+      $("cBSource").addEventListener("change", function () {
+        var key = $("cBSource").value;
+        if (!key) return;
+        var o = null;
+        try { o = JSON.parse(lsGet(key)); } catch (e) {}
+        if (!o || !o.input) return;
+        state.partner = clone(o.input);
+        if (state.partner.leap == null) state.partner.leap = false;
+        syncCompatForm(false); savePartner(); recalcCompat(true);
+        toast("'" + o.name + "' 명식을 상대방(B)으로 불러왔어요");
+      });
+    }
     $("cBName").addEventListener("input", scheduleCompat);
     $("cBDate").addEventListener("change", scheduleCompat);
     $("cBDate").addEventListener("input", scheduleCompat);
