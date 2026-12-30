@@ -2392,9 +2392,10 @@ var DWMyeongri = (function () {
 
   function accHTML(key, title, sub, locked, bodyHTML) {
     var openAttr = (state.accOpen[key] && !locked) ? " open" : "";
-    var badge = key === "sipsin" ? '<span class="acc-badge free">무료</span>'
-      : (locked ? '<span class="acc-badge lock">🔒 유료</span>'
-        : ((EXPLAIN_TEMP_FREE && !isPaidMember()) ? '<span class="acc-badge free">일시 개방</span>' : '<span class="acc-badge ok">유료 ✓</span>'));
+    var badge = (EXPLAIN_TEMP_FREE && !isPaidMember())
+      ? '<span class="acc-badge free">일시 개방</span>'
+      : (key === "sipsin" ? '<span class="acc-badge free">무료</span>'
+        : (locked ? '<span class="acc-badge lock">🔒 유료</span>' : '<span class="acc-badge ok">유료 ✓</span>'));
     return '<details class="dw-acc' + (locked ? ' is-locked' : '') + '" data-acc="' + key + '"' + openAttr + '>' +
       '<summary class="dw-acc-sum"><span class="acc-t"><b>' + title + '</b><small>' + sub + '</small></span>' +
       '<span class="dw-acc-meta">' + badge + '<span class="acc-arrow" aria-hidden="true"></span></span></summary>' +
@@ -2406,15 +2407,16 @@ var DWMyeongri = (function () {
     var locked = !paid && !EXPLAIN_TEMP_FREE;
     var st = stageItems(res), sp = sipsinItems(res), rl = relationItems(res);
     var paidSub = paid ? "이용 중" : (EXPLAIN_TEMP_FREE ? "유료회원 전용 · 일시 개방" : "유료");
+    var sipsinSub = EXPLAIN_TEMP_FREE ? paidSub : "무료";
     var subText = EXPLAIN_TEMP_FREE ? "접기·펼치기 · 유료회원 전용 일시 개방 중" : "접기·펼치기 · 십성(십신)은 무료, 신살·12운성·형충회합은 유료 회원 전용";
     var hintText = EXPLAIN_TEMP_FREE
-      ? '<p class="hint" style="padding:8px 12px;border-radius:10px;border:1px dashed var(--gold-line,rgba(201,162,75,.55));background:rgba(201,162,75,.08);margin-bottom:10px">🎁 <b>유료회원 전용 일시 개방 안내</b> — 현재 <b>신살 · 12운성 · 형·충·회·합·파·해</b> 상세 해설도 무료로 모두 열려 있습니다. (추후 유료회원 전용으로 전환될 수 있습니다.)</p>'
+      ? '<p class="hint" style="padding:8px 12px;border-radius:10px;border:1px dashed var(--gold-line,rgba(201,162,75,.55));background:rgba(201,162,75,.08);margin-bottom:10px">🎁 <b>유료회원 전용 일시 개방 안내</b> — 현재 <b>십성(십신) · 신살 · 12운성 · 형·충·회·합·파·해</b> 상세 해설이 모두 무료로 열려 있습니다. (추후 유료회원 전용으로 전환될 수 있습니다.)</p>'
       : '<p class="hint">카드를 누르면 펼쳐지고 다시 누르면 접힙니다. <b>십성(십신)</b>은 누구나 무료로, <b>신살·12운성·형충회합</b> 상세 해설은 로그인한 <b>베이직·프리미엄</b> 회원에게 열립니다.</p>';
     var h = '<div class="card acc-card" id="explainCard">' +
       '<h3>명식 상세 해설 4종 <small>' + subText + '</small></h3>' +
       hintText +
       '<div class="acc-wrap">';
-    h += accHTML("sipsin", "십성(십신) 상세 설명", "무료 · " + sp.length + "종 · 뜻 · 강점 · 유의 · 활용", false, sipsinBodyHTML(res));
+    h += accHTML("sipsin", "십성(십신) 상세 설명", sipsinSub + " · " + sp.length + "종 · 뜻 · 강점 · 유의 · 활용", false, sipsinBodyHTML(res));
     h += accHTML("sinsal", "신살 상세 설명", paidSub + " · " + res.sinsal.length + "종 · 뜻 · 강점 · 유의 · 활용", locked, sinsalBodyHTML(res));
     h += accHTML("stage", "12운성 상세 설명", paidSub + " · " + st.length + "/12개 운성 · 뜻 · 강점 · 유의 · 활용", locked, stageBodyHTML(res));
     h += accHTML("rel", "형·충·회·합·파·해 상세 설명", paidSub + " · " + rl.length + "건 · 뜻 · 강점 · 유의 · 활용", locked, relationBodyHTML(res));
