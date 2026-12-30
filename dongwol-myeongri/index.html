@@ -658,6 +658,13 @@ button.sw-item:active{transform:scale(.97)}
 button.sw-item.on{border-color:var(--gold)!important;box-shadow:0 0 0 2px rgba(196,154,60,.32);background:rgba(196,154,60,.12)}
 button.sw-item.locked,button.sw-item:disabled{opacity:.66;cursor:not-allowed;transform:none!important}
 .sw-exp .ritem{padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface-2)}
+.sw-sinsal-list{display:grid;gap:8px;margin-top:8px}
+.sw-sinsal-item{padding:10px 12px;border-radius:10px;border:1px solid var(--gold-line);background:rgba(196,154,60,.07)}
+.sw-sinsal-item .sws-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:4px}
+.sw-sinsal-item .sws-head b{font-size:13.5px;color:var(--ink)}
+.sw-sinsal-item p{margin:3px 0;font-size:12.5px;line-height:1.55;color:var(--ink-2);font-weight:600;word-break:keep-all}
+.sw-sinsal-item p.sws-tip{color:var(--gold);margin-top:5px}
+
 
 
 
@@ -3404,72 +3411,149 @@ var DWMyeongri = (function () {
 
     var swSel = (activeSwYear === res.now.y) ? sw.filter(function (x) { return x.year === res.now.y; })[0] : null;
     if (swSel) {
-      var swScore = 70;
-      var swFactors = [];
-      var sw1 = SW_SCORE[swSel.tenGod] || 0;
-      var sw2 = Math.round((SW_SCORE[swSel.tenGodZhi] || 0) * 0.7);
-      swScore += sw1 + sw2;
-      swFactors.push("천간 " + swSel.tenGod + "(" + (sw1 >= 0 ? "+" : "") + sw1 + ")");
-      swFactors.push("지지 " + swSel.tenGodZhi + "(" + (sw2 >= 0 ? "+" : "") + sw2 + ")");
-
       var swHits = [];
-      if (G_HAP[swSel.gan + dm.gan]) { swScore += 5; swHits.push("일간 천간합 " + swSel.gan + dm.gan + "→" + G_HAP[swSel.gan + dm.gan]); swFactors.push("천간합(+5)"); }
-      if (G_CHUNG[swSel.gan + dm.gan]) { swScore -= 6; swHits.push("일간 천간충 " + swSel.gan + dm.gan + " (결단·전환기)"); swFactors.push("천간충(-6)"); }
+      if (G_HAP[swSel.gan + dm.gan]) swHits.push("일간 천간합 " + swSel.gan + dm.gan + "→" + G_HAP[swSel.gan + dm.gan] + " (인연·협력·타협 흐름)");
+      if (G_CHUNG[swSel.gan + dm.gan]) swHits.push("일간 천간충 " + swSel.gan + dm.gan + " (결단·방향 전환기)");
       res.pillars.forEach(function (pl, pi) {
         if (!pl || !pl.zhiChar) return;
         var pair = swSel.zhiChar + pl.zhiChar;
-        if (Z_HAP[pair]) { swScore += (pi === 1 ? 8 : 4); swHits.push(pNames[pi] + " 지지 육합 " + pair + "·" + Z_HAP[pair]); swFactors.push(pNames[pi] + " 합(+" + (pi === 1 ? 8 : 4) + ")"); }
-        if (Z_CHUNG[pair]) { swScore -= (pi === 1 ? 10 : 5); swHits.push(pNames[pi] + " 지지 충 " + pair + " (변화·이동 주의)"); swFactors.push(pNames[pi] + " 충(-" + (pi === 1 ? 10 : 5) + ")"); }
+        if (Z_HAP[pair]) swHits.push(pNames[pi] + " 지지 육합 " + pair + "·" + Z_HAP[pair] + " (연결·안정)");
+        if (Z_CHUNG[pair]) swHits.push(pNames[pi] + " 지지 충 " + pair + " (변화·이동·조율 필요)");
       });
-      if (G_HAP[swSel.gan + dsel.gan]) { swScore += 4; swHits.push("대운 천간합 " + swSel.gan + dsel.gan); swFactors.push("대운 천간합(+4)"); }
-      if (G_CHUNG[swSel.gan + dsel.gan]) { swScore -= 4; swHits.push("대운 천간충 " + swSel.gan + dsel.gan + " (변동성 확대)"); swFactors.push("대운 천간충(-4)"); }
-      if (Z_HAP[swSel.zhiChar + dsel.zhiChar]) { swScore += 6; swHits.push("대운 지지 육합 " + swSel.zhiChar + dsel.zhiChar); swFactors.push("대운 육합(+6)"); }
-      if (Z_CHUNG[swSel.zhiChar + dsel.zhiChar]) { swScore -= 8; swHits.push("대운 지지 충 " + swSel.zhiChar + dsel.zhiChar + " (세운·대운 충돌)"); swFactors.push("대운 충(-8)"); }
+      if (G_HAP[swSel.gan + dsel.gan]) swHits.push("대운 천간합 " + swSel.gan + dsel.gan + " (큰 흐름과 호흡 일치)");
+      if (G_CHUNG[swSel.gan + dsel.gan]) swHits.push("대운 천간충 " + swSel.gan + dsel.gan + " (대운·세운 변동성 확대)");
+      if (Z_HAP[swSel.zhiChar + dsel.zhiChar]) swHits.push("대운 지지 육합 " + swSel.zhiChar + dsel.zhiChar + " (기반 결속)");
+      if (Z_CHUNG[swSel.zhiChar + dsel.zhiChar]) swHits.push("대운 지지 충 " + swSel.zhiChar + dsel.zhiChar + " (대운·세운 충돌 — 신중한 의사결정 필요)");
 
       var swEG = T.GAN_ELEM ? T.GAN_ELEM[T.GAN.indexOf(swSel.gan)] : null;
       var swEZ = T.ZHI_ELEM ? T.ZHI_ELEM[T.ZHI.indexOf(swSel.zhiChar)] : null;
       var swFill = [];
-      if (swEG != null && eCnt[swEG] === 0) { swScore += 5; swFill.push(T.ELEM[swEG]); swFactors.push(T.ELEM[swEG] + " 보완(+5)"); }
-      if (swEZ != null && swEZ !== swEG && eCnt[swEZ] === 0) { swScore += 5; swFill.push(T.ELEM[swEZ]); swFactors.push(T.ELEM[swEZ] + " 보완(+5)"); }
+      if (swEG != null && eCnt[swEG] === 0) swFill.push(T.ELEM[swEG] + "(천간)");
+      if (swEZ != null && swEZ !== swEG && eCnt[swEZ] === 0) swFill.push(T.ELEM[swEZ] + "(지지)");
 
-      swScore = Math.max(35, Math.min(98, Math.round(swScore)));
-      var swGrade = swScore >= 85 ? "최상 · 도약의 해"
-        : swScore >= 75 ? "좋음 · 순풍의 해"
-        : swScore >= 62 ? "무난 · 안정의 해"
-        : swScore >= 50 ? "보통 · 조절의 해"
-        : "주의 · 정비의 해";
-      var swCls = swScore >= 75 ? "good" : swScore >= 60 ? "neutral" : "caution";
-      var swNowTxt = (swSel.year === res.now.y) ? "올해 " : (swSel.year > res.now.y ? "다가올 " : "지나온 ");
-      var swOverview = swNowTxt + swSel.year + "년(" + swSel.gan + swSel.zhiChar + "년 · " + swSel.age + "세)은 " +
-        dsel.gan + dsel.zhiChar + " 대운 흐름 위에 천간 <b>" + swSel.tenGod + "</b>, 지지 <b>" + swSel.tenGodZhi + "</b>(12운성 <b>" + swSel.stage + "</b>)이 겹치는 해입니다. " +
-        (swScore >= 78 ? "기회와 추진력이 잘 맞물려 계획했던 목표를 밀어붙이기 좋습니다."
-          : swScore >= 62 ? "큰 흔들림 없이 기본기와 실속을 쌓으며 다음 도약을 준비하기 좋은 해입니다."
-          : "변동과 마찰 신호가 있어 욕심내기보다 방어·정비·검증 중심으로 움직이면 훨씬 유리합니다.") +
-        (swFill.length ? " 원국에 부족한 <b>" + esc(swFill.join(", ")) + "</b> 오행이 들어와 균형을 돕습니다." : "");
+      var hasSwChung = swHits.some(function (t) { return t.indexOf("충") !== -1; });
+      var hasSwHap = swHits.some(function (t) { return t.indexOf("합") !== -1; });
 
-      var swTip = swHits.some(function (t) { return t.indexOf("충") !== -1; })
-        ? "이사·이직·큰 투자·계약처럼 판이 크게 바뀌는 결정은 조건을 두 번 이상 점검하고, 현금 여유와 플랜 B를 꼭 준비하세요."
-        : swHits.some(function (t) { return t.indexOf("합") !== -1; })
-        ? "협업·계약·인연이 잘 붙는 해입니다. 혼자 끌어안지 말고 믿을 파트너·기관과 연결해 판을 키워 보세요."
-        : "상반기에 방향을 세우고 하반기에 결과물을 매듭짓는 리듬을 타면 이 해의 강점을 가장 크게 살릴 수 있습니다.";
+      var SW_MONEY = {
+        "비견": "수입이 급격히 늘기보다 내 실력·시간만큼 정직하게 쌓이는 해입니다. 공동 투자·동업·금전 대여는 기준을 문서로 분명히 남기세요.",
+        "겁재": "예상치 못한 지출이나 경쟁 비용이 커지기 쉽습니다. 무리한 레버리지·충동 투자·보증은 피하고 현금 비중을 넉넉히 두는 게 핵심입니다.",
+        "식신": "꾸준한 일감·서비스·콘텐츠 결과물이 자연스럽게 현금흐름으로 연결됩니다. 한 번에 크게 먹기보다 안정적 회전율을 키우세요.",
+        "상관": "아이디어·영업·새 수익 모델로 기회를 넓히기 좋습니다. 다만 계약 조건 누락이나 성급한 확장은 손실로 이어질 수 있어 검수가 필수입니다.",
+        "편재": "큰 거래·유통·투자·부수입 기회가 활발하게 들어옵니다. 수익이 날 때 일부를 미리 확정해 지키는 출구 원칙을 정해 두세요.",
+        "정재": "계획한 예산·저축·정기 수입이 안정적으로 굴러갑니다. 위험 자산보다 안전 자산·실속형 수익 구조 다지기에 유리합니다.",
+        "편관": "외부 환경 변화나 고정비 부담이 커질 수 있습니다. 수익률보다 방어·리스크 축소·채무 관리에 무게를 두는 편이 유리합니다.",
+        "정관": "신용·계약·안정적 직장/거래처 수입이 든든하게 유지됩니다. 세금·증빙·규정을 깔끔하게 정리할수록 장기 이익이 커집니다.",
+        "편인": "즉각적인 큰 현금보다 공부·기술·자격·지적 자산을 축적해 다음 수익을 준비하는 해입니다. 급한 투자보다 검증에 힘쓰세요.",
+        "정인": "문서·부동산·지원제도·후원처럼 묵직한 자산 기반을 다지기 좋습니다. 무리한 회전보다 장기 보유·권리 정리에 강점이 있습니다."
+      };
+      var SW_HEALTH = {
+        "비견": "의욕이 앞서 휴식을 미루기 쉽습니다. 어깨·근육 긴장을 풀고 수면 시간을 일정하게 지켜 주세요.",
+        "겁재": "경쟁과 감정 소모가 체력 저하로 번지기 쉽습니다. 유산소 운동과 과음·야식 조절이 컨디션 유지의 열쇠입니다.",
+        "식신": "생활이 편안해지며 체력이 좋아지지만 과식·체중 증가·나태함에 유의하세요.",
+        "상관": "머리가 바쁘게 돌아 신경 예민·불면·말로 인한 스트레스가 쌓일 수 있습니다. 저녁엔 디지털 휴식을 두세요.",
+        "편재": "이동과 약속이 많아 과로가 누적되기 쉽습니다. 일주일에 최소 하루는 약속 없는 회복일로 비워 두세요.",
+        "정재": "생활 리듬이 안정적인 편입니다. 정기 검진과 가벼운 스트레칭만 챙겨도 무난하게 보낼 수 있습니다.",
+        "편관": "긴장·압박으로 소화기·수면·두통 신호가 올 수 있습니다. 완벽주의를 한 칸 낮추고 업무 경계를 분명히 하세요.",
+        "정관": "책임감 때문에 무리하기 쉬운 해입니다. 체면을 위해 버티기보다 조기에 휴식과 진료를 챙기세요.",
+        "편인": "혼자 생각이 깊어져 무기력·수면 리듬 흐트러짐이 올 수 있습니다. 햇볕 산책과 가벼운 대화 루틴이 큰 도움이 됩니다.",
+        "정인": "회복력이 좋아지기 쉬운 해이지만 움직임이 줄면 순환이 둔해집니다. 가벼운 근력·걷기 습관을 붙여 두세요."
+      };
+
+      /* 세운으로 인해 새로 들어오는 신살(12신살 + 일간 길·흉신) 계산 */
+      var S12_NAMES = ["겁살","재살","천살","지살","도화살","월살","망신살","장성살","반안살","역마살","육해살","화개살"];
+      var S12_MAP = {
+        "申":"巳午未申酉戌亥子丑寅卯辰", "子":"巳午未申酉戌亥子丑寅卯辰", "辰":"巳午未申酉戌亥子丑寅卯辰",
+        "寅":"亥子丑寅卯辰巳午未申酉戌", "午":"亥子丑寅卯辰巳午未申酉戌", "戌":"亥子丑寅卯辰巳午未申酉戌",
+        "亥":"申酉戌亥子丑寅卯辰巳午未", "卯":"申酉戌亥子丑寅卯辰巳午未", "未":"申酉戌亥子丑寅卯辰巳午未",
+        "巳":"寅卯辰巳午未申酉戌亥子丑", "酉":"寅卯辰巳午未申酉戌亥子丑", "丑":"寅卯辰巳午未申酉戌亥子丑"
+      };
+      var DAY_SINSAL = [
+        { name: "천을귀인", map: { "甲":"丑未","戊":"丑未","庚":"丑未","乙":"子申","己":"子申","丙":"亥酉","丁":"亥酉","壬":"卯巳","癸":"卯巳","辛":"寅午" } },
+        { name: "문창귀인", map: { "甲":"巳","乙":"午","丙":"申","戊":"申","丁":"酉","己":"酉","庚":"亥","辛":"子","壬":"寅","癸":"卯" } },
+        { name: "건록",     map: { "甲":"寅","乙":"卯","丙":"巳","戊":"巳","丁":"午","己":"午","庚":"申","辛":"酉","壬":"亥","癸":"子" } },
+        { name: "금여",     map: { "甲":"辰","乙":"巳","丙":"未","戊":"未","丁":"申","己":"申","庚":"戌","辛":"亥","壬":"丑","癸":"寅" } },
+        { name: "양인살",   map: { "甲":"卯","乙":"寅","丙":"午","戊":"午","丁":"巳","己":"巳","庚":"酉","辛":"申","壬":"子","癸":"亥" } },
+        { name: "홍염살",   map: { "甲":"午","乙":"申","丙":"寅","丁":"未","戊":"辰","己":"辰","庚":"戌","辛":"酉","壬":"子","癸":"申" } }
+      ];
+      var swSinsalMap = {};
+      function addSwSinsal(name, src) {
+        if (!SINSAL_DESC[name] && name === "도화살" && SINSAL_DESC["도화"]) name = "도화";
+        if (!SINSAL_DESC[name] && name === "역마살" && SINSAL_DESC["역마"]) name = "역마";
+        if (!SINSAL_DESC[name] && name === "화개살" && SINSAL_DESC["화개"]) name = "화개";
+        if (!SINSAL_DESC[name] && name === "장성살" && SINSAL_DESC["장성"]) name = "장성";
+        if (!SINSAL_DESC[name] && name === "반안살" && SINSAL_DESC["반안"]) name = "반안";
+        if (!SINSAL_DESC[name] && name === "양인살" && SINSAL_DESC["양인"]) name = "양인";
+        if (!SINSAL_DESC[name] && name === "홍염살" && SINSAL_DESC["홍염"]) name = "홍염";
+        if (!SINSAL_DESC[name]) return;
+        if (!swSinsalMap[name]) swSinsalMap[name] = [];
+        if (swSinsalMap[name].indexOf(src) === -1) swSinsalMap[name].push(src);
+      }
+      var yZhiChar = res.pillars[3] ? res.pillars[3].zhiChar : "";
+      var dZhiChar = res.pillars[1] ? res.pillars[1].zhiChar : "";
+      if (yZhiChar && S12_MAP[yZhiChar]) {
+        var idxY = S12_MAP[yZhiChar].indexOf(swSel.zhiChar);
+        if (idxY >= 0) addSwSinsal(S12_NAMES[idxY], "년지 기준");
+      }
+      if (dZhiChar && S12_MAP[dZhiChar]) {
+        var idxD = S12_MAP[dZhiChar].indexOf(swSel.zhiChar);
+        if (idxD >= 0) addSwSinsal(S12_NAMES[idxD], "일지 기준");
+      }
+      DAY_SINSAL.forEach(function (ds) {
+        var chars = ds.map[dm.gan] || "";
+        if (chars.indexOf(swSel.zhiChar) !== -1) addSwSinsal(ds.name, "일간 " + dm.gan + " 기준");
+      });
+      var swSinsalNames = Object.keys(swSinsalMap);
+
+      var swOverview = swSel.year + "년(" + swSel.gan + swSel.zhiChar + "년 · " + swSel.age + "세)은 <b>" +
+        dsel.gan + dsel.zhiChar + " 대운</b>의 큰 배경 위에, 천간 <b>" + swSel.tenGod + "</b>(상반기 중심)과 지지 <b>" + swSel.tenGodZhi + "</b>(하반기 중심 · 12운성 <b>" + swSel.stage + "</b>)이 작동하는 해입니다. " +
+        (hasSwChung ? "원국·대운과 부딪히는 <b>충(沖)</b> 신호가 있어 일정·환경·관계의 변화가 예상되며, 성급한 확정보다 검증과 여백이 중요합니다."
+          : hasSwHap ? "원국·대운과 <b>합(合)</b>이 걸려 사람·정보·기회가 자연스럽게 묶이는 흐름입니다. 협업과 계약 조율에 힘을 실어 보세요."
+          : "원국·대운과 큰 마찰 없이 본래의 계획과 리듬을 차분히 밀고 가기 좋은 해입니다.") +
+        (swFill.length ? " 원국에 없던 <b>" + esc(swFill.join(", ")) + "</b> 오행이 보충되어 부족한 균형을 채워 줍니다." : "");
+
+      var swAvoid = hasSwChung
+        ? "감정적인 결별·충동적 계약·무리한 빚/레버리지 확장·이중 약속을 피하세요."
+        : (swSel.tenGod === "겁재" || swSel.tenGod === "편관")
+        ? "체면 때문에 무리한 보증·지출·업무를 떠안는 것을 피하세요."
+        : "초반 성과에 취해 점검을 건너뛰거나, 핵심 목표를 너무 많이 벌리는 것을 피하세요.";
+      var swFocus = hasSwHap
+        ? "믿을 수 있는 사람과의 협업, 문서화된 계약, 미뤄 둔 관계 회복과 확장 준비에 집중하세요."
+        : (swSel.tenGod === "정재" || swSel.tenGod === "정관" || swSel.tenGod === "정인")
+        ? "정기 루틴·자산 관리·자격/문서·신뢰 기반을 탄탄히 다지는 데 집중하세요."
+        : "상반기에 판을 정비·시험하고, 하반기에 실질적인 결과물 1~2개를 확정짓는 데 집중하세요.";
+
+      var swSinsalHTML = "";
+      if (swSinsalNames.length) {
+        swSinsalHTML = '<div class="sw-sinsal-list">';
+        swSinsalNames.forEach(function (nm) {
+          var sd = SINSAL_DESC[nm];
+          swSinsalHTML += '<div class="sw-sinsal-item">' +
+            '<div class="sws-head"><b>' + esc(nm) + '</b><span class="chip">' + esc(swSinsalMap[nm].join(" · ")) + '</span></div>' +
+            '<p><b>뜻:</b> ' + esc(sd.m) + '</p>' +
+            '<p><b>올해 강점:</b> ' + esc(sd.g) + ' <b>유의:</b> ' + esc(sd.w) + '</p>' +
+            '<p class="sws-tip"><b>활용 팁:</b> ' + esc(sd.t) + '</p>' +
+          '</div>';
+        });
+        swSinsalHTML += '</div>';
+      } else {
+        swSinsalHTML = '<p class="hint">올해 지지(' + swSel.zhiChar + ')와 원국 사이에 특별히 도드라지는 세운 신살이 없습니다. 기본 십신·12운성과 합·충 흐름에 집중해 보세요.</p>';
+      }
 
       h += '<div class="card sw-exp">' +
         '<h3>' + swSel.year + '년(' + swSel.gan + swSel.zhiChar + '년 · ' + swSel.age + '세) 세운 총운 상세 <small>' + dsel.gan + dsel.zhiChar + ' 대운 × ' + swSel.gan + swSel.zhiChar + ' 세운</small></h3>' +
-        '<div class="ij-score-head">' +
-          '<div class="ij-score-badge ' + swCls + '"><strong>' + swScore + '</strong><span>점</span></div>' +
-          '<div class="ij-score-meta">' +
-            '<b class="ij-grade ' + swCls + '">' + esc(swGrade) + '</b>' +
-            '<p class="ij-overview">' + swOverview + '</p>' +
-          '</div>' +
-        '</div>' +
+        '<p class="ij-overview" style="margin:4px 0 12px">' + swOverview + '</p>' +
         '<div class="ij-sum-grid">' +
-          '<div class="ij-sum-box"><b>💼 일 · 사업 · 재물</b><p>' + esc(TG_CAREER[swSel.tenGod] || "") + '</p></div>' +
-          '<div class="ij-sum-box"><b>🤝 대인 · 가정 · 인연</b><p>' + esc(TG_LIFE[swSel.tenGod] || "") + '</p></div>' +
-          '<div class="ij-sum-box"><b>⚡ 12운성 · 기세 (' + swSel.stage + ')</b><p>' + esc(ST_DESC[swSel.stage] || "") + '. ' + esc(TG_DESC[swSel.tenGodZhi] || "") + '</p></div>' +
-          '<div class="ij-sum-box tip"><b>💡 올해의 전략 팁</b><p>' + esc(swTip) + '</p></div>' +
+          '<div class="ij-sum-box"><b>🌅 상반기 흐름 (천간 ' + swSel.gan + ' · ' + swSel.tenGod + ')</b><p>' + esc(TG_DESC[swSel.tenGod] || "") + '</p></div>' +
+          '<div class="ij-sum-box"><b>🌇 하반기 흐름 (지지 ' + swSel.zhiChar + ' · ' + swSel.tenGodZhi + ')</b><p>' + esc(TG_DESC[swSel.tenGodZhi] || "") + ' <b>12운성(' + swSel.stage + '):</b> ' + esc(ST_DESC[swSel.stage] || "") + '.</p></div>' +
+          '<div class="ij-sum-box"><b>💼 직업 · 사업 · 이직/확장</b><p>' + esc(TG_CAREER[swSel.tenGod] || "") + '</p></div>' +
+          '<div class="ij-sum-box"><b>💰 재물 · 투자 · 지출 관리</b><p>' + esc(SW_MONEY[swSel.tenGod] || "") + '</p></div>' +
+          '<div class="ij-sum-box"><b>🤝 대인 · 연애 · 가정</b><p>' + esc(TG_LIFE[swSel.tenGod] || "") + '</p></div>' +
+          '<div class="ij-sum-box"><b>💪 건강 · 컨디션 · 멘탈</b><p>' + esc(SW_HEALTH[swSel.tenGod] || "") + '</p></div>' +
+          '<div class="ij-sum-box tip"><b>✅ 올해 집중할 것</b><p>' + esc(swFocus) + '</p></div>' +
+          '<div class="ij-sum-box"><b>⚠️ 올해 피해야 할 것</b><p>' + esc(swAvoid) + '</p></div>' +
         '</div>' +
         '<div class="ritem" style="margin-top:10px"><div class="rt">원국 · 대운 합·충 반응</div><p>' + (swHits.length ? esc(swHits.join(" · ")) : "원국·대운과 직접적인 합·충이 없어 비교적 잔잔하고 일관되게 흘러가는 해입니다.") + '</p></div>' +
-        '<div class="ij-factors">산출 근거: ' + swFactors.map(function (f) { return '<span>' + esc(f) + '</span>'; }).join("") + '</div>' +
+        '<div class="ritem" style="margin-top:10px"><div class="rt">✨ 올해(' + swSel.year + '년 · ' + swSel.zhiChar + ') 세운으로 들어오는 신살 <small>(' + swSinsalNames.length + '종)</small></div>' + swSinsalHTML + '</div>' +
       '</div>';
     }
 
