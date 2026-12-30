@@ -2214,6 +2214,81 @@ var DWMyeongri = (function () {
 
     var dsel = dw.list[curIdx];
     var sw = dw.sewoonFor(curIdx);
+
+    /* ---------- 선택한 대운 10년 상세 해설 ---------- */
+    var TG_DESC = {
+      "비견": "주체성과 독립심이 커지는 시기예요. 내 몫을 챙기고 직접 밀고 나가기 좋지만, 고집이나 경쟁으로 주변과 부딪히지 않게 조율하세요.",
+      "겁재": "승부욕과 추진력이 강해져 판을 크게 벌이기 쉽습니다. 동업·투자·금전 거래는 조건을 꼼꼼히 문서로 묶어 재물 유출을 막는 게 핵심이에요.",
+      "식신": "아이디어·표현력·활동성이 살아나 꾸준히 성과가 쌓이는 흐름입니다. 건강과 컨디션 관리만 잘 챙기면 삶의 만족도가 높아요.",
+      "상관": "변화 욕구와 직설적 표현이 강해져 기존 틀을 깨고 도약할 기회가 옵니다. 말·계약·윗사람과의 마찰만 조절하면 강력한 돌파구가 됩니다.",
+      "편재": "활동 반경과 돈의 흐름이 커지는 유동적 시기입니다. 큰 기회를 노릴 수 있지만 확장과 변동성도 크니 현금 흐름·리스크 관리를 병행하세요.",
+      "정재": "안정적 수입·자산 축적·성실한 결실이 강조되는 시기입니다. 무리한 베팅보다 꾸준히 지키고 쌓는 전략이 가장 잘 맞습니다.",
+      "편관": "책임감·압박·환경 변화가 크게 들어오는 시기입니다. 초반엔 버겁더라도 피하지 않고 정면 돌파하면 권한·직위·실력이 한 단계 성장합니다.",
+      "정관": "조직·명예·규율·신용이 빛나는 시기입니다. 승진·합격·공식 직책·안정적 인연에 유리하며, 원칙과 약속을 지킬수록 운이 커집니다.",
+      "편인": "깊은 사유·전문 연구·직관·독특한 진로가 두드러집니다. 남들보다 한 발 다른 시각으로 무기(자격·기술)를 쌓기 좋지만 지나친 고민은 덜어내세요.",
+      "정인": "학업·자격·문서·후원·회복의 기운이 들어옵니다. 조급하게 달리기보다 기반을 다지고 신뢰할 멘토·기관의 도움을 받으면 크게 안정됩니다."
+    };
+    var ST_DESC = {
+      "장생": "새 출발·배움·후원의 싹이 트는 기세",
+      "목욕": "시선·매력·변화가 커져 방향 조율이 필요한 기세",
+      "관대": "사회적 자신감과 도전 의욕이 올라오는 기세",
+      "건록": "스스로 서서 실력으로 자리를 굳히는 안정적 기세",
+      "제왕": "에너지 정점 — 크게 성취하되 독주와 과열 주의",
+      "쇠": "노련함과 완급 조절로 내실을 다지는 기세",
+      "병": "감수성·기획력이 높아지고 체력 관리가 중요한 기세",
+      "사": "정리·집중·내면 성찰로 방향을 갈무리하는 기세",
+      "묘": "축적·보관·숨은 저력을 차곡차곡 모으는 기세",
+      "절": "기존 판이 정리되고 새 판이 열리는 전환의 기세",
+      "태": "다음 국면의 씨앗·구상을 품고 준비하는 기세",
+      "양": "안정된 보살핌 속에서 실력을 기르는 기세"
+    };
+    var G_CHUNG = { "甲庚":1,"庚甲":1,"乙辛":1,"辛乙":1,"丙壬":1,"壬丙":1,"丁癸":1,"癸丁":1 };
+    var G_HAP = { "甲己":"土","己甲":"土","乙庚":"金","庚乙":"金","丙辛":"水","辛丙":"水","丁壬":"木","壬丁":"木","戊癸":"火","癸戊":"火" };
+    var Z_HAP = { "子丑":"토(감춤)","丑子":"토(감춤)","寅亥":"목","亥寅":"목","卯戌":"화","戌卯":"화","辰酉":"금","酉辰":"금","巳申":"수","申巳":"수","午未":"화(드러남)","未午":"화(드러남)" };
+    var Z_CHUNG = { "子午":1,"午子":1,"丑未":1,"未丑":1,"寅申":1,"申寅":1,"卯酉":1,"酉卯":1,"辰戌":1,"戌辰":1,"巳亥":1,"亥巳":1 };
+
+    var dm = res.pillars[1];
+    var pNames = ["시주", "일주", "월주", "년주"];
+    var hits = [];
+    if (G_HAP[dsel.gan + dm.gan]) hits.push("천간합 " + dsel.gan + dm.gan + "→" + G_HAP[dsel.gan + dm.gan] + " (인연·협력·타협 부각)");
+    if (G_CHUNG[dsel.gan + dm.gan]) hits.push("일간 천간충 " + dsel.gan + dm.gan + " (방향 전환·결단 요구)");
+    res.pillars.forEach(function (pl, pi) {
+      if (!pl || !pl.zhiChar) return;
+      var pair = dsel.zhiChar + pl.zhiChar;
+      if (Z_HAP[pair]) hits.push(pNames[pi] + " 지지 육합 " + pair + "·" + Z_HAP[pair]);
+      if (Z_CHUNG[pair]) hits.push(pNames[pi] + " 지지 충 " + pair + " (환경·변화 압력)");
+    });
+
+    var elemG = (T.GAN_ELEM && T.GAN_ELEM[T.GAN.indexOf(dsel.gan)]);
+    var elemZ = (T.ZHI_ELEM && T.ZHI_ELEM[T.ZHI.indexOf(dsel.zhiChar)]);
+    var eCnt = res.count8 || [];
+    var helpElems = [];
+    if (elemG != null && eCnt[elemG] === 0) helpElems.push(T.ELEM[elemG] + "(천간)");
+    if (elemZ != null && elemZ !== elemG && eCnt[elemZ] === 0) helpElems.push(T.ELEM[elemZ] + "(지지)");
+
+    var isNowDw = (res.now.y >= dsel.startYear && res.now.y < dsel.startYear + 10);
+    var phaseTxt = "";
+    if (isNowDw) {
+      var yrIn = res.now.y - dsel.startYear;
+      if (yrIn <= 1) phaseTxt = "🔄 현재 대운 초입(교운기 " + (yrIn + 1) + "년차) — 무리한 확정보다 새 흐름 적응·테스트에 집중하세요.";
+      else if (yrIn <= 4) phaseTxt = "▶ 현재 대운 전반 5년(" + (yrIn + 1) + "년차) — 천간(" + dsel.tenGod + ") 테마가 겉으로 강하게 작동하는 구간입니다.";
+      else if (yrIn <= 7) phaseTxt = "▶ 현재 대운 후반 5년(" + (yrIn + 1) + "년차) — 지지(" + dsel.tenGodZhi + ") 기운이 현실 성과·생활 기반에 스며드는 구간입니다.";
+      else phaseTxt = "⏳ 다음 대운 전환 직전(" + (yrIn + 1) + "년차) — 벌려 둔 일을 갈무리하고 다음 10년 판을 준비하는 시점입니다.";
+    } else if (res.now.y < dsel.startYear) {
+      phaseTxt = "🗓️ 앞으로 다가올 대운 (" + dsel.startYear + "년 시작, 약 " + (dsel.startYear - res.now.y) + "년 후).";
+    } else {
+      phaseTxt = "📜 지나온 대운 (" + dsel.startYear + "~" + (dsel.startYear + 9) + "년) — 당시 선택과 경험을 복기하는 기준으로 활용해 보세요.";
+    }
+
+    h += '<div class="card dw-exp">' +
+      '<h3>' + dsel.gan + dsel.zhiChar + ' 대운 10년 상세 해설 <small>' + dsel.startYear + '~' + (dsel.startYear + 9) + ' · ' + dsel.ageText + '</small></h3>' +
+      '<div class="ritems">' +
+        '<div class="ritem"><div class="rt">① 전반 5년 테마 · 천간 ' + dsel.gan + ' (' + dsel.tenGod + ')</div><p>' + esc(TG_DESC[dsel.tenGod] || "") + '</p></div>' +
+        '<div class="ritem"><div class="rt">② 후반 5년 기반 · 지지 ' + dsel.zhiChar + ' (' + dsel.tenGodZhi + ' · ' + dsel.stage + ')</div><p>' + esc(TG_DESC[dsel.tenGodZhi] || "") + ' <b>12운성:</b> ' + esc(ST_DESC[dsel.stage] || "") + '.</p></div>' +
+        '<div class="ritem"><div class="rt">③ 내 원국과의 합·충 반응</div><p>' + (hits.length ? esc(hits.join(" · ")) : "원국 천간·지지와 직접적인 육합·충이 없어 비교적 잔잔하고 일관된 흐름으로 작용합니다.") + '</p></div>' +
+        '<div class="ritem"><div class="rt">④ 시기·페이싱 조언</div><p>' + esc(phaseTxt) + (helpElems.length ? ' <b>오행 보완:</b> 원국에 없던 ' + esc(helpElems.join(", ")) + ' 기운이 들어와 부족한 역량을 채우기 좋은 10년입니다.' : '') + '</p></div>' +
+      '</div></div>';
+
     h += '<div class="card"><h3>' + dsel.gan + dsel.zhiChar + ' 대운 기준 세운 10년 <small>' + dsel.startLabel + ' 시작 · ' + dsel.tenGod + ' · ' + dsel.stage + '</small></h3><div class="sw-grid">';
     sw.forEach(function (swd) {
       var now = (swd.year === res.now.y);
