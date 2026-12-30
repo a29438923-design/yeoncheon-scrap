@@ -3110,15 +3110,9 @@ var DWMyeongri = (function () {
       '<h3>사주 명식표 <small>時 · 日 · 月 · 年 — 천간 십신 · 지지 십성 · 지장간 · 12운성</small></h3>' +
       '<div class="pillars">' + pillarHTML(res.hourPillar) + pillarHTML(res.dayPillar) + pillarHTML(res.monthPillar) + pillarHTML(res.yearPillar) + '</div>' +
       '<div class="dayline"><b>일간</b> ' + res.dayPillar.gan + T.ELEM[res.dayPillar.stemElem] + '(' + T.ELEM_KR[res.dayPillar.stemElem] + ') · <b>일지</b> ' + res.dayPillar.zhiChar + T.ELEM[res.dayPillar.zhiElem] + ' · <b>공망</b> ' + res.gongmangStr + ' · <b>월지 사령</b> ' + T.GAN[res.saryeong.stem] + '(' + res.saryeong.role + ')</div>' +
-      '<div class="subhead">신살 <small style="font-weight:700;color:var(--muted);letter-spacing:0">무료 요약 · 상세 설명은 아래 접기 카드</small></div>';
-    if (res.sinsal.length) {
-      s += '<div class="sinsal-chips">' + res.sinsal.map(function (x) {
-        return '<span class="chip">' + esc(x.name) + ' <small>' + esc(x.where.join("·")) + '</small></span>';
-      }).join("") + '</div>';
-    } else {
-      s += '<div class="rel-list"><span class="rel none">두드러진 신살 없음</span></div>';
-    }
-    s += '</div>';
+      '</div>';
+
+    s += explainCardHTML(res);
 
     var total = res.count8Total;
     s += '<div class="two-col">';
@@ -3148,9 +3142,7 @@ var DWMyeongri = (function () {
       '</div>';
     s += '</div>';
 
-    s += '<div class="card"><h3>형 · 충 · 회 · 합 · 파 · 해 <small>원국 4기둥 기준 · 무료 요약 칩 — 상세 해설은 아래 접기 카드</small></h3><div class="rel-list">' + relationChips(res) + '</div></div>';
-
-    s += explainCardHTML(res);
+    s += '<div class="card"><h3>형 · 충 · 회 · 합 · 파 · 해 <small>원국 4기둥 기준 · 무료 요약 칩 — 상세 해설은 위 접기 카드</small></h3><div class="rel-list">' + relationChips(res) + '</div></div>';
 
     if (logged) {
       s += reportHTML(res);
