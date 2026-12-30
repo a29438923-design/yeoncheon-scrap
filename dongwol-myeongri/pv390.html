@@ -22,7 +22,7 @@ window.addEventListener('load', async () => {
   await new Promise(r=>setTimeout(r,700));
   const d2=f2.contentDocument, w2=f2.contentWindow;
   const pillars=d2.querySelector('#resArea .pillars');
-  if (pillars) w2.scrollTo(0, pillars.getBoundingClientRect().top + w2.scrollY - 118);
+  if (pillars) w2.scrollTo(0, pillars.getBoundingClientRect().top + w2.scrollY - 205);
   await new Promise(r=>setTimeout(r,600));
   const out = [];
   for (const [nm,f] of [['f1',f1],['f2',f2]]) {
