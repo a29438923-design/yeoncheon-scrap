@@ -459,6 +459,7 @@ html[data-theme="dark"] .rm .rmn{background:var(--gold-soft);color:var(--gold)}
 .auth-gate h3{justify-content:center;font-size:17px;margin:0 0 8px}
 .auth-gate p{max-width:460px;margin:0 auto 16px;font-size:13.5px;line-height:1.65;color:var(--ink-2);word-break:keep-all}
 .auth-gate .ag-btns{display:flex;justify-content:center;gap:8px}
+.guest-free-banner{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:12px 16px;margin-bottom:12px;background:var(--gold-bg);border:1px solid var(--gold-bd);font-size:12.5px;color:var(--ink)}
 
 /* ============================================================
    회원·결제 · 운영방침 (체험·설계 모드)
@@ -2563,16 +2564,15 @@ var DWMyeongri = (function () {
   }
 
   function renderResult(res) {
-    if (!getMember()) {
-      $("resArea").innerHTML = authGateHTML("사주 명식표 · 4대 통변은 로그인 후 이용할 수 있어요");
-      bindAuthGate($("resArea"));
-      return;
-    }
+    var logged = !!getMember();
     var I = res.input;
     var lun = res.lunar;
     var lunStr = lun ? ("음력 " + lun.y + "." + pad2(lun.m) + "." + pad2(lun.d) + (lun.leap ? " (윤달)" : "")) : "음력 —";
     var age = (res.now.y - res.solar.y);
     var s = "";
+    if (!logged) {
+      s += '<div class="card guest-free-banner"><span>✨ <b>무료 만세력 조회 모드</b> — 저장·기록되지 않으며, 새로고침하면 초기화됩니다.</span><button type="button" class="btn gold sm" data-go-login="1">로그인하고 저장·심층풀이</button></div>';
+    }
     s += '<div class="card res-head">' +
       '<div class="res-date">' + (I.name ? '<span style="color:var(--gold)">' + esc(I.name) + '</span> · ' : '') + '양력 ' + res.solar.y + '.' + pad2(res.solar.m) + '.' + pad2(res.solar.d) + ' (' + res.solar.weekday + ') <small>' + lunStr + '</small></div>' +
       '<div class="chips">' +
@@ -2584,7 +2584,7 @@ var DWMyeongri = (function () {
       '</div></div>';
 
     s += '<div class="card">' +
-      '<h3>사주 명식표 <small>時 · 日 · 月 · 年 — 일간 기준 십신</small></h3>' +
+      '<h3>사주 명식표 <small>時 · 日 · 月 · 年 — 천간 십신 · 지지 십성 · 지장간 · 12운성</small></h3>' +
       '<div class="pillars">' + pillarHTML(res.hourPillar) + pillarHTML(res.dayPillar) + pillarHTML(res.monthPillar) + pillarHTML(res.yearPillar) + '</div>' +
       '<div class="dayline"><b>일간</b> ' + res.dayPillar.gan + T.ELEM[res.dayPillar.stemElem] + '(' + T.ELEM_KR[res.dayPillar.stemElem] + ') · <b>일지</b> ' + res.dayPillar.zhiChar + T.ELEM[res.dayPillar.zhiElem] + ' · <b>공망</b> ' + res.gongmangStr + ' · <b>월지 사령</b> ' + T.GAN[res.saryeong.stem] + '(' + res.saryeong.role + ')</div>' +
       '<div class="subhead">신살</div>';
@@ -2627,13 +2627,18 @@ var DWMyeongri = (function () {
       '</div>';
     s += '</div>';
 
-    s += '<div class="card"><h3>합 · 충 · 형 · 파 · 해 <small>원국 4기둥 기준</small></h3><div class="rel-list">' + relationChips(res) + '</div></div>';
+    s += '<div class="card"><h3>형 · 충 · 회 · 합 · 파 · 해 <small>원국 4기둥 기준</small></h3><div class="rel-list">' + relationChips(res) + '</div></div>';
 
-    s += reportHTML(res);
+    if (logged) {
+      s += reportHTML(res);
+    } else {
+      s += authGateHTML("4대 통변 심층 리포트는 로그인 후 볼 수 있어요");
+    }
 
     s += '<p class="disclaimer">이 리포트는 위 명리 규칙을 자동 적용한 참고 자료입니다. 같은 명식이라도 해석 관점에 따라 달라질 수 있습니다.</p>';
 
     $("resArea").innerHTML = s;
+    if (!logged) bindAuthGate($("resArea"));
     Array.prototype.forEach.call($("resArea").querySelectorAll(".rcard-head"), function (btn) {
       btn.addEventListener("click", function () { btn.parentNode.classList.toggle("closed"); });
     });
