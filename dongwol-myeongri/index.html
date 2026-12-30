@@ -701,30 +701,35 @@ html[data-theme="dark"] .wframe.f-logic{--fc:#5fd8cb} html[data-theme="dark"] .w
 .vm-toggle{display:inline-flex;padding:2px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(226,192,119,.32)}
 .vm-btn{border:0;background:transparent;color:#d8ceb5;font-size:11.5px;font-weight:700;padding:5px 10px;border-radius:999px;cursor:pointer;white-space:nowrap}
 .vm-btn.on{background:linear-gradient(135deg,#e6c87a,#b8923e);color:#0c1526}
+.gnb-theme{width:34px;height:34px;border-radius:50%;border:1px solid rgba(226,192,119,.36);background:rgba(255,255,255,.07);color:#f6df9d;font-size:15px;font-weight:900;line-height:1;display:inline-grid;place-items:center;cursor:pointer;flex:none;padding:0;transition:background .15s ease,transform .12s ease}
+.gnb-theme:hover{background:rgba(226,192,119,.18)}
+.gnb-theme:active{transform:scale(.94)}
 html.view-mobile .wrap,html.view-mobile .site-wrap,html.view-mobile .portal-wrap{max-width:480px!important}
 html.view-mobile .hero-grid{grid-template-columns:1fr!important}
 html.view-mobile .site-gnb nav,html.view-mobile .gnb-links{display:none!important}
 html.view-mobile .metrics{grid-template-columns:repeat(2,1fr)!important}
 html.view-mobile .site-gnb{height:auto}
-html.view-mobile .site-gnb .in{max-width:480px;height:auto;flex-wrap:wrap;justify-content:space-between;gap:8px 10px;padding:10px 14px}
-html.view-mobile .site-gnb .lg b{font-size:15px}
+html.view-mobile .site-gnb .in{max-width:480px;height:auto;flex-wrap:wrap;justify-content:space-between;gap:8px 8px;padding:10px 14px}
+html.view-mobile .site-gnb .lg b{font-size:14.5px}
 html.view-mobile .site-gnb .lg small{display:none}
-html.view-mobile .site-gnb .lg .mk{width:30px;height:30px;font-size:16px}
+html.view-mobile .site-gnb .lg .mk{width:28px;height:28px;font-size:15px}
 html.view-mobile .site-gnb .gnb-actions{display:contents}
 html.view-mobile .site-gnb .vm-toggle{order:2;margin-left:auto}
-html.view-mobile .site-gnb .vm-btn{padding:4px 9px;font-size:11px}
+html.view-mobile .site-gnb .vm-btn{padding:4px 8px;font-size:11px}
+html.view-mobile .site-gnb .gnb-theme{order:2;width:30px;height:30px;font-size:14px}
 html.view-mobile .site-gnb .gnb-btn{order:3;flex:1 1 28%;min-width:0;min-height:34px;padding:0 8px;font-size:12px;justify-content:center;white-space:nowrap}
 html.view-mobile .hero{padding-top:calc(var(--gnb-h,98px) + 24px)}
 html:not([data-miniapp]) #btnMember,html:not([data-miniapp]) #btnShare{display:none!important}
 @media(max-width:720px){
   .site-gnb{height:auto}
-  .site-gnb .in{height:auto;flex-wrap:wrap;justify-content:space-between;gap:8px 10px;padding:10px 14px}
-  .site-gnb .lg b{font-size:15px}
+  .site-gnb .in{height:auto;flex-wrap:wrap;justify-content:space-between;gap:8px 8px;padding:10px 14px}
+  .site-gnb .lg b{font-size:14.5px}
   .site-gnb .lg small{display:none}
-  .site-gnb .lg .mk{width:30px;height:30px;font-size:16px}
+  .site-gnb .lg .mk{width:28px;height:28px;font-size:15px}
   .site-gnb .gnb-actions{display:contents}
   .site-gnb .vm-toggle{order:2;margin-left:auto}
-  .site-gnb .vm-btn{padding:4px 9px;font-size:11px}
+  .site-gnb .vm-btn{padding:4px 8px;font-size:11px}
+  .site-gnb .gnb-theme{order:2;width:30px;height:30px;font-size:14px}
   .site-gnb .gnb-btn{order:3;flex:1 1 28%;min-width:0;min-height:34px;padding:0 8px;font-size:12px;justify-content:center;white-space:nowrap}
   .hero{padding-top:calc(var(--gnb-h,98px) + 24px)}
 }
@@ -748,6 +753,7 @@ html:not([data-miniapp]) #btnMember,html:not([data-miniapp]) #btnShare{display:n
         <button class="vm-btn on" type="button" id="vmPc">💻 PC</button>
         <button class="vm-btn" type="button" id="vmMob">📱 모바일</button>
       </div>
+      <button class="gnb-theme" type="button" id="btnTheme" aria-label="화면 테마 전환" title="라이트/다크 전환">☾</button>
       <button class="gnb-btn primary" type="button" id="gnbLoginBtn">👤 로그인</button>
       <button class="gnb-btn" type="button" id="gnbPayBtn">💳 결제</button>
       <button class="gnb-btn" type="button" data-share>🔗 공유</button>
