@@ -559,7 +559,7 @@ html[data-theme="dark"] .grade-chip.g-premium{color:#0f1930}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
 body{background:var(--bg);overflow-x:clip}
 html:not([data-miniapp]) .foot-links{display:none!important}
-.dw-app .tabbar{position:sticky;top:64px;z-index:80;background:var(--bg)}
+.dw-app .tabbar{position:sticky;top:var(--gnb-h,64px);z-index:80;background:var(--bg)}
 .compact-parts{padding:24px 0 36px}
 .sec-fold{background:var(--surface);border:1px solid var(--line);border-radius:18px;margin-bottom:12px;box-shadow:var(--shadow-sm);overflow:hidden}
 .sec-fold>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;user-select:none}
@@ -580,7 +580,7 @@ html:not([data-miniapp]) .foot-links{display:none!important}
   .sf-body{padding:14px}
 }
 @media(max-width:640px){
-  .dw-app .tabbar{top:64px;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:6px 8px;background:var(--bg)}
+  .dw-app .tabbar{top:var(--gnb-h,94px);grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:6px 8px;background:var(--bg)}
   .dw-app .tabbar button{font-size:11.5px;min-height:38px;padding:0 2px}
 }
 @media(max-width:560px){
@@ -703,13 +703,30 @@ html[data-theme="dark"] .wframe.f-logic{--fc:#5fd8cb} html[data-theme="dark"] .w
 .vm-btn.on{background:linear-gradient(135deg,#e6c87a,#b8923e);color:#0c1526}
 html.view-mobile .wrap,html.view-mobile .site-wrap,html.view-mobile .portal-wrap{max-width:480px!important}
 html.view-mobile .hero-grid{grid-template-columns:1fr!important}
-html.view-mobile .gnb-links{display:none!important}
+html.view-mobile .site-gnb nav,html.view-mobile .gnb-links{display:none!important}
 html.view-mobile .metrics{grid-template-columns:repeat(2,1fr)!important}
+html.view-mobile .site-gnb{height:auto}
+html.view-mobile .site-gnb .in{max-width:480px;height:auto;flex-wrap:wrap;justify-content:space-between;gap:8px 10px;padding:10px 14px}
+html.view-mobile .site-gnb .lg b{font-size:15px}
+html.view-mobile .site-gnb .lg small{display:none}
+html.view-mobile .site-gnb .lg .mk{width:30px;height:30px;font-size:16px}
+html.view-mobile .site-gnb .gnb-actions{display:contents}
+html.view-mobile .site-gnb .vm-toggle{order:2;margin-left:auto}
+html.view-mobile .site-gnb .vm-btn{padding:4px 9px;font-size:11px}
+html.view-mobile .site-gnb .gnb-btn{order:3;flex:1 1 28%;min-width:0;min-height:34px;padding:0 8px;font-size:12px;justify-content:center;white-space:nowrap}
+html.view-mobile .hero{padding-top:calc(var(--gnb-h,98px) + 24px)}
 html:not([data-miniapp]) #btnMember,html:not([data-miniapp]) #btnShare{display:none!important}
-@media(max-width:480px){
-  .site-gnb .lg b{font-size:14.5px}
+@media(max-width:720px){
+  .site-gnb{height:auto}
+  .site-gnb .in{height:auto;flex-wrap:wrap;justify-content:space-between;gap:8px 10px;padding:10px 14px}
+  .site-gnb .lg b{font-size:15px}
   .site-gnb .lg small{display:none}
-  .gnb-btn{min-height:34px;padding:0 9px;font-size:11.5px}
+  .site-gnb .lg .mk{width:30px;height:30px;font-size:16px}
+  .site-gnb .gnb-actions{display:contents}
+  .site-gnb .vm-toggle{order:2;margin-left:auto}
+  .site-gnb .vm-btn{padding:4px 9px;font-size:11px}
+  .site-gnb .gnb-btn{order:3;flex:1 1 28%;min-width:0;min-height:34px;padding:0 8px;font-size:12px;justify-content:center;white-space:nowrap}
+  .hero{padding-top:calc(var(--gnb-h,98px) + 24px)}
 }
 </style>
 </head>
@@ -3757,6 +3774,10 @@ var DWMyeongri = (function () {
   (function () {
     var vp = document.querySelector('meta[name="viewport"]');
     var bPc = document.getElementById("vmPc"), bMob = document.getElementById("vmMob");
+    function syncGnbH() {
+      var g = document.getElementById("gnb");
+      if (g) document.documentElement.style.setProperty("--gnb-h", g.offsetHeight + "px");
+    }
     function applyView(mode) {
       var mob = mode === "mobile";
       document.documentElement.classList.toggle("view-mobile", mob);
@@ -3764,7 +3785,10 @@ var DWMyeongri = (function () {
       if (bPc) bPc.classList.toggle("on", !mob);
       if (bMob) bMob.classList.toggle("on", mob);
       try { localStorage.setItem("dw_view_mode", mob ? "mobile" : "pc"); } catch (e) {}
+      setTimeout(syncGnbH, 30);
     }
+    window.addEventListener("resize", syncGnbH);
+    syncGnbH();
     var saved = "pc";
     try { saved = localStorage.getItem("dw_view_mode") || "pc"; } catch (e) {}
     applyView(saved);
