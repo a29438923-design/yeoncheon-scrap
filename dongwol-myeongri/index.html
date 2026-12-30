@@ -184,10 +184,11 @@ html[data-theme="dark"] .seg button.on{background:var(--gold-soft);color:var(--g
 .res-date small{font-weight:600;color:var(--muted);font-size:12.5px;margin-left:4px}
 .pillars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:4px 0 10px}
 .pillar{--ec:var(--ink);--ebg:var(--surface-2);position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 3px 9px;border-radius:13px;border:1.5px solid color-mix(in srgb,var(--ec) 42%,transparent);background:linear-gradient(180deg,var(--ebg) 0%,color-mix(in srgb,var(--ebg) 45%,var(--surface)) 100%);min-width:0}
-.pillar .p-head{display:flex;align-items:center;justify-content:space-between;gap:2px;flex-wrap:wrap;width:100%;padding:0 4px;min-height:20px;line-height:1.25}
-.pillar .p-pos{font-size:11px;font-weight:800;color:var(--muted);letter-spacing:.02em;white-space:nowrap;display:inline-flex;align-items:baseline;gap:3px}
-.pillar .p-pos small{font-size:10px;font-weight:700}
-.pillar .p-day{font-size:9px;font-weight:900;letter-spacing:.02em;color:var(--gold);border:1px solid var(--gold-line);border-radius:5px;padding:0 4px;background:var(--surface);white-space:nowrap;line-height:1.6;flex:none}
+.pillar .p-head{display:flex;align-items:center;justify-content:space-between;gap:1px 2px;flex-wrap:nowrap;width:100%;padding:0 2px;min-height:20px;line-height:1.25}
+.pillar .p-pos{font-size:10.5px;font-weight:800;color:var(--muted);letter-spacing:.01em;white-space:nowrap;display:inline-flex;align-items:baseline;gap:2px;flex:none}
+.pillar .p-pos small{font-size:9.5px;font-weight:700}
+.pillar .p-day{font-size:8.5px;font-weight:900;letter-spacing:.01em;color:var(--gold);border:1px solid var(--gold-line);border-radius:5px;padding:0 3px;background:var(--surface);white-space:nowrap;line-height:1.55;flex:none}
+@media(max-width:360px){.pillar .p-pos small{display:none}}
 .pillar .p-tg{font-size:11.5px;font-weight:800;color:var(--ec);white-space:nowrap}
 .pillar .p-char{font-family:var(--serif);font-weight:700;font-size:clamp(28px,8.2vw,40px);line-height:1.08;color:var(--ec);letter-spacing:0}
 .pillar .p-plus{height:2px;width:22px;background:color-mix(in srgb,var(--ec) 30%,transparent);border-radius:2px;margin:1px 0}
