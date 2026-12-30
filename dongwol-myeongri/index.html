@@ -449,6 +449,8 @@ html[data-theme="dark"] .rm .rmn{background:var(--gold-soft);color:var(--gold)}
 .dw-tg .tg-row b{font-weight:800}
 .tg-lbl{font-size:10px;font-weight:700;opacity:.75;padding:1px 4px;border-radius:4px;background:rgba(128,128,128,.16)}
 .dw-card.on .tg-lbl{background:rgba(255,255,255,.18);opacity:.9}
+.sw-item .stg,.sw-item .sst,.sw-item .ssg{display:flex;align-items:center;justify-content:center;gap:4px;font-size:11px;line-height:1.35;margin-top:2px}
+.sw-item .stg b,.sw-item .sst b{font-weight:800}
 
 /* ============ 공식 홈페이지 전용 (고급 동양 에디토리얼) ============ */
 html{scroll-behavior:smooth;scroll-padding-top:84px}
@@ -2293,14 +2295,15 @@ var DWMyeongri = (function () {
         '<div class="ritem"><div class="rt">④ 시기·페이싱 조언</div><p>' + esc(phaseTxt) + (helpElems.length ? ' <b>오행 보완:</b> 원국에 없던 ' + esc(helpElems.join(", ")) + ' 기운이 들어와 부족한 역량을 채우기 좋은 10년입니다.' : '') + '</p></div>' +
       '</div></div>';
 
-    h += '<div class="card"><h3>' + dsel.gan + dsel.zhiChar + ' 대운 기준 세운 10년 <small>' + dsel.startLabel + ' 시작 · 십신 ' + dsel.tenGod + ' / 십성 ' + dsel.tenGodZhi + ' · ' + dsel.stage + '</small></h3><div class="sw-grid">';
+    h += '<div class="card"><h3>' + dsel.gan + dsel.zhiChar + ' 대운 기준 세운 10년 <small>' + dsel.startLabel + ' 시작 · 천간 십신 ' + dsel.tenGod + ' / 지지 십성 ' + dsel.tenGodZhi + ' / 12운성 ' + dsel.stage + '</small></h3><div class="sw-grid">';
     sw.forEach(function (swd) {
       var now = (swd.year === res.now.y);
       h += '<div class="sw-item' + (now ? " now" : "") + '">' +
         '<div class="sy">' + swd.year + ' · ' + swd.age + '세' + (now ? ' ●' : '') + '</div>' +
         '<div class="sgz">' + swd.gan + swd.zhiChar + '</div>' +
-        '<div class="stg"><span class="tg-lbl">십신</span> ' + swd.tenGod + '</div>' +
-        '<div class="sst"><span class="tg-lbl">십성</span> ' + swd.tenGodZhi + ' · ' + swd.stage + '</div></div>';
+        '<div class="stg"><span class="tg-lbl">천간 십신</span> <b>' + swd.tenGod + '</b></div>' +
+        '<div class="sst"><span class="tg-lbl">지지 십성</span> <b>' + swd.tenGodZhi + '</b></div>' +
+        '<div class="ssg"><span class="tg-lbl">12운성</span> ' + swd.stage + '</div></div>';
     });
     h += '</div><p class="hint">세운은 선택한 대운의 시작 연도부터 10년입니다. 대운 카드를 누르면 그 대운 기준 세운으로 바뀝니다.</p></div>';
     $("dwArea").innerHTML = h;
