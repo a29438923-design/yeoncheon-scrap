@@ -2244,8 +2244,8 @@ var DWMyeongri = (function () {
   function isPaidMember() { var m = getMember(); return !!m && isPaidGrade(m.grade || "free"); }
 
   var ACC_LOCK_MSG = {
+    sinsal: "신살 상세 설명은 유료 회원 전용입니다. 내 명식에 들어 있는 신살의 뜻·강점·유의점·활용법을 해설합니다.",
     stage: "12운성 상세 설명은 유료 회원 전용입니다. 열두 기세(장생~양)가 내 원국 어디에 놓였는지, 뜻·강점·유의점·활용법을 해설합니다.",
-    sipsin: "십성(십신) 상세 설명은 유료 회원 전용입니다. 내 명식에 들어 있는 십성의 뜻·강점·유의점·활용법을 해설합니다.",
     rel: "형·충·회·합·파·해 상세 설명은 유료 회원 전용입니다. 원국에 실제로 나타난 합·충·형·파·해의 뜻과 작용·활용법을 해설합니다."
   };
 
@@ -2401,12 +2401,12 @@ var DWMyeongri = (function () {
     var paid = isPaidMember();
     var st = stageItems(res), sp = sipsinItems(res), rl = relationItems(res);
     var h = '<div class="card acc-card" id="explainCard">' +
-      '<h3>명식 상세 해설 4종 <small>접기·펼치기 · 신살은 무료, 12운성·십성·형충회합은 유료 회원 전용</small></h3>' +
-      '<p class="hint">카드를 누르면 펼쳐지고 다시 누르면 접힙니다. 신살은 누구나 무료로, 12운성·십성·형충회합 상세 해설은 로그인한 <b>베이직·프리미엄</b> 회원에게 열립니다.</p>' +
+      '<h3>명식 상세 해설 4종 <small>접기·펼치기 · 십성(십신)은 무료, 신살·12운성·형충회합은 유료 회원 전용</small></h3>' +
+      '<p class="hint">카드를 누르면 펼쳐지고 다시 누르면 접힙니다. <b>십성(십신)</b>은 누구나 무료로, <b>신살·12운성·형충회합</b> 상세 해설은 로그인한 <b>베이직·프리미엄</b> 회원에게 열립니다.</p>' +
       '<div class="acc-wrap">';
-    h += accHTML("sinsal", "신살 상세 설명", "무료 · " + res.sinsal.length + "종 · 뜻 · 강점 · 유의 · 활용", false, sinsalBodyHTML(res));
+    h += accHTML("sipsin", "십성(십신) 상세 설명", "무료 · " + sp.length + "종 · 뜻 · 강점 · 유의 · 활용", false, sipsinBodyHTML(res));
+    h += accHTML("sinsal", "신살 상세 설명", (paid ? "이용 중" : "유료") + " · " + res.sinsal.length + "종 · 뜻 · 강점 · 유의 · 활용", !paid, sinsalBodyHTML(res));
     h += accHTML("stage", "12운성 상세 설명", (paid ? "이용 중" : "유료") + " · " + st.length + "/12개 운성 · 뜻 · 강점 · 유의 · 활용", !paid, stageBodyHTML(res));
-    h += accHTML("sipsin", "십성(십신) 상세 설명", (paid ? "이용 중" : "유료") + " · " + sp.length + "종 · 뜻 · 강점 · 유의 · 활용", !paid, sipsinBodyHTML(res));
     h += accHTML("rel", "형·충·회·합·파·해 상세 설명", (paid ? "이용 중" : "유료") + " · " + rl.length + "건 · 뜻 · 강점 · 유의 · 활용", !paid, relationBodyHTML(res));
     h += '</div></div>';
     return h;
@@ -2513,9 +2513,9 @@ var DWMyeongri = (function () {
   var GRADE_LABEL = { free: "무료", basic: "베이직", premium: "프리미엄" };
   var PLANS = [
     { key: "free", name: "무료", tag: "Free", price: "0원", note: "기본 기능 무료",
-      items: ["기본 만세력 풀이", "신살 상세 해설 (무료)", "오늘의 일진 · 7일 캘린더", "기본 명식 저장"], cta: "무료로 이용" },
+      items: ["기본 만세력 풀이", "십성(십신) 상세 해설 (무료)", "오늘의 일진 · 7일 캘린더", "기본 명식 저장"], cta: "무료로 이용" },
     { key: "basic", name: "베이직", tag: "월간 구독", price: "월 9,900원", note: "예시 금액 · 확정 전", feat: true,
-      items: ["4대 통변 전체 리포트", "12운성 · 십성 · 형충회합 상세 해설", "무제한 궁합 분석", "대운 10년 상세 해설", "명식 무제한 저장"], cta: "베이직 결제 안내" },
+      items: ["4대 통변 전체 리포트", "신살 · 12운성 · 형충회합 상세 해설", "무제한 궁합 분석", "대운 10년 상세 해설", "명식 무제한 저장"], cta: "베이직 결제 안내" },
     { key: "premium", name: "프리미엄", tag: "연간 · 심화", price: "연 99,000원", note: "예시 금액 · 확정 전",
       items: ["베이직 전체 포함", "연간 세운 리포트", "PDF 내보내기 (예정)", "1:1 상담 우선 예약 (예정)"], cta: "프리미엄 결제 안내" }
   ];
