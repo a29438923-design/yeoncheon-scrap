@@ -3384,14 +3384,16 @@ var DWMyeongri = (function () {
         '<div class="ritem"><div class="rt">⑥ 교운기 · 실행 페이싱 조언</div><p>' + esc(phaseTxt) + '</p></div>' +
       '</div></div>';
 
-    var activeSwYear = (selSewunYear != null && sw.some(function (x) { return x.year === selSewunYear; }))
-      ? selSewunYear
-      : (sw.some(function (x) { return x.year === res.now.y; }) ? res.now.y : (sw[0] ? sw[0].year : res.now.y));
+    var activeSwYear = (selSewunYear === 0)
+      ? null
+      : ((selSewunYear != null && sw.some(function (x) { return x.year === selSewunYear; }))
+        ? selSewunYear
+        : (sw.some(function (x) { return x.year === res.now.y; }) ? res.now.y : null));
 
-    h += '<div class="card"><h3>' + dsel.gan + dsel.zhiChar + ' 대운 기준 세운 10년 <small>' + dsel.startLabel + ' 시작 · 연도 카드를 눌러 총운 보기</small></h3><div class="sw-grid">';
+    h += '<div class="card"><h3>' + dsel.gan + dsel.zhiChar + ' 대운 기준 세운 10년 <small>' + dsel.startLabel + ' 시작 · ' + (activeSwYear ? (activeSwYear + '년 총운 표시 중') : '해당 연도 카드를 눌러 총운 확인') + '</small></h3><div class="sw-grid">';
     sw.forEach(function (swd) {
       var now = (swd.year === res.now.y);
-      var on = (swd.year === activeSwYear);
+      var on = (activeSwYear != null && swd.year === activeSwYear);
       h += '<button type="button" class="sw-item' + (now ? " now" : "") + (on ? " on" : "") + '" data-sw-year="' + swd.year + '">' +
         '<div class="sy">' + swd.year + ' · ' + swd.age + '세' + (now ? ' ●' : '') + '</div>' +
         '<div class="sgz">' + swd.gan + swd.zhiChar + '</div>' +
@@ -3399,9 +3401,9 @@ var DWMyeongri = (function () {
         '<div class="sst"><span class="tg-lbl">지지 십성</span> <b>' + swd.tenGodZhi + '</b></div>' +
         '<div class="ssg"><span class="tg-lbl">12운성</span> ' + swd.stage + '</div></button>';
     });
-    h += '</div><p class="hint">대운 카드를 누르면 10년 세운이 바뀌고, <b>각 연도(세운) 카드를 누르면 아래에 그 해 총운 상세 설명</b>이 펼쳐집니다.</p></div>';
+    h += '</div><p class="hint">기본은 <b>올해(' + res.now.y + '년)</b> 대운일 때만 해당 연도 총운이 열립니다. 다른 연도 카드를 누르면 그 해 총운만 표시되며, 같은 카드를 다시 누르면 닫힙니다.</p></div>';
 
-    var swSel = sw.filter(function (x) { return x.year === activeSwYear; })[0] || sw[0];
+    var swSel = activeSwYear != null ? sw.filter(function (x) { return x.year === activeSwYear; })[0] : null;
     if (swSel) {
       var swScore = 70;
       var swFactors = [];
@@ -3478,9 +3480,13 @@ var DWMyeongri = (function () {
     });
     Array.prototype.forEach.call($("dwArea").querySelectorAll(".sw-item[data-sw-year]"), function (b) {
       b.addEventListener("click", function () {
-        renderDaewun(state.res, curIdx, +b.getAttribute("data-sw-year"));
-        var box = $("dwArea").querySelector(".sw-exp");
-        if (box && box.scrollIntoView) box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        var yr = +b.getAttribute("data-sw-year");
+        var nextYr = (activeSwYear === yr) ? 0 : yr;
+        renderDaewun(state.res, curIdx, nextYr);
+        if (nextYr) {
+          var box = $("dwArea").querySelector(".sw-exp");
+          if (box && box.scrollIntoView) box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
       });
     });
   }
