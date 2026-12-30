@@ -373,7 +373,6 @@ body{background:var(--bg)}
 .hero .art .el b{font-family:var(--serif);font-size:22px;display:block;line-height:1.2}
 .hero .art .el span{font-size:12px;font-weight:700;color:#cfc3a4}
 .hero .art .el:nth-child(1) b{color:#6fe0d3}.hero .art .el:nth-child(2) b{color:#ff9c92}.hero .art .el:nth-child(3) b{color:#f7c56c}.hero .art .el:nth-child(4) b{color:#dfe6f0}.hero .art .el:nth-child(5) b{color:#9bb9ff}
-.hero .art .el.tall{grid-column:1 / -1;display:flex;align-items:center;justify-content:space-between;gap:10px}
 
 .section{padding:74px 0}
 .section.alt{background:linear-gradient(180deg,var(--bg-2),var(--bg))}
@@ -443,7 +442,7 @@ body{background:var(--bg)}
       <div class="el"><b>土</b><span>중재 · 안정</span></div>
       <div class="el"><b>金</b><span>결단 · 수렴</span></div>
       <div class="el"><b>水</b><span>지혜 · 휴식</span></div>
-      <div class="el tall"><b>四柱</b><span>時 · 日 · 月 · 年</span></div>
+      <div class="el"><b style="color:#e6c777">四柱</b><span>時 · 日 · 月 · 年</span></div>
     </div>
   </div>
 </section>
@@ -1497,6 +1496,7 @@ var DWMyeongri = (function () {
         '<div class="card"><h3>저장한 명식 <small>이 기기에 영구 보관(localStorage)</small></h3><div id="savedList"></div></div>' +
       '</section>' +
       '<p class="disclaimer">※ 동월 명리학은 전통 명리 규칙을 구현한 <b>참고·학습용</b> 도구입니다. 미래를 단정하지 않으며, 중요한 결정은 본인의 판단과 전문가 상담을 함께 하세요. 음력 변환·절기 시각은 1900~2050년 범위를 지원합니다.</p>' +
+      '<div style="display:flex;gap:8px;flex-wrap:wrap;margin:0 2px 10px"><button class="btn ghost sm" id="btnShare2" type="button">🔗 동월 명리학 공유하기</button><a class="btn ghost sm" href="' + WEB_URL + '" target="_blank" rel="noopener">🌐 공식 홈페이지</a></div>' +
       '<div class="toast" id="dwToast" role="status" aria-live="polite"></div>';
   }
 
@@ -2019,6 +2019,7 @@ var DWMyeongri = (function () {
     $("btnSave").addEventListener("click", function () { if (state.res) saveChart(); else toast("먼저 명식을 계산해요"); });
     $("btnTipJasi").addEventListener("click", function () { var t = $("tipJasi"); t.hidden = !t.hidden; });
     $("btnShare").addEventListener("click", shareLink);
+    if ($("btnShare2")) $("btnShare2").addEventListener("click", shareLink);
     $("btnTheme").addEventListener("click", function () {
       var cur = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
       var nx = cur === "dark" ? "light" : "dark";
