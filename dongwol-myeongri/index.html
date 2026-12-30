@@ -345,8 +345,9 @@ html[data-theme="dark"] .cp-panel h3 .cpt-no{background:var(--gold-soft);color:v
 .ij-date small{display:block;font-size:12.5px;font-weight:800;color:var(--muted);margin-bottom:6px}
 .ij-main{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .ij-gz{display:flex;gap:2px;font-family:var(--serif);font-size:52px;font-weight:700;line-height:1}
+.ij-main-t{flex:1 1 220px;min-width:0}
 .ij-main-t b{display:block;font-size:17px}
-.ij-main-t span{font-size:13px;color:var(--ink-2);font-weight:700}
+.ij-main-t span{display:block;font-size:13px;color:var(--ink-2);font-weight:700}
 .ij-tip{margin:10px 0 0;font-size:13.5px;font-weight:600;color:var(--ink-2);line-height:1.6;word-break:keep-all}
 .ij-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .ij-tile{border:1px solid var(--line);border-radius:13px;padding:10px 8px;text-align:center;background:var(--surface-2);min-width:0}
@@ -2368,7 +2369,7 @@ var DWMyeongri = (function () {
     today.isToday = true;
     var week = DW.iljinWeek(ty, tm, td, 7, myStem, myZhi);
     week[0].isToday = true;
-    var myLabel = res ? (T.GAN[res.dayStem] + T.ZHI[res.dayZhi] + " 일주 · 일간 " + T.GAN[res.dayStem] + "(" + T.ELEM[res.dayStem] + ") · 일지 " + T.ZHI[res.dayZhi] + "(" + T.ZHI_ELEM[res.dayZhi] + ")") : "내 명식 미입력";
+    var myLabel = res ? (T.GAN[res.dayStem] + T.ZHI[res.dayZhi] + " 일주 · 일간 " + T.GAN[res.dayStem] + "(" + T.ELEM[res.dayElem] + ") · 일지 " + T.ZHI[res.dayZhi] + "(" + T.ELEM[T.ZHI_ELEM[res.dayZhi]] + ")") : "내 명식 미입력";
     var h = "";
     h += '<div class="card ij-hero">' +
       '<div class="ij-date"><small>오늘의 일진 · ' + ty + '년 ' + tm + '월 ' + td + '일 ' + today.weekday + '요일 · 절기 ' + esc(today.termName) + ' 이후</small>' +
