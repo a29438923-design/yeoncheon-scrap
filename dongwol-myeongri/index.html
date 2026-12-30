@@ -678,6 +678,16 @@ html[data-theme="dark"] .wframe.f-logic{--fc:#5fd8cb} html[data-theme="dark"] .w
 .site-foot .fb small{display:block;font-size:10.5px;letter-spacing:.14em;color:#9c9178}
 .site-foot p.disc{max-width:1180px;margin:18px auto 0;font-size:11.5px;line-height:1.7;color:#8f8773;font-weight:500}
 .site-foot .btn{min-height:44px}
+.gnb-actions{display:flex;align-items:center;gap:6px;flex:0 0 auto}
+.gnb-btn{display:inline-flex;align-items:center;gap:4px;min-height:36px;padding:0 12px;border-radius:999px;font-size:12.5px;font-weight:800;cursor:pointer;white-space:nowrap;border:1px solid rgba(226,192,119,.45);background:rgba(255,255,255,.06);color:#f6efd9;transition:background .15s ease,transform .1s ease}
+.gnb-btn:active{transform:scale(.97)}
+.gnb-btn.primary{background:linear-gradient(135deg,#e6c87a,#b8923e);color:#0c1526;border-color:transparent}
+html:not([data-miniapp]) #btnMember,html:not([data-miniapp]) #btnShare{display:none!important}
+@media(max-width:480px){
+  .site-gnb .lg b{font-size:14.5px}
+  .site-gnb .lg small{display:none}
+  .gnb-btn{min-height:34px;padding:0 9px;font-size:11.5px}
+}
 </style>
 </head>
 <body>
@@ -693,6 +703,10 @@ html[data-theme="dark"] .wframe.f-logic{--fc:#5fd8cb} html[data-theme="dark"] .w
       <a href="#theory">명리 아카데미</a>
       <a href="#guide">학습 가이드</a>
     </nav>
+    <div class="gnb-actions">
+      <button class="gnb-btn primary" type="button" id="gnbLoginBtn">👤 로그인</button>
+      <button class="gnb-btn" type="button" data-share>🔗 공유</button>
+    </div>
   </div>
 </header>
 
@@ -704,7 +718,6 @@ html[data-theme="dark"] .wframe.f-logic{--fc:#5fd8cb} html[data-theme="dark"] .w
       <p class="lead">정확한 절기·음력 만세력으로 사주 명식을 풀고, <b>동월 4대 통변</b>과 두 사람 궁합·오늘의 일진·대운까지 한 화면에서. 배우고 기록하고, 내 명식으로 바로 복습하는 명리 포털입니다.</p>
       <div class="btns">
         <a class="btn ghost-w" href="#frame">4대 통변 보기</a>
-        <button class="btn ghost-w" type="button" data-share>공유하기</button>
       </div>
       <div class="metrics">
         <div class="metric"><b>1900~2050</b><span>절기·음력 변환</span></div>
@@ -3436,6 +3449,15 @@ var DWMyeongri = (function () {
     a.addEventListener("click", function () { openHashSection(a.getAttribute("href").slice(1)); });
   });
   if (location.hash) openHashSection(location.hash.slice(1));
+  var gnbLogin = document.getElementById("gnbLoginBtn");
+  if (gnbLogin) {
+    gnbLogin.addEventListener("click", function () {
+      var tab = document.querySelector('#tabbar button[data-tab="member"]');
+      if (tab) tab.click();
+      var p = document.getElementById("portal");
+      if (p) p.scrollIntoView({ behavior: "smooth" });
+    });
+  }
   Array.prototype.forEach.call(document.querySelectorAll("[data-share]"), function (b) {
     b.addEventListener("click", function () {
       var msg = document.getElementById("heroShareMsg");
