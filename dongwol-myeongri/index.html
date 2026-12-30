@@ -1972,10 +1972,8 @@ var DWMyeongri = (function () {
     var box = $("shareBox");
     function fallback() {
       box.hidden = false;
-      box.innerHTML = "공유 링크 (길게 눌러 복사):<br><b>" + esc(url) + "</b>";
-      try {
-        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(function () { toast("링크를 복사했어요"); }).catch(function () {});
-      } catch (e) {}
+      box.innerHTML = "공유 링크 (길게 눌러 복사해 주세요):<br><b>" + esc(url) + "</b>";
+      toast("공유 링크를 아래에 표시했어요");
     }
     try {
       if (navigator.share) { navigator.share(payload).then(function () { toast("공유했어요"); }).catch(function () { fallback(); }); }
