@@ -637,6 +637,22 @@ html[data-theme="dark"] .ijd-score.good{color:#6ee7b7}
 .ijd-score.caution{color:#b43a2e}
 html[data-theme="dark"] .ijd-score.caution{color:#fca5a5}
 
+/* ---------- 회원가입 중복확인 · 비번 규칙 · 휴대폰 인증 ---------- */
+.inline-act{display:flex;gap:6px;align-items:stretch}
+.inline-act input{flex:1 1 auto;min-width:0}
+.inline-act .btn{flex:0 0 auto;white-space:nowrap;min-height:44px;padding:0 12px}
+.vmsg{display:block;font-size:11.5px;font-weight:700;margin-top:4px;color:var(--muted);line-height:1.45}
+.vmsg.ok{color:#1f6f4f}
+html[data-theme="dark"] .vmsg.ok{color:#6ee7b7}
+.vmsg.err{color:#b43a2e}
+html[data-theme="dark"] .vmsg.err{color:#fca5a5}
+.vmsg.info{color:var(--gold)}
+.pw-rules{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
+.pw-rules span{font-size:11px;font-weight:700;padding:2px 7px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);color:var(--muted)}
+.pw-rules span.ok{background:rgba(46,125,90,.14);border-color:rgba(46,125,90,.4);color:#1f6f4f}
+html[data-theme="dark"] .pw-rules span.ok{color:#6ee7b7}
+
+
 
 /* ============ 공식 홈페이지 전용 (고급 동양 에디토리얼) ============ */
 html{scroll-behavior:smooth;scroll-padding-top:84px}
@@ -2274,9 +2290,13 @@ var DWMyeongri = (function () {
     "酉戌": { m: "닭(酉)과 개(戌)의 해 — 金과 土의 해. 가까운 사이의 해.", g: "결단력과 정리의 기운이 살아납니다.", w: "가족과 가까운 사이의 서운함·다툼·건강(호흡기·피부)의 마찰이 생기기 쉽습니다.", t: "말과 행동을 한 박자 늦추고 감사의 표현으로 관계를 지키세요." }
   };
 
-  /* 유료 등급 판정 — 로그인한 회원이면서 등급이 basic/premium일 때만 */
+  /* 유료 등급 판정 — 로그인한 회원이면서 등급이 basic/premium일 때만 (운영자 전용 훅 지원) */
   function isPaidGrade(g) { return g === "basic" || g === "premium"; }
-  function isPaidMember() { var m = getMember(); return !!m && isPaidGrade(m.grade || "free"); }
+  function isPaidMember() {
+    if (window.DW_IS_ADMIN && window.DW_IS_ADMIN()) return true;
+    var m = getMember();
+    return !!m && isPaidGrade(m.grade || "free");
+  }
 
   var ACC_LOCK_MSG = {
     sinsal: "신살 상세 설명은 유료 회원 전용입니다. 내 명식에 들어 있는 신살의 뜻·강점·유의점·활용법을 해설합니다.",
@@ -2424,10 +2444,17 @@ var DWMyeongri = (function () {
 
   /* 일시 무료 개방 스위치: true면 유료회원 전용 3종도 로그인 없이 무료 열람 가능 (false로 바꾸면 다시 유료 잠금) */
   var EXPLAIN_TEMP_FREE = true;
+  function isTempFreeOpen() {
+    var v = lsGet("dw_explain_temp_free");
+    if (v === "0") return false;
+    if (v === "1") return true;
+    return EXPLAIN_TEMP_FREE;
+  }
 
   function accHTML(key, title, sub, locked, bodyHTML) {
     var openAttr = (state.accOpen[key] && !locked) ? " open" : "";
-    var badge = (EXPLAIN_TEMP_FREE && !isPaidMember())
+    var tempOpen = isTempFreeOpen();
+    var badge = (tempOpen && !isPaidMember())
       ? '<span class="acc-badge free">일시 개방</span>'
       : (key === "sipsin" ? '<span class="acc-badge free">무료</span>'
         : (locked ? '<span class="acc-badge lock">🔒 유료</span>' : '<span class="acc-badge ok">유료 ✓</span>'));
@@ -2439,12 +2466,13 @@ var DWMyeongri = (function () {
 
   function explainCardHTML(res) {
     var paid = isPaidMember();
-    var locked = !paid && !EXPLAIN_TEMP_FREE;
+    var tempOpen = isTempFreeOpen();
+    var locked = !paid && !tempOpen;
     var st = stageItems(res), sp = sipsinItems(res), rl = relationItems(res);
-    var paidSub = paid ? "이용 중" : (EXPLAIN_TEMP_FREE ? "유료회원 전용 · 일시 개방" : "유료");
-    var sipsinSub = EXPLAIN_TEMP_FREE ? paidSub : "무료";
-    var subText = EXPLAIN_TEMP_FREE ? "접기·펼치기 · 유료회원 전용 일시 개방 중" : "접기·펼치기 · 십성(십신)은 무료, 신살·12운성·형충회합은 유료 회원 전용";
-    var hintText = EXPLAIN_TEMP_FREE
+    var paidSub = paid ? "이용 중" : (tempOpen ? "유료회원 전용 · 일시 개방" : "유료");
+    var sipsinSub = tempOpen ? paidSub : "무료";
+    var subText = tempOpen ? "접기·펼치기 · 유료회원 전용 일시 개방 중" : "접기·펼치기 · 십성(십신)은 무료, 신살·12운성·형충회합은 유료 회원 전용";
+    var hintText = tempOpen
       ? '<p class="hint" style="padding:8px 12px;border-radius:10px;border:1px dashed var(--gold-line,rgba(201,162,75,.55));background:rgba(201,162,75,.08);margin-bottom:10px">🎁 <b>유료회원 전용 일시 개방 안내</b> — 현재 <b>십성(십신) · 신살 · 12운성 · 형·충·회·합·파·해</b> 상세 해설이 모두 무료로 열려 있습니다. (추후 유료회원 전용으로 전환될 수 있습니다.)</p>'
       : '<p class="hint">카드를 누르면 펼쳐지고 다시 누르면 접힙니다. <b>십성(십신)</b>은 누구나 무료로, <b>신살·12운성·형충회합</b> 상세 해설은 로그인한 <b>베이직·프리미엄</b> 회원에게 열립니다.</p>';
     var h = '<div class="card acc-card" id="explainCard">' +
@@ -2605,10 +2633,16 @@ var DWMyeongri = (function () {
           '<div class="card learn-panel" id="ms-join">' +
             '<h3>회원가입 <small>이 브라우저에 저장되는 체험 계정</small></h3>' +
             '<div class="form-grid">' +
-              '<label class="field"><span>이름·닉네임 <b class="req">필수</b></span><input id="jnName" type="text" maxlength="20" placeholder="예: 홍길동" autocomplete="nickname"></label>' +
-              '<label class="field"><span>아이디(이메일) <b class="req">필수</b></span><input id="jnId" type="email" inputmode="email" maxlength="80" placeholder="example@email.com" autocomplete="username"></label>' +
-              '<label class="field wide"><span>휴대폰 번호 <small class="opt">(선택 · 아이디 찾기용)</small></span><input id="jnPhone" type="tel" inputmode="tel" maxlength="20" placeholder="010-0000-0000" autocomplete="tel"></label>' +
-              '<label class="field"><span>비밀번호 <b class="req">필수</b></span><input id="jnPw" type="password" maxlength="64" placeholder="영문·숫자 포함 8자 이상" autocomplete="new-password"></label>' +
+              '<label class="field wide"><span>이름·닉네임 <b class="req">필수</b></span><input id="jnName" type="text" maxlength="20" placeholder="예: 홍길동" autocomplete="nickname"></label>' +
+              '<div class="field wide"><span>아이디(이메일) <b class="req">필수</b></span>' +
+                '<div class="inline-act"><input id="jnId" type="email" inputmode="email" maxlength="80" placeholder="example@email.com" autocomplete="username"><button type="button" class="btn" id="btnCheckId">중복확인</button></div>' +
+                '<small class="vmsg" id="jnIdMsg"></small></div>' +
+              '<div class="field wide"><span>휴대폰 번호 <b class="req">필수 · 본인인증</b></span>' +
+                '<div class="inline-act"><input id="jnPhone" type="tel" inputmode="tel" maxlength="20" placeholder="010-0000-0000" autocomplete="tel"><button type="button" class="btn" id="btnSendSms">인증번호 발송</button></div>' +
+                '<div class="inline-act" id="jnSmsRow" style="margin-top:6px" hidden><input id="jnSmsCode" type="text" inputmode="numeric" maxlength="6" placeholder="인증번호 6자리 입력"><button type="button" class="btn primary" id="btnVerifySms">인증 확인</button></div>' +
+                '<small class="vmsg" id="jnPhoneMsg">※ 실제 문자(SMS) 발송은 백엔드 연동 전이라 화면 내 <b>체험 인증번호(6자리)</b>로 확인합니다.</small></div>' +
+              '<div class="field"><span>비밀번호 <b class="req">필수</b></span><input id="jnPw" type="password" maxlength="64" placeholder="영문·숫자·특수문자 조합 8자 이상" autocomplete="new-password">' +
+                '<div class="pw-rules" id="jnPwRules"><span data-r="len">8자 이상</span><span data-r="eng">영문</span><span data-r="num">숫자</span><span data-r="spc">특수문자</span></div></div>' +
               '<label class="field"><span>비밀번호 확인 <b class="req">필수</b></span><input id="jnPw2" type="password" maxlength="64" placeholder="한 번 더 입력" autocomplete="new-password"></label>' +
               '<div class="chk wide"><input type="checkbox" id="jnTerms"><span>[필수] <button type="button" class="link-btn" data-open-policy="terms">이용약관</button> 및 <button type="button" class="link-btn" data-open-policy="privacy">개인정보처리방침</button>에 동의합니다</span></div>' +
               '<label class="chk wide"><input type="checkbox" id="jnMarketing"><span>[선택] 마케팅 · 혜택 정보 수신에 동의합니다</span></label>' +
@@ -3999,14 +4033,88 @@ var DWMyeongri = (function () {
     });
   }
 
+  function setVmsg(id, html, cls) {
+    var el = $(id); if (!el) return;
+    el.innerHTML = html || "";
+    el.className = "vmsg" + (cls ? (" " + cls) : "");
+  }
+  function pwChecks(pw) {
+    var s = String(pw || "");
+    return {
+      len: s.length >= 8,
+      eng: /[A-Za-z]/.test(s),
+      num: /[0-9]/.test(s),
+      spc: /[^A-Za-z0-9\s]/.test(s)
+    };
+  }
+  function updatePwRulesUI() {
+    var box = $("jnPwRules"); if (!box) return;
+    var ck = pwChecks($("jnPw") ? $("jnPw").value : "");
+    ["len", "eng", "num", "spc"].forEach(function (k) {
+      var sp = box.querySelector('[data-r="' + k + '"]');
+      if (sp) sp.classList.toggle("ok", !!ck[k]);
+    });
+  }
+  function doCheckJoinId() {
+    showErr("jnErr", "");
+    var id = normId($("jnId").value);
+    state.joinIdChecked = "";
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(id)) {
+      setVmsg("jnIdMsg", "올바른 이메일 형식으로 입력해 주세요. (예: name@email.com)", "err");
+      return;
+    }
+    var mm = loadMembers();
+    if (mm[id] || id.indexOf("__owner__") === 0) {
+      setVmsg("jnIdMsg", "이미 사용 중인 아이디(이메일)입니다. 다른 아이디를 입력해 주세요.", "err");
+      return;
+    }
+    state.joinIdChecked = id;
+    setVmsg("jnIdMsg", "✓ 사용 가능한 아이디입니다.", "ok");
+  }
+  function doSendSmsCode() {
+    showErr("jnErr", "");
+    var phone = digitsOnly($("jnPhone").value);
+    state.joinPhoneVerified = "";
+    if (!/^01[016789]\d{7,8}$/.test(phone)) {
+      setVmsg("jnPhoneMsg", "올바른 휴대폰 번호(010 등 숫자 10~11자리)를 입력해 주세요.", "err");
+      return;
+    }
+    var code = String(Math.floor(100000 + Math.random() * 900000));
+    state.joinSmsCode = code;
+    state.joinSmsPhone = phone;
+    if ($("jnSmsRow")) $("jnSmsRow").hidden = false;
+    if ($("jnSmsCode")) $("jnSmsCode").value = "";
+    setVmsg("jnPhoneMsg", "✓ 체험 인증번호가 발급되었습니다: <b>" + code + "</b> (실제 SMS 발송은 서버 연동 후 지원)", "info");
+  }
+  function doVerifySmsCode() {
+    showErr("jnErr", "");
+    var phone = digitsOnly($("jnPhone").value);
+    var code = digitsOnly($("jnSmsCode").value);
+    if (!state.joinSmsCode || state.joinSmsPhone !== phone) {
+      setVmsg("jnPhoneMsg", "먼저 인증번호 발송 버튼을 눌러 주세요.", "err");
+      return;
+    }
+    if (code !== state.joinSmsCode) {
+      state.joinPhoneVerified = "";
+      setVmsg("jnPhoneMsg", "인증번호가 일치하지 않습니다. 다시 확인해 주세요. (발급 번호: <b>" + state.joinSmsCode + "</b>)", "err");
+      return;
+    }
+    state.joinPhoneVerified = phone;
+    if ($("jnSmsRow")) $("jnSmsRow").hidden = true;
+    setVmsg("jnPhoneMsg", "✓ 휴대폰 본인인증 완료 (" + phone.replace(/(\d{3})(\d{3,4})(\d{4})/, "$1-$2-$3") + ")", "ok");
+  }
+
   function doJoin() {
     showErr("jnErr", "");
     var name = $("jnName").value.trim(), id = normId($("jnId").value), phone = digitsOnly($("jnPhone").value);
     var pw = $("jnPw").value || "", pw2 = $("jnPw2").value || "";
+    var pck = pwChecks(pw);
     if (!name) { showErr("jnErr", "이름 · 닉네임을 입력해 주세요."); return; }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(id)) { showErr("jnErr", "아이디는 이메일 형식으로 입력해 주세요. (예: name@email.com)"); return; }
-    if (phone && (phone.length < 10 || phone.length > 11)) { showErr("jnErr", "휴대폰 번호는 숫자 10~11자리로 입력해 주세요."); return; }
-    if (pw.length < 8 || !/[A-Za-z]/.test(pw) || !/[0-9]/.test(pw)) { showErr("jnErr", "비밀번호는 영문과 숫자를 포함해 8자 이상으로 정해 주세요."); return; }
+    if (state.joinIdChecked !== id) { showErr("jnErr", "아이디 중복확인을 먼저 완료해 주세요."); return; }
+    if (!/^01[016789]\d{7,8}$/.test(phone)) { showErr("jnErr", "휴대폰 번호(필수 · 숫자 10~11자리)를 입력해 주세요."); return; }
+    if (state.joinPhoneVerified !== phone) { showErr("jnErr", "휴대폰 본인인증(필수)을 완료해 주세요."); return; }
+    if (!pck.len || !pck.eng || !pck.num || !pck.spc) { showErr("jnErr", "비밀번호는 영문 · 숫자 · 특수문자를 모두 포함해 8자 이상으로 정해 주세요."); return; }
     if (pw !== pw2) { showErr("jnErr", "비밀번호와 비밀번호 확인이 서로 달라요."); return; }
     if (!$("jnTerms").checked) { showErr("jnErr", "이용약관 · 개인정보처리방침 동의(필수)에 체크해 주세요."); return; }
     var mm = loadMembers();
@@ -4015,10 +4123,15 @@ var DWMyeongri = (function () {
     hashPw(pw, salt, function (h) {
       var mm2 = loadMembers();
       if (mm2[id]) { showErr("jnErr", "이미 가입된 아이디(이메일)예요."); return; }
-      mm2[id] = { id: id, name: name, phone: phone, pwHash: h, pwAlg: String(h).split("$")[0], salt: salt, grade: "free", joinedAt: todayStr(), termsAt: todayStr(), marketing: !!$("jnMarketing").checked };
+      mm2[id] = { id: id, name: name, phone: phone, phoneVerified: true, pwHash: h, pwAlg: String(h).split("$")[0], salt: salt, grade: "free", joinedAt: todayStr(), termsAt: todayStr(), marketing: !!$("jnMarketing").checked };
       saveMembers(mm2);
       setSession(id, true);
       $("jnPw").value = ""; $("jnPw2").value = "";
+      state.joinIdChecked = ""; state.joinPhoneVerified = ""; state.joinSmsCode = ""; state.joinSmsPhone = "";
+      if ($("jnSmsRow")) $("jnSmsRow").hidden = true;
+      setVmsg("jnIdMsg", "", "");
+      setVmsg("jnPhoneMsg", "※ 실제 문자(SMS) 발송은 백엔드 연동 전이라 화면 내 <b>체험 인증번호(6자리)</b>로 확인합니다.", "");
+      updatePwRulesUI();
       renderMember(); renderMemberButton(); refreshAuthViews(); switchAuth("login");
       toast("회원가입 완료 — 체험 계정으로 저장했어요");
     });
@@ -4238,6 +4351,16 @@ var DWMyeongri = (function () {
     $("lgId").addEventListener("keydown", function (e) { if (e.key === "Enter") $("lgPw").focus(); });
     $("lgPw").addEventListener("keydown", function (e) { if (e.key === "Enter") doLogin(); });
     $("btnJoin").addEventListener("click", doJoin);
+    $("btnCheckId").addEventListener("click", doCheckJoinId);
+    $("jnId").addEventListener("input", function () { state.joinIdChecked = ""; setVmsg("jnIdMsg", "", ""); });
+    $("jnPw").addEventListener("input", updatePwRulesUI);
+    $("btnSendSms").addEventListener("click", doSendSmsCode);
+    $("btnVerifySms").addEventListener("click", doVerifySmsCode);
+    $("jnPhone").addEventListener("input", function () {
+      state.joinPhoneVerified = ""; state.joinSmsCode = ""; state.joinSmsPhone = "";
+      if ($("jnSmsRow")) $("jnSmsRow").hidden = true;
+      setVmsg("jnPhoneMsg", "※ 실제 문자(SMS) 발송은 백엔드 연동 전이라 화면 내 <b>체험 인증번호(6자리)</b>로 확인합니다.", "");
+    });
     $("btnFindId").addEventListener("click", doFindId);
     $("btnFindPw").addEventListener("click", doFindPw);
     Array.prototype.forEach.call($("segGrade").querySelectorAll("button"), function (b) {
