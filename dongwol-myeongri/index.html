@@ -603,6 +603,41 @@ html[data-theme="dark"] .grade-chip.g-premium{color:#0f1930}
   .acc-dl dd{font-size:12px}
 }
 
+/* ---------- 일진 하루 총점 · 총운 설명 ---------- */
+.ij-score-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:6px 0 12px}
+.ij-score-badge{flex:0 0 auto;width:78px;height:78px;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;border:2px solid var(--gold-line);background:var(--surface-2)}
+.ij-score-badge strong{font-size:30px;line-height:1;font-weight:900;font-family:var(--serif);color:var(--ink)}
+.ij-score-badge span{font-size:11px;font-weight:800;color:var(--muted);margin-top:2px}
+.ij-score-badge.good{background:rgba(46,125,90,.12);border-color:rgba(46,125,90,.45)}
+.ij-score-badge.good strong{color:#1f6f4f}
+html[data-theme="dark"] .ij-score-badge.good strong{color:#6ee7b7}
+.ij-score-badge.neutral{background:rgba(196,154,60,.12);border-color:var(--gold-line)}
+.ij-score-badge.neutral strong{color:var(--gold)}
+.ij-score-badge.caution{background:rgba(192,57,43,.10);border-color:rgba(192,57,43,.4)}
+.ij-score-badge.caution strong{color:#b43a2e}
+html[data-theme="dark"] .ij-score-badge.caution strong{color:#fca5a5}
+.ij-score-meta{flex:1 1 220px;min-width:0}
+.ij-grade{display:inline-block;font-size:13px;font-weight:900;padding:3px 10px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);margin-bottom:6px}
+.ij-grade.good{background:rgba(46,125,90,.14);color:#1f6f4f;border-color:rgba(46,125,90,.35)}
+html[data-theme="dark"] .ij-grade.good{color:#6ee7b7}
+.ij-grade.neutral{background:rgba(196,154,60,.14);color:var(--gold);border-color:var(--gold-line)}
+.ij-grade.caution{background:rgba(192,57,43,.12);color:#b43a2e;border-color:rgba(192,57,43,.35)}
+html[data-theme="dark"] .ij-grade.caution{color:#fca5a5}
+.ij-overview{margin:0;font-size:13.5px;line-height:1.65;color:var(--ink);font-weight:600;word-break:keep-all}
+.ij-sum-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:8px}
+.ij-sum-box{padding:11px 13px;border-radius:12px;border:1px solid var(--line);background:var(--surface-2)}
+.ij-sum-box.tip{border-color:var(--gold-line);background:rgba(196,154,60,.08)}
+.ij-sum-box b{display:block;font-size:12.5px;font-weight:900;color:var(--ink);margin-bottom:4px}
+.ij-sum-box p{margin:0;font-size:12.5px;line-height:1.58;color:var(--ink-2);font-weight:600;word-break:keep-all}
+.ij-factors{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin-top:10px;font-size:11.5px;color:var(--muted);font-weight:700}
+.ij-factors span{padding:2px 8px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line)}
+.ijd-score{font-size:12px;font-weight:900;margin:2px 0;color:var(--ink)}
+.ijd-score.good{color:#1f6f4f}
+html[data-theme="dark"] .ijd-score.good{color:#6ee7b7}
+.ijd-score.caution{color:#b43a2e}
+html[data-theme="dark"] .ijd-score.caution{color:#fca5a5}
+
+
 /* ============ 공식 홈페이지 전용 (고급 동양 에디토리얼) ============ */
 html{scroll-behavior:smooth;scroll-padding-top:84px}
 body{background:var(--bg);overflow-x:clip}
@@ -3442,15 +3477,129 @@ var DWMyeongri = (function () {
   }
 
   /* ---------- 오늘의 일진 ---------- */
-  function iljinDayHTML(it) {
+  var IJ_TG_SCORE = {
+    "정관": 7, "정재": 7, "정인": 6, "식신": 6,
+    "편재": 4, "편인": 2, "상관": 2, "비견": 2,
+    "편관": -3, "겁재": -2
+  };
+  var IJ_TG_WORK = {
+    "비견": "독립적으로 맡은 일에 속도가 나며, 내 기준으로 우선순위를 정리하기 좋습니다.",
+    "겁재": "경쟁심이나 지출 변수가 생기기 쉽습니다. 큰 결제·무리한 배팅은 한 박자 늦추세요.",
+    "식신": "아이디어·표현·실무 처리가 매끄럽게 풀립니다. 미뤄 둔 창작·정리 작업에 유리합니다.",
+    "상관": "기획력과 돌파력이 살아나지만 말·문서 실수를 조심하세요. 보고 전 한 번 더 점검하면 좋습니다.",
+    "편재": "활동 반경이 넓어지고 실익 있는 기회가 보입니다. 다만 충동 지출과 무리한 확장은 경계하세요.",
+    "정재": "계획한 일과 재정 관리가 안정적으로 맞물립니다. 계약·정산·루틴 업무에 유리합니다.",
+    "편관": "압박감이나 긴급 변수가 들어올 수 있습니다. 욕심내기보다 방어·리스크 관리가 핵심입니다.",
+    "정관": "규칙·신뢰·책임감이 빛나는 날입니다. 공식 미팅·보고·정리정돈에서 좋은 평가를 얻습니다.",
+    "편인": "집중력과 통찰이 깊어집니다. 공부·연구·전략 점검엔 좋지만 지나친 고민은 덜어내세요.",
+    "정인": "지원과 배움이 자연스럽게 따릅니다. 문서·자격·조언 구하기에 유리한 하루입니다."
+  };
+  var IJ_TG_REL = {
+    "비견": "동료·지인과 대등한 소통이 잘 됩니다. 고집만 조금 낮추면 호흡이 좋습니다.",
+    "겁재": "자존심 싸움이나 역할 경계가 흐려질 수 있으니 말의 온도를 부드럽게 가져가세요.",
+    "식신": "분위기를 편안하게 만드는 기운입니다. 식사·가벼운 대화로 관계가 부드럽게 풀립니다.",
+    "상관": "직설적인 표현이 오해로 번질 수 있습니다. 반박하고 싶을 때 한 번 쉬고 말해 보세요.",
+    "편재": "모임·네트워킹이 활발해지는 날입니다. 폭넓은 교류에서 유용한 소식을 듣기 쉽습니다.",
+    "정재": "성실하고 현실적인 태도가 신뢰를 쌓아 줍니다. 약속 시간을 지키는 것만으로도 점수가 오릅니다.",
+    "편관": "상대의 요구가 강하게 느껴질 수 있습니다. 감정 대응 대신 기준을 차분히 정리해 전하세요.",
+    "정관": "예의와 원칙이 관계를 든든하게 받쳐 줍니다. 윗사람·거래처와의 대화에 유리합니다.",
+    "편인": "혼자 정리할 시간이 필요할 수 있습니다. 무리한 약속보다 조용한 대화가 더 잘 맞습니다.",
+    "정인": "따뜻한 이해와 배려가 오가는 날입니다. 가족·가까운 사람에게 먼저 안부를 건네 보세요."
+  };
+
+  function computeIljinSummary(it, res) {
+    if (!res) return null;
+    var score = 70;
+    var factors = [];
+    var tg = it.tenGod || "";
+    var tgz = it.tenGodZhi || "";
+    var dw1 = IJ_TG_SCORE[tg] || 0;
+    var dw2 = Math.round((IJ_TG_SCORE[tgz] || 0) * 0.7);
+    score += dw1 + dw2;
+    if (tg) factors.push("천간 " + tg + "(" + (dw1 >= 0 ? "+" : "") + dw1 + ")");
+    if (tgz) factors.push("지지 " + tgz + "(" + (dw2 >= 0 ? "+" : "") + dw2 + ")");
+
+    var hasHap = false, hasChung = false, hasHyeong = false;
+    (it.zhiRels || []).forEach(function (r) {
+      if (r.type === "yukhap" || r.type === "samhap") { score += 9; hasHap = true; factors.push(r.label + "(+9)"); }
+      else if (r.type === "banghap" || r.type === "banhap") { score += 6; hasHap = true; factors.push(r.label + "(+6)"); }
+      else if (r.type === "chung") { score -= 11; hasChung = true; factors.push(r.label + "(-11)"); }
+      else if (r.type === "hyeong") { score -= 7; hasHyeong = true; factors.push(r.label + "(-7)"); }
+      else if (r.type === "hae" || r.type === "pa") { score -= 4; factors.push(r.label + "(-4)"); }
+    });
+
+    if (it.stemRel) {
+      if (it.stemRel.indexOf("합") !== -1) { score += 5; hasHap = true; factors.push("천간합(+5)"); }
+      else if (it.stemRel.indexOf("충") !== -1) { score -= 6; hasChung = true; factors.push("천간충(-6)"); }
+    }
+
+    var fillElems = [];
+    if (res.count8) {
+      var checked = {};
+      [it.dayElem, it.dayZhiElem].forEach(function (el) {
+        if (el == null || checked[el]) return;
+        checked[el] = true;
+        if (res.count8[el] === 0) { score += 6; fillElems.push(T.ELEM[el] + "(결핍 보완)"); factors.push(T.ELEM[el] + " 보완(+6)"); }
+        else if (res.count8[el] === 1) { score += 3; fillElems.push(T.ELEM[el] + "(부족 보완)"); factors.push(T.ELEM[el] + " 보강(+3)"); }
+      });
+    }
+
+    var gmHit = false;
+    if (res.gongmang && res.gongmang.indexOf && res.gongmang.indexOf(it.dayZhi) !== -1) {
+      score -= 3; gmHit = true; factors.push("공망(-3)");
+    } else if (res.gongmangStr && it.dayZhiChar && res.gongmangStr.indexOf(it.dayZhiChar) !== -1) {
+      score -= 3; gmHit = true; factors.push("공망(-3)");
+    }
+
+    score = Math.max(35, Math.min(98, Math.round(score)));
+    var grade = score >= 85 ? "최상 · 대길 참고"
+      : score >= 75 ? "좋음 · 순풍"
+      : score >= 62 ? "무난 · 안정"
+      : score >= 50 ? "보통 · 조절"
+      : "주의 · 신중";
+    var cls = score >= 75 ? "good" : score >= 60 ? "neutral" : "caution";
+
+    var overview = [];
+    if (score >= 82) overview.push("오늘은 내 명식과 그날 간지의 호흡이 매우 좋습니다. 중요한 약속·결정·실행에 추진력을 싣기 좋은 하루입니다.");
+    else if (score >= 72) overview.push("전반적인 흐름이 부드럽고 실익을 챙기기 좋은 날입니다. 계획했던 일을 차근차근 밀어붙여 보세요.");
+    else if (score >= 60) overview.push("큰 기복 없이 무난하게 흘러가는 날입니다. 과한 욕심보다 기본 루틴과 정리에 집중하면 만족도가 높습니다.");
+    else if (score >= 50) overview.push("에너지가 다소 흔들리거나 변수에 부딪히기 쉬운 날입니다. 결정 전 한 번 더 확인하고 속도를 조절하세요.");
+    else overview.push("원국과 마찰이 있는 날이라 무리한 확장이나 감정적 대응은 손해로 이어지기 쉽습니다. 방어·정비 모드가 유리합니다.");
+
+    if (hasHap) overview.push("일지·천간에 합이 들어와 사람·정보·기회가 자연스럽게 연결됩니다.");
+    if (hasChung) overview.push("충 기운이 있어 일정 변경·이동·말다툼에 여유를 두는 것이 안전합니다.");
+    else if (hasHyeong) overview.push("형 기운으로 사소한 절차·약속에서 피로감이 생길 수 있으니 꼼꼼히 챙기세요.");
+    if (fillElems.length) overview.push("오늘 간지가 원국에 부족한 " + fillElems.join(", ") + " 기운을 채워 균형을 돕습니다.");
+    if (gmHit) overview.push("공망이 겹쳐 겉보다 실속을 따지고 큰 기대치는 낮추는 편이 좋습니다.");
+
+    var tip = hasChung ? "급한 계약·장거리 이동·언쟁을 피하고, 오늘은 일정 사이에 여유 15분을 꼭 두세요."
+      : hasHap ? "미뤄 둔 연락·협업·약속 잡기에 딱 좋은 흐름입니다. 먼저 손을 내밀어 보세요."
+      : (tg === "정재" || tg === "정관" || tg === "정인") ? "원칙대로 정리하고 기록하는 작은 습관이 오늘 운의 점수를 그대로 실적으로 바꿔 줍니다."
+      : (tg === "편관" || tg === "겁재") ? "지출·감정·속도를 평소보다 한 칸 낮춰 방어적으로 움직이면 안정적으로 마무리됩니다."
+      : "가장 중요한 일 1~2가지를 오전에 끝내 두면 하루 전체 리듬이 한결 가벼워집니다.";
+
+    return {
+      score: score, grade: grade, cls: cls,
+      factors: factors,
+      overview: overview.join(" "),
+      work: IJ_TG_WORK[tg] || "계획한 순서대로 핵심 업무부터 차분히 처리하기 좋은 날입니다.",
+      rel: IJ_TG_REL[tg] || "담백하고 편안한 태도로 소통하면 무난하게 하루를 보낼 수 있습니다.",
+      tip: tip
+    };
+  }
+
+  function iljinDayHTML(it, res) {
+    var sum = computeIljinSummary(it, res);
     var relTag = it.relTag || "무";
-    var tagClass = relTag === "길" ? "good" : relTag === "주의" ? "caution" : "neutral";
-    var tagTxt = relTag === "길" ? "합 · 길일 참고" : relTag === "주의" ? "충형 · 주의" : "무난";
+    var tagClass = sum ? sum.cls : (relTag === "길" ? "good" : relTag === "주의" ? "caution" : "neutral");
+    var tagTxt = sum ? (sum.score >= 75 ? "좋음" : sum.score >= 60 ? "무난" : "주의")
+      : (relTag === "길" ? "합 · 길일 참고" : relTag === "주의" ? "충형 · 주의" : "무난");
     var rels = (it.zhiRels || []).map(function (r) { return r.label; }).join(" · ");
     return '<div class="ij-day ' + tagClass + (it.isToday ? ' today' : '') + '">' +
       '<div class="ijd-top"><b>' + it.m + '.' + it.d + ' (' + it.weekday + ')</b>' + (it.isToday ? '<span class="ijd-now">오늘</span>' : '') + '</div>' +
       '<div class="ijd-gz"><span class="e' + it.dayElem + '">' + it.dayGan + '</span><span class="e' + it.dayZhiElem + '">' + it.dayZhiChar + '</span></div>' +
       '<div class="ijd-tg">' + esc(it.tenGod || "") + '</div>' +
+      (sum ? '<div class="ijd-score ' + sum.cls + '">' + sum.score + '점</div>' : '') +
       '<div class="ijd-rel">' + esc(rels || "—") + '</div>' +
       '<span class="ijd-tag ' + tagClass + '">' + tagTxt + '</span>' +
       '</div>';
@@ -3464,6 +3613,7 @@ var DWMyeongri = (function () {
     var ty = now.getFullYear(), tm = now.getMonth() + 1, td = now.getDate();
     var today = DW.iljinInfo(ty, tm, td, myStem, myZhi);
     today.isToday = true;
+    var todaySum = computeIljinSummary(today, res);
     var week = DW.iljinWeek(ty, tm, td, 7, myStem, myZhi);
     week[0].isToday = true;
     var myLabel = res ? (T.GAN[res.dayStem] + T.ZHI[res.dayZhi] + " 일주 · 일간 " + T.GAN[res.dayStem] + "(" + T.ELEM[res.dayElem] + ") · 일지 " + T.ZHI[res.dayZhi] + "(" + T.ELEM[T.ZHI_ELEM[res.dayZhi]] + ")") : "내 명식 미입력";
@@ -3473,6 +3623,27 @@ var DWMyeongri = (function () {
       '<div class="ij-main"><span class="ij-gz"><b class="e' + today.dayElem + '">' + today.dayGan + '</b><b class="e' + today.dayZhiElem + '">' + today.dayZhiChar + '</b></span>' +
       '<div class="ij-main-t"><b>' + T.ELEM[today.dayElem] + ' · ' + T.ELEM[today.dayZhiElem] + ' 일진</b><span>' + (today.tenGod ? '내 일간 기준 <b>' + esc(today.tenGod) + '</b> · 지지 <b>' + esc(today.tenGodZhi) + '</b>' : '') + '</span></div></div>' +
       '<p class="ij-tip">' + esc(today.tip || "") + '</p></div></div>';
+
+    if (todaySum) {
+      h += '<div class="card ij-score-card">' +
+        '<h3>오늘의 하루 총운 · 총점 <small>내 명식 × 오늘 일진 종합 (100점 만점 · 참고 지표)</small></h3>' +
+        '<div class="ij-score-head">' +
+          '<div class="ij-score-badge ' + todaySum.cls + '"><strong>' + todaySum.score + '</strong><span>점</span></div>' +
+          '<div class="ij-score-meta">' +
+            '<b class="ij-grade ' + todaySum.cls + '">' + esc(todaySum.grade) + '</b>' +
+            '<p class="ij-overview">' + esc(todaySum.overview) + '</p>' +
+          '</div>' +
+        '</div>' +
+        '<div class="ij-sum-grid">' +
+          '<div class="ij-sum-box"><b>💼 일 · 재물</b><p>' + esc(todaySum.work) + '</p></div>' +
+          '<div class="ij-sum-box"><b>🤝 대인 · 감정</b><p>' + esc(todaySum.rel) + '</p></div>' +
+          '<div class="ij-sum-box tip"><b>💡 오늘의 행동 팁</b><p>' + esc(todaySum.tip) + '</p></div>' +
+        '</div>' +
+        (todaySum.factors.length ? '<div class="ij-factors">산출 근거: ' + todaySum.factors.map(function (f) { return '<span>' + esc(f) + '</span>'; }).join("") + '</div>' : '') +
+      '</div>';
+    } else {
+      h += '<div class="card"><h3>오늘의 하루 총운 · 총점</h3><p class="hint">명식 풀이에서 생년월일시를 입력하면 내 명식과의 궁합을 반영한 <b>하루 총점(100점)과 총운 설명</b>을 바로 계산해 드립니다.</p></div>';
+    }
 
     var tiles = [
       { lab: "년주", gan: T.GAN[today.yearStem], zhi: T.ZHI[today.yearZhi], ge: T.GAN_ELEM[today.yearStem], ze: T.ZHI_ELEM[today.yearZhi] },
@@ -3503,7 +3674,7 @@ var DWMyeongri = (function () {
     h += '</div>';
 
     h += '<div class="card"><h3>향후 7일 간지 캘린더 <small>택일 참고 · 오늘부터 7일</small></h3><div class="ij-week">';
-    week.forEach(function (it) { h += iljinDayHTML(it); });
+    week.forEach(function (it) { h += iljinDayHTML(it, res); });
     h += '</div><p class="hint">날짜·간지는 절기와 태양력 날짜 기준으로 계산합니다. 합(육합·삼합)이 드는 날은 약속·계약·관계에, 충·형이 드는 날은 이동·변화·충돌에 주의하는 <b>참고 표시</b>로만 보세요. 절기·음력 범위는 1900~2050년입니다.</p></div>';
     box.innerHTML = h;
   }
