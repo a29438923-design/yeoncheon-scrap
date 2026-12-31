@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=1200, minimum-scale=0.25, maximum-scale=3.0, user-scalable=yes">
 <meta name="theme-color" content="#0f1930">
 <title>동월 명리사주풀이 | 무료 만세력 · 사주 명식 · 궁합 · 오늘의 일진 · 4대 통변</title>
-<meta name="description" content="동월 명리사주풀이(東月命理學) 공식 홈페이지 — 정확한 절기·음력 변환 만세력으로 사주 명식표, 십신·지장간·12운성·신살, 10개 대운과 세운, 오행 분포·조후·신강약·격국, 그리고 동월 명리사주풀이 자체 4대 통변 프레임(구조·논리 / 정통·십성궁합 / 인문·실천 경영 / 실전·시주·대운) 리포트와 두 사람 궁합 분석, 오늘의 일진·택일 참고까지 무료로 확인하세요.">
+<meta name="description" content="동월 명리사주풀이(東月命理學) 공식 홈페이지 — 정확한 절기·음력 변환 만세력으로 사주 명식표, 십신·지장간·12운성·신살, 10개 대운과 세운, 오행 분포·조후·신강약·격국, 그리고 동월 명리사주풀이 자체 4대 통변 프레임(구조·논리 / 정통·십성궁합 / 인문·실천 경영 / 실전·시주·대운) 리포트와 두 사람 궁합 분석, 오늘의 일진, 성명학(발음오행·4격 수리), 60일주 물상, 테마운세(개운법·타로·길일 택일·꿈해몽)까지 무료로 확인하세요.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="동월 명리사주풀이 | 무료 만세력 · 사주 명식 · 궁합 · 일진">
-<meta property="og:description" content="정확한 만세력 엔진 + 동월 4대 통변 리포트 + 두 사람 궁합 분석 + 오늘의 일진 7일 캘린더.">
+<meta property="og:description" content="정확한 만세력 엔진 + 동월 4대 통변 리포트 + 궁합 분석 + 오늘의 일진 + 성명학·물상·테마운세(개운법·타로·길일·꿈해몽).">
 <meta property="og:url" content="https://a29438923-design.github.io/yeoncheon-scrap/dongwol-myeongri/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230f1930'/%3E%3Cpath d='M32 6a26 26 0 0 1 0 52 13 13 0 0 1 0-26 13 13 0 0 0 0-26z' fill='%23e6c777'/%3E%3Ccircle cx='32' cy='19' r='6.5' fill='%230f1930'/%3E%3Ccircle cx='32' cy='45' r='6.5' fill='%23e6c777'/%3E%3C/svg%3E">
 <style>
@@ -126,12 +126,16 @@ html[data-miniapp] .hero-chips{display:flex}
 .hero-chips span{font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;border:1px solid rgba(230,199,119,.32);color:#e3d8bb;background:rgba(255,255,255,.045);white-space:nowrap}
 
 /* ---------- 탭바 ---------- */
-.tabbar{position:sticky;top:0;z-index:30;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;margin:0 -14px;padding:8px 10px;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line-2)}
+.tabbar{position:sticky;top:0;z-index:30;display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:4px;margin:0 -14px;padding:8px 10px;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line-2)}
 .dw-app.wide .tabbar{margin:0;border-radius:0 0 14px 14px;padding:8px 4px}
 .tabbar button{min-width:0;min-height:44px;border:0;border-radius:11px;background:transparent;color:var(--ink-2);font-weight:800;font-size:13px;letter-spacing:-.02em;cursor:pointer;padding:0 4px;white-space:nowrap;transition:background .15s ease}
 .tabbar button:hover{background:var(--line-2)}
 .tabbar button.on{background:var(--navy);color:var(--navy-ink);box-shadow:var(--shadow-sm)}
 html[data-theme="dark"] .tabbar button.on{background:var(--gold-soft);color:var(--gold);border:1px solid var(--gold-line)}
+@media(max-width:980px){
+  .tabbar{grid-template-columns:repeat(6,minmax(0,1fr));padding:6px 8px;gap:4px}
+  .tabbar button{font-size:12.5px;padding:0 2px}
+}
 @media(max-width:640px){
   .tabbar{grid-template-columns:repeat(4,minmax(0,1fr));padding:6px 8px;gap:4px}
   .tabbar button{font-size:12px;min-height:40px;padding:0 2px}
@@ -676,6 +680,228 @@ button.sw-item.locked,button.sw-item:disabled{opacity:.66;cursor:not-allowed;tra
 
 
 
+/* ============================================================
+   확장 기능 — 성명학 · 물상 · 테마운세 4종
+   ============================================================ */
+.ms-mine-note{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12.5px;font-weight:700;color:var(--ink-2);margin:0 0 10px;padding:8px 12px;border-radius:12px;border:1px solid var(--gold-line);background:var(--gold-soft)}
+.ms-mine-note.other{background:var(--surface-2);border-color:var(--line)}
+.ms-mine-note b{color:var(--gold)}
+
+/* ---------- 성명학 ---------- */
+.nm-stroke-head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:12px 0 6px;font-size:13px;font-weight:800;color:var(--ink)}
+.nm-stroke-head small{font-weight:600;font-size:11.5px;color:var(--muted)}
+.nm-strokes{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:4px}
+.nm-stroke{display:flex;align-items:center;gap:6px;padding:6px 10px;border-radius:12px;border:1px solid var(--line);background:var(--surface-2);font-weight:800;color:var(--ink)}
+.nm-stroke.seong{border-color:var(--gold-line);background:var(--gold-soft)}
+.nm-stroke span{font-size:19px;font-family:var(--serif);display:inline-flex;align-items:center;gap:4px}
+.nm-stroke span em{font-style:normal;font-family:var(--sans);font-size:10px;font-weight:800;color:var(--gold);border:1px solid var(--gold-line);border-radius:5px;padding:0 4px}
+.nm-stroke input{width:58px;min-height:38px;border-radius:9px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-weight:800;font-size:15px;text-align:center;-webkit-appearance:none;appearance:none}
+.nm-stroke small{font-size:11px;color:var(--muted);font-weight:600;max-width:74px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nm-block{margin-top:16px;padding-top:4px;border-top:1px dashed var(--line)}
+.nm-block:first-child{border-top:0;margin-top:10px}
+.nm-flow{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
+.nm-chip{display:flex;flex-direction:column;align-items:center;gap:1px;min-width:62px;padding:7px 10px;border-radius:13px;border:1.5px solid color-mix(in srgb,var(--ec) 50%,transparent);background:var(--ebg);color:var(--ec)}
+.nm-chip b{font-family:var(--serif);font-size:22px;line-height:1.05;color:var(--ink)}
+.nm-chip span{font-size:11px;font-weight:800;color:var(--ec);white-space:nowrap}
+.nm-arrow{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:42px;padding:3px 5px;border-radius:9px;border:1px solid var(--line);background:var(--surface-2);font-weight:800;line-height:1.2}
+.nm-arrow span{font-size:11px;white-space:nowrap}
+.nm-arrow i{font-style:normal;font-size:11.5px;opacity:.85}
+.nm-arrow.saeng{color:#1f7a4f;border-color:rgba(46,158,107,.45);background:rgba(46,158,107,.10)}
+.nm-arrow.yeok{color:#3a6ea5;border-color:rgba(58,110,165,.4);background:rgba(58,110,165,.09)}
+.nm-arrow.geuk{color:#b43a2e;border-color:rgba(180,58,46,.45);background:rgba(180,58,46,.09)}
+html[data-theme="dark"] .nm-arrow.saeng{color:#7ee0b0}
+html[data-theme="dark"] .nm-arrow.yeok{color:#9dc4f0}
+html[data-theme="dark"] .nm-arrow.geuk{color:#ff9a8f}
+.nm-verdict{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:9px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface-2);font-size:13px}
+.nm-verdict b{font-weight:800}
+.nm-verdict span{font-size:11.5px;color:var(--muted);font-weight:700}
+.nm-verdict.good{border-color:rgba(46,158,107,.45);background:rgba(46,158,107,.09);color:#1f7a4f}
+.nm-verdict.mid{border-color:var(--gold-line);background:var(--gold-soft)}
+.nm-verdict.bad{border-color:rgba(180,58,46,.45);background:rgba(180,58,46,.08);color:#b43a2e}
+html[data-theme="dark"] .nm-verdict.good{color:#7ee0b0}
+html[data-theme="dark"] .nm-verdict.bad{color:#ff9a8f}
+.nm-4gyeok{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+@media(max-width:760px){.nm-4gyeok{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.nm-g{display:flex;flex-direction:column;gap:4px;min-width:0;padding:11px 10px;border-radius:13px;border:1.5px solid var(--line);background:var(--surface-2)}
+.nm-g-hd{display:flex;flex-direction:column;gap:1px}
+.nm-g-hd span{font-size:13.5px;font-weight:900;color:var(--ink)}
+.nm-g-hd small{font-family:var(--serif);font-size:11px;color:var(--muted);font-weight:600}
+.nm-g-hd em{font-style:normal;font-size:11px;font-weight:700;color:var(--muted)}
+.nm-g-num{font-family:var(--serif);font-size:30px;font-weight:700;line-height:1.05;color:var(--ink)}
+.nm-g-num small{font-family:var(--sans);font-size:11px;font-weight:700;color:var(--muted);margin-left:2px}
+.nm-g-grade{font-size:12px;font-weight:900}
+.nm-g p{margin:0;font-size:11.5px;line-height:1.5;color:var(--ink-2);font-weight:600;word-break:keep-all}
+.nm-g-raw{font-size:10.5px;color:var(--muted);font-weight:600}
+.nm-g.g-dae{border-color:rgba(196,154,60,.75);background:linear-gradient(160deg,rgba(226,192,119,.26),var(--surface-2))}
+.nm-g.g-dae .nm-g-grade,.nm-g.g-dae .nm-g-num{color:#9a6d1f}
+.nm-g.g-gil{border-color:rgba(46,158,107,.5)}
+.nm-g.g-gil .nm-g-grade{color:#1f7a4f}
+.nm-g.g-ban .nm-g-grade{color:#3a6ea5}
+.nm-g.g-heung{border-color:rgba(180,58,46,.35)}
+.nm-g.g-heung .nm-g-grade{color:#b43a2e}
+html[data-theme="dark"] .nm-g.g-dae .nm-g-grade,html[data-theme="dark"] .nm-g.g-dae .nm-g-num{color:#f2d794}
+html[data-theme="dark"] .nm-g.g-gil .nm-g-grade{color:#7ee0b0}
+html[data-theme="dark"] .nm-g.g-ban .nm-g-grade{color:#9dc4f0}
+html[data-theme="dark"] .nm-g.g-heung .nm-g-grade{color:#ff9a8f}
+.nm-cov{padding:10px 12px;border-radius:13px;border:1px solid var(--line);background:var(--surface-2);margin-bottom:8px}
+.nm-cov-top{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:5px}
+.nm-cov-top b{font-family:var(--serif);font-size:24px;color:var(--gold)}
+.nm-cov-top span{font-size:12px;font-weight:700;color:var(--muted)}
+.nm-cov-track{height:9px;border-radius:999px;background:var(--line-2);overflow:hidden}
+.nm-cov-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#b08a3e,#e2c077)}
+.nm-oh{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+@media(max-width:640px){.nm-oh{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.nm-oh-item{display:flex;flex-direction:column;gap:1px;padding:7px 8px;border-radius:10px;border:1px solid color-mix(in srgb,var(--ec) 40%,transparent);background:var(--ebg);font-size:11.5px;font-weight:700;color:var(--ink-2)}
+.nm-oh-el{font-weight:900;color:var(--ec)}
+.nm-oh-item.e0 .nm-oh-el,html[data-theme="light"] .nm-oh-item.e0 .nm-oh-el{color:#1f7a5c}
+.nm-oh-item.e1 .nm-oh-el{color:#b84a37}
+.nm-oh-item.e2 .nm-oh-el{color:#9a6d1f}
+.nm-oh-item.e3 .nm-oh-el{color:#5d6675}
+.nm-oh-item.e4 .nm-oh-el{color:#2f6fa8}
+html[data-theme="dark"] .nm-oh-item.e3 .nm-oh-el{color:#cdd7e5}
+html[data-theme="dark"] .nm-oh-item.e0 .nm-oh-el{color:#5fd8cb}
+html[data-theme="dark"] .nm-oh-item.e1 .nm-oh-el{color:#ff9086}
+html[data-theme="dark"] .nm-oh-item.e2 .nm-oh-el{color:#f7bf63}
+html[data-theme="dark"] .nm-oh-item.e4 .nm-oh-el{color:#93b4ff}
+.nm-advice{margin:8px 0 0;padding:10px 12px;border-radius:12px;border:1px solid var(--gold-line);background:var(--gold-soft);font-size:12.5px;font-weight:700;color:var(--ink);line-height:1.6;word-break:keep-all}
+.nm-guide{display:grid;gap:7px}
+.nm-guide-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:9px 11px;border-radius:12px;border:1px solid color-mix(in srgb,var(--ec) 40%,transparent);background:var(--ebg)}
+.nm-guide-el{font-size:12.5px;font-weight:900;color:var(--ink);white-space:nowrap}
+.nm-guide-row>div{display:flex;flex-direction:column;gap:1px;min-width:0}
+.nm-guide-row b{font-size:13px;color:var(--ink)}
+.nm-guide-row small{font-size:11.5px;color:var(--muted);font-weight:600}
+
+/* ---------- 물상 카드 ---------- */
+.ms-card{--ec:var(--gold);--ebg:var(--gold-soft);position:relative;overflow:hidden;border-radius:22px;padding:20px 18px 18px;margin-bottom:14px;border:1.5px solid color-mix(in srgb,var(--ec) 55%,transparent);background:linear-gradient(155deg,color-mix(in srgb,var(--ebg) 95%,var(--surface)) 0%,var(--surface) 62%);box-shadow:var(--shadow-sm)}
+.ms-card:before{content:"";position:absolute;right:-60px;top:-70px;width:210px;height:210px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--ec) 30%,transparent),transparent 68%);pointer-events:none}
+.ms-top{position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.ms-badge{font-size:11.5px;font-weight:900;letter-spacing:.02em;padding:4px 10px;border-radius:999px;border:1px solid var(--gold-line);background:var(--gold-soft);color:var(--gold)}
+.ms-season{font-size:11.5px;font-weight:800;color:var(--muted)}
+.ms-hero{position:relative;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.ms-emoji{font-size:50px;line-height:1;flex:none;filter:drop-shadow(0 6px 12px rgba(0,0,0,.16))}
+.ms-gz{display:flex;align-items:baseline;gap:2px;flex-wrap:wrap;min-width:0}
+.ms-gz b{font-family:var(--serif);font-size:46px;line-height:1.05;color:var(--ink);letter-spacing:.02em}
+.ms-gz span{flex:1 1 100%;font-size:12.5px;font-weight:800;color:var(--muted);margin-top:2px}
+.ms-gz em{font-style:normal;font-weight:900}
+.ms-image{position:relative;margin:10px 0 10px;font-family:var(--serif);font-size:17px;line-height:1.55;font-weight:700;color:var(--ink);word-break:keep-all}
+.ms-kws{position:relative;display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.ms-kws span{font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px;border:1px solid color-mix(in srgb,var(--ec) 50%,transparent);background:color-mix(in srgb,var(--ebg) 80%,var(--surface));color:var(--ink)}
+.ms-sec{position:relative;padding:10px 12px;border-radius:13px;background:color-mix(in srgb,var(--surface) 78%,transparent);border:1px solid var(--line);margin-bottom:8px}
+.ms-sec h4{margin:0 0 3px;font-size:12px;font-weight:900;color:var(--gold);letter-spacing:.02em}
+.ms-sec p{margin:0;font-size:13.5px;line-height:1.62;color:var(--ink-2);font-weight:600;word-break:keep-all}
+.ms-sec.warn h4{color:#b43a2e}
+html[data-theme="dark"] .ms-sec.warn h4{color:#ff9a8f}
+.ms-quote{position:relative;margin-top:12px;padding:12px 14px;border-radius:13px;border-left:4px solid var(--gold);background:var(--gold-soft);font-family:var(--serif);font-size:15.5px;font-weight:700;color:var(--ink);text-align:center}
+.ms-pillars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+@media(max-width:640px){.ms-pillars{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ms-pillar{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0;padding:10px 8px;border-radius:13px;border:1.5px solid color-mix(in srgb,var(--ec) 45%,transparent);background:linear-gradient(180deg,var(--ebg),var(--surface));text-align:center}
+.ms-pillar.none{border-style:dashed;--ec:var(--muted);--ebg:var(--surface-2);color:var(--muted);padding:18px 8px}
+.ms-pillar .mp-pos{font-size:11px;font-weight:900;color:var(--muted)}
+.ms-pillar b{font-family:var(--serif);font-size:22px;color:var(--ink);line-height:1.1}
+.ms-pillar .mp-emo{font-size:22px;line-height:1.1}
+.ms-pillar small{font-size:11px;font-weight:700;color:var(--ink-2);line-height:1.4;word-break:keep-all}
+.ms-pillar.none small{color:var(--muted)}
+.ms-sum{margin:10px 0 0;padding:10px 12px;border-radius:12px;border:1px solid var(--gold-line);background:var(--gold-soft);font-size:13px;font-weight:700;color:var(--ink);line-height:1.6;word-break:keep-all}
+.ms-browse{margin-top:2px}
+.ms-browse select{width:100%}
+
+/* ---------- 테마운세 ---------- */
+.th-subtabs{margin-bottom:12px}
+.th-purpose{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+@media(max-width:640px){.th-purpose{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.th-purpose button{min-height:42px;font-size:12.5px;padding:0 4px;overflow:hidden;text-overflow:ellipsis}
+/* 개운 카드 */
+.lk-card{--ec:var(--gold);--ebg:var(--gold-soft);position:relative;overflow:hidden;border-radius:22px;padding:18px 16px 16px;margin-bottom:14px;border:1.5px solid color-mix(in srgb,var(--ec) 55%,transparent);background:linear-gradient(155deg,color-mix(in srgb,var(--ebg) 95%,var(--surface)) 0%,var(--surface) 60%);box-shadow:var(--shadow-sm)}
+.lk-card:before{content:"";position:absolute;right:-50px;top:-60px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--ec) 28%,transparent),transparent 68%);pointer-events:none}
+.lk-head{position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.lk-badge{font-size:11.5px;font-weight:900;padding:4px 10px;border-radius:999px;border:1px solid var(--gold-line);background:var(--gold-soft);color:var(--gold)}
+.lk-el{font-size:12.5px;font-weight:900;color:var(--ink)}
+.lk-card h3{position:relative;margin:2px 0 4px;font-size:19px}
+.lk-sub{position:relative;margin:0 0 10px;font-size:12.5px;line-height:1.55;color:var(--ink-2);font-weight:600;word-break:keep-all}
+.lk-colors{position:relative;display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.lk-color{display:inline-flex;align-items:center;gap:6px;padding:4px 10px 4px 5px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-size:12px;font-weight:800;color:var(--ink-2)}
+.lk-swatch{display:inline-block;width:24px;height:24px;border-radius:50%;border:2px solid var(--surface);box-shadow:0 0 0 1px var(--line);flex:none}
+.lk-swatch.sm{width:18px;height:18px}
+.lk-rows{position:relative;display:grid;gap:6px}
+.lk-row{display:flex;align-items:flex-start;gap:10px;padding:9px 11px;border-radius:12px;border:1px solid var(--line);background:color-mix(in srgb,var(--surface) 82%,transparent)}
+.lk-row span{flex:0 0 auto;font-size:12px;font-weight:800;color:var(--muted);white-space:nowrap}
+.lk-row b{flex:1 1 auto;font-size:13px;font-weight:700;color:var(--ink);line-height:1.55;word-break:keep-all}
+.lk-row.avoid{border-color:rgba(180,58,46,.28)}
+.lk-row.avoid b{color:#8e3128}
+html[data-theme="dark"] .lk-row.avoid b{color:#ffb0a6}
+.lk-mirror{position:relative;margin-top:12px;padding:12px 14px;border-radius:13px;border-left:4px solid var(--gold);background:var(--gold-soft);font-family:var(--serif);font-size:15px;font-weight:700;color:var(--ink);text-align:center;line-height:1.5}
+.lk-mini{display:grid;gap:8px}
+.lk-mini-col{display:flex;flex-direction:column;gap:3px;padding:9px 11px;border-radius:12px;border:1px solid var(--line);background:var(--surface-2)}
+.lk-mini-col>span{font-size:11.5px;font-weight:800;color:var(--gold)}
+.lk-mini-col>b{font-size:13px;font-weight:700;color:var(--ink);line-height:1.55;word-break:keep-all}
+.lk-mini-col .lk-colors{margin:0}
+
+/* 타로 */
+.tarot-stage{display:grid;grid-template-columns:200px minmax(0,1fr);gap:16px;align-items:start;margin-bottom:12px}
+@media(max-width:680px){.tarot-stage{grid-template-columns:1fr}}
+.tarot-card{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:18px 12px 16px;min-height:280px;border-radius:20px;border:2px solid var(--gold-line);background:radial-gradient(circle at 50% 24%,rgba(226,192,119,.30),transparent 55%),linear-gradient(160deg,#12203c 0%,#0c1529 60%,#1b2f57 100%);color:#f6efd9;box-shadow:0 14px 30px rgba(8,15,32,.35);text-align:center}
+.tarot-card.rev{border-color:rgba(180,58,46,.5);background:radial-gradient(circle at 50% 24%,rgba(180,58,46,.32),transparent 55%),linear-gradient(160deg,#1a1830 0%,#120f22 60%,#2a1b3d 100%)}
+.tarot-no{position:absolute;top:10px;left:12px;font-size:10.5px;font-weight:800;letter-spacing:.08em;color:#d6c390;opacity:.85}
+.tarot-emo{font-size:56px;line-height:1;transition:transform .35s ease}
+.tarot-emo.flip{transform:rotate(180deg)}
+.tarot-nm{font-family:var(--serif);font-size:19px;font-weight:700;letter-spacing:.04em}
+.tarot-en{font-size:11.5px;color:#c9bb96;letter-spacing:.05em}
+.tarot-orient{margin-top:4px;font-size:11px;font-weight:900;padding:2px 9px;border-radius:999px;border:1px solid rgba(230,199,119,.5);color:#e7c97c}
+.tarot-orient.rev{border-color:rgba(255,160,150,.6);color:#ffada2}
+.tarot-info{min-width:0}
+.tarot-meaning{margin:8px 0;font-size:13.5px;line-height:1.65;color:var(--ink-2);font-weight:600;word-break:keep-all}
+.tarot-link{padding:10px 12px;border-radius:12px;border:1px solid var(--gold-line);background:var(--gold-soft);font-size:12.5px;line-height:1.55;color:var(--ink);font-weight:600;word-break:keep-all}
+.tarot-btns{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+
+/* 길일·택일 */
+.tk-list{display:grid;gap:8px;margin-bottom:6px}
+.tk-item{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface-2);min-width:0}
+.tk-item.best{border-color:rgba(196,154,60,.7);background:linear-gradient(135deg,rgba(226,192,119,.20),var(--surface-2))}
+.tk-item.caution{border-color:rgba(180,58,46,.28);background:rgba(180,58,46,.05)}
+.tk-rank{font-size:22px;flex:none;line-height:1}
+.tk-main{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px}
+.tk-date{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.tk-date b{font-size:15px;font-weight:900;color:var(--ink)}
+.tk-date span{font-size:11px;font-weight:800;color:var(--gold);border:1px solid var(--gold-line);border-radius:999px;padding:0 7px;background:var(--gold-soft)}
+.tk-date em{font-style:normal;font-size:12px;font-weight:800;color:var(--muted)}
+.tk-god{font-size:12px;font-weight:700;color:var(--ink-2)}
+.tk-god b{color:var(--gold)}
+.tk-reasons{display:flex;gap:4px;flex-wrap:wrap;margin-top:2px}
+.tk-reasons span{font-size:11px;font-weight:700;color:var(--ink-2);padding:2px 7px;border-radius:8px;border:1px solid var(--line);background:var(--surface)}
+.tk-score{flex:none;display:flex;align-items:baseline;gap:1px;padding:6px 9px;border-radius:11px;border:1px solid var(--gold-line);background:var(--gold-soft);color:var(--gold)}
+.tk-score b{font-family:var(--serif);font-size:21px;line-height:1}
+.tk-score small{font-size:10px;font-weight:800}
+.tk-score.low{border-color:rgba(180,58,46,.35);background:rgba(180,58,46,.07);color:#b43a2e}
+html[data-theme="dark"] .tk-score.low{color:#ff9a8f}
+
+/* 꿈해몽 */
+.dr-chips{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 4px}
+.dr-chips button{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);font-weight:800;font-size:12.5px;cursor:pointer;white-space:nowrap}
+.dr-chips button.on{background:var(--navy);color:var(--navy-ink);border-color:var(--navy)}
+html[data-theme="dark"] .dr-chips button.on{background:var(--gold-soft);color:var(--gold);border-color:var(--gold-line)}
+.dr-count{font-size:12px;font-weight:700;color:var(--muted);margin:8px 0 6px}
+.dr-count b{color:var(--gold);font-size:14px}
+.dr-item{padding:12px;border-radius:14px;border:1px solid var(--line);background:var(--surface-2);margin-bottom:8px}
+.dr-hd{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:4px}
+.dr-hd b{font-size:14.5px;font-weight:900;color:var(--ink)}
+.dr-hd em{font-style:normal;font-size:11px;font-weight:700;color:var(--muted)}
+.dr-badge{font-size:10.5px;font-weight:900;padding:2px 8px;border-radius:999px;border:1px solid var(--line);white-space:nowrap}
+.dr-badge.d-gil{color:#1f7a4f;border-color:rgba(46,158,107,.5);background:rgba(46,158,107,.1)}
+.dr-badge.d-heung{color:#b43a2e;border-color:rgba(180,58,46,.45);background:rgba(180,58,46,.08)}
+.dr-badge.d-ju{color:#9a6d1f;border-color:rgba(196,154,60,.6);background:rgba(226,192,119,.16)}
+.dr-badge.d-sim{color:#3a6ea5;border-color:rgba(58,110,165,.45);background:rgba(58,110,165,.09)}
+html[data-theme="dark"] .dr-badge.d-gil{color:#7ee0b0}
+html[data-theme="dark"] .dr-badge.d-heung{color:#ff9a8f}
+html[data-theme="dark"] .dr-badge.d-ju{color:#f2d794}
+html[data-theme="dark"] .dr-badge.d-sim{color:#9dc4f0}
+.dr-kw{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:5px}
+.dr-kw span{font-size:11px;font-weight:700;color:var(--muted)}
+.dr-item p{margin:0;font-size:13px;line-height:1.62;color:var(--ink-2);font-weight:600;word-break:keep-all}
+.dr-tip{margin-top:7px;padding:7px 10px;border-radius:10px;border:1px dashed var(--line);font-size:11.5px;font-weight:700;color:var(--ink-2);line-height:1.5}
+.dr-tip.good{border-color:var(--gold-line);background:var(--gold-soft);color:var(--ink)}
+.ms-gz em{font-style:normal;color:var(--ec)}
+@media(max-width:640px){.dw-app .tabbar button{min-height:38px;font-size:11.5px;padding:0 2px}}
+
 /* ============ 공식 홈페이지 전용 (고급 동양 에디토리얼) ============ */
 html{scroll-behavior:smooth;scroll-padding-top:84px}
 body{background:var(--bg);overflow-x:clip}
@@ -699,6 +925,10 @@ html:not([data-miniapp]) .foot-links{display:none!important}
   .sec-fold>summary{padding:14px 16px}
   .sf-title h2{font-size:16px}
   .sf-body{padding:14px}
+}
+@media(max-width:980px){
+  .dw-app .tabbar{grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+  .dw-app .tabbar button{font-size:12.5px;padding:0 2px}
 }
 @media(max-width:640px){
   .dw-app .tabbar{top:var(--gnb-h,94px);grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:6px 8px;background:var(--bg)}
@@ -2879,6 +3109,9 @@ var DWMyeongri = (function () {
         '<button type="button" data-tab="daeun" role="tab">대운·세운</button>' +
         '<button type="button" data-tab="learn" role="tab">아카데미</button>' +
         '<button type="button" data-tab="saved" role="tab">내 명식</button>' +
+        '<button type="button" data-tab="name" role="tab">성명학</button>' +
+        '<button type="button" data-tab="mulsang" role="tab">물상</button>' +
+        '<button type="button" data-tab="theme" role="tab">테마운세</button>' +
         '<button type="button" data-tab="member" role="tab">회원·결제</button>' +
         '<button type="button" data-tab="policy" role="tab">운영방침</button>' +
       '</nav>' +
@@ -2962,6 +3195,10 @@ var DWMyeongri = (function () {
       '<section class="panel" id="panel-saved">' +
         '<div class="card"><h3>저장한 명식 <small>이 기기에 보관 · 불러오기 / 궁합 상대로 보내기</small></h3><div id="savedList"></div></div>' +
       '</section>' +
+
+      '<section class="panel" id="panel-name"></section>' +
+      '<section class="panel" id="panel-mulsang"></section>' +
+      '<section class="panel" id="panel-theme"></section>' +
       memberPanelHTML() +
       policyPanelHTML() +
       '<div class="modal" id="dwModal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">' +
@@ -3194,6 +3431,7 @@ var DWMyeongri = (function () {
     if (!logged) {
       $("resArea").innerHTML = authGateHTML("만세력 조회는 회원가입 · 로그인 후 이용할 수 있어요");
       bindAuthGate($("resArea"));
+      if (window.DWExtra) window.DWExtra.onChart();
       return;
     }
     var I = res.input;
@@ -3266,6 +3504,7 @@ var DWMyeongri = (function () {
     Array.prototype.forEach.call($("resArea").querySelectorAll(".rcard-head"), function (btn) {
       btn.addEventListener("click", function () { btn.parentNode.classList.toggle("closed"); });
     });
+    if (window.DWExtra) window.DWExtra.onChart();
   }
 
   function renderDaewun(res, curIdx, selSewunYear) {
@@ -4457,7 +4696,7 @@ var DWMyeongri = (function () {
   }
 
   /* ---------- 탭 ---------- */
-  var PANELS = ["chart", "compat", "iljin", "daeun", "learn", "saved", "member", "policy"];
+  var PANELS = ["chart", "compat", "iljin", "daeun", "learn", "saved", "name", "mulsang", "theme", "member", "policy"];
   function switchTab(name) {
     state.tab = name;
     Array.prototype.forEach.call($("tabbar").querySelectorAll("button"), function (b) { b.classList.toggle("on", b.getAttribute("data-tab") === name); });
@@ -4467,6 +4706,7 @@ var DWMyeongri = (function () {
     if (name === "compat") { buildCompatSource(); recalcCompat(true); }
     if (name === "iljin") renderIljin();
     if (name === "member") renderMember();
+    if (window.DWExtra && (name === "name" || name === "mulsang" || name === "theme")) window.DWExtra.renderTab(name);
   }
   function switchLearn(name) {
     state.learnSub = name;
@@ -4651,6 +4891,16 @@ var DWMyeongri = (function () {
   }
 
   window.DWApp = { mount: mount, WEB_URL: WEB_URL, share: shareLink, frames: FRAMES, authHash: hashPw, maskId: maskId,
+    extra: {
+      getState: function () { return state; },
+      getRes: function () { return state.res; },
+      isLogged: function () { return !!getMember(); },
+      isPaid: isPaidMember,
+      authGate: authGateHTML,
+      paidGate: paidGateHTML,
+      bindGate: bindAuthGate,
+      toast: toast
+    },
     explain: {
       isPaidGrade: isPaidGrade, isPaidMember: isPaidMember,
       accHTML: accHTML, accLockHTML: accLockHTML, accItemHTML: accItemHTML,
@@ -4659,6 +4909,919 @@ var DWMyeongri = (function () {
       explainCardHTML: explainCardHTML,
       tables: { sinsal: SINSAL_DESC, stage: STAGE_DESC, sipsin: SIPSIN_DESC, ganHap: GAN_HAP_DESC, ganChung: GAN_CHUNG_DESC, yukhap: YUKHAP_DESC, samhap: SAMHAP_DESC, banhap: BANHAP_DESC, banghap: BANGHAP_DESC, chung: CHUNG_DESC, hyeong: HYEONG_DESC, pa: PA_DESC, hae: HAE_DESC }
     }
+  };
+})();
+
+</script>
+<script>
+/* ============================================================
+   동월 명리사주풀이 · 확장 기능 (성명학 · 물상 · 테마운세 4종)
+   - 성명학: 발음오행 + 원·형·이·정 4격 수리 + 내 사주 보완도 + 작명 방향
+   - 물상  : 60일주 물상 카드 + 원국 4기둥 자연 조합 + 60갑자 구경
+   - 테마운세: ① 개운법·럭키 ② 타로 1장 ③ 길일·택일 ④ 꿈해몽
+   ※ 접근 권한: 비로그인 authGate / 무료 플랜 paidGate / 유료·운영자 전체 열람
+   ============================================================ */
+(function () {
+  "use strict";
+  var DW = window.DWMyeongri || (typeof DWMyeongri !== "undefined" ? DWMyeongri : null);
+  var T = DW ? DW.tables : null;
+  var EK = ["목", "화", "토", "금", "수"];
+  var EMO = ["🌱", "🔥", "⛰️", "🪙", "💧"];
+  var GEN = [1, 2, 3, 4, 0];   // 木→火→土→金→水→木
+  var CTL = [2, 3, 4, 0, 1];   // 木→土→水→火→金→木
+
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function $(id) { return document.getElementById(id); }
+  function app() { return (window.DWApp && window.DWApp.extra) ? window.DWApp.extra : null; }
+  function pad2(n) { return (n < 10 ? "0" : "") + n; }
+  function dateKey(d) { return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate()); }
+  function hashStr(s) { var h = 5381; for (var i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) >>> 0; return h >>> 0; }
+
+  /* 확장 탭 상태 */
+  var ex = {
+    name: { text: "", surnameLen: 1, manual: [], inited: false },
+    mulsang: { gz: "" },
+    theme: { sub: "luck", purpose: "move", tarot: null, dreamCat: "전체", dreamQ: "" }
+  };
+
+  /* 권한 게이트 — 통과하면 "" 반환 */
+  function gateHTML(tab) {
+    var a = app();
+    var labels = {
+      name: ["성명학 풀이는 회원가입 · 로그인 후 이용할 수 있어요", "성명학 풀이는 유료 회원 전용이에요"],
+      mulsang: ["일주 물상 풀이는 회원가입 · 로그인 후 이용할 수 있어요", "일주 물상 풀이는 유료 회원 전용이에요"],
+      theme: ["테마운세는 회원가입 · 로그인 후 이용할 수 있어요", "테마운세는 유료 회원 전용이에요"]
+    };
+    var l = labels[tab] || ["로그인 후 이용할 수 있어요", "유료 회원 전용이에요"];
+    if (!a) return '<div class="card"><div class="empty">불러오는 중…</div></div>';
+    if (!a.isLogged()) return a.authGate(l[0]);
+    if (!a.isPaid()) return a.paidGate(l[1]);
+    return "";
+  }
+  function paintGate(el, g) {
+    el.innerHTML = g;
+    var a = app(); if (a && a.bindGate) a.bindGate(el);
+  }
+
+  /* ============================================================
+     1) 성명학 — 한글 자모 분해 · 발음오행 · 획수 · 4격 수리
+     ============================================================ */
+  var CHO = ["ㄱ", "ㄲ", "ㄴ", "ㄷ", "ㄸ", "ㄹ", "ㅁ", "ㅂ", "ㅃ", "ㅅ", "ㅆ", "ㅇ", "ㅈ", "ㅉ", "ㅊ", "ㅋ", "ㅌ", "ㅍ", "ㅎ"];
+  var JUNG = ["ㅏ", "ㅐ", "ㅑ", "ㅒ", "ㅓ", "ㅔ", "ㅕ", "ㅖ", "ㅗ", "ㅘ", "ㅙ", "ㅚ", "ㅛ", "ㅜ", "ㅝ", "ㅞ", "ㅟ", "ㅠ", "ㅡ", "ㅢ", "ㅣ"];
+  var JONG = ["", "ㄱ", "ㄲ", "ㄳ", "ㄴ", "ㄵ", "ㄶ", "ㄷ", "ㄹ", "ㄺ", "ㄻ", "ㄼ", "ㄽ", "ㄾ", "ㄿ", "ㅀ", "ㅁ", "ㅂ", "ㅄ", "ㅅ", "ㅆ", "ㅇ", "ㅈ", "ㅊ", "ㅋ", "ㅌ", "ㅍ", "ㅎ"];
+
+  /* 발음오행(전통 음오행) — 초성 기준: ㄱㅋ 木 / ㄴㄷㄹㅌ 火 / ㅇㅎ 土 / ㅅㅈㅊ 金 / ㅁㅂㅍ 水 */
+  var CHO_ELEM = { "ㄱ": 0, "ㄲ": 0, "ㅋ": 0, "ㄴ": 1, "ㄷ": 1, "ㄸ": 1, "ㄹ": 1, "ㅌ": 1, "ㅇ": 2, "ㅎ": 2, "ㅅ": 3, "ㅆ": 3, "ㅈ": 3, "ㅉ": 3, "ㅊ": 3, "ㅁ": 4, "ㅂ": 4, "ㅃ": 4, "ㅍ": 4 };
+  var CHO_BY_ELEM = ["ㄱ·ㅋ", "ㄴ·ㄷ·ㄹ·ㅌ", "ㅇ·ㅎ", "ㅅ·ㅈ·ㅊ", "ㅁ·ㅂ·ㅍ"];
+  var CHO_EXAMPLE = ["가·고·구·기 / 카·코·쿠", "나·노·누 / 다·도·두 / 라·로·루 / 타·토·투", "아·오·우 / 하·호·후", "사·소·수 / 자·조·주 / 차·초·추", "마·모·무 / 바·보·부 / 파·포·푸"];
+
+  /* 한글 표준 획수 추정 (자모 합산) */
+  var CHO_S = { "ㄱ": 1, "ㄲ": 2, "ㄴ": 2, "ㄷ": 3, "ㄸ": 6, "ㄹ": 5, "ㅁ": 4, "ㅂ": 4, "ㅃ": 8, "ㅅ": 2, "ㅆ": 4, "ㅇ": 1, "ㅈ": 3, "ㅉ": 6, "ㅊ": 4, "ㅋ": 2, "ㅌ": 4, "ㅍ": 4, "ㅎ": 3 };
+  var JUNG_S = { "ㅏ": 1, "ㅐ": 2, "ㅑ": 2, "ㅒ": 3, "ㅓ": 1, "ㅔ": 2, "ㅕ": 2, "ㅖ": 3, "ㅗ": 1, "ㅘ": 2, "ㅙ": 3, "ㅚ": 2, "ㅛ": 2, "ㅜ": 1, "ㅝ": 2, "ㅞ": 3, "ㅟ": 2, "ㅠ": 2, "ㅡ": 1, "ㅢ": 2, "ㅣ": 1 };
+  var JONG_S = { "": 0, "ㄱ": 1, "ㄲ": 2, "ㄳ": 3, "ㄴ": 2, "ㄵ": 4, "ㄶ": 5, "ㄷ": 3, "ㄹ": 5, "ㄺ": 6, "ㄻ": 9, "ㄼ": 9, "ㄽ": 7, "ㄾ": 9, "ㄿ": 9, "ㅀ": 8, "ㅁ": 4, "ㅂ": 4, "ㅄ": 6, "ㅅ": 2, "ㅆ": 4, "ㅇ": 1, "ㅈ": 3, "ㅊ": 4, "ㅋ": 2, "ㅌ": 4, "ㅍ": 4, "ㅎ": 3 };
+
+  function decompose(ch) {
+    var code = ch.charCodeAt(0) - 0xAC00;
+    if (code < 0 || code > 11171) return null;
+    var cho = Math.floor(code / 588), jung = Math.floor((code % 588) / 28), jong = code % 28;
+    return { cho: CHO[cho], jung: JUNG[jung], jong: JONG[jong] };
+  }
+  function hangulStroke(ch) {
+    var d = decompose(ch); if (!d) return 0;
+    return (CHO_S[d.cho] || 0) + (JUNG_S[d.jung] || 0) + (JONG_S[d.jong] || 0);
+  }
+  function isHangulName(s) { return /^[가-힣]{2,4}$/.test(s); }
+
+  /* 1~81 수리 길흉 표 (핵심 길수·흉수 전체 내장) */
+  var SURIGI = [null,
+    ["태초격", "대길", "모든 것의 시작 — 창의력과 개척 정신으로 이름을 얻는 최상의 수"],
+    ["분리격", "흉", "뿌리와 중심이 흔들려 노력이 흩어지기 쉬운 수 — 혼자 버티기보다 동반자 필요"],
+    ["명예격", "길", "지혜와 활동력으로 명예와 성취를 함께 얻는 수"],
+    ["부정격", "흉", "기반이 약해 고생이 겹치기 쉬움 — 신중한 지원과 안정이 필요"],
+    ["종산격", "대길", "음양이 조화롭고 복록·장수가 따르는 최상의 길수"],
+    ["계승격", "길", "조상·가업의 덕으로 안정과 복을 누리는 수"],
+    ["독립격", "길", "강한 자립심과 의지로 뜻을 이루는 수 — 외유내강"],
+    ["발전격", "길", "의지가 굳고 끝까지 밀고 나가 성취하는 수"],
+    ["궁박격", "흉", "재주는 있으나 때를 만나지 못해 곤궁해지기 쉬운 수"],
+    ["공허격", "흉", "바탕이 허하여 노력에 비해 결실이 적기 쉬운 수"],
+    ["신성격", "길", "새싹이 자라듯 순조롭게 뻗어 가는 대기만성의 수"],
+    ["박약격", "흉", "체력·의지가 약해지기 쉬워 무리한 확장은 금물인 수"],
+    ["총명격", "길", "지혜와 재치, 표현력이 뛰어나 인정과 명예를 얻는 수"],
+    ["이산격", "흉", "가족·재물이 흩어지기 쉬워 결속과 저축이 필요한 수"],
+    ["통솔격", "대길", "덕망과 리더십으로 사람을 이끌고 복록을 누리는 수"],
+    ["덕망격", "대길", "온화한 인덕으로 존경과 부귀를 함께 얻는 수"],
+    ["건창격", "길", "강한 의지와 돌파력으로 어려움을 뚫고 일어서는 수"],
+    ["발전격", "길", "적극성과 추진력으로 새 길을 열어 성취하는 수"],
+    ["풍파격", "흉", "재능은 있으나 풍파·장애가 겹치기 쉬운 수"],
+    ["허망격", "흉", "공허하고 기복이 커 계획이 흔들리기 쉬운 수"],
+    ["두령격", "대길", "뛰어난 통솔력과 지혜로 우두머리에 서는 대길수"],
+    ["추락격", "흉", "중도에 꺾이거나 추락이 따르기 쉬운 수"],
+    ["융창격", "길", "해가 뜨듯 융성하게 뻗어 나가 명성을 얻는 수"],
+    ["축재격", "대길", "맨손으로 재물을 모아 부귀를 이루는 대길수"],
+    ["건실격", "길", "꾸준함과 실력으로 안정된 기반을 세우는 수"],
+    ["영웅격", "흉", "영웅적 기질과 파란만장한 굴곡이 함께하는 수 — 호전과 격정 주의"],
+    ["중단격", "흉", "중도에서 막히고 끊어지기 쉬워 끝맺음이 약한 수"],
+    ["파란격", "흉", "굴곡과 파란이 많아 고생이 따르는 수"],
+    ["성공격", "길", "지혜와 활동력·재물운이 함께해 성공하는 대성의 수"],
+    ["부몽격", "흉", "뜬구름 같은 기회와 기복이 오르내리는 수 — 안정 뒤에 길함"],
+    ["융창격", "대길", "지혜와 덕망이 함께해 융성·발전을 누리는 대길수"],
+    ["요행격", "길", "뜻밖의 도움과 행운이 따르는 수 — 다만 요행만 믿지 말 것"],
+    ["승천격", "대길", "해가 중천에 오르듯 기세가 왕성하고 뜻을 이루는 대길수"],
+    ["파멸격", "흉", "기반이 무너지기 쉬워 신중한 관리가 필요한 수"],
+    ["태평격", "길", "온순하고 평온하게 복을 누리는 수 — 다만 기회 포착은 적극적으로"],
+    ["의협격", "흉", "의리가 강해 남을 돕다 손해를 보기 쉬운 수 — 절제가 약"],
+    ["인덕격", "길", "인덕과 신용으로 사람을 얻고 권위를 세우는 수"],
+    ["문예격", "반길", "문예·기술의 재능이 있으나 기복이 있어 한 우물이 필요한 수"],
+    ["장성격", "대길", "장군의 기세 — 권위와 성공을 누리는 대길수"],
+    ["무력격", "흉", "과격·무모함이 앞서 손실과 풍파가 따르기 쉬운 수"],
+    ["대공격", "대길", "덕망과 능력이 갖춰져 큰 공을 세우는 대길수"],
+    ["고행격", "흉", "재주와 노력이 있어도 고행이 겹치기 쉬운 수"],
+    ["성쇠격", "흉", "성함과 쇠함이 번갈아 오는 기복의 수"],
+    ["마장격", "흉", "마(魔)의 장애처럼 뜻밖의 난관이 끼어드는 수"],
+    ["대지격", "대길", "새싹이 뿌리를 내리고 크게 자라는 대길수"],
+    ["비애격", "흉", "근심과 비애가 따르며 뜻을 펴기 어려운 수"],
+    ["출세격", "길", "맨손으로 일어나 출세하고 명예를 얻는 수"],
+    ["유덕격", "대길", "덕과 지혜로 만인의 존경을 받는 대길수"],
+    ["은퇴격", "흉", "나아가기보다 물러서야 하는 정체·은퇴의 수"],
+    ["이로격", "흉", "한때 좋다가 어려워지는 흥망이 엇갈리는 수"],
+    ["길흉격", "반길", "길과 흉이 반반 — 성실함과 절제가 결과를 가르는 수"],
+    ["승승격", "대길", "기회를 만나 승승장구하는 대길수"],
+    ["내허격", "흉", "겉은 화려하나 속이 비어 지키기 어려운 수"],
+    ["고난격", "흉", "고난과 역경이 겹치기 쉬워 강한 내공이 필요한 수"],
+    ["미달격", "흉", "뜻을 반만 이루고 끝나기 쉬운 수"],
+    ["한탄격", "흉", "한탄과 좌절이 따르기 쉬운 수 — 마음 다스림이 관건"],
+    ["노력격", "길", "꾸준한 노력 끝에 빛을 보는 후영의 수"],
+    ["후영격", "길", "말년에 크게 영화를 누리는 늦게 피는 수"],
+    ["불우격", "흉", "때를 만나지 못해 불우해지기 쉬운 수"],
+    ["동요격", "흉", "마음과 처지가 흔들려 안정을 찾기 어려운 수"],
+    ["영화격", "길", "명예와 영화가 따르며 부귀를 누리는 수"],
+    ["고독격", "흉", "고독과 외로움이 따르기 쉬워 관계를 챙겨야 하는 수"],
+    ["순성격", "대길", "만물이 자라나듯 순조롭게 이루어지는 대길수"],
+    ["침체격", "흉", "기운이 막혀 침체되기 쉬운 수 — 변화와 재정비 필요"],
+    ["휘양격", "대길", "해가 빛나듯 만방에 이름을 떨치는 대길수"],
+    ["망세격", "흉", "기반이 무너져 쇠퇴하기 쉬운 수"],
+    ["통달격", "길", "사물의 이치에 통달해 명예와 성공을 얻는 수"],
+    ["발명격", "길", "새로운 것을 발명·개척하여 이름을 얻는 수"],
+    ["정지격", "흉", "흐름이 멈춰 정체되기 쉬운 수"],
+    ["공허격", "흉", "속이 비어 실속이 적고 기복이 큰 수"],
+    ["만달격", "반길", "말년에 뜻을 이루는 수 — 다만 중년의 고비를 넘어야 함"],
+    ["상반격", "흉", "좋고 나쁜 일이 뒤섞여 반전이 잦은 수"],
+    ["평길격", "길", "평탄하고 길한 가운데 꾸준히 복을 누리는 수"],
+    ["우매격", "흉", "판단이 흐려지기 쉬워 지혜와 조언이 필요한 수"],
+    ["수성격", "반길", "지키면 길하고 나서면 흉 — 신중한 수성이 필요한 수"],
+    ["이산격", "흉", "재물과 인연이 흩어지기 쉬운 수"],
+    ["전후격", "반길", "앞뒤가 엇갈려 길흉이 반반인 수"],
+    ["만고격", "흉", "고생이 많고 결실이 늦는 수 — 인내가 곧 복"],
+    ["종극격", "흉", "기운이 극에 달해 꺾이기 쉬운 수"],
+    ["은둔격", "흉", "은둔·정체의 수 — 나서기보다 내실을 지켜야 함"],
+    ["환원격", "대길", "모든 것이 원점으로 돌아와 다시 시작되는 최상의 대길수"]
+  ];
+  function reduce81(n) { if (!n || n < 1) return 0; return n > 81 ? ((n - 1) % 80) + 1 : n; }
+  function gradeClass(g) { return g === "대길" ? "g-dae" : g === "길" ? "g-gil" : g === "반길" ? "g-ban" : "g-heung"; }
+
+  function nameAnalysis(text, surnameLen, manual, res) {
+    var chars = text.split("");
+    var info = chars.map(function (ch, i) {
+      var d = decompose(ch) || { cho: "?", jung: "", jong: "" };
+      var el = CHO_ELEM[d.cho];
+      var auto = hangulStroke(ch);
+      var st = (manual && manual[i] > 0) ? manual[i] : auto;
+      return { ch: ch, cho: d.cho, jung: d.jung, jong: d.jong, elem: el, auto: auto, stroke: st, manual: !!(manual && manual[i] > 0) };
+    });
+    /* 발음오행 흐름 */
+    var flow = [], flowScore = 0, saengCnt = 0, geukCnt = 0;
+    for (var i = 0; i < info.length - 1; i++) {
+      var a = info[i].elem, b = info[i + 1].elem;
+      if (a == null || b == null) { flow.push({ type: "none", label: "?" }); continue; }
+      if (a === b) { flow.push({ type: "bi", label: "비화", a: a, b: b }); }
+      else if (GEN[a] === b) { flow.push({ type: "saeng", label: "상생", a: a, b: b }); flowScore += 2; saengCnt++; }
+      else if (GEN[b] === a) { flow.push({ type: "yeok", label: "역생", a: a, b: b }); flowScore += 1; }
+      else { flow.push({ type: "geuk", label: "상극", a: a, b: b }); flowScore -= 2; geukCnt++; }
+    }
+    var flowVerdict = flowScore >= 2 ? "발음오행이 상생으로 흐르는 길한 이름" : flowScore >= 0 ? "무난한 발음오행 — 상극이 없으면 더 좋아요" : "상극 흐름이 있어 발음 보완을 권해요";
+
+    /* 4격 수리 */
+    var seong = [], given = [];
+    for (var k = 0; k < info.length; k++) { if (k < surnameLen) seong.push(info[k].stroke); else given.push(info[k].stroke); }
+    var won = seong.length === 1 ? seong[0] + 1 : seong[0] + seong[seong.length - 1];
+    var hyeong = seong[seong.length - 1] + given[0];
+    var yi = given.length === 1 ? given[0] + 1 : given[0] + given[given.length - 1];
+    var jeong = info.reduce(function (s, x) { return s + x.stroke; }, 0);
+    var gyeok = [
+      { key: "won", name: "원격", han: "元格", sub: "가업·초년·조상", raw: won },
+      { key: "hyeong", name: "형격", han: "亨格", sub: "주운·청년·동료", raw: hyeong },
+      { key: "yi", name: "이격", han: "利格", sub: "부운·중년·가정", raw: yi },
+      { key: "jeong", name: "정격", han: "貞格", sub: "총운·말년·전체", raw: jeong }
+    ].map(function (g) {
+      var n = reduce81(g.raw); var s = SURIGI[n] || ["—", "반길", ""];
+      g.num = n; g.title = s[0]; g.grade = s[1]; g.desc = s[2];
+      g.reduced = n !== g.raw;
+      return g;
+    });
+
+    /* 내 사주 부족 오행 보완도 */
+    var have = [0, 0, 0, 0, 0];
+    info.forEach(function (x) { if (x.elem != null) have[x.elem]++; });
+    var out = null;
+    if (res && res.count8) {
+      var need = 0, got = 0, weak = [];
+      for (var e = 0; e < 5; e++) {
+        var def = Math.max(0, 2 - res.count8[e]);
+        if (res.count8[e] <= 1) weak.push(e);
+        need += def; got += Math.min(def, have[e]);
+      }
+      weak.sort(function (a, b) { return res.count8[a] - res.count8[b]; });
+      var cov = need ? Math.round(got / need * 100) : 100;
+      var adv;
+      if (!weak.length) {
+        adv = "원국 오행이 고르게 갖춰져 있어 이름에 크게 기댈 필요가 없어요. 발음오행 흐름과 4격 수리를 중심으로 보세요.";
+      } else if (cov >= 60) {
+        adv = "이름의 " + weak.filter(function (e2) { return have[e2] > 0; }).map(function (e2) { return EK[e2]; }).join("·") + " 기운이 내 사주에서 부족한 " + weak.slice(0, 2).map(function (e2) { return EK[e2]; }).join("·") + "을 잘 채워 줍니다.";
+      } else {
+        adv = "내 사주는 " + weak.slice(0, 2).map(function (e2) { return EK[e2] + "(" + res.count8[e2] + "개)"; }).join("·") + "가 부족한데 이름은 그 기운을 덜 채워요. 개명·예명이면 초성 " + weak.slice(0, 2).map(function (e2) { return CHO_BY_ELEM[e2] + "(" + EK[e2] + ")"; }).join(" 또는 ") + " 계열을 써 보세요.";
+      }
+      out = { cov: cov, weak: weak, advice: adv, have: have };
+    }
+    return { info: info, flow: flow, flowScore: flowScore, flowVerdict: flowVerdict, saengCnt: saengCnt, geukCnt: geukCnt, gyeok: gyeok, ohaeng: out };
+  }
+
+  function renderNameStrokes() {
+    var box = $("nmStrokes"); if (!box) return;
+    var t = ex.name.text;
+    if (!isHangulName(t)) { box.innerHTML = '<p class="hint">한글 2~4자 성명을 입력하면 글자별 획수 칸이 나타납니다. (자동값 = 한글 표준 획수 추정 · 한자 획수를 알면 직접 수정)</p>'; return; }
+    var chars = t.split("");
+    var h = '<div class="nm-stroke-head"><b>글자별 획수</b><small>자동 = 한글 표준 획수 · 한자 획수로 직접 수정 가능</small></div><div class="nm-strokes">';
+    chars.forEach(function (ch, i) {
+      var isS = i < ex.name.surnameLen;
+      var v = ex.name.manual[i] > 0 ? ex.name.manual[i] : hangulStroke(ch);
+      var d = decompose(ch);
+      h += '<label class="nm-stroke' + (isS ? ' seong' : '') + '"><span>' + esc(ch) + (isS ? ' <em>성</em>' : '') + '</span>' +
+        '<input type="number" inputmode="numeric" min="1" max="40" data-nm-stroke="' + i + '" value="' + v + '" aria-label="' + esc(ch) + ' 획수">' +
+        '<small>' + (d ? (d.cho + d.jung + d.jong) : '') + '</small></label>';
+    });
+    h += '</div>';
+    box.innerHTML = h;
+    Array.prototype.forEach.call(box.querySelectorAll("[data-nm-stroke]"), function (inp) {
+      inp.addEventListener("input", function () {
+        var idx = +inp.getAttribute("data-nm-stroke");
+        var v = parseInt(inp.value, 10);
+        ex.name.manual[idx] = (v > 0 && v < 100) ? v : 0;
+        renderNameResult();
+      });
+    });
+  }
+
+  function renderNameResult() {
+    var box = $("nmResult"); if (!box) return;
+    var a = app(); if (!a) return;
+    var res = a.getRes();
+    var t = ex.name.text;
+    if (!isHangulName(t)) { box.innerHTML = '<p class="hint" style="margin-top:10px">이름을 한글 2~4자로 입력해 주세요. (예: 김민수)</p>'; return; }
+    var surnameLen = Math.min(ex.name.surnameLen, t.length - 1);
+    var A = nameAnalysis(t, surnameLen, ex.name.manual, res);
+
+    var h = '<div class="nm-block">';
+    h += '<div class="subhead">① 발음오행 흐름 <small style="color:var(--muted);font-weight:600">초성 자음 기준</small></div>';
+    h += '<div class="nm-flow">';
+    A.info.forEach(function (x, i) {
+      h += '<div class="nm-chip e' + x.elem + '"><b>' + esc(x.ch) + '</b><span>' + esc(x.cho) + ' · ' + EK[x.elem] + '</span></div>';
+      if (i < A.info.length - 1) {
+        var f = A.flow[i];
+        var cls = f.type === "saeng" ? "saeng" : f.type === "yeok" ? "yeok" : f.type === "geuk" ? "geuk" : "bi";
+        var sym = f.type === "saeng" ? "→ 生" : f.type === "yeok" ? "← 生" : f.type === "geuk" ? "→ 剋" : "＝";
+        h += '<div class="nm-arrow ' + cls + '"><span>' + f.label + '</span><i>' + sym + '</i></div>';
+      }
+    });
+    h += '</div>';
+    h += '<div class="nm-verdict ' + (A.flowScore >= 2 ? "good" : A.flowScore >= 0 ? "mid" : "bad") + '">' +
+      '<b>' + esc(A.flowVerdict) + '</b><span>상생 ' + A.saengCnt + ' · 상극 ' + A.geukCnt + ' · 흐름 점수 ' + (A.flowScore > 0 ? "+" : "") + A.flowScore + '</span></div>';
+    h += '<p class="hint">초성 음오행: ㄱ·ㅋ=木 · ㄴ·ㄷ·ㄹ·ㅌ=火 · ㅇ·ㅎ=土 · ㅅ·ㅈ·ㅊ=金 · ㅁ·ㅂ·ㅍ=水</p>';
+    h += '</div>';
+
+    h += '<div class="nm-block"><div class="subhead">② 원·형·이·정 4격 수리</div><div class="nm-4gyeok">';
+    A.gyeok.forEach(function (g) {
+      h += '<div class="nm-g ' + gradeClass(g.grade) + '">' +
+        '<div class="nm-g-hd"><span>' + g.name + ' <small>' + g.han + '</small></span><em>' + esc(g.sub) + '</em></div>' +
+        '<div class="nm-g-num">' + g.num + '<small>수</small></div>' +
+        '<div class="nm-g-grade">' + esc(g.grade) + ' · ' + esc(g.title) + '</div>' +
+        '<p>' + esc(g.desc) + '</p>' +
+        (g.reduced ? '<small class="nm-g-raw">원획수 ' + g.raw + ' → 81 환산</small>' : '') +
+        '</div>';
+    });
+    h += '</div></div>';
+
+    if (A.ohaeng) {
+      var o = A.ohaeng;
+      h += '<div class="nm-block"><div class="subhead">③ 내 사주 부족 오행 보완도</div>';
+      h += '<div class="nm-cov"><div class="nm-cov-top"><b>' + o.cov + '%</b><span>이름이 내 사주 부족 오행을 채우는 정도</span></div>' +
+        '<div class="nm-cov-track"><div class="nm-cov-fill" style="width:' + o.cov + '%"></div></div></div>';
+      h += '<div class="nm-oh">';
+      for (var e = 0; e < 5; e++) {
+        h += '<div class="nm-oh-item e' + e + '"><span class="nm-oh-el">' + EMO[e] + ' ' + EK[e] + '</span>' +
+          '<span class="nm-oh-need">사주 ' + res.count8[e] + '개</span>' +
+          '<span class="nm-oh-have">이름 ' + o.have[e] + '자' + (res.count8[e] <= 1 && o.have[e] > 0 ? ' ✓보완' : (res.count8[e] <= 1 ? ' · 부족' : '')) + '</span></div>';
+      }
+      h += '</div><p class="nm-advice">' + esc(o.advice) + '</p></div>';
+
+      if (o.weak.length) {
+        h += '<div class="nm-block"><div class="subhead">④ 작명 · 개명 방향 추천</div><div class="nm-guide">';
+        o.weak.slice(0, 3).forEach(function (e2) {
+          h += '<div class="nm-guide-row e' + e2 + '"><span class="nm-guide-el">' + EMO[e2] + ' ' + EK[e2] + ' 보완</span>' +
+            '<div><b>초성 ' + CHO_BY_ELEM[e2] + '</b><small>예: ' + CHO_EXAMPLE[e2] + '</small></div></div>';
+        });
+        h += '</div><p class="hint">이름 글자의 첫소리(초성)가 부족 오행 계열이면 발음오행 보완에 가장 직접적입니다. 4격 수리는 大吉·吉 수(1·3·5·6·7·8·11·13·15·16·17·18·21·23·24·25·29·31·32·33·35·37·39·41·45·47·48·52·57·58·61·63·65·67·68·81)를 우선 살펴보세요.</p></div>';
+      }
+    }
+    box.innerHTML = h;
+  }
+
+  function renderName(panel) {
+    var g = gateHTML("name"); if (g) { paintGate(panel, g); return; }
+    var a = app(); var res = a.getRes();
+    if (!ex.name.inited) {
+      ex.name.inited = true;
+      var nm = res && res.input && res.input.name ? String(res.input.name).trim() : "";
+      if (isHangulName(nm) && ex.name.text === "") ex.name.text = nm;
+    }
+    var h = '<div class="card">' +
+      '<h3>성명학 풀이 <small>발음오행 · 원형이정 4격 수리 · 내 사주 보완도</small></h3>' +
+      '<p class="hint" style="margin:0 0 10px">성명(한글 2~4자)을 입력하면 초성 <b>발음오행</b>과 글자별 획수로 <b>원·형·이·정 4격 수리</b>를 계산하고, 내 사주에서 부족한 오행을 이름이 얼마나 채워 주는지 보여 줍니다.</p>' +
+      '<div class="form-grid">' +
+        '<label class="field wide"><span>성명 (한글 2~4자)</span><input id="nmName" type="text" maxlength="4" placeholder="예: 김민수" autocomplete="off" value="' + esc(ex.name.text) + '"></label>' +
+        '<div class="field"><span>성씨 글자 수</span><div class="seg" id="nmSurname">' +
+          '<button type="button" data-v="1"' + (ex.name.surnameLen === 1 ? ' class="on"' : '') + '>1자 (김·이)</button>' +
+          '<button type="button" data-v="2"' + (ex.name.surnameLen === 2 ? ' class="on"' : '') + '>2자 (남궁·선우)</button>' +
+        '</div></div>' +
+      '</div>' +
+      '<div id="nmStrokes"></div>' +
+      '<div id="nmResult"></div>' +
+      '</div>' +
+      '<p class="disclaimer">성명학 풀이는 전통 발음오행·수리오행 규칙을 자동 적용한 참고 자료입니다. 한글 획수는 자동 추정값이므로 정확한 한자 획수를 알면 직접 입력해 주세요.</p>';
+    panel.innerHTML = h;
+
+    var inp = $("nmName");
+    inp.addEventListener("input", function () {
+      var v = inp.value.replace(/\s+/g, "");
+      if (v !== inp.value) inp.value = v;
+      if (v !== ex.name.text) { ex.name.text = v; ex.name.manual = []; }
+      renderNameStrokes(); renderNameResult();
+    });
+    Array.prototype.forEach.call($("nmSurname").querySelectorAll("button"), function (b) {
+      b.addEventListener("click", function () {
+        ex.name.surnameLen = +b.getAttribute("data-v");
+        Array.prototype.forEach.call($("nmSurname").querySelectorAll("button"), function (x) { x.classList.toggle("on", x === b); });
+        renderNameStrokes(); renderNameResult();
+      });
+    });
+    renderNameStrokes();
+    renderNameResult();
+  }
+
+  /* ============================================================
+     2) 물상 — 60일주 물상 데이터 + 내 일주 카드 + 원국 4기둥 + 60갑자 구경
+     ============================================================ */
+  var GAN_EL = { "甲": 0, "乙": 0, "丙": 1, "丁": 1, "戊": 2, "己": 2, "庚": 3, "辛": 3, "壬": 4, "癸": 4 };
+  var ZHI_EL = { "子": 4, "丑": 2, "寅": 0, "卯": 0, "辰": 2, "巳": 1, "午": 1, "未": 2, "申": 3, "酉": 3, "戌": 2, "亥": 4 };
+  var ZHI_ANIMAL = { "子": "쥐", "丑": "소", "寅": "범", "卯": "토끼", "辰": "용", "巳": "뱀", "午": "말", "未": "양", "申": "원숭이", "酉": "닭", "戌": "개", "亥": "돼지" };
+  var STEM_KR = { "甲": "갑", "乙": "을", "丙": "병", "丁": "정", "戊": "무", "己": "기", "庚": "경", "辛": "신", "壬": "임", "癸": "계" };
+  var BRANCH_KR = { "子": "자", "丑": "축", "寅": "인", "卯": "묘", "辰": "진", "巳": "사", "午": "오", "未": "미", "申": "신", "酉": "유", "戌": "술", "亥": "해" };
+
+  /* [간지, 이모지, 물상 이미지, 계절, 키워드, 기질·강점, 인간관계, 주의할 점, 한 줄 문구] */
+  var MULSANG = [
+    ["甲子", "🌊", "큰 소나무가 겨울 바다 위에 홀로 선 모습", "한겨울", "지혜·자립·큰물", "추위 속에서도 푸름을 잃지 않는 자립심과, 깊은 물을 품은 스케일. 기획과 추진을 동시에 해냅니다.", "윗사람에게 신뢰를, 아랫사람에게는 묵직한 중심을 줍니다. 속내를 잘 드러내지 않아 오해받기 쉬워요.", "혼자 다 짊어지다 지치기 쉬움 — 도움을 청하고 봄볕 같은 사람을 곁에 두세요.", "얼음 밑에서도 물은 흐른다."],
+    ["乙丑", "🌾", "늦겨울 언 땅을 뚫고 올라오는 겨울 풀", "늦겨울", "인내·근면·성실", "보이지 않는 곳에서 묵묵히 뿌리를 내리는 끈기. 맡은 일을 끝까지 해내는 성실함이 재산이 됩니다.", "조용히 곁을 지키는 참한 동료. 말보다 행동으로 신뢰를 쌓습니다.", "고집이 굳어 변화를 늦게 받아들이기 쉬움 — 새 바람을 일부러 들여보세요.", "얼었던 땅도 봄이 오면 깨어난다."],
+    ["丙寅", "☀️", "봄 아침, 동산 위로 솟아오르는 태양", "초봄", "활력·개척·명랑", "새 계절을 여는 뜨거운 생명력과 도전 정신. 앞장서서 판을 열고 사람을 끌어올립니다.", "웃음과 추진력으로 분위기를 살리는 리더. 다만 아랫사람이 기죽지 않게 챙겨야 해요.", "시작은 빠른데 마무리가 급해지기 쉬움 — 속도 조절이 관건.", "봄볕은 먼저 와서 모두를 깨운다."],
+    ["丁卯", "🕯️", "봄밤 토끼가 노니는 풀밭의 은은한 등불", "한봄", "감수성·표현·배움", "부드러운 풀결에 촛불의 섬세함 — 글·말·예술로 사람 마음을 밝힙니다.", "다정하고 눈치 빠른 동반자. 분위기를 읽어 상대를 편하게 합니다.", "신경이 예민해져 작은 말에도 상처받기 쉬움 — 생각을 멈추는 시간이 필요.", "한 자루 촛불이 봄밤을 데운다."],
+    ["戊辰", "🐉", "봄날 비 온 뒤 윤기 도는 큰 산과 용의 연못", "늦봄", "포용·기반·스케일", "큰 산 같은 안정감에 용의 기세 — 큰 조직과 오래가는 기반을 만듭니다.", "믿음직한 큰어른 같은 존재. 위기 때 사람들이 기대어 섭니다.", "변화무쌍한 용의 기운이 산을 흔들 때 — 계획과 유연함을 함께.", "큰 산은 비를 머금어 제 강을 만든다."],
+    ["己巳", "🌿", "초여름 논두렁, 따사로운 흙과 뱀의 은신처", "초여름", "실무·적응·노련", "현실 감각과 노련한 처세 — 사람과 일 사이를 유연하게 오갑니다.", "상대의 속을 잘 헤아리는 실속형. 뒤에서 판을 챙깁니다.", "속을 너무 감춰 계산적으로 보일 수 있음 — 한 번씩은 솔직하게.", "논흙은 뱀의 길도 품는다."],
+    ["庚午", "🐴", "한여름 들판에 우뚝 선 바위산과 달리는 말", "한여름", "결단·추진·명예", "칼 같은 결단력과 말 같은 추진력 — 큰 판에서 승부합니다.", "솔직하고 시원한 성격으로 편을 모읍니다. 다만 말이 날카로워질 때.", "과열과 독주 주의 — 정점에서 한 박자 쉬어 가세요.", "바위는 말이 지나간 자리에도 남는다."],
+    ["辛未", "🐐", "늦여름 밤, 보석처럼 빛나는 양 떼의 풀밭", "늦여름", "섬세·심미·끈기", "보석을 다듬는 섬세함과 양의 온순한 끈기. 품질과 마무리에서 빛납니다.", "예의 바르고 배려 깊어 신뢰를 얻습니다.", "완벽을 기다리다 때를 놓치기 쉬움 — 80%에서 내놓는 용기.", "여름밤 보석은 천천히 빛난다."],
+    ["壬申", "🏞️", "초가을, 바위 계곡을 굽이쳐 흐르는 큰물", "초가을", "지혜·활동·변화", "원숭이의 재치와 큰물의 지혜 — 변화를 읽고 기회로 바꿉니다.", "말이 통하는 유쾌한 책사. 다만 약속과 조건은 문서로.", "변덕과 산만함 — 한 우물에 물길을 모으세요.", "물은 바위를 만나 길을 바꾼다."],
+    ["癸酉", "💧", "가을 달빛 아래 반짝이는 이슬과 닭의 홰", "한가을", "직관·결단·정교", "이슬처럼 맑은 직관과 닭처럼 정확한 결단 — 정밀한 일에 강합니다.", "예리한 눈으로 핵심을 짚어 주는 조언자.", "예민함과 결벽이 관계를 서늘하게 — 부드러운 말투를.", "이슬 한 방울에도 가을 달이 담긴다."],
+    ["甲戌", "🍂", "늦가을 마당, 낙엽 지는 언덕 위의 큰 나무", "늦가을", "책임·원칙·수확", "가을 창고를 이끄는 큰 나무 — 책임감과 원칙으로 결실을 지킵니다.", "의리 있고 듬직한 기둥. 사람을 오래 곁에 둡니다.", "고집과 융통성 부족 — 때로는 가지를 쳐 내야 합니다.", "잎을 떨군 나무가 겨울을 견딘다."],
+    ["乙亥", "🌾", "초겨울 저수지 가에 드리운 버드나무 가지", "초겨울", "유연·공감·상상", "물 위에 드리운 버들처럼 유연한 적응력과 풍부한 상상력.", "이야기를 잘 들어 주고 감정을 함께하는 사람.", "생각이 많아 흔들리기 쉬움 — 뿌리를 먼저 내리세요.", "버들은 바람이 불어도 부러지지 않는다."],
+    ["丙子", "🌅", "한겨울 얼음 위로 떠오르는 겨울 해", "한겨울", "통찰·열정·전환", "얼음과 해가 만나는 극적인 조화 — 어두운 시기를 밝히는 통찰과 열정.", "분위기를 뒤집는 매력 — 다만 감정 기복을 알아 주세요.", "물과 불이 부딪히는 충 — 감정과 결정을 분리하세요.", "한겨울 해는 가장 낮게, 가장 오래 빛난다."],
+    ["丁丑", "🔥", "늦겨울 눈 덮인 밭에서 피어오르는 모닥불", "늦겨울", "인내·온기·성실", "추운 땅 위의 작은 불꽃 — 남모르게 묵묵히 사람을 데웁니다.", "조용하지만 곁에 있으면 마음이 놓이는 사람.", "감정을 너무 눌러 두면 속병이 됨 — 가끔은 표현하세요.", "작은 불꽃이 언 땅을 녹인다."],
+    ["戊寅", "⛰️", "초봄, 새싹이 돋는 큰 산자락", "초봄", "포용·시작·기개", "큰 산과 범의 기개 — 큰일을 맡아 시작하고 지켜 냅니다.", "존경받는 리더형. 다만 혼자 판단하지 않도록 귀를 열면 최고.", "고집과 성급한 밀어붙임 — 봄은 천천히 자랍니다.", "봄 산은 범의 울음에도 흔들리지 않는다."],
+    ["己卯", "🌱", "봄날 토끼가 뛰노는 푸른 보리밭", "한봄", "유연·감성·실속", "부드러운 흙 위에 봄 풀의 생기 — 실속과 감성을 함께 챕니다.", "온화하고 챙길 것을 잘 챙기는 실용적 다정함.", "우유부단과 걱정 — 결정에 기한을 정하세요.", "보리밭은 토끼의 발자국을 다 기억한다."],
+    ["庚辰", "🐲", "봄바람 부는 벼랑 위, 용이 승천하는 바위산", "늦봄", "야망·돌파·권위", "강철 같은 결단에 용의 승천 — 큰 목표를 향해 돌파합니다.", "추진력으로 사람을 이끄는 장군. 알맹이 없는 말은 싫어합니다.", "성급한 권위와 독선 — 때로는 한 발 물러서는 배포.", "용은 바위에서 하늘로 오른다."],
+    ["辛巳", "🐍", "초여름 보석처럼 반짝이는 뱀의 비늘", "초여름", "세련·직관·집념", "보석을 다듬는 정밀함과 뱀의 집념 — 한 분야를 완성합니다.", "눈총이 정확해 사람을 잘 알아보지만 말은 부드럽게.", "의심과 집착 — 믿음의 실을 놓지 않도록.", "뱀의 비늘은 여름 햇살을 다르게 받는다."],
+    ["壬午", "🌊", "한여름 태양 아래 굽이치는 큰 강", "한여름", "열정·지혜·스케일", "강과 해가 만나 — 큰 뜻과 화려한 활동력으로 판을 키웁니다.", "분위기 메이커이자 큰 그림을 그리는 사람.", "과열과 감정 기복 — 냉각 시간을 일정에 넣으세요.", "강물이 해를 삼켜도 다시 흐른다."],
+    ["癸未", "💧", "늦여름 저녁, 풀잎에 맺힌 이슬과 양의 목장", "늦여름", "섬세·온순·성실", "맑은 이슬의 섬세함과 양의 순함 — 사람을 편하게 돌봅니다.", "다정하고 잘 들어 주는 사람. 다만 부탁을 다 떠안지 말 것.", "속앓이와 배려 과다 — 자기 몫을 챙기세요.", "이슬이 풀을 살리고, 풀이 양을 살린다."],
+    ["甲申", "🌲", "초가을 바위산에 뿌리내린 소나무", "초가을", "기개·활동·변화", "험한 바위에 뿌리내린 소나무 — 역경 속에서 더 단단해집니다.", "말보다 행동, 다만 원숭이의 재치가 더해져 유머도 있습니다.", "이동과 변동이 많음 — 뿌리(건강·가정)를 챙기세요.", "바위 틈 소나무가 더 오래 산다."],
+    ["乙酉", "🌼", "한가을 서리 내린 국화 넝쿨과 닭의 홰", "한가을", "세련·결단·예술", "가을 국화처럼 단정하고 향기로운 결단 — 미적 감각이 뛰어납니다.", "예의 바르고 깔끔해 신뢰받지만, 서운함은 참지 말고 말로.", "서늘한 결벽과 날카로운 말 — 온도를 조금 올리세요.", "국화는 서리에 더 향그럽다."],
+    ["丙戌", "🌇", "늦가을 언덕 위로 내려앉는 붉은 석양", "늦가을", "열정·의리·정리", "석양처럼 깊고 따뜻한 의리 — 끝까지 책임을 다합니다.", "경계를 지키며 한 번 마음 주면 오래가는 사람.", "고집과 쓸쓸함 — 안에 가둔 열기를 사람에게 나누세요.", "석양은 하루를 태워 밤을 밝힌다."],
+    ["丁亥", "🏮", "초겨울 저녁, 안개 낀 강 위의 뱃불", "초겨울", "직관·감성·지혜", "안개 위 등불 — 남들이 못 보는 것을 직감으로 짚어 냅니다.", "조용히 흐름을 읽고 사람을 살피는 배려심.", "생각 과잉과 우울 — 등불의 기름(휴식)을 챙기세요.", "뱃불 하나가 안개 강을 데운다."],
+    ["戊子", "🏔️", "한겨울 얼어붙은 큰 산 아래 흐르는 물", "한겨울", "포용·지혜·전환", "큰 산과 겨울 물 — 무거운 안정감 뒤에 흐르는 지혜.", "말수는 적지만 속이 깊어 믿음이 갑니다.", "추위와 정체 — 몸을 따뜻하게, 생각은 행동으로.", "얼음 밑 산의 물은 멈추지 않는다."],
+    ["己丑", "🟤", "늦겨울 얼음 밭 사이로 드러난 흙", "늦겨울", "성실·인내·중재", "얼어붙은 논흙 — 꾹 버티는 인내와 사람을 중재하는 균형 감각.", "다투는 사이에 들어가면 판이 정리되는 사람.", "변화를 싫어함 — 작은 새 시도부터.", "추운 땅은 봄을 위해 물을 저장한다."],
+    ["庚寅", "🐯", "초봄 새벽, 바위산을 내려오는 호랑이", "초봄", "결단·기개·개척", "칼 같은 결단에 범의 기세 — 새 판을 여는 데 타고난 용기가 있습니다.", "거침없는 리더. 다만 부하를 챙기면 진짜 왕이 됩니다.", "성급한 밀어붙임과 이동 주의 — 한 호흡 쉬세요.", "호랑이는 봄이 오면 산을 먼저 알린다."],
+    ["辛卯", "🐰", "봄날 아침, 이슬 맺힌 토끼풀 위의 보석 빛", "한봄", "섬세·매력·표현", "봄 풀 위 보석 — 섬세한 미감과 사람 끄는 매력.", "다정하고 예쁜 매력 — 다만 속은 단단한 결단력.", "감정 기복과 유혹 — 중심을 잡는 것이 관건.", "토끼풀 이슬이 보석을 만든다."],
+    ["壬辰", "🐉", "봄날 비를 머금은 큰 강과 용의 못", "늦봄", "지혜·포용·야망", "큰물이 용과 만나 — 큰 그림을 그리고 사람을 품습니다.", "스케일이 커서 곁의 사람에게 비전을 줍니다.", "변덕과 과욕 — 물길을 하나로 모으세요.", "용의 못은 비를 저장해 강을 만든다."],
+    ["癸巳", "🐍", "초여름 아침, 뱀의 등에 맺힌 맑은 이슬", "초여름", "직관·활기·재치", "이슬의 맑음과 뱀의 민첩함 — 순간을 잡아내는 재치.", "말이 빠르고 분위기를 살리지만 속은 섬세.", "잔머리와 변덕 — 깊이 파는 힘을 함께.", "이슬은 짧지만 뱀의 하루를 비춘다."],
+    ["甲午", "🌳", "한여름 태양 아래 타는 듯한 큰 나무", "한여름", "열정·표현·승부", "해 아래 펼친 큰 나무 — 뜨거운 표현력과 승부감각.", "무대 위에서 가장 빛나는 사람. 다만 주변을 그늘로 챙기세요.", "과열·충동 — 화가 오르면 결정을 하루 미루세요.", "나무는 가장 뜨거운 해에 가장 큰 그늘을 만든다."],
+    ["乙未", "🐐", "늦여름 목장 가장자리, 바람에 흔들리는 덩굴", "늦여름", "적응·배려·끈기", "여름 언덕을 기어오르는 덩굴 — 끈기와 환경 적응력.", "온순하지만 은근히 고집이 있는 소신파.", "속앓이와 미련 — 지난 일은 흘려보내세요.", "덩굴은 오르면 오를수록 꽃을 남긴다."],
+    ["丙申", "🐒", "초가을, 해가 비치는 바위 계곡", "초가을", "활력·기지·변화", "볕 드는 계곡 — 밝은 기지와 빠른 판단으로 기회를 잡습니다.", "유쾌한 이야기꾼 — 다만 말이 앞서지 않게.", "변덕과 과욕 — 한 번 정한 길을 끝까지.", "계곡의 해는 말보다 빠르게 비친다."],
+    ["丁酉", "🐔", "한가을 달빛과 촛불이 만나는 닭의 홰", "한가을", "지성·결단·예술", "달 아래 등불 — 총명한 두뇌와 정교한 손끝.", "품격을 지키는 사람 — 다만 융통성 있게.", "예민한 결벽과 고독 — 마음을 열면 사람이 모입니다.", "닭이 울면 달도 등불도 함께 깬다."],
+    ["戊戌", "⛰️", "늦가을, 낙엽을 품은 큰 산의 고갯길", "늦가을", "포용·신뢰·책임", "가을 산 — 넓고 묵직하게 사람을 품는 힘.", "의지할 수 있는 큰어른 — 다만 속마음을 말로.", "고집과 체면 — 한 번씩 유연하게.", "산은 떨어진 잎까지 품는다."],
+    ["己亥", "🌿", "초겨울 저수지 둑에 이끼 내린 흙", "초겨울", "포용·감성·실속", "물을 품은 흙 — 유연한 실무 감각과 풍부한 감성.", "조용히 챙기고 잘 들어 주는 사람.", "생각 과잉과 걱정 — 손 먼저 움직이는 습관.", "흙은 물을 만나도 자리를 지킨다."],
+    ["庚子", "❄️", "한겨울 얼음 위에 꽂힌 이슬방울", "한겨울", "명민·결단·독주", "얼음 위 이슬 — 차갑게 빛나는 총명함과 결정력.", "말이 정확해 알맹이가 있지만 서운함은 말로 남기세요.", "차가운 결벽과 외로움 — 마음의 온도를 챙기세요.", "얼음 위 이슬이 제일 또렷하다."],
+    ["辛丑", "💎", "늦겨울 눈 덮인 언덕의 반짝이는 보석", "늦겨울", "섬세·인내·가치", "눈 밭 위 보석 — 묻혀 있어도 가치를 잃지 않는 섬세함.", "예의 바르고 조용한 신뢰형 — 다만 그늘에 지치지 말 것.", "속병과 고집 — 한 번씩 밖으로 꺼내세요.", "눈이 녹으면 보석이 드러난다."],
+    ["壬寅", "🌊", "초봄 새싹을 적시는 큰 강물", "초봄", "활력·지혜·시작", "물을 얻은 봄 — 새로운 일을 키우는 지혜와 생명력.", "사람을 키워 주는 멘토형. 다만 계획까지 챙겨야.", "과한 활동으로 에너지 분산 — 한 가지에 집중.", "봄 강물은 싹을 먼저 적신다."],
+    ["癸卯", "🌱", "봄날 토끼가 노는 아침 풀잎의 이슬", "한봄", "감수성·직관·순수", "맑은 이슬과 봄 풀 — 순수한 감수성과 직관.", "다정하고 공감이 깊어 곁에 있으면 마음이 풀립니다.", "생각이 많아 우유부단 — 작게라도 시작.", "이슬 한 방울이 봄을 반긴다."],
+    ["甲辰", "🌲", "봄날 비 온 뒤, 용이 감도는 푸른 숲", "늦봄", "야망·포용·성장", "숲을 이끄는 큰 나무 — 큰 그릇으로 사람을 품고 키웁니다.", "은근히 카리스마가 있어 사람이 따릅니다.", "고집과 과욕 — 가지를 쳐 내는 용기.", "큰 숲은 비 온 뒤 더 푸르다."],
+    ["乙巳", "🌿", "초여름 담장을 타고 오르는 담쟁이덩굴", "초여름", "표현·적응·집념", "뱀처럼 민첩하고 덩굴처럼 집요 — 어디서든 길을 찾습니다.", "재치와 표현력으로 인기를 얻지만 계산은 접어 두세요.", "변덕과 말실수 — 한 박자 늦춰 말하세요.", "담쟁이는 담장을 만나 꽃길을 만든다."],
+    ["丙午", "☀️", "한여름 정오의 태양 — 작열하는 하늘", "한여름", "열정·명성·추진", "두 개의 해처럼 뜨거운 활력 — 무대와 사업에서 크게 빛납니다.", "화려한 매력으로 사람을 끌어당깁니다.", "과열·감정 폭발 — 냉각과 휴식을 일정에.", "정오의 해는 냉기를 이겨야 오래 간다."],
+    ["丁未", "🏮", "늦여름 석양 아래 목장의 따뜻한 등불", "늦여름", "온기·배려·섬세", "여름 저녁 등불 — 잔잔한 온기로 사람을 살립니다.", "잘 듣고 잘 챙기는 다정함 — 다만 부탁은 절반만.", "감정 기복과 속앓이 — 자기 돌봄 먼저.", "등불은 어두워질 때 가장 환하다."],
+    ["戊申", "🐒", "초가을 바위산 위에 자리한 큰 산", "초가을", "안정·기지·활동", "큰 산 위의 바위 — 묵직한 안정과 빠른 재치를 겸비.", "듬직하면서 센스 있는 어른 — 다만 잔소리는 줄여요.", "이동·변동으로 산이 흔들림 — 중심을 잡으세요.", "산은 바람이 불어도 그 자리에 있다."],
+    ["己酉", "🌾", "한가을 누런 들판, 닭이 노니는 흙길", "한가을", "실속·성실·정리", "가을 들판의 흙 — 알차게 거두고 정리하는 실무 감각.", "믿음직하고 챙길 것을 잘 챙기는 사람.", "깐깐함과 계산 — 너그러움을 더하세요.", "들판은 모든 알곡을 기억한다."],
+    ["庚戌", "🪨", "늦가을 강철 같은 바위 언덕", "늦가을", "결단·의리·수호", "가을 창고를 지키는 바위 — 결단과 의리로 사람을 지킵니다.", "겉은 무뚝뚝해도 속은 뜨거운 의리파.", "고집과 융통성 — 때론 부드러운 말 한마디.", "바위 언덕이 가을 창고를 지킨다."],
+    ["辛亥", "💎", "초겨울 물가의 반짝이는 보석 이슬", "초겨울", "직관·섬세·지혜", "물 위 보석 — 맑고 깊은 직관과 섬세한 지혜.", "조용히 흐름을 읽는 감성형 — 다만 속을 다 열진 않습니다.", "생각 과잉과 우울 — 몸을 움직이세요.", "겨울 물은 맑아 더 깊이 보인다."],
+    ["壬子", "🌌", "한겨울 깊은 바다와 그 위의 눈", "한겨울", "지혜·유연·큰물", "바다 같은 지혜와 스케일 — 흐름을 읽고 기회를 삼킵니다.", "큰 그릇으로 사람을 품지만 속은 의외로 섬세.", "추위와 정체 — 온기(火)를 곁에 두세요.", "바다는 얼어도 흐름을 잊지 않는다."],
+    ["癸丑", "💧", "늦겨울 얼은 논흙 위의 맑은 이슬", "늦겨울", "성실·직관·내실", "얼어붙은 땅을 적시는 이슬 — 보이지 않는 내실과 성실함.", "조용히 곁을 지키는 사람 — 다만 서운함은 말로.", "속병과 걱정 — 따뜻한 사람과 시간을.", "이슬은 얼음 땅에도 봄을 예약한다."],
+    ["甲寅", "🌳", "초봄, 힘차게 솟는 거대한 숲", "초봄", "리더·성장·기개", "두 개의 봄 — 스스로 서서 남을 키우는 큰 리더.", "존경받는 대장부형. 다만 혼자 다 하려 하지 말 것.", "고집과 성급함 — 봄은 서두르지 않습니다.", "큰 숲은 자기 그늘 아래서 자란다."],
+    ["乙卯", "🌿", "봄날 들판 가득한 풀과 토끼", "한봄", "유연·감성·인기", "봄 풀의 생명력과 토끼의 민첩함 — 부드럽게 판을 이끕니다.", "사람을 편하게 하는 매력 — 인복이 많지만 선은 지키세요.", "우유부단과 의존 — 뿌리를 단단히.", "풀은 바람에 눕고 다시 일어난다."],
+    ["丙辰", "🐉", "봄날 해가 비치는 용의 연못", "늦봄", "활력·창의·스케일", "봄 해와 용 — 밝은 창의력으로 판을 새로 그립니다.", "분위기를 밝히는 이야기꾼 — 다만 말이 과장되지 않게.", "변덕과 과시 — 한 우물을 깊이.", "용의 못에 해가 들면 물결이 빛난다."],
+    ["丁巳", "🕯️", "초여름 뱀의 비늘 위에 어른거리는 등불", "초여름", "직관·열정·집중", "작은 등불도 뱀처럼 집요 — 한 가지를 끝까지 파고듭니다.", "분위기를 읽는 섬세함 — 다만 예민함은 내려놓으세요.", "신경 과민과 과열 — 식히는 시간이 필요.", "등불은 뱀의 길목을 먼저 비춘다."],
+    ["戊午", "🏔️", "한여름 한낮, 하늘까지 오른 큰 산", "한여름", "포용·열정·중재", "대지 위의 태양 — 뜨거운 포용력으로 사람을 품습니다.", "중재자이자 큰어른 — 다만 혼자 타지 않게.", "과열과 고집 — 그늘과 휴식을.", "큰 산은 해를 등에 지고도 묵묵하다."],
+    ["己未", "🌾", "늦여름 누런 들판의 두둑한 흙", "늦여름", "성실·포용·결실", "가을을 준비하는 여름 흙 — 알차게 키우고 거두는 힘.", "잘 챙기고 품어 주는 사람 — 다만 부탁은 나눠서.", "고집과 걱정 — 흘려보내는 연습.", "여름 흙은 가을의 알곡을 품는다."],
+    ["庚申", "⚔️", "초가을 바위산에 세워진 강철 칼", "초가을", "결단·추진·전문", "두 개의 쇠 — 날카로운 결단과 전문성으로 승부.", "솔직하고 시원한 실력자 — 다만 말의 날을 다듬으면 완벽.", "고집과 충돌 — 베어 낼 것과 품을 것을 구분.", "칼은 바위에 세워질 때 더 단단하다."],
+    ["辛酉", "💎", "한가을 달빛 아래 보석 같은 벼 이삭", "한가을", "심미·정밀·품격", "맑은 보석과 가을 달 — 높은 미감과 정밀함.", "품격을 지키는 사람 — 다만 결벽은 내려놓으세요.", "서늘한 완벽주의 — 사람에게는 온도를.", "보석은 달빛 아래서 제 빛을 드러낸다."],
+    ["壬戌", "🍂", "늦가을, 낙엽을 실어 가는 큰 강", "늦가을", "지혜·포용·정리", "강과 가을 언덕 — 흐름을 읽고 때에 맞게 거둡니다.", "말수 적지만 속 깊은 책사 — 다만 마음을 표현하세요.", "고집과 소외감 — 곁의 사람에게 말을 걸어요.", "강은 낙엽을 내려놓고 겨울을 맞는다."],
+    ["癸亥", "🌌", "초겨울 밤, 별빛 담긴 깊은 바다", "초겨울", "직관·상상·지혜", "밤바다의 깊이 — 남들이 못 보는 상상과 직관.", "조용히 깊이 공감하는 사람 — 다만 속을 다 감추지 말 것.", "생각 과잉과 우울 — 물 밖으로 나와 햇볕을.", "밤바다는 별을 품어 더 깊어진다."]
+  ];
+  var MS_MAP = {};
+  MULSANG.forEach(function (m) { MS_MAP[m[0]] = m; });
+  function gzLabel(gz) { return STEM_KR[gz.charAt(0)] + BRANCH_KR[gz.charAt(1)]; }
+
+  function msPosterHTML(m, isMine) {
+    var gz = m[0], gan = gz.charAt(0), zhi = gz.charAt(1);
+    var se = GAN_EL[gan], ze = ZHI_EL[zhi];
+    var kws = m[4].split("·");
+    var h = '<div class="ms-card e' + se + '">' +
+      '<div class="ms-top"><span class="ms-badge">' + (isMine ? '✨ 내 일주 물상' : '📖 ' + gz + ' 물상') + '</span><span class="ms-season">' + esc(m[3]) + ' · ' + ZHI_ANIMAL[zhi] + '의 해</span></div>' +
+      '<div class="ms-hero"><div class="ms-emoji" aria-hidden="true">' + m[1] + '</div><div class="ms-gz"><b>' + gan + '</b><b>' + zhi + '</b><span>' + gzLabel(gz) + '일주 · <em class="e' + se + '">' + EK[se] + '</em> 간 × <em class="e' + ze + '">' + EK[ze] + '</em> 지</span></div></div>' +
+      '<p class="ms-image">' + esc(m[2]) + '</p>' +
+      '<div class="ms-kws">' + kws.map(function (k) { return '<span>' + esc(k) + '</span>'; }).join('') + '</div>' +
+      '<div class="ms-sec"><h4>🌱 기질 · 강점</h4><p>' + esc(m[5]) + '</p></div>' +
+      '<div class="ms-sec"><h4>🤝 인간관계</h4><p>' + esc(m[6]) + '</p></div>' +
+      '<div class="ms-sec warn"><h4>⚠️ 주의할 점</h4><p>' + esc(m[7]) + '</p></div>' +
+      '<div class="ms-quote">“' + esc(m[8]) + '”</div>' +
+      '</div>';
+    return h;
+  }
+
+  function msPillarsHTML(res) {
+    var order = [res.yearPillar, res.monthPillar, res.dayPillar, res.hourPillar];
+    var h = '<div class="ms-pillars">';
+    order.forEach(function (p) {
+      if (!p) { h += '<div class="ms-pillar none"><span class="mp-pos">시</span><b>시간 미상</b><small>시주 없음</small></div>'; return; }
+      var gz = p.gan + p.zhiChar; var m = MS_MAP[gz];
+      h += '<div class="ms-pillar e' + GAN_EL[p.gan] + '"><span class="mp-pos">' + p.pos + '</span><b>' + p.gan + p.zhiChar + '</b>' +
+        '<span class="mp-emo">' + (m ? m[1] : '') + '</span><small>' + (m ? esc(m[2]) : '') + '</small></div>';
+    });
+    h += '</div>';
+    var cnt = [0, 0, 0, 0, 0];
+    res.pillars.forEach(function (p) { if (!p) return; cnt[p.stemElem]++; cnt[p.zhiElem]++; });
+    var sorted = [0, 1, 2, 3, 4].filter(function (e) { return cnt[e] > 0; }).sort(function (a, b) { return cnt[b] - cnt[a]; });
+    var main = sorted.slice(0, 2).map(function (e) { return EMO[e] + EK[e] + ' ' + cnt[e] + '개'; }).join('·');
+    var rest = sorted.slice(2).map(function (e) { return EK[e] + ' ' + cnt[e] + '개'; }).join('·');
+    var summary = '이 원국은 ' + main + '가 중심' + (rest ? '이고 ' + rest + '가 거드는' : '') + ' 자연 — ' + sorted.map(function (e) { return EMO[e]; }).join('') + ' 기운이 어우러져 있습니다.';
+    h += '<p class="ms-sum">' + summary + '</p>';
+    return h;
+  }
+
+  function renderMulsangBody(panel, res) {
+    var dayGZ = res.dayPillar.gan + res.dayPillar.zhiChar;
+    var curGZ = ex.mulsang.gz && MS_MAP[ex.mulsang.gz] ? ex.mulsang.gz : dayGZ;
+    var isMine = curGZ === dayGZ;
+    var m = MS_MAP[curGZ];
+    var body = $("msBody"); if (!body) return;
+    var h = '';
+    if (isMine) h += '<div class="ms-mine-note">내 일주 <b>' + dayGZ + '(' + gzLabel(dayGZ) + ')</b> 기준 물상 카드 — 캡처해서 간직하세요.</div>';
+    else h += '<div class="ms-mine-note other">지금은 <b>' + curGZ + '(' + gzLabel(curGZ) + ')</b> 일주를 구경 중 — 내 일주는 <b>' + dayGZ + '(' + gzLabel(dayGZ) + ')</b>입니다. <button type="button" class="btn ghost sm" id="msBackMine">내 일주로 돌아가기</button></div>';
+    h += msPosterHTML(m, isMine);
+    if (isMine) {
+      h += '<div class="card"><h3>원국 4기둥 자연 조합 <small>년 · 월 · 일 · 시 각 기둥의 물상</small></h3>' + msPillarsHTML(res) + '</div>';
+    }
+    body.innerHTML = h;
+    var back = $("msBackMine");
+    if (back) back.addEventListener("click", function () { ex.mulsang.gz = dayGZ; var sel = $("msSelect"); if (sel) sel.value = dayGZ; renderMulsangBody(panel, res); });
+  }
+
+  function renderMulsang(panel) {
+    var g = gateHTML("mulsang"); if (g) { paintGate(panel, g); return; }
+    var a = app(); var res = a.getRes();
+    if (!res) { panel.innerHTML = '<div class="card"><div class="empty">먼저 <b>만세력</b> 탭에서 생년월일시를 조회하면 내 일주 물상 카드가 나타납니다.</div></div>'; return; }
+    var dayGZ = res.dayPillar.gan + res.dayPillar.zhiChar;
+    if (!ex.mulsang.gz || !MS_MAP[ex.mulsang.gz]) ex.mulsang.gz = dayGZ;
+    var opts = MULSANG.map(function (m) { return '<option value="' + m[0] + '"' + (m[0] === ex.mulsang.gz ? ' selected' : '') + '>' + m[0] + ' (' + gzLabel(m[0]) + '일주) ' + m[1] + ' ' + m[2].split(' — ')[0].slice(0, 16) + '</option>'; }).join('');
+    panel.innerHTML = '<div id="msBody"></div>' +
+      '<div class="card ms-browse"><h3>60갑자 다른 일주 구경하기 <small>갑자 ~ 계해 60일주</small></h3>' +
+      '<label class="field"><span>일주 선택</span><select id="msSelect">' + opts + '</select></label>' +
+      '<p class="hint">일주는 태어난 날의 천간·지지로, 사주에서 ‘나 자신’을 가장 직접적으로 보여 주는 기둥입니다. 다른 일주를 골라 물상도 구경해 보세요.</p></div>';
+    var sel = $("msSelect");
+    if (sel) sel.addEventListener("change", function () { ex.mulsang.gz = sel.value; renderMulsangBody(panel, res); });
+    renderMulsangBody(panel, res);
+  }
+
+  /* ============================================================
+     3) 테마운세 — ① 개운법·럭키 ② 타로 1장 ③ 길일·택일 ④ 꿈해몽
+     ============================================================ */
+  var LUCK = [
+    { colors: [{ n: "청록·초록", h: "#2e9e6b" }, { n: "연두·라임", h: "#8fc96b" }, { n: "에메랄드", h: "#1f7a5c" }], nums: "3 · 8", dir: "동쪽 (책상·침대 머리를 동쪽으로)", food: "신선한 채소·새싹 샐러드, 매실차·녹차, 부추·파, 견과류", space: "창가에 초록 식물을 두고 커튼·쿠션을 그린 계열로. 책상 왼쪽(동쪽)을 트어 주세요.", hobby: "산책·등산, 텃밭·원예, 스트레칭·요가, 새로운 것 배우기", avoid: "하루 종일 앉아 굳어 있기, 화를 참고 쌓아 두기, 탄 음식·과음", mirror: "나무는 뻗기 전에 뿌리를 내립니다 — 오늘은 배움·시작·관계를 심는 쪽으로." },
+    { colors: [{ n: "빨강", h: "#e0533d" }, { n: "주황", h: "#f08a3c" }, { n: "자주", h: "#b03a7a" }], nums: "2 · 7", dir: "남쪽 (햇빛 드는 자리·거실 남쪽)", food: "생강차·계피차, 매운 양념·토마토·고추, 구운 고기, 아침 햇살 아래 따뜻한 차", space: "밝은 조명과 따뜻한 색 쿠션·스탠드. 창문을 열어 햇빛을 들이세요.", hobby: "유산소·춤·러닝, 사람 만나는 모임, 발표·표현 활동", avoid: "밤샘·찬 음료 과다, 미루고 움츠리기, 늦은 밤 화면 보기", mirror: "불은 한곳에 모일 때 가장 밝습니다 — 오늘은 열정을 한 가지에만 태우세요." },
+    { colors: [{ n: "황토", h: "#c9922e" }, { n: "베이지", h: "#e3c06a" }, { n: "브라운", h: "#a9773f" }], nums: "5 · 10", dir: "중앙 · 남서쪽 (집의 중심·거실)", food: "단호박·호박·뿌리채소, 율무차·미숫가루, 누룽지·잡곡밥", space: "거실 가운데를 비우고 황토색 러그·도자기·화분 받침을 두세요.", hobby: "도예·요리·베이킹, 집 정리·수납, 가족과 함께 식사", avoid: "즉흥 지출·과식, 약속 어기기, 걱정만 하며 앉아 있기", mirror: "흙은 품을수록 기름집니다 — 오늘은 한 가지를 끝까지 마무리하세요." },
+    { colors: [{ n: "흰색", h: "#e8eaee" }, { n: "은색", h: "#c9ced6" }, { n: "금색", h: "#d4af62" }], nums: "4 · 9", dir: "서쪽 (현관·서쪽 창가)", food: "배·무·도라지, 흰살생선·두부, 오미자차·배즙", space: "화이트·회색 톤 정리정돈, 금속 소품과 거울 닦기, 서랍 정리.", hobby: "정리·필사·명상·호흡, 자격 공부, 마무리 정리", avoid: "충동 지출, 날카로운 말다툼, 결벽으로 사람 밀어내기", mirror: "쇠는 불릴수록 강해집니다 — 오늘은 원칙을 지키되 말은 부드럽게." },
+    { colors: [{ n: "짙은 파랑", h: "#1f3a5f" }, { n: "네이비", h: "#2f6fa8" }, { n: "검정", h: "#1b2233" }], nums: "1 · 6", dir: "북쪽 (침실·북쪽 창가)", food: "해조류·생선·두부, 검은콩·흑임자, 물 충분히·보리차", space: "침실을 어둡고 차분하게, 커튼을 두껍게, 물그릇·블루 톤 소품.", hobby: "수영·독서·일기·명상, 음악 감상, 밤 산책", avoid: "카페인 과다·밤샘, 충동 결정, 걱정을 혼자 곱씹기", mirror: "물은 낮은 곳으로 흐르며 이깁니다 — 오늘은 서두르지 말고 흐름을 타세요." }
+  ];
+
+  /* 타로 메이저 아르카나 22장 [번호, 한글명, 영문, 이모지, 정방향 키워드, 정방향 해석, 역방향 키워드, 역방향 해석, 오행, 사주 연결 한 줄] */
+  var TAROT = [
+    [0, "바보", "The Fool", "🃏", "새 출발·순수·모험", "짐을 덜고 첫발을 떼라는 카드. 확신이 없어도 지금 떠나는 그 자체가 길입니다. 다만 준비 없는 도약은 한 번 더 점검하세요.", "준비 부족·우유부단·무모함", "한 발만 내밀고 멈춘 상태. 계획을 작게 쪼개서 첫걸음부터 다시 떼 보세요.", 0, "갓 자라나는 싹의 기운 — 새로 시작하기에 가장 좋은 날의 신호입니다."],
+    [1, "마법사", "The Magician", "🪄", "실행력·재능·집중", "가진 도구가 이미 충분하다는 카드. 생각을 손으로 옮기면 일이 움직입니다. 말과 문서로 기회를 잡기 좋아요.", "산만함·자만·역효과", "에너지가 흩어져 한 가지도 끝내지 못한 상태. 도구를 하나만 남기고 집중하세요.", 1, "표현·실행의 불 기운 — 아이디어를 오늘 바로 행동으로 옮겨 보세요."],
+    [2, "여사제", "The High Priestess", "🌙", "직관·비밀·잠재력", "말보다 느낌이 먼저 정답을 알려 주는 카드. 조용히 관찰하고 결정을 서두르지 마세요. 배움·공부에 좋은 날입니다.", "불안·비밀 노출·단절", "직감을 무시하거나 속내가 들킬 수 있음. 내면의 신호를 진지하게 들어 보세요.", 4, "깊은 물의 지혜 — 생각을 가다듬고 조용히 흐름을 읽을 때 답이 보입니다."],
+    [3, "황후", "The Empress", "🌷", "풍요·사랑·창작", "싹이 무성하게 자라는 풍요의 카드. 사랑·창작·재물에 온기가 돌고 사람을 편하게 하는 매력이 살아납니다.", "과소비·집착·정체", "과한 소비나 지나친 배려로 소진된 상태. 나 자신에게 먼저 풍요를 주세요.", 2, "풍요로운 토의 기운 — 사람을 챙기고 감사한 것을 나누면 복이 돌아옵니다."],
+    [4, "황제", "The Emperor", "🏛️", "질서·권위·기반", "틀을 세워 일을 오래 굴러가게 하는 카드. 규칙·계약·조직을 정비하면 단단한 기반이 됩니다.", "독선·경직·권위 과시", "고집이 너무 세져 주변이 숨죽은 상태. 유연함 한 줄이 판을 살립니다.", 2, "큰 산의 기운 — 기준과 계획을 세워 두면 흔들림이 적어집니다."],
+    [5, "교황", "The Hierophant", "📜", "배움·전통·멘토", "좋은 스승과 정통 방식을 따를 때 길이 열리는 카드. 공부·자격·상담·교육에 좋은 날입니다.", "형식주의·고정관념·독선", "틀에 갇혀 새로운 길을 못 보는 상태. 형식을 지키되 내 생각을 더해 보세요.", 3, "문서·배움의 금 기운 — 스승이나 매뉴얼을 다시 확인하면 실수가 줄어듭니다."],
+    [6, "연인", "The Lovers", "💞", "선택·인연·가치", "마음이 끌리는 것과 내 가치관사이에서 고르는 카드. 진심이 통하는 인연·협력이 열기 좋은 날입니다.", "우유부단·갈등·유혹", "선택을 미루거나 겉끌림에 흔들리는 상태. 기준을 먼저 정하세요.", 0, "서로를 살리는 상생의 기운 — 솔직한 대화가 관계를 단단하게 합니다."],
+    [7, "전차", "The Chariot", "🛞", "돌진·승리·의지", "두 마리 말을 한 방향으로 몰아 달리는 카드. 목표를 정하면 밀어붙일 힘이 생기고 경쟁·시험·출장에 강합니다.", "과속·방향 상실·충돌", "힘은 있으나 방향이 어긋나 소모되는 상태. 속도를 줄이고 좌표를 확인하세요.", 1, "불 같은 추진력 — 오늘 결정한 일은 흔들리지 말고 밀고 나가 보세요."],
+    [8, "힘", "Strength", "🦁", "용기·절제·포옹", "사자를 쓰다듬는 카드. 강압이 아니라 부드러운 인내로 이기는 힘 — 감정을 다루는 데 강합니다.", "자책·폭발·소진", "참다 못해 감정이 터질 것 같은 상태. 먼저 쉬고 나 자신을 다그치지 마세요.", 1, "온기를 다스리는 화의 기운 — 화를 누르지 말고 부드럽게 달래 보세요."],
+    [9, "은둔자", "The Hermit", "🏮", "성찰·지혜·거리두기", "등불을 들고 혼자 길을 살피는 카드. 잠시 물러나 생각을 정리하면 답이 보입니다. 공부·정리에 좋은 날입니다.", "고립·우울·회피", "혼자 너무 오래 갇힌 상태. 신뢰할 사람에게 한 줄만 꺼내 보세요.", 2, "조용한 산의 기운 — 답은 밖이 아니라 잠깐 멈춘 곳에 있습니다."],
+    [10, "운명의 수레바퀴", "Wheel of Fortune", "🎡", "전환·기회·흐름", "바퀴가 돌아 새 국면이 열리는 카드. 예상치 못한 기회와 변화가 들어오니 흐름을 타세요.", "정체·악순환·타이밍 어긋남", "같은 자리를 맴도는 느낌이라면 한 가지 습관만 바꿔 보세요.", 3, "순환하는 기운 — 변화를 거스르지 말고 가벼운 마음으로 올라타 보세요."],
+    [11, "정의", "Justice", "⚖️", "공정·계약·균형", "저울이 정확히 맞춰지는 카드. 계약·서류·책임을 분명히 하면 유리하고 정직한 선택이 길을 엽니다.", "편협·불공정·책임 회피", "한쪽으로 기운 판단이 문제를 키우는 상태. 사실과 증거로 돌아가세요.", 3, "저울의 금 기운 — 조건과 약속을 문서로 확인하면 억울함이 줄어듭니다."],
+    [12, "매달린 사람", "The Hanged Man", "🙃", "관점 전환·기다림·희생", "거꾸로 매달려 다른 각도로 세상을 보는 카드. 서두르지 말고 기다리면 뜻밖의 해법이 보입니다.", "무의미한 희생·정체·집착", "아무 성과 없는 참기라면 방향을 바꾸세요. 버릴 것을 하나 정하세요.", 4, "물처럼 흐르는 지혜 — 멈춤도 움직임이라는 걸 기억하세요."],
+    [13, "죽음", "Death", "💀", "종결·재생·정리", "낙엽이 지고 새 순이 돕니다. 끝낼 것을 깔끔히 정리하면 새 시작이 들어오는 카드입니다.", "미련·지연·변화 거부", "끝내야 할 일을 붙들고 있어 새 기운이 못 드는 상태. 한 가지를 내려놓으세요.", 4, "겨울 강의 기운 — 오래된 습관 하나를 정리하는 것만으로 운이 트입니다."],
+    [14, "절제", "Temperance", "🍶", "조화·균형·융합", "두 잔의 물을 정확히 섞는 카드. 극단 대신 중간을 찾으면 일·건강·관계가 고르게 풀립니다.", "불균형·과욕·회복 지연", "과한 쪽을 줄이고 수면·식사 리듬부터 되찾으세요.", 4, "균형의 물 기운 — 오늘은 적당히, 천천히, 나눠서가 정답입니다."],
+    [15, "악마", "The Devil", "⛓️", "집착·유혹·중독", "쉽게 얻는 유혹과 빠져나기 어려운 습관을 보여 주는 카드. 나를 묶은 것이 사실은 내 선택임을 알리며, 끊을 힘을 줍니다.", "해방·끊어냄·집착 경고", "사슬이 느슨해지는 카드 — 나쁜 습관·관계에서 벗어나기 좋은 날입니다. 다만 유혹을 조심하세요.", 2, "끈적한 토의 기운 — 소비·인연·습관의 한도를 정해 두면 안전합니다."],
+    [16, "탑", "The Tower", "🗼", "붕괴·각성·돌발", "갑자기 무너지는 탑은 오래 잘못된 것을 무너뜨리고 진실을 드러내는 카드. 돌발 변수에 대비하되 유연하면 오히려 기회가 됩니다.", "변화 회피·내부 균열·임시 보수", "무너질까 봐 붙잡고 있는 상태. 작은 균열을 먼저 고치면 큰 붕괴를 막습니다.", 1, "놀라운 화의 기운 — 급한 결정은 한 호흡 쉬고, 안전 점검을 먼저 하세요."],
+    [17, "별", "The Star", "⭐", "희망·치유·영감", "밤하늘에 별이 되살아나는 카드. 상처가 아물고 새 영감이 들어오는 희망의 신호입니다.", "회의·기대 상실·마음 소진", "별을 못 보는 건 구름 때문일 뿐. 작은 기대 하나부터 다시 세워 보세요.", 4, "맑은 수의 기운 — 마음을 씻고 다시 꿈꾸기 좋은 날입니다."],
+    [18, "달", "The Moon", "🌕", "불안·환상·잠재의식", "달빛 아래 길이 흐릿한 카드. 불안과 오해가 사실보다 커져 있을 수 있으니 확인 없이 믿지 마세요.", "혼란 해소·진실 드러남·직관 회복", "안개가 걷히는 카드 — 막연한 불안이 사실로 확인되거나 해소됩니다.", 4, "밤 물의 기운 — 꿈과 감정을 일기로 적으면 혼란이 가라앉습니다."],
+    [19, "태양", "The Sun", "☀️", "성공·기쁨·활력", "해가 환하게 비치는 가장 밝은 카드. 자신감과 활력이 넘치고 성취·기쁜 소식이 따르는 날입니다.", "과열·지연·자만", "기운은 좋으나 지나치면 지치거나 자만하게 됩니다. 종일을 한눈팔지 말고 마무리에 쓰세요.", 1, "한낮 태양의 화 기운 — 밝게 나서면 사람도 기회도 따라옵니다."],
+    [20, "심판", "Judgement", "📯", "부활·각성·결산", "나팔이 울려 잠든 것을 깨우는 카드. 지난 일을 결산하고 새 단계로 올라서는 때입니다.", "자책·판결 지연·과거 집착", "지나간 일을 계속 재판하는 상태. 교훈만 남기고 결산하세요.", 3, "결산의 금 기운 — 미뤄 둔 정산·연락·부탁을 오늘 처리하면 홀가분해집니다."],
+    [21, "세계", "The World", "🌍", "완성·여행·통합", "한 바퀴를 다 돌아 완성에 이르는 카드. 여행·수료·계약 마무리·새 무대에 좋은 날입니다.", "미완성·마무리 지연·정체", "끝이 보이는데 한 고리가 빠진 상태. 마지막 하나를 채우면 완성됩니다.", 2, "땅 위 모두를 품는 토 기운 — 하나로 묶으면 큰일이 완성됩니다."]
+  ];
+
+  /* ---------- ③ 길일·택일 목적별 가중치 ---------- */
+  var PURPOSES = [
+    { key: "move", label: "이사", emoji: "📦", good: { "정인": 3, "편인": 2, "정재": 2, "식신": 1, "정관": 1 }, bad: { "겁재": -2, "상관": -1, "편관": -1 }, bz: [4, 10, 1, 7], bzBonus: 3, bzNote: "토 지지(辰戌丑未) — 터를 다지는 날", desc: "집·거처·환경을 옮기는 일" },
+    { key: "contract", label: "계약/부동산", emoji: "📑", good: { "정재": 3, "정관": 3, "정인": 2, "식신": 1 }, bad: { "겁재": -3, "상관": -2, "편관": -2 }, bz: [4, 10, 1, 7], bzBonus: 3, bzNote: "토 지지 — 재산·문서의 기반", desc: "계약·매매·임대" },
+    { key: "startup", label: "개업/창업", emoji: "🏪", good: { "편재": 3, "정재": 2, "식신": 2, "상관": 1, "정관": 1 }, bad: { "편인": -2, "겁재": -2, "편관": -1 }, bz: [2, 6, 10], bzBonus: 2, bzNote: "화 지지(寅午戌) — 활동·확장", desc: "가게·회사·새 사업" },
+    { key: "interview", label: "면접/시험", emoji: "🎓", good: { "정관": 3, "정인": 3, "식신": 2, "정재": 1 }, bad: { "상관": -2, "편관": -2, "겁재": -1 }, bz: [0, 6, 3, 9], bzBonus: 1, bzNote: "왕지(子午卯酉) — 총명·집중", desc: "면접·시험·발표" },
+    { key: "love", label: "고백/데이트", emoji: "💌", good: { "정재": 2, "정관": 2, "식신": 2, "상관": 2, "편재": 1 }, bad: { "겁재": -2, "편관": -1, "편인": -1 }, bz: [0, 6, 3, 9], bzBonus: 3, bzNote: "왕지 — 매력·도화의 기운", desc: "고백·약속·만남" },
+    { key: "travel", label: "여행/이동", emoji: "✈️", good: { "편재": 3, "편인": 2, "식신": 2, "정인": 1 }, bad: { "편관": -2, "겁재": -1, "상관": -1 }, bz: [2, 8, 5, 11], bzBonus: 4, bzNote: "역마 지지(寅申巳亥) — 이동·여행", desc: "여행·출장·길 떠남" }
+  ];
+  var GOD_SHORT = {
+    "비견": "자기 주관·경쟁", "겁재": "경쟁·지출 주의", "식신": "표현·생산·먹을 복", "상관": "재기·표현",
+    "편재": "기회·유동 재물", "정재": "안정·관리·실속", "편관": "압박·결단", "정관": "명예·조직·규율",
+    "편인": "직관·문서·이동", "정인": "배움·후원·문서"
+  };
+
+  /* ---------- ④ 꿈해몽 50선 [제목, 분류, 키워드, 배지, 오행, 해몽] ---------- */
+  var DREAMS = [
+    ["뱀에 물리는 꿈", "동물", "뱀, 물리다, 구렁이, 독사", "길몽", 1, "뱀이 몸을 감거나 물면 재물·귀인·임신 등 큰 기운이 들어오는 대표 길몽. 다만 아프게 물렸다면 건강·인간관계의 경고도 함께 읽어요."],
+    ["뱀이 집으로 들어오는 꿈", "동물", "뱀, 집, 들어옴, 구렁이", "길몽", 1, "집안에 재물이나 새로운 식구, 귀한 인연이 들어오는 길몽. 뱀을 쫓아내면 오히려 들어온 복을 밀어내는 꿈이에요."],
+    ["용이 하늘로 오르는 꿈", "동물", "용, 승천, 하늘, 구름", "길몽", 2, "출세·승진·명예 상승의 큰 길몽. 큰일을 앞두고 마음이 커지는 시기입니다."],
+    ["호랑이가 나를 보는 꿈", "동물", "호랑이, 범, 마주침", "길몽", 0, "강한 권위·기회와 마주치는 길몽. 다만 쫓기거나 위협받았다면 과한 압박 신호로도 읽어요."],
+    ["돼지가 들어오는 꿈", "동물", "돼지, 재물, 새끼, 복돼지", "길몽", 4, "재물과 풍요가 들어오는 대표 길몽. 돼지가 새끼를 낳으면 사업·투자 확장의 신호예요."],
+    ["개가 짖는 꿈", "동물", "개, 짖음, 강아지, 멍멍", "주의", 3, "가까운 사람과의 다툼이나 충고할 일이 생기는 신호. 강아지가 반가워 달려들면 좋은 소식이 들어와요."],
+    ["새가 날아오거나 둥지에 앉는 꿈", "동물", "새, 둥지, 날개, 새끼새", "길몽", 3, "소식·기쁜 연락·새로운 인연의 길몽. 새가 알을 낳으면 일이 결실을 맺습니다."],
+    ["물고기가 뛰어오르는 꿈", "동물", "물고기, 잉어, 물고기, 뛰어오름", "길몽", 4, "학업·사업 성취와 재물의 기회. 큰 물고기일수록 큰 성과를 뜻해요."],
+    ["쥐가 곡식을 먹는 꿈", "동물", "쥐, 곡식, 갉아먹음", "흉몽", 4, "작은 손실·소문·근심이 생길 수 있어요. 쥐를 쫓아내면 손실을 줄이는 꿈이에요."],
+    ["맑은 물이 흘러 들어오는 꿈", "자연·물·불", "물, 맑은 물, 강, 흘러들어옴", "길몽", 4, "재물과 기회가 순조롭게 들어오는 길몽. 물이 맑을수록 운의 흐름이 깨끗해요."],
+    ["큰불이 활활 타오르는 꿈", "자연·물·불", "불, 화재, 타오름, 화염", "길몽", 1, "열정·성장·재물의 기세가 강해지는 꿈. 다만 불에 델 뻔했다면 과열·건강 주의 신호예요."],
+    ["산에 올라 정상에 서는 꿈", "자연·물·불", "산, 정상, 등산", "길몽", 2, "목표 달성과 승진·성취. 정상에서 바라본 풍경이 넓을수록 뜻이 커집니다."],
+    ["바다가 잔잔한 꿈", "자연·물·불", "바다, 잔잔, 항해, 배", "길몽", 4, "마음과 사업의 흐름이 안정되는 시기. 배가 나아가면 새로운 기회가 보여요."],
+    ["비가 내리는 꿈", "자연·물·불", "비, 소나기, 우산, 장마", "길몽", 4, "감정의 정화·재물의 씨앗. 우산 없이 맞은 비는 오히려 기회가 씻겨 들어오는 꿈이에요."],
+    ["꽃이 활짝 피는 꿈", "자연·물·불", "꽃, 만개, 정원, 꽃잎", "길몽", 0, "인연·명예·기쁨이 활짝 피는 시기. 꽃을 꺾으면 그 기쁨을 성급히 거두는 꿈이에요."],
+    ["해가 떠오르는 꿈", "자연·물·불", "해, 일출, 동녘, 아침", "길몽", 1, "새로운 시작·명예·성공의 길몽. 해가 높이 오를수록 운도 함께 올라요."],
+    ["땅이 갈라지거나 흔들리는 꿈", "자연·물·불", "지진, 땅, 갈라짐, 흔들림", "흉몽", 2, "터전·가족·건강의 흔들림을 미리 알리는 꿈. 중요한 계약·이사는 한 번 더 점검하세요."],
+    ["안개가 자욱한 꿈", "자연·물·불", "안개, 흐림, 길, 시야", "심리", 4, "앞이 안 보이는 불안·망설임이 마음속에 쌓인 상태. 결정을 미루고 정보를 모을 때예요."],
+    ["돌아가신 부모님이 보는 꿈", "사람·가족", "부모님, 돌아가신, 조상, 어머니, 아버지", "길몽", 2, "조상의 보호와 귀인의 도움을 상징. 대화를 나눴다면 그 조언을 귀담아 들을 때예요."],
+    ["아기가 웃는 꿈", "사람·가족", "아기, 웃음, 출산, 신생아", "길몽", 0, "새로운 시작·기쁜 소식·새 가족. 아기를 안았다면 책임이자 복이 들어와요."],
+    ["연인과 헤어지는 꿈", "사람·가족", "연인, 이별, 헤어짐, 실연", "심리", 3, "실제 이별보다 관계에서의 서운함·불안이 꿈으로 나타난 것. 그때그때 말로 풀어 보세요."],
+    ["결혼식에 가는 꿈", "사람·가족", "결혼식, 신부, 축하, 예식", "길몽", 1, "인연·계약·협력의 성사. 남의 결혼식에 갔다면 기쁜 소식이 들어와요."],
+    ["싸우는 꿈", "사람·가족", "싸움, 화, 다툼, 언성", "주의", 3, "억눌린 감정이 쌓여 있거나 소통이 막힌 신호. 꿈에서 이기면 실제 갈등이 풀릴 조짐이에요."],
+    ["모르는 사람이 따라오는 꿈", "사람·가족", "낯선 사람, 따라옴, 미행, 누군가", "주의", 2, "부담·의무·인간관계의 부담이 붙어 오는 상태. 경계를 분명히 하고 부탁을 조절하세요."],
+    ["목욕하는 꿈", "사람·가족", "목욕, 씻음, 샤워, 온천", "길몽", 4, "정화·회복·재충전의 꿈. 나쁜 기운을 씻고 새로 시작하기 좋은 시기예요."],
+    ["임신·출산하는 꿈", "사람·가족", "임신, 출산, 아기, 만삭", "길몽", 0, "새로운 일·사업·프로젝트의 잉태와 결실. 남성도 창업·기획의 꿈으로 읽어요."],
+    ["돈을 줍는 꿈", "재물·돈", "돈, 줍다, 지폐, 동전", "길몽", 3, "뜻밖의 수입·기회의 신호. 큰돈일수록 좋은 소식이지만 과한 기대는 금물이에요."],
+    ["돈을 잃어버리는 꿈", "재물·돈", "돈, 잃어버림, 지갑, 분실", "흉몽", 3, "지출·손실·기회 상실에 대한 경고. 실제 소비 계획을 한 번 점검해 보세요."],
+    ["금은보화를 얻는 꿈", "재물·돈", "금, 보석, 보물, 금괴", "길몽", 3, "재물·명예·귀인운이 함께 들어오는 길몽. 보물을 숨기는 꿈은 지출·질투 주의예요."],
+    ["복권에 당첨되는 꿈", "재물·돈", "복권, 당첨, 로또, 번호", "길몽", 3, "기대감·요행에 대한 마음의 표상. 좋은 기회의 신호이되 실제 투자·베팅은 신중히 하세요."],
+    ["보물상자를 여는 꿈", "재물·돈", "보물상자, 열쇠, 발견, 상자", "길몽", 2, "잠들어 있던 재능·자산을 발견하게 되는 꿈. 준비해 둔 일이 빛을 봐요."],
+    ["집을 사는 꿈", "재물·돈", "집, 부동산, 매매, 아파트", "길몽", 2, "기반·안정·재산이 늘어나는 좋은 꿈. 계약·이사가 실제로 이어지면 더욱 길해요."],
+    ["도둑맞는 꿈", "재물·돈", "도둑, 잃음, 강도, 털림", "흉몽", 3, "예상치 못한 지출·손실 또는 정신적 소모의 경고. 중요한 물건·계약을 점검하세요."],
+    ["재물이 불타는 꿈", "재물·돈", "불, 재물, 소실, 화재", "흉몽", 1, "과열된 소비·욕심이 흩어질 수 있다는 신호. 현금 흐름과 건강을 함께 챙기세요."],
+    ["꿈에서 떨어지는 꿈", "추락·쫓김", "추락, 떨어짐, 절벽, 낙하", "심리", 3, "통제를 잃을 것 같은 불안·압박감의 표상. 최근 무리한 일정이 많지 않은지 돌아보세요."],
+    ["쫓기는 꿈", "추락·쫓김", "쫓김, 도망, 도주, 추격", "심리", 1, "마감·의무·관계의 압박에서 벗어나고 싶은 마음. 도망쳐 숨으면 해결이 늦어져요."],
+    ["이가 빠지거나 이가 쫓아오는 꿈", "추락·쫓김", "이, 빠진 이, 이갈이, 치아", "주의", 4, "작은 걱정·사소한 구설·건강 신호. 이를 빼고 새로 나면 오히려 재생·회복의 꿈이에요."],
+    ["좁은 길을 헤매는 꿈", "추락·쫓김", "미로, 헤맴, 길 잃음, 골목", "심리", 0, "방향을 못 정하고 갈림길에 선 상태. 고민을 글로 적으면 길이 보여요."],
+    ["높은 곳에서 떨어질 뻔한 꿈", "추락·쫓김", "절벽, 위태로움, 아슬, 위험", "주의", 2, "위험을 미리 감지하는 경고 — 무리한 결정·과속을 늦추세요."],
+    ["숨이 막히거나 갇히는 꿈", "추락·쫓김", "갇힘, 막힘, 숨, 밀폐", "심리", 2, "압박·답답함이 몸과 마음에 쌓인 상태. 공간을 비우고 환기하세요."],
+    ["지각하거나 늦잠 자는 꿈", "추락·쫓김", "지각, 늦잠, 시계, 늦음", "주의", 4, "할 일에 쫓기는 부담의 신호. 우선순위 하나만 정해 오늘 처리하세요."],
+    ["물에 빠지는 꿈", "추락·쫓김", "물에 빠짐, 익사, 수영, 익수", "주의", 4, "감정에 휩쓸리거나 일이 버거운 상태. 구조대가 왔거나 헤엄쳐 나왔다면 회복의 꿈이에요."],
+    ["시험을 보는 꿈", "시험·직장", "시험, 답안, 시험지, 고사", "주의", 1, "평가받고 싶은 마음·긴장의 표상. 답을 척척 쓰면 준비가 잘 된 상태예요."],
+    ["시험에 떨어지는 꿈", "시험·직장", "낙방, 시험, 떨어짐, 불합격", "심리", 1, "실패에 대한 두려움이 클수록 크게 꾸는 꿈. 실제 결과와 반대인 경우가 많아요."],
+    ["합격·합격통지서 받는 꿈", "시험·직장", "합격, 통지서, 발표, 붙음", "길몽", 1, "노력의 결실·좋은 소식·승진의 길몽. 꿈에서 기뻤다면 기운도 함께 올라요."],
+    ["승진·발령받는 꿈", "시험·직장", "승진, 발령, 자리, 인사", "길몽", 3, "책임과 명예가 커지는 시기. 새 자리에 대한 준비를 해 두면 좋아요."],
+    ["상사에게 혼나는 꿈", "시험·직장", "상사, 야단, 꾸중, 화남", "주의", 3, "윗사람의 기대·압박감이 쌓여 있다는 신호. 대화로 풀어 보세요."],
+    ["이직·퇴사하는 꿈", "시험·직장", "이직, 퇴사, 사직, 옮김", "심리", 0, "현재 일에 대한 피로감·변화 욕구의 표상. 실제 이직은 충분히 준비한 뒤에 하세요."],
+    ["회의·발표하는 꿈", "시험·직장", "발표, 회의, 무대, 강연", "길몽", 1, "표현력과 추진력이 살아나는 시기. 말을 잘했다면 기회가 와요."],
+    ["월급·보너스를 받는 꿈", "시험·직장", "월급, 보너스, 봉투, 급여", "길몽", 3, "노력의 대가·안정된 수입이 들어오는 꿈. 봉투가 두둑할수록 성과가 커요."]
+  ];
+  var DREAM_CATS = ["전체", "동물", "자연·물·불", "사람·가족", "재물·돈", "추락·쫓김", "시험·직장"];
+
+  /* ---------- 테마운세 공통 분석 ---------- */
+  function luckAnalysis(res) {
+    var cnt = res.count8 || [0, 0, 0, 0, 0];
+    var scores = [0, 0, 0, 0, 0];
+    for (var e = 0; e < 5; e++) scores[e] += (2 - Math.min(cnt[e], 2)) * 10;
+    var johooNote = "";
+    if (res.johoo && res.johoo.score <= -20) { scores[1] += 14; johooNote = "냉습한 사주라 火의 온기가 특히 소중해요."; }
+    else if (res.johoo && res.johoo.score >= 20) { scores[4] += 14; johooNote = "조열한 사주라 水의 윤택함이 특히 소중해요."; }
+    if (res.strength) {
+      var de = res.dayElem, mo = (de + 4) % 5, sa = (de + 1) % 5, jae = (de + 2) % 5;
+      if (res.strength.label === "신약") { scores[mo] += 7; scores[de] += 5; }
+      else if (res.strength.label === "신강") { scores[sa] += 5; scores[jae] += 6; }
+    }
+    var order = [0, 1, 2, 3, 4].sort(function (a, b) { return scores[b] - scores[a]; });
+    var weakest = [0, 1, 2, 3, 4].sort(function (a, b) { return cnt[a] - cnt[b]; })[0];
+    var cands = [weakest];
+    if (res.johoo && res.johoo.score <= -20 && cands.indexOf(1) < 0) cands.push(1);
+    if (res.johoo && res.johoo.score >= 20 && cands.indexOf(4) < 0) cands.push(4);
+    return { primary: order[0], secondary: order[1], weakest: weakest, candidates: cands, scores: scores, johooNote: johooNote, order: order };
+  }
+
+  function renderLuck(res) {
+    var A = luckAnalysis(res);
+    var p = A.primary, s = A.secondary;
+    var L = LUCK[p], L2 = LUCK[s];
+    var cnt = res.count8 || [0, 0, 0, 0, 0];
+    var h = '<div class="lk-card e' + p + '">' +
+      '<div class="lk-head"><span class="lk-badge">🎨 오늘의 개운 카드</span><span class="lk-el">' + EMO[p] + ' ' + EK[p] + ' 보완</span></div>' +
+      '<h3>부족한 ' + EK[p] + ' 기운을 채우는 하루</h3>' +
+      '<p class="lk-sub">내 사주 오행 ' + [0, 1, 2, 3, 4].map(function (e) { return EK[e] + ' ' + cnt[e]; }).join(' · ') + ' → <b>용신 후보 ' + A.candidates.map(function (e) { return EK[e]; }).join(' · ') + '</b>' + (A.johooNote ? ' · ' + esc(A.johooNote) : '') + '</p>' +
+      '<div class="lk-colors">' + L.colors.map(function (c) { return '<div class="lk-color"><span class="lk-swatch" style="background:' + c.h + '"></span><span>' + esc(c.n) + '</span></div>'; }).join('') + '</div>' +
+      '<div class="lk-rows">' +
+        '<div class="lk-row"><span>🍀 행운 숫자</span><b>' + esc(L.nums) + '</b></div>' +
+        '<div class="lk-row"><span>🧭 방위</span><b>' + esc(L.dir) + '</b></div>' +
+        '<div class="lk-row"><span>🍵 추천 음식·차</span><b>' + esc(L.food) + '</b></div>' +
+        '<div class="lk-row"><span>🪴 공간·인테리어</span><b>' + esc(L.space) + '</b></div>' +
+        '<div class="lk-row"><span>🎯 취미·습관</span><b>' + esc(L.hobby) + '</b></div>' +
+        '<div class="lk-row avoid"><span>🚫 피하면 좋은 습관</span><b>' + esc(L.avoid) + '</b></div>' +
+      '</div>' +
+      '<div class="lk-mirror">“' + esc(L.mirror) + '”</div>' +
+      '</div>' +
+      '<div class="card"><h3>보조 개운 — ' + EMO[s] + ' ' + EK[s] + '<small>함께 채우면 더 좋아요</small></h3>' +
+      '<div class="lk-mini">' +
+        '<div class="lk-mini-col"><span>행운색</span><div class="lk-colors">' + L2.colors.map(function (c) { return '<div class="lk-color"><span class="lk-swatch sm" style="background:' + c.h + '"></span><span>' + esc(c.n) + '</span></div>'; }).join('') + '</div></div>' +
+        '<div class="lk-mini-col"><span>숫자 · 방위</span><b>' + esc(L2.nums) + ' · ' + esc(L2.dir) + '</b></div>' +
+        '<div class="lk-mini-col"><span>음식·차</span><b>' + esc(L2.food) + '</b></div>' +
+        '<div class="lk-mini-col"><span>취미·습관</span><b>' + esc(L2.hobby) + '</b></div>' +
+      '</div></div>' +
+      '<p class="disclaimer">개운법은 사주에서 약한 오행을 일상의 색·음식·습관·환경으로 보완하도록 제안하는 참고 카드입니다. 돈을 쓰거나 종교적 행위를 권하지 않습니다.</p>';
+    return h;
+  }
+
+  function tarotDaily(seed) {
+    var h = hashStr(seed);
+    return { seed: seed, idx: h % 22, rev: ((h >>> 5) % 2) === 1, shuffled: false };
+  }
+  function renderTarot(res) {
+    var today = new Date();
+    var seed = dateKey(today) + '|' + res.dayPillar.gan + res.dayPillar.zhiChar;
+    if (!ex.theme.tarot || ex.theme.tarot.seed !== seed) ex.theme.tarot = tarotDaily(seed);
+    var pick = ex.theme.tarot;
+    var c = TAROT[pick.idx];
+    var rev = !!pick.rev;
+    var kw = (rev ? c[6] : c[4]).split('·');
+    var meaning = rev ? c[7] : c[5];
+    var dayElem = res.dayElem != null ? res.dayElem : GAN_EL[res.dayPillar.gan];
+    var h = '<div class="tarot-stage">' +
+      '<div class="tarot-card' + (rev ? ' rev' : '') + '">' +
+        '<span class="tarot-no">' + (c[0] === 0 ? '0' : c[0]) + ' / 21</span>' +
+        '<div class="tarot-emo' + (rev ? ' flip' : '') + '" aria-hidden="true">' + c[3] + '</div>' +
+        '<div class="tarot-nm">' + esc(c[1]) + '</div>' +
+        '<div class="tarot-en">' + esc(c[2]) + '</div>' +
+        '<span class="tarot-orient ' + (rev ? 'rev' : 'up') + '">' + (rev ? '역방향' : '정방향') + '</span>' +
+      '</div>' +
+      '<div class="tarot-info">' +
+        '<div class="subhead">' + esc(c[1]) + ' <small style="color:var(--muted);font-weight:600">' + esc(c[2]) + ' · ' + (rev ? '역방향' : '정방향') + '</small></div>' +
+        '<div class="chips">' + kw.map(function (k) { return '<span class="chip gold">' + esc(k) + '</span>'; }).join('') + '</div>' +
+        '<p class="tarot-meaning">' + esc(meaning) + '</p>' +
+        '<div class="tarot-link">🧭 <b>내 일간 ' + res.dayPillar.gan + '(' + EK[dayElem] + ')</b>와 함께: ' + esc(c[9]) + '</div>' +
+      '</div>' +
+      '</div>' +
+      '<div class="tarot-btns">' +
+        '<button type="button" class="btn gold" id="tarotShuffle">🃏 다시 섞어 뽑기</button>' +
+        (pick.shuffled ? '<button type="button" class="btn ghost" id="tarotReset">오늘의 카드로</button>' : '') +
+      '</div>' +
+      '<p class="hint">같은 날에는 같은 카드가 나와요(오늘 날짜 + 내 일주 기준). 하루 한 장 천천히 곱씹어 보세요. 타로는 사주와 함께 재미로 읽는 참고 카드입니다.</p>';
+    return h;
+  }
+
+  /* ---------- 길일·택일 계산 ---------- */
+  function scoreDay(info, P, res) {
+    var sc = 50, reasons = [], icons = [];
+    var tg = info.tenGod, tz = info.tenGodZhi;
+    if (P.good[tg]) { sc += P.good[tg] * 3; reasons.push('천간 ' + tg + ' — ' + GOD_SHORT[tg]); }
+    else if (P.bad[tg]) { sc += P.bad[tg] * 3; reasons.push('천간 ' + tg + ' — ' + GOD_SHORT[tg] + ' 주의'); }
+    if (P.good[tz]) { sc += P.good[tz] * 2; reasons.push('지지 ' + tz + ' — ' + GOD_SHORT[tz]); }
+    else if (P.bad[tz]) { sc += P.bad[tz] * 2; reasons.push('지지 ' + tz + ' — ' + GOD_SHORT[tz] + ' 주의'); }
+    if (info.stemRel) {
+      if (info.stemRel.indexOf('천간합') === 0) { sc += 6; reasons.push(info.stemRel + ' — 인연·합이 잘 맺어짐'); }
+      else if (info.stemRel.indexOf('천간충') === 0) { sc -= 6; reasons.push(info.stemRel + ' — 충돌 주의'); }
+    }
+    (info.zhiRels || []).forEach(function (r) {
+      if (r.type === 'yukhap') { sc += 7; reasons.push(r.label); }
+      else if (r.type === 'samhap') { sc += 5; reasons.push(r.label); }
+      else if (r.type === 'chung') { sc -= 12; reasons.push(r.label + ' — 일지 충, 피하는 게 좋아요'); }
+      else if (r.type === 'hyeong') { sc -= 5; reasons.push(r.label + ' — 형 주의'); }
+    });
+    if (res && res.count8) {
+      var de = info.dayElem, ze = info.dayZhiElem;
+      if (res.count8[de] <= 1) { sc += 3; reasons.push('부족한 ' + EK[de] + ' 기운 보충'); }
+      if (ze !== de && res.count8[ze] <= 1) { sc += 2; reasons.push('부족한 ' + EK[ze] + ' 기운 보충'); }
+    }
+    if (P.bz.indexOf(info.dayZhi) >= 0) { sc += P.bzBonus; reasons.push(P.bzNote); }
+    if (!reasons.length) reasons.push('무난한 중립일 — 큰 기복 없는 날');
+    sc = Math.max(5, Math.min(98, Math.round(sc)));
+    return { score: sc, reasons: reasons };
+  }
+  function dayList(res, fromDate) {
+    var myStem = T.GAN.indexOf(res.dayPillar.gan);
+    var myZhi = T.ZHI.indexOf(res.dayPillar.zhiChar);
+    var base = fromDate || new Date();
+    var out = [];
+    for (var i = 0; i < 30; i++) {
+      var dt = new Date(base.getFullYear(), base.getMonth(), base.getDate() + i, 12, 0, 0);
+      var info = DW.iljinInfo(dt.getFullYear(), dt.getMonth() + 1, dt.getDate(), myStem, myZhi);
+      info._off = i;
+      out.push(info);
+    }
+    return out;
+  }
+  function pickDays(res, purposeKey, fromDate) {
+    var P = null;
+    PURPOSES.forEach(function (x) { if (x.key === purposeKey) P = x; });
+    P = P || PURPOSES[0];
+    var list = dayList(res, fromDate).map(function (info) {
+      var s = scoreDay(info, P, res);
+      return { info: info, score: s.score, reasons: s.reasons };
+    });
+    var sorted = list.slice().sort(function (a, b) { return b.score - a.score || a.info._off - b.info._off; });
+    return { purpose: P, top: sorted.slice(0, 5), caution: sorted.slice(-2).reverse(), all: list };
+  }
+  function offLabel(off) { return off === 0 ? '오늘' : off === 1 ? '내일' : off === 2 ? '모레' : off + '일 후'; }
+  function renderIljin(res) {
+    var cur = "";
+    PURPOSES.forEach(function (p) { if (p.key === ex.theme.purpose) cur = p; });
+    if (!cur) cur = PURPOSES[0];
+    var R = pickDays(res, cur.key);
+    var h = '<div class="card"><h3>길일 · 택일 <small>향후 30일 · 내 명식 기준</small></h3>' +
+      '<div class="seg th-purpose" id="thPurpose">' + PURPOSES.map(function (p) { return '<button type="button" data-p="' + p.key + '"' + (p.key === cur.key ? ' class="on"' : '') + '>' + p.emoji + ' ' + p.label + '</button>'; }).join('') + '</div>' +
+      '<p class="hint" style="margin-top:8px"><b>' + cur.emoji + ' ' + cur.label + '</b> — ' + esc(cur.desc) + '. 내 일간·일지와 그날의 간지(십신·합충)·부족 오행으로 점수를 매겼어요.</p>' +
+      '<div class="subhead">🏆 추천 길일 Top 5</div><div class="tk-list">';
+    R.top.forEach(function (t, i) {
+      var inf = t.info;
+      var medal = ['🥇', '🥈', '🥉', '4️⃣', '5️⃣'][i];
+      h += '<div class="tk-item' + (i === 0 ? ' best' : '') + '">' +
+        '<div class="tk-rank">' + medal + '</div>' +
+        '<div class="tk-main"><div class="tk-date"><b>' + (inf.m) + '월 ' + (inf.d) + '일 (' + inf.weekday + ')</b><span>' + offLabel(inf._off) + '</span><em>' + inf.dayGan + inf.dayZhiChar + '일</em></div>' +
+        '<div class="tk-god">천간 <b>' + esc(inf.tenGod) + '</b> · 지지 <b>' + esc(inf.tenGodZhi) + '</b></div>' +
+        '<div class="tk-reasons">' + t.reasons.slice(0, 3).map(function (r) { return '<span>' + esc(r) + '</span>'; }).join('') + '</div></div>' +
+        '<div class="tk-score"><b>' + t.score + '</b><small>점</small></div></div>';
+    });
+    h += '</div><div class="subhead">⚠️ 피하면 좋은 날</div><div class="tk-list warn">';
+    R.caution.forEach(function (t) {
+      var inf = t.info;
+      h += '<div class="tk-item caution">' +
+        '<div class="tk-rank">⚠️</div><div class="tk-main"><div class="tk-date"><b>' + inf.m + '월 ' + inf.d + '일 (' + inf.weekday + ')</b><span>' + offLabel(inf._off) + '</span><em>' + inf.dayGan + inf.dayZhiChar + '일</em></div>' +
+        '<div class="tk-reasons">' + t.reasons.slice(0, 2).map(function (r) { return '<span>' + esc(r) + '</span>'; }).join('') + '</div></div>' +
+        '<div class="tk-score low"><b>' + t.score + '</b><small>점</small></div></div>';
+    });
+    h += '</div><p class="disclaimer">점수는 전통 십신·합충·오행 보완 규칙을 자동 적용한 상대적 참고 지표입니다. 중요한 계약·이사는 실제 조건과 일정을 함께 확인하세요.</p></div>';
+    return h;
+  }
+
+  /* ---------- 꿈해몽 ---------- */
+  function dreamTip(e, res) {
+    if (!res || !res.count8) return "";
+    var n = res.count8[e];
+    if (n <= 1) return '<div class="dr-tip good">' + EMO[e] + ' 이 꿈의 <b>' + EK[e] + '</b> 기운은 내 사주에서 ' + n + '개로 부족한 오행 — 오늘 보완 신호로 읽으면 좋아요.</div>';
+    return '<div class="dr-tip">' + EMO[e] + ' 이 꿈의 <b>' + EK[e] + '</b> 기운은 내 사주에 ' + n + '개 — 이미 가진 기운을 어떻게 쓸지 보라는 신호예요.</div>';
+  }
+  function dreamBadgeCls(b) { return b === '길몽' ? 'd-gil' : b === '흉몽' ? 'd-heung' : b === '주의' ? 'd-ju' : 'd-sim'; }
+  function renderDreamList(res) {
+    var box = $("drList"); if (!box) return;
+    var q = (ex.theme.dreamQ || "").trim().toLowerCase();
+    var cat = ex.theme.dreamCat || "전체";
+    var out = [];
+    DREAMS.forEach(function (d, i) {
+      if (cat !== "전체" && d[1] !== cat) return;
+      if (q) {
+        var hay = (d[0] + ' ' + d[2] + ' ' + d[5] + ' ' + d[1]).toLowerCase();
+        var toks = q.split(/\s+/).filter(function (x) { return x; });
+        for (var k = 0; k < toks.length; k++) if (hay.indexOf(toks[k]) < 0) return;
+      }
+      out.push({ d: d, i: i });
+    });
+    var cntLine = '<div class="dr-count"><b>' + out.length + '</b>건의 꿈해몽' + (q ? ' · 검색어 “' + esc(q) + '”' : '') + (cat !== '전체' ? ' · ' + esc(cat) : '') + '</div>';
+    if (!out.length) { box.innerHTML = cntLine + '<div class="empty">맞는 꿈이 없어요. 다른 키워드(예: 뱀, 물, 돈, 시험, 쫓김)로 검색해 보세요.</div>'; return; }
+    var h = cntLine;
+    out.forEach(function (o) {
+      var d = o.d;
+      h += '<div class="dr-item">' +
+        '<div class="dr-hd"><span class="dr-badge ' + dreamBadgeCls(d[3]) + '">' + d[3] + '</span><b>' + esc(d[0]) + '</b><em>' + esc(d[1]) + '</em></div>' +
+        '<div class="dr-kw">' + d[2].split(',').map(function (k) { return '<span>#' + esc(k.trim()) + '</span>'; }).join('') + '</div>' +
+        '<p>' + esc(d[5]) + '</p>' + dreamTip(d[4], res) + '</div>';
+    });
+    box.innerHTML = h;
+  }
+  function renderDreams(res) {
+    var h = '<div class="card"><h3>꿈해몽 · 사주 풀이 <small>키워드 검색 + 내 오행 연결</small></h3>' +
+      '<label class="field"><span>꿈 키워드 검색</span><input id="drSearch" type="search" placeholder="예: 뱀, 물에 빠짐, 돈, 시험, 쫓김" autocomplete="off" value="' + esc(ex.theme.dreamQ) + '"></label>' +
+      '<div class="dr-chips" id="drChips">' + DREAM_CATS.map(function (c) { return '<button type="button" data-c="' + esc(c) + '"' + (c === (ex.theme.dreamCat || '전체') ? ' class="on"' : '') + '>' + esc(c) + '</button>'; }).join('') + '</div>' +
+      '<div id="drList"></div>' +
+      '<p class="disclaimer">꿈해몽은 전통 상징 풀이와 심리학적 해석을 곁들인 참고 자료입니다. 꿈이 불안을 크게 준다면 무리하지 말고 휴식을 챙기세요.</p></div>';
+    return h;
+  }
+
+  function renderThemeBody(panel) {
+    var a = app(); var res = a.getRes();
+    var body = $("thBody"); if (!body) return;
+    if (!res) { body.innerHTML = '<div class="card"><div class="empty">먼저 <b>만세력</b> 탭에서 생년월일시를 조회하면 내 명식 기준 테마운세가 열립니다.</div></div>'; return; }
+    var sub = ex.theme.sub || 'luck';
+    if (sub === 'luck') body.innerHTML = renderLuck(res);
+    else if (sub === 'tarot') {
+      body.innerHTML = renderTarot(res);
+      var sh = $("tarotShuffle");
+      if (sh) sh.addEventListener("click", function () {
+        var seed = dateKey(new Date()) + '|' + res.dayPillar.gan + res.dayPillar.zhiChar;
+        ex.theme.tarot = { seed: seed, idx: Math.floor(Math.random() * 22), rev: Math.random() < 0.5, shuffled: true };
+        renderThemeBody(panel);
+      });
+      var rs = $("tarotReset");
+      if (rs) rs.addEventListener("click", function () { ex.theme.tarot = null; renderThemeBody(panel); });
+    } else if (sub === 'iljin') {
+      body.innerHTML = renderIljin(res);
+      var pb = $("thPurpose");
+      if (pb) Array.prototype.forEach.call(pb.querySelectorAll("button"), function (b) {
+        b.addEventListener("click", function () { ex.theme.purpose = b.getAttribute("data-p"); renderThemeBody(panel); });
+      });
+    } else if (sub === 'dream') {
+      body.innerHTML = renderDreams(res);
+      var inp = $("drSearch");
+      if (inp) inp.addEventListener("input", function () { ex.theme.dreamQ = inp.value; renderDreamList(res); });
+      var ch = $("drChips");
+      if (ch) Array.prototype.forEach.call(ch.querySelectorAll("button"), function (b) {
+        b.addEventListener("click", function () {
+          ex.theme.dreamCat = b.getAttribute("data-c");
+          Array.prototype.forEach.call(ch.querySelectorAll("button"), function (x) { x.classList.toggle("on", x === b); });
+          renderDreamList(res);
+        });
+      });
+      renderDreamList(res);
+    }
+  }
+
+  var THEME_SUBS = [['luck', '🎨 개운법·럭키'], ['tarot', '🔮 타로 1장'], ['iljin', '📅 길일·택일'], ['dream', '🌙 꿈해몽']];
+  function renderTheme(panel) {
+    var g = gateHTML("theme"); if (g) { paintGate(panel, g); return; }
+    var sub = ex.theme.sub || 'luck';
+    panel.innerHTML = '<div class="learn-sub th-subtabs" id="themeSub">' + THEME_SUBS.map(function (s) { return '<button type="button" data-th="' + s[0] + '"' + (s[0] === sub ? ' class="on"' : '') + '>' + s[1] + '</button>'; }).join('') + '</div><div id="thBody"></div>';
+    var bar = $("themeSub");
+    if (bar) Array.prototype.forEach.call(bar.querySelectorAll("button"), function (b) {
+      b.addEventListener("click", function () {
+        ex.theme.sub = b.getAttribute("data-th");
+        Array.prototype.forEach.call(bar.querySelectorAll("button"), function (x) { x.classList.toggle("on", x === b); });
+        renderThemeBody(panel);
+      });
+    });
+    renderThemeBody(panel);
+  }
+
+  /* ============================================================
+     탭 진입 · 명식 재계산 훅
+     ============================================================ */
+  function renderTab(name) {
+    var el = $("panel-" + name); if (!el) return;
+    if (name === "name") renderName(el);
+    else if (name === "mulsang") renderMulsang(el);
+    else if (name === "theme") renderTheme(el);
+  }
+  function onChart() {
+    var a = app(); if (!a) return;
+    var st = a.getState();
+    if (st && (st.tab === "name" || st.tab === "mulsang" || st.tab === "theme")) renderTab(st.tab);
+  }
+
+  window.DWExtra = {
+    renderTab: renderTab,
+    onChart: onChart,
+    _state: ex,
+    _data: { MULSANG: MULSANG, TAROT: TAROT, DREAMS: DREAMS, DREAM_CATS: DREAM_CATS, SURIGI: SURIGI, LUCK: LUCK, PURPOSES: PURPOSES },
+    _fn: { nameAnalysis: nameAnalysis, hangulStroke: hangulStroke, isHangulName: isHangulName, scoreDay: scoreDay, dayList: dayList, pickDays: pickDays, luckAnalysis: luckAnalysis, tarotDaily: tarotDaily, reduce81: reduce81 }
   };
 })();
 
