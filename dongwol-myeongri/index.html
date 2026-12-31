@@ -906,7 +906,7 @@ html[data-theme="dark"] .lk-row.avoid b{color:#ffb0a6}
 .tt-scratch-face .tt-card{width:100%;height:100%;aspect-ratio:auto}
 .tt-foil{position:absolute;inset:0;display:block;width:100%;height:100%;border-radius:16px;touch-action:none;cursor:crosshair;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;transition:opacity .6s ease,transform .6s ease;z-index:2}
 .tt-foil-out{opacity:0;transform:scale(1.04);pointer-events:none}
-.tt-foil-tip{position:absolute;left:50%;top:58%;transform:translate(-50%,-50%);z-index:3;pointer-events:none;text-align:center;font-size:12.5px;font-weight:900;line-height:1.5;color:#12203f;background:rgba(255,248,224,.84);border:1px solid rgba(15,25,48,.35);border-radius:12px;padding:7px 11px;box-shadow:0 4px 14px rgba(15,25,48,.25);word-break:keep-all;transition:opacity .25s;animation:ttPulse 1.6s ease-in-out infinite}
+.tt-foil-tip{position:absolute;left:50%;top:58%;transform:translate(-50%,-50%);z-index:3;pointer-events:none;text-align:center;font-size:11.5px;font-weight:900;line-height:1.45;white-space:nowrap;color:#12203f;background:rgba(255,248,224,.84);border:1px solid rgba(15,25,48,.35);border-radius:12px;padding:7px 11px;box-shadow:0 4px 14px rgba(15,25,48,.25);word-break:keep-all;transition:opacity .25s;animation:ttPulse 1.6s ease-in-out infinite}
 .tt-foil-tip.gone{opacity:0}
 @keyframes ttPulse{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.05)}}
 .tt-prog{display:flex;align-items:center;gap:10px;width:100%;max-width:340px;margin:0 auto}
@@ -6969,11 +6969,11 @@ window.DW_HANJA_CURATED_N = 450;
   function tarotCompat(c, res) {
     var de = res.dayElem != null ? res.dayElem : GAN_EL[res.dayPillar.gan];
     var ce = c.elem, dg = res.dayPillar.gan, gname = EK[ce], dname = EK[de];
-    if (ce === de) return "카드의 " + gname + " 기운과 내 일간 " + dg + "(" + dname + ")이 같은 기운 — 오늘은 카드의 메시지가 내 흐름과 그대로 겹칩니다.";
-    if (GEN[ce] === de) return "카드의 " + gname + " 기운이 내 일간 " + dg + "(" + dname + ")을 살리는 상생 — 도움과 귀인이 따라오는 조합입니다.";
-    if (GEN[de] === ce) return "내 일간 " + dg + "(" + dname + ")의 기운이 카드의 " + gname + "으로 뻗어 나가는 흐름 — 표현과 결실에 힘이 실립니다.";
-    if (CTL[ce] === de) return "카드의 " + gname + " 기운이 내 일간 " + dg + "(" + dname + ")을 누르는 긴장 — 속도를 조절하면 오히려 성과가 납니다.";
-    return "내 일간 " + dg + "(" + dname + ")이 카드의 " + gname + " 기운을 다스리는 재물·성과의 흐름 — 오늘은 주도권을 쥐기 좋습니다.";
+    if (ce === de) return "카드의 " + gname + " 기운과 내 일간 " + dg + "(" + dname + ")의 기운이 같은 기운 — 오늘은 카드의 메시지가 내 흐름과 그대로 겹칩니다.";
+    if (GEN[ce] === de) return "카드의 " + gname + " 기운이 내 일간 " + dg + "(" + dname + ")의 기운을 살리는 상생 — 도움과 귀인이 따라오는 조합입니다.";
+    if (GEN[de] === ce) return "내 일간 " + dg + "(" + dname + ")의 기운이 카드의 " + gname + " 기운으로 뻗어 나가는 흐름 — 표현과 결실에 힘이 실립니다.";
+    if (CTL[ce] === de) return "카드의 " + gname + " 기운이 내 일간 " + dg + "(" + dname + ")의 기운을 누르는 긴장 — 속도를 조절하면 오히려 성과가 납니다.";
+    return "내 일간 " + dg + "(" + dname + ")의 기운이 카드의 " + gname + " 기운을 다스리는 재물·성과의 흐름 — 오늘은 주도권을 쥐기 좋습니다.";
   }
 
   /* ---------- 3단계 렌더: ① 팬 고르기 ② 긁기/밀기 개봉 ③ 상세 해석 ---------- */
@@ -7018,7 +7018,7 @@ window.DW_HANJA_CURATED_N = 450;
       '<div class="tt-scratch" id="ttScratchWrap">' +
         '<div class="tt-scratch-face">' + ttCardFront(c, rev) + '</div>' +
         '<canvas id="ttScratch" class="tt-foil" width="300" height="420" aria-label="금박을 긁어 카드 확인"></canvas>' +
-        '<div class="tt-foil-tip" id="ttFoilTip" aria-hidden="true">🪙 손가락이나 마우스로<br>긁어서 확인하세요</div>' +
+        '<div class="tt-foil-tip" id="ttFoilTip" aria-hidden="true">🪙 손가락이나 마우스로 긁어서 확인하세요</div>' +
       '</div>' +
       '<div class="tt-prog"><div class="tt-prog-bar"><i id="ttProgFill"></i></div><span id="ttProgTxt">0% · 52%부터 열려요</span></div>' +
       btns +
