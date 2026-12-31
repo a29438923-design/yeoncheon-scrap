@@ -6092,7 +6092,7 @@ var DWMyeongri = (function () {
     (info.zhiRels || []).forEach(function (r) { pushRel("일지 " + res.dayPillar.zhiChar, r); });
     if (info.stemRel) pushRel("일간 " + res.dayPillar.gan, { type: info.stemRel.indexOf("천간합") === 0 ? "yukhap" : "chung", label: info.stemRel });
     (res.pillars || []).forEach(function (p) {
-      if (p.key === "day") return;
+      if (!p || p.key === "day") return;
       var i2 = DW.iljinInfo(info.y, info.m, info.d, p.stem, p.zhi);
       if (i2.stemRel) pushRel(p.pos + "간 " + p.gan, { type: i2.stemRel.indexOf("천간합") === 0 ? "yukhap" : "chung", label: i2.stemRel });
       (i2.zhiRels || []).forEach(function (r) { pushRel(p.pos + "지 " + p.zhiChar, r); });
