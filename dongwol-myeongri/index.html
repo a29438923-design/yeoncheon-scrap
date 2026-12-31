@@ -6570,7 +6570,7 @@ window.DW_HANJA_CURATED_N = 450;
       '</div>' +
       '<div class="nm-pane' + (sub === "analyze" ? ' on' : '') + '" id="nmAnalyze">' +
         '<div class="card">' +
-          '<h3>성명학 이름 풀이 <small>한자 이름 + 순우리말 · 발음오행 · 자원오행 · 원형이정 4격 · 꿈보다 해몽 스토리</small></h3>' +
+          '<h3>성명학 이름 풀이 <small>한자 이름 + 순우리말 · 발음오행 · 자원오행 · 원형이정 4격 · 이름 스토리</small></h3>' +
           '<p class="hint" style="margin:0 0 10px">성명(한글 2~4자)을 입력하고 <b>글자별 한자</b>를 고르면 6가지 정통 성명학 조건을 종합 채점하고 <b>✨ 이름 총평 스토리</b>까지 풀이합니다. <b>🌿 순우리말 이름</b>은 뜻·소리·오행으로 따로 채점해요.</p>' +
           '<div class="seg nm-mode-seg" id="nmMode" role="group" aria-label="이름 종류">' +
             '<button type="button" data-v="hanja"' + (ex.name.mode !== "pure" ? ' class="on"' : '') + '>한자 이름</button>' +
@@ -9440,7 +9440,7 @@ window.DW_HANJA_CURATED_N = 450;
   function nameStoryHTML(S) {
     if (!S) return "";
     var h = '<div class="nm-story">' +
-      '<div class="nst-hd"><span>✨ 이름 총평 스토리</span><small>꿈보다 해몽 — 이름에 담긴 이야기</small></div>' +
+      '<div class="nst-hd"><span>✨ 이름 총평 스토리</span><small>이름 스토리 — 이름에 담긴 이야기</small></div>' +
       '<div class="nst-title">' + esc(S.title) + '</div>' +
       '<div class="nst-name">' + esc(S.name) + '</div>' +
       '<p class="nst-lead">' + esc(S.firstImpression) + '</p>' +
@@ -11049,7 +11049,7 @@ window.DW_HANJA_CURATED_N = 450;
     card(s, 0.55, 3.2, 12.23, 3.56, { name: "StoryCard" });
     var y = 3.34;
     if (d.story) {
-      label(s, 0.82, y, 5.0, 0.26, "✨ 이름 총평 스토리 · 꿈보다 해몽", { size: 9.5, bold: true, color: COL.goldD });
+      label(s, 0.82, y, 5.0, 0.26, "✨ 이름 스토리", { size: 9.5, bold: true, color: COL.goldD });
       textBox(s, { x: 0.82, y: y + 0.26, w: 6.3, h: 0.42, name: "StoryTitle",
         paras: [{ runs: [{ t: d.story.title, color: COL.navy, bold: true, size: 16 }], lh: 108 }] });
       textBox(s, { x: 0.82, y: y + 0.68, w: 6.3, h: 0.44, name: "StoryName",
