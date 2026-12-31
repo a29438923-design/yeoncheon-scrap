@@ -2609,8 +2609,8 @@ var DWMyeongri = (function () {
   /* ---------- 회원·결제 (체험·설계 모드 · 로컬 시뮬레이션) ---------- */
   var GRADE_LABEL = { free: "무료", basic: "베이직", premium: "프리미엄" };
   var PLANS = [
-    { key: "free", name: "무료", tag: "Free", price: "0원", note: "기본 기능 무료",
-      items: ["기본 만세력 풀이", "십성(십신) 상세 해설 (무료)", "오늘의 일진 · 7일 캘린더", "기본 명식 저장"], cta: "무료로 이용" },
+    { key: "free", name: "무료", tag: "Free", price: "0원", note: "회원가입 기본 · 단순 만세력",
+      items: ["단순 만세력 조회 (명식표 · 오행 · 신살 목록 · 형충회합)", "대운·세운 · 궁합 · 일진 · 4대 통변 · 저장은 유료 전용"], cta: "무료로 이용" },
     { key: "basic", name: "베이직", tag: "월간 구독", price: "월 9,900원", note: "예시 금액 · 확정 전", feat: true,
       items: ["4대 통변 전체 리포트", "신살 · 12운성 · 형충회합 상세 해설", "무제한 궁합 분석", "대운 10년 상세 해설", "명식 무제한 저장"], cta: "베이직 결제 안내" },
     { key: "premium", name: "프리미엄", tag: "연간 · 심화", price: "연 99,000원", note: "예시 금액 · 확정 전",
@@ -3152,14 +3152,27 @@ var DWMyeongri = (function () {
   function authGateHTML(label) {
     return '<div class="card auth-gate"><div class="ag-ico" aria-hidden="true">🔒</div>' +
       '<h3>' + esc(label || "사주 명식은 로그인 후 볼 수 있어요") + '</h3>' +
-      '<p>타인의 개인정보·사주 명식이 화면에 남지 않도록 <b>로그인한 회원 본인 화면</b>에서만 명식표·4대 통변·대운·저장함을 공개합니다.</p>' +
+      '<p><b>회원가입(무료 플랜)</b> 후 <b>단순 만세력</b>을 바로 이용할 수 있으며, 타인의 개인정보가 남지 않도록 본인 로그인 화면에서만 조회됩니다.</p>' +
       '<div class="ag-btns"><button type="button" class="btn primary" data-go-login="1">👤 로그인 / 회원가입</button></div>' +
+      '</div>';
+  }
+  function paidGateHTML(label) {
+    return '<div class="card auth-gate"><div class="ag-ico" aria-hidden="true">💎</div>' +
+      '<h3>' + esc(label || "유료 회원 전용 기능이에요") + '</h3>' +
+      '<p>무료 플랜에서는 <b>단순 만세력</b>만 이용할 수 있습니다.<br><b>베이직 · 프리미엄 플랜</b>으로 업그레이드하면 대운·세운, 궁합, 일진, 4대 통변, 명식 저장이 모두 열립니다.</p>' +
+      '<div class="ag-btns"><button type="button" class="btn gold" data-go-plan="1">💳 유료 플랜 보기</button></div>' +
       '</div>';
   }
   function bindAuthGate(root) {
     if (!root) return;
     Array.prototype.forEach.call(root.querySelectorAll("[data-go-login]"), function (b) {
       b.addEventListener("click", function () { switchTab("member"); switchAuth("login"); window.scrollTo({ top: 0, behavior: "smooth" }); });
+    });
+    Array.prototype.forEach.call(root.querySelectorAll("[data-go-plan]"), function (b) {
+      b.addEventListener("click", function () {
+        switchTab("member");
+        var pc = $("planCard"); if (pc) { pc.open = true; setTimeout(function () { pc.scrollIntoView({ behavior: "smooth", block: "start" }); }, 60); }
+      });
     });
   }
   function refreshAuthViews() {
@@ -3177,13 +3190,19 @@ var DWMyeongri = (function () {
 
   function renderResult(res) {
     var logged = !!getMember();
+    var paid = isPaidMember();
+    if (!logged) {
+      $("resArea").innerHTML = authGateHTML("만세력 조회는 회원가입 · 로그인 후 이용할 수 있어요");
+      bindAuthGate($("resArea"));
+      return;
+    }
     var I = res.input;
     var lun = res.lunar;
     var lunStr = lun ? ("음력 " + lun.y + "." + pad2(lun.m) + "." + pad2(lun.d) + (lun.leap ? " (윤달)" : "")) : "음력 —";
     var age = (res.now.y - res.solar.y);
     var s = "";
-    if (!logged) {
-      s += '<div class="card guest-free-banner"><span>✨ <b>무료 만세력 조회 모드</b> — 저장·기록되지 않으며, 새로고침하면 초기화됩니다.</span><button type="button" class="btn gold sm" data-go-login="1">로그인하고 저장·심층풀이</button></div>';
+    if (!paid) {
+      s += '<div class="card guest-free-banner"><span>✨ <b>무료 플랜</b> — 현재 <b>단순 만세력</b>을 이용 중입니다. 대운·궁합·일진·4대 통변·저장은 유료 전용이에요.</span><button type="button" class="btn gold sm" data-go-plan="1">유료 플랜 보기</button></div>';
     }
     s += '<div class="card res-head">' +
       '<div class="res-date">' + (I.name ? '<span style="color:var(--gold)">' + esc(I.name) + '</span> · ' : '') + '양력 ' + res.solar.y + '.' + pad2(res.solar.m) + '.' + pad2(res.solar.d) + ' (' + res.solar.weekday + ') <small>' + lunStr + '</small></div>' +
@@ -3233,10 +3252,10 @@ var DWMyeongri = (function () {
 
     s += '<div class="card"><h3>형 · 충 · 회 · 합 · 파 · 해 <small>원국 4기둥 기준 · 무료 요약 칩 — 상세 해설은 위 접기 카드</small></h3><div class="rel-list">' + relationChips(res) + '</div></div>';
 
-    if (logged) {
+    if (paid) {
       s += reportHTML(res);
     } else {
-      s += authGateHTML("4대 통변 심층 리포트는 로그인 후 볼 수 있어요");
+      s += paidGateHTML("4대 통변 심층 리포트는 유료 회원 전용이에요");
     }
 
     s += '<p class="disclaimer">이 리포트는 위 명리 규칙을 자동 적용한 참고 자료입니다. 같은 명식이라도 해석 관점에 따라 달라질 수 있습니다.</p>';
@@ -3252,6 +3271,11 @@ var DWMyeongri = (function () {
   function renderDaewun(res, curIdx, selSewunYear) {
     if (!getMember()) {
       $("dwArea").innerHTML = authGateHTML("대운·세운 10년 풀이는 로그인 후 이용할 수 있어요");
+      bindAuthGate($("dwArea"));
+      return;
+    }
+    if (!isPaidMember()) {
+      $("dwArea").innerHTML = paidGateHTML("대운·세운 10년 풀이는 유료 회원 전용이에요");
       bindAuthGate($("dwArea"));
       return;
     }
@@ -3629,6 +3653,11 @@ var DWMyeongri = (function () {
       bindAuthGate(area);
       return;
     }
+    if (!isPaidMember()) {
+      area.innerHTML = paidGateHTML("궁합 분석은 유료 회원 전용이에요");
+      bindAuthGate(area);
+      return;
+    }
     var P = readCompatB();
     if (!skipSave) savePartner();
     var errEl = $("compatErr");
@@ -3842,6 +3871,16 @@ var DWMyeongri = (function () {
 
   function renderIljin() {
     var box = $("iljinArea"); if (!box) return;
+    if (!getMember()) {
+      box.innerHTML = authGateHTML("오늘의 일진 · 총운 풀이는 로그인 후 이용할 수 있어요");
+      bindAuthGate(box);
+      return;
+    }
+    if (!isPaidMember()) {
+      box.innerHTML = paidGateHTML("오늘의 일진 · 총운 풀이는 유료 회원 전용이에요");
+      bindAuthGate(box);
+      return;
+    }
     var res = state.res;
     var myStem = res ? res.dayStem : null, myZhi = res ? res.dayZhi : null;
     var now = new Date();
@@ -3999,6 +4038,12 @@ var DWMyeongri = (function () {
   }
   function saveChart() {
     if (!getMember()) { toast("로그인 후 명식을 저장할 수 있어요"); switchTab("member"); switchAuth("login"); return; }
+    if (!isPaidMember()) {
+      toast("명식 저장은 유료 회원 전용이에요");
+      switchTab("member");
+      var pc = $("planCard"); if (pc) { pc.open = true; setTimeout(function () { pc.scrollIntoView({ behavior: "smooth", block: "start" }); }, 60); }
+      return;
+    }
     var pref = memberChartPrefix();
     var res = state.res; if (!res || !pref) return;
     var key = pref + Date.now();
@@ -4015,6 +4060,11 @@ var DWMyeongri = (function () {
     var box = $("savedList"); if (!box) return;
     if (!getMember()) {
       box.innerHTML = authGateHTML("저장한 명식은 로그인 후 확인할 수 있어요");
+      bindAuthGate(box);
+      return;
+    }
+    if (!isPaidMember()) {
+      box.innerHTML = paidGateHTML("내 명식 저장·관리는 유료 회원 전용이에요");
       bindAuthGate(box);
       return;
     }
