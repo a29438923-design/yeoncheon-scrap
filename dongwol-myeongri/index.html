@@ -5702,7 +5702,8 @@ window.DW_HANJA_DB = [{"h":"김","c":"金","m":"쇠","s":8,"e":3,"g":"u","bul":f
       });
     });
     Array.prototype.forEach.call(box.querySelectorAll("[data-nm-hin]"), function (inp) {
-      inp.addEventListener("input", function () {
+      var composing = false;
+      var applyHin = function () {
         var idx = +inp.getAttribute("data-nm-hin");
         var v = inp.value.replace(/\s+/g, "");
         if (!v) { ex.name.hanja[idx] = null; renderNameResult(); return; }
@@ -5711,7 +5712,10 @@ window.DW_HANJA_DB = [{"h":"김","c":"金","m":"쇠","s":8,"e":3,"g":"u","bul":f
         if (x) { ex.name.hanja[idx] = { c: x.c, m: x.m, s: x.s, e: x.e, bul: !!x.bul }; ex.name.manual[idx] = 0; }
         else ex.name.hanja[idx] = { c: hch, m: "직접 입력", s: 0, e: -1, bul: false, custom: true };
         renderNameResult();
-      });
+      };
+      inp.addEventListener("compositionstart", function () { composing = true; });
+      inp.addEventListener("compositionend", function () { composing = false; applyHin(); renderNameHanja(); });
+      inp.addEventListener("input", function (e) { if (composing || (e && e.isComposing)) return; applyHin(); });
       inp.addEventListener("change", function () { renderNameHanja(); });
     });
     Array.prototype.forEach.call(box.querySelectorAll("[data-nm-stroke]"), function (inp) {
@@ -6144,11 +6148,19 @@ window.DW_HANJA_DB = [{"h":"김","c":"金","m":"쇠","s":8,"e":3,"g":"u","bul":f
   function bindNameCreate() {
     var c = ex.name.create;
     var sur = $("ncSur");
-    if (sur) sur.addEventListener("input", function () {
-      var v = sur.value.replace(/[^가-힣]/g, "").slice(0, 2);
-      sur.value = v; c.surName = v; c.surH = [];
-      var panel = $("panel-name"); if (panel) renderName(panel);
-    });
+    if (sur) {
+      var surComposing = false;
+      var applySur = function () {
+        var v = sur.value.replace(/\s+/g, "").slice(0, 2);
+        if (v !== sur.value) sur.value = v;
+        if (v === c.surName) return;
+        c.surName = v; c.surH = []; c.page = 0;
+        var panel = $("panel-name"); if (panel) renderName(panel);
+      };
+      sur.addEventListener("compositionstart", function () { surComposing = true; });
+      sur.addEventListener("compositionend", function () { surComposing = false; applySur(); });
+      sur.addEventListener("input", function (e) { if (surComposing || (e && e.isComposing)) return; applySur(); });
+    }
     var surH = $("ncSurH");
     if (surH) Array.prototype.forEach.call(surH.querySelectorAll("[data-nc-surh]"), function (b) {
       b.addEventListener("click", function () {
@@ -6196,10 +6208,17 @@ window.DW_HANJA_DB = [{"h":"김","c":"金","m":"쇠","s":8,"e":3,"g":"u","bul":f
       });
     });
     var dch = $("ncDolCh");
-    if (dch) dch.addEventListener("input", function () {
-      var v = dch.value.replace(/[^가-힣]/g, "").slice(0, 1);
-      dch.value = v; c.dolCh = v; c.page = 0;
-    });
+    if (dch) {
+      var dolComposing = false;
+      var applyDol = function () {
+        var v = dch.value.replace(/\s+/g, "").slice(0, 1);
+        if (v !== dch.value) dch.value = v;
+        c.dolCh = v; c.page = 0;
+      };
+      dch.addEventListener("compositionstart", function () { dolComposing = true; });
+      dch.addEventListener("compositionend", function () { dolComposing = false; applyDol(); });
+      dch.addEventListener("input", function (e) { if (dolComposing || (e && e.isComposing)) return; applyDol(); });
+    }
     var ob = $("ncOptBul");
     if (ob) ob.addEventListener("change", function () { c.optBul = ob.checked; c.page = 0; });
     var o4 = $("ncOpt4");
@@ -6253,12 +6272,16 @@ window.DW_HANJA_DB = [{"h":"김","c":"金","m":"쇠","s":8,"e":3,"g":"u","bul":f
     panel.innerHTML = h;
 
     var inp = $("nmName");
-    inp.addEventListener("input", function () {
-      var v = inp.value.replace(/\s+/g, "").replace(/[^가-힣]/g, "").slice(0, 4);
+    var nmComposing = false;
+    function onNmNameInput() {
+      var v = inp.value.replace(/\s+/g, "").slice(0, 4);
       if (v !== inp.value) inp.value = v;
       if (v !== ex.name.text) { ex.name.text = v; ex.name.manual = []; ex.name.hanja = []; }
       renderNameHanja(); renderNameResult();
-    });
+    }
+    inp.addEventListener("compositionstart", function () { nmComposing = true; });
+    inp.addEventListener("compositionend", function () { nmComposing = false; onNmNameInput(); });
+    inp.addEventListener("input", function (e) { if (nmComposing || (e && e.isComposing)) return; onNmNameInput(); });
     Array.prototype.forEach.call($("nmSurname").querySelectorAll("button"), function (b) {
       b.addEventListener("click", function () {
         ex.name.surnameLen = +b.getAttribute("data-v");
