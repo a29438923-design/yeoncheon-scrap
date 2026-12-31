@@ -1241,6 +1241,9 @@ html[data-theme="dark"] .ms-mt-h.tune{color:#ff9a8f}
 .ms-pano-hd small{font-size:10.5px;font-weight:700;color:var(--muted)}
 .ms-pano p{margin:0;font-family:var(--serif);font-size:14px;line-height:1.85;font-weight:600;color:var(--ink);word-break:keep-all}
 
+#ncSurH{flex:0 0 auto;width:100%}
+.field>.nm-hja-chips{flex:0 0 auto}
+
 /* ============ 공식 홈페이지 전용 (고급 동양 에디토리얼) ============ */
 html{scroll-behavior:smooth;scroll-padding-top:84px}
 body{background:var(--bg);overflow-x:clip}
@@ -5307,7 +5310,7 @@ window.DW_HANJA_DB = [{"h":"김","c":"金","m":"쇠","s":8,"e":3,"g":"u","bul":f
 
   /* 확장 탭 상태 */
   var ex = {
-    name: { text: "", surnameLen: 1, manual: [], hanja: [], inited: false, sub: "analyze",
+    name: { text: "", surnameLen: 1, manual: [], hanja: [], inited: false, sub: "analyze", needOverride: null,
       create: { surName: "", surH: [], gender: "u", mood: "all", need: [], needAuto: true, dolPos: 0, dolCh: "", dolHanja: "", optBul: true, opt4: true, page: 0, seed: 1, last: null } },
     mulsang: { gz: "" },
     theme: { sub: "luck", purpose: "move", tarot: null, dreamCat: "전체", dreamQ: "", calY: null, calM: null, selDate: null }
@@ -5639,7 +5642,7 @@ window.DW_HANJA_DB = [{"h":"김","c":"金","m":"쇠","s":8,"e":3,"g":"u","bul":f
     var t = ex.name.text;
     if (!isHangulName(t)) return null;
     var surnameLen = Math.min(Math.max(1, ex.name.surnameLen), t.length - 1);
-    return nameAnalysis(t, surnameLen, ex.name.manual, res, ex.name.hanja, null);
+    return nameAnalysis(t, surnameLen, ex.name.manual, res, ex.name.hanja, ex.name.needOverride || null);
   }
   function elemExamples(e, n) {
     var out = [];
@@ -5766,7 +5769,11 @@ window.DW_HANJA_DB = [{"h":"김","c":"金","m":"쇠","s":8,"e":3,"g":"u","bul":f
           '<span class="nm-oh-need">사주 ' + res.count8[e] + '개' + (isWeak ? ' · 부족' : '') + '</span>' +
           '<span class="nm-oh-have">이름 한자 ' + o.have[e] + '자' + (o.have[e] > 0 ? ' ✓보완' : '') + '</span></div>';
       }
-      h += '</div><p class="nm-advice">' + esc(o.advice) + '</p></div>';
+      h += '</div>';
+      if (ex.name.needOverride && ex.name.needOverride.length) {
+        h += '<p class="hint" style="margin:0 0 6px">🎯 셀프 이름짓기에서 고른 보완 오행 <b>' + ex.name.needOverride.map(function (e3) { return EK[e3]; }).join("·") + '</b> 기준으로 채점 중 — <button type="button" class="btn ghost sm" id="nmNeedClear" style="min-height:30px;padding:0 10px;font-size:11.5px">사주 기본 기준으로</button></p>';
+      }
+      h += '<p class="nm-advice">' + esc(o.advice) + '</p></div>';
     } else {
       h += '<p class="hint">만세력 사주가 계산되면 사주 부족 오행 보완도가 여기에 표시됩니다.</p></div>';
     }
@@ -5857,6 +5864,8 @@ window.DW_HANJA_DB = [{"h":"김","c":"金","m":"쇠","s":8,"e":3,"g":"u","bul":f
     }
 
     box.innerHTML = h;
+    var nclr = $("nmNeedClear");
+    if (nclr) nclr.addEventListener("click", function () { ex.name.needOverride = null; renderNameResult(); });
   }
 
   /* ============================================================
@@ -6128,6 +6137,7 @@ window.DW_HANJA_DB = [{"h":"김","c":"金","m":"쇠","s":8,"e":3,"g":"u","bul":f
         ex.name.surnameLen = R.surName.length;
         ex.name.hanja = R.surH.concat(it.hanja).map(function (x) { return { c: x.c, m: x.m, s: x.s, e: x.e, bul: !!x.bul, custom: !!x.custom }; });
         ex.name.manual = [];
+        ex.name.needOverride = (R.need && R.need.length) ? R.need.slice() : null;
         ex.name.sub = "analyze";
         var panel = $("panel-name");
         if (panel) { renderName(panel); var el = $("nmAnalyze"); if (el && el.scrollIntoView) el.scrollIntoView({ behavior: "smooth", block: "start" }); }
@@ -6276,7 +6286,7 @@ window.DW_HANJA_DB = [{"h":"김","c":"金","m":"쇠","s":8,"e":3,"g":"u","bul":f
     function onNmNameInput() {
       var v = inp.value.replace(/\s+/g, "").slice(0, 4);
       if (v !== inp.value) inp.value = v;
-      if (v !== ex.name.text) { ex.name.text = v; ex.name.manual = []; ex.name.hanja = []; }
+      if (v !== ex.name.text) { ex.name.text = v; ex.name.manual = []; ex.name.hanja = []; ex.name.needOverride = null; }
       renderNameHanja(); renderNameResult();
     }
     inp.addEventListener("compositionstart", function () { nmComposing = true; });
