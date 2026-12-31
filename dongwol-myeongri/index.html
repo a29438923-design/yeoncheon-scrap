@@ -1467,6 +1467,21 @@ html[data-theme="dark"] .nc-d-kind.pure{color:#7ee0b0}
 .nm-hs-wrap{margin-top:4px}
 html.view-mobile .hs-grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
 
+/* ============================================================
+   📄 PDF 저장 버튼 (9개 본문 탭 + 테마운세 4개 분리 탭)
+   ============================================================ */
+.dw-pdf-bar{display:flex;justify-content:flex-end;align-items:center;gap:6px;margin:0 0 8px;min-width:0}
+.dw-pdf-btn{display:inline-flex;align-items:center;gap:5px;min-height:36px;max-width:100%;padding:0 13px;border-radius:999px;border:1px solid var(--gold-line);background:var(--gold-soft);color:var(--gold);font-family:inherit;font-weight:800;font-size:12.5px;letter-spacing:-.01em;line-height:1.1;cursor:pointer;white-space:nowrap;box-shadow:var(--shadow-sm);transition:transform .1s ease,filter .15s ease;-webkit-tap-highlight-color:transparent}
+.dw-pdf-btn:hover{filter:brightness(1.05)}
+.dw-pdf-btn:active{transform:scale(.96)}
+.dw-pdf-btn:focus-visible{outline:2px solid var(--gold-2);outline-offset:2px}
+.dw-pdf-btn .dw-pdf-ico{font-size:14px;line-height:1;flex:none}
+.dw-pdf-btn .dw-pdf-lb{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.dw-pdf-subbar{margin:-2px 0 8px}
+.dw-pdf-subbar .dw-pdf-btn{background:var(--surface);color:var(--ink-2)}
+@media(max-width:380px){.dw-pdf-btn{min-height:34px;padding:0 10px;font-size:11.5px}}
+@media print{.dw-pdf-bar,.dw-pdf-subbar{display:none!important}}
+
 /* ============ 공식 홈페이지 전용 (고급 동양 에디토리얼) ============ */
 html{scroll-behavior:smooth;scroll-padding-top:84px}
 body{background:var(--bg);overflow-x:clip}
@@ -6538,7 +6553,8 @@ window.DW_HANJA_CURATED_N = 450;
       if (isHangulName(nm) && ex.name.text === "") ex.name.text = nm;
     }
     var sub = ex.name.sub || "analyze";
-    var h = '<div class="learn-sub nm-subtabs" id="nameSub">' +
+    var h = ((window.DWPDF && window.DWPDF.barHTML) ? window.DWPDF.barHTML("name") : "") +
+      '<div class="learn-sub nm-subtabs" id="nameSub">' +
       '<button type="button" data-ns="analyze"' + (sub === "analyze" ? ' class="on"' : '') + '>① 이름 풀이 (한자·순우리말)</button>' +
       '<button type="button" data-ns="create"' + (sub === "create" ? ' class="on"' : '') + '>② ✨ 셀프 이름짓기</button>' +
       '</div>' +
@@ -6848,7 +6864,7 @@ window.DW_HANJA_CURATED_N = 450;
     var dayGZ = res.dayPillar.gan + res.dayPillar.zhiChar;
     if (!ex.mulsang.gz || !MS_MAP[ex.mulsang.gz]) ex.mulsang.gz = dayGZ;
     var opts = MULSANG.map(function (m) { return '<option value="' + m[0] + '"' + (m[0] === ex.mulsang.gz ? ' selected' : '') + '>' + m[0] + ' (' + gzLabel(m[0]) + '일주) ' + m[1] + ' ' + m[2].split(' — ')[0].slice(0, 16) + '</option>'; }).join('');
-    panel.innerHTML = '<div id="msBody"></div>' +
+    panel.innerHTML = ((window.DWPDF && window.DWPDF.barHTML) ? window.DWPDF.barHTML("mulsang") : "") + '<div id="msBody"></div>' +
       '<div class="card ms-browse"><h3>60갑자 다른 일주 구경하기 <small>갑자 ~ 계해 60일주</small></h3>' +
       '<label class="field"><span>일주 선택</span><select id="msSelect">' + opts + '</select></label>' +
       '<p class="hint">일주는 태어난 날의 천간·지지로, 사주에서 ‘나 자신’을 가장 직접적으로 보여 주는 기둥입니다. 다른 일주를 골라 물상도 구경해 보세요.</p></div>';
@@ -8690,13 +8706,15 @@ window.DW_HANJA_CURATED_N = 450;
     var body = $("thBody"); if (!body) return;
     if (!res) { body.innerHTML = '<div class="card"><div class="empty">먼저 <b>만세력</b> 탭에서 생년월일시를 조회하면 내 명식 기준 테마운세가 열립니다.</div></div>'; return; }
     var sub = ex.theme.sub || 'luck';
-    if (sub === 'luck') body.innerHTML = renderLuck(res);
+    /* 분리 탭마다 전용 PDF 버튼(파일명·머리글도 그 탭 이름으로) */
+    var sb = (window.DWPDF && window.DWPDF.barHTML) ? window.DWPDF.barHTML("theme", { sub: sub }) : "";
+    if (sub === 'luck') body.innerHTML = sb + renderLuck(res);
     else if (sub === 'tarot') {
-      body.innerHTML = renderTarot(res);
+      body.innerHTML = sb + renderTarot(res);
       bindTarot(res, panel);
     } else if (sub === 'iljin') {
       var IR = renderIljin(res);
-      body.innerHTML = IR.html;
+      body.innerHTML = sb + IR.html;
       var pb = $("thPurpose");
       if (pb) Array.prototype.forEach.call(pb.querySelectorAll("button"), function (b) {
         b.addEventListener("click", function () { ex.theme.purpose = b.getAttribute("data-p"); renderThemeBody(panel); });
@@ -8712,7 +8730,7 @@ window.DW_HANJA_CURATED_N = 450;
         b.addEventListener("click", function () { selectCalDate(res, b.getAttribute("data-date")); });
       });
     } else if (sub === 'dream') {
-      body.innerHTML = renderDreams(res);
+      body.innerHTML = sb + renderDreams(res);
       var inp = $("drSearch");
       if (inp) inp.addEventListener("input", function () { ex.theme.dreamQ = inp.value; renderDreamList(res); });
       var ch = $("drChips");
@@ -8731,7 +8749,8 @@ window.DW_HANJA_CURATED_N = 450;
   function renderTheme(panel) {
     var g = gateHTML("theme"); if (g) { paintGate(panel, g); return; }
     var sub = ex.theme.sub || 'luck';
-    panel.innerHTML = '<div class="learn-sub th-subtabs" id="themeSub">' + THEME_SUBS.map(function (s) { return '<button type="button" data-th="' + s[0] + '"' + (s[0] === sub ? ' class="on"' : '') + '>' + s[1] + '</button>'; }).join('') + '</div><div id="thBody"></div>';
+    panel.innerHTML = ((window.DWPDF && window.DWPDF.barHTML) ? window.DWPDF.barHTML("theme") : "") +
+      '<div class="learn-sub th-subtabs" id="themeSub">' + THEME_SUBS.map(function (s) { return '<button type="button" data-th="' + s[0] + '"' + (s[0] === sub ? ' class="on"' : '') + '>' + s[1] + '</button>'; }).join('') + '</div><div id="thBody"></div>';
     var bar = $("themeSub");
     if (bar) Array.prototype.forEach.call(bar.querySelectorAll("button"), function (b) {
       b.addEventListener("click", function () {
@@ -9686,6 +9705,513 @@ window.DW_HANJA_CURATED_N = 450;
     _data: { MULSANG: MULSANG, TAROT: TAROT, SUIT_META: SUIT_META, DREAMS: DREAMS, DREAM_CATS: DREAM_CATS, SURIGI: SURIGI, LUCK: LUCK, PURPOSES: PURPOSES, DSYM: DSYM, DACT: DACT, DMOD: DMOD, COMBO_TOTAL: COMBO_TOTAL, HANJA: HDB, NAME_POOL: NAME_POOL, PURE_KOREAN_DICT: PURE_KOREAN_DICT },
     _fn: { nameAnalysis: nameAnalysis, selfNameGenerate: selfNameGenerate, nameResultHTML: nameResultHTML, pureResultHTML: pureResultHTML, hanjaSearch: hanjaSearch, pureKoreanLookup: pureKoreanLookup, pureKoreanAnalysis: pureKoreanAnalysis, buildNameStory: buildNameStory, nameStoryHTML: nameStoryHTML, parseMixedPart: parseMixedPart, directResolve: directResolve, msJosa: msJosa, hanjaList: hanjaList, surnameHanjaList: surnameHanjaList, givenHanjaList: givenHanjaList, findHanja: findHanja, curAnalysis: curAnalysis, msMatches: msMatches, msPanorama: msPanorama, autoNeed: autoNeed, elemExamples: elemExamples, hangulStroke: hangulStroke, isHangulName: isHangulName, scoreDay: scoreDay, dayList: dayList, pickDays: pickDays, luckAnalysis: luckAnalysis, tarotDaily: tarotDaily, tarotShuffleOrder: tarotShuffleOrder, tarotState: tarotState, tarotCompat: tarotCompat, tarotCardFront: ttCardFront, tarotStage1: tarotStage1, tarotStage2: tarotStage2, tarotStage3: tarotStage3, bindTarot: bindTarot, buildTarot78: buildTarot78, reduce81: reduce81, monthDays: monthDays, classifyDay: classifyDay, taekilInfo: taekilInfo, termListOfYear: termListOfYear, termOn: termOn, directionInfo: directionInfo, taekilMonthZhi: taekilMonthZhi, calFilterMatch: calFilterMatch, setCalFilter: setCalFilter, CAL_FILTERS: CAL_FILTERS, JIK_HAN: JIK_HAN, JIK_KR: JIK_KR, HWANG_ORDER: HWANG_ORDER, SU28: SU28, taekilTables: function () { return { JIK_HAN: JIK_HAN, JIK_KR: JIK_KR, JIK_RANK: JIK_RANK, HWANG_ORDER: HWANG_ORDER, HWANG_GIL: HWANG_GIL, SU28: SU28, HWANG_DESC: HWANG_DESC, JIK_GOOD: JIK_GOOD, JIK_BAD: JIK_BAD }; }, dayDetailHTML: dayDetailHTML, dayRelations: dayRelations, renderCalendar: renderCalendar, selectCalDate: selectCalDate, shiftCal: shiftCal, tokenizeDream: tokenizeDream, interpretDreamQuery: interpretDreamQuery, comboCardHTML: comboCardHTML, rankCuratedDreams: rankCuratedDreams, relatedCuratedDreams: relatedCuratedDreams, CAL_GIL_MIN: CAL_GIL_MIN, CAL_JU_MAX: CAL_JU_MAX }
   };
+})();
+
+</script>
+<script>
+/* ============================================================
+   동월 명리사주풀이 · PDF 저장 모듈 (외부 CDN 0 · 오프라인 미니앱용)
+   - 9개 본문 탭(만세력·궁합·일진·대운·세운·아카데미·내 명식·성명학·물상·테마운세)과
+     테마운세 안 4개 분리 탭(개운법·럭키 / 타로 1장 / 길일·택일 / 꿈해몽)에
+     "📄 PDF 저장" 아이콘 버튼을 둔다.
+   - 웹 브라우저: 인쇄 전용 컨테이너(#dwPrintArea)에 정리된 내용을 만들고
+     document.title = 파일명 → window.print() → 인쇄 창에서 'PDF로 저장'.
+   - Pickle 미니앱(data-miniapp) · window.print 없음 · 인쇄 실패 시:
+     자체 완결형 밝은 HTML 리포트 파일(blob: <a download>)을 내려준다.
+     → 공유 시트/브라우저에서 열어 'PDF로 저장' 할 수 있다.
+   - 로그인/유료 게이트(auth-gate)가 걸린 탭은 절대 우회하지 않고 안내 토스트만 띄운다.
+   ============================================================ */
+(function () {
+  "use strict";
+
+  /* ---------- 탭 · 분리 탭 정의 ---------- */
+  var TABS = {
+    chart:   { panel: "panel-chart",   title: "만세력",   file: "만세력" },
+    compat:  { panel: "panel-compat",  title: "궁합",     file: "궁합" },
+    iljin:   { panel: "panel-iljin",   title: "일진",     file: "일진" },
+    daeun:   { panel: "panel-daeun",   title: "대운·세운", file: "대운세운" },
+    learn:   { panel: "panel-learn",   title: "아카데미",  file: "아카데미" },
+    saved:   { panel: "panel-saved",   title: "내 명식",   file: "내명식" },
+    name:    { panel: "panel-name",    title: "성명학",    file: "성명학" },
+    mulsang: { panel: "panel-mulsang", title: "물상",      file: "물상" },
+    theme:   { panel: "panel-theme",   title: "테마운세",  file: "테마운세" }
+  };
+  var TAB_ORDER = ["chart", "compat", "iljin", "daeun", "learn", "saved", "name", "mulsang", "theme"];
+  var THEME_SUBS = {
+    luck:  { label: "개운법·럭키", file: "개운법럭키" },
+    tarot: { label: "타로 1장",   file: "타로1장" },
+    iljin: { label: "길일·택일",  file: "길일택일" },
+    dream: { label: "꿈해몽",     file: "꿈해몽" }
+  };
+  var THEME_ORDER = ["luck", "tarot", "iljin", "dream"];
+  var NAME_SUBS = { analyze: "① 이름 풀이", create: "② 셀프 이름짓기" };
+  var STATIC_TABS = ["chart", "compat", "iljin", "daeun", "learn", "saved"];
+
+  var TOAST_WEB = "인쇄 창에서 'PDF로 저장'을 선택해 주세요!";
+  var TOAST_MINI = "리포트 파일을 열었어요 — 공유/브라우저에서 'PDF로 저장'하세요!";
+  var TOAST_LOGIN = "로그인 후 이용할 수 있는 콘텐츠입니다.";
+  var TOAST_PAID = "유료 플랜에서 이용할 수 있는 콘텐츠입니다.";
+
+  function pad2(n) { return (n < 10 ? "0" : "") + n; }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function qsa(root, sel) { return Array.prototype.slice.call(root.querySelectorAll(sel)); }
+
+  /* ---------- 출력 일시 · 파일명 (KST 기준) ---------- */
+  function kstNow() {
+    var d = new Date(Date.now() + 9 * 3600 * 1000);
+    var y = d.getUTCFullYear(), mo = pad2(d.getUTCMonth() + 1), da = pad2(d.getUTCDate());
+    return {
+      ymd: "" + y + mo + da,
+      label: y + "-" + mo + "-" + da + " " + pad2(d.getUTCHours()) + ":" + pad2(d.getUTCMinutes())
+    };
+  }
+  function cleanBase(s) {
+    return String(s == null ? "" : s).replace(/[\s\\\/:*?"<>|]+/g, "").replace(/\.+/g, "");
+  }
+  function fileName(fileBase) {
+    return "동월명리_" + cleanBase(fileBase || "리포트") + "_" + kstNow().ymd + ".pdf";
+  }
+
+  /* ---------- 📄 PDF 저장 버튼 ---------- */
+  function barHTML(target, opts) {
+    opts = opts || {};
+    var key = String(target == null ? "" : target).replace(/^panel-/, "");
+    if (key === "theme" && opts.sub && THEME_SUBS[opts.sub]) {
+      var s = THEME_SUBS[opts.sub];
+      return '<div class="dw-pdf-bar dw-pdf-subbar" data-pdf-subbar="' + esc(opts.sub) + '">' +
+        '<button type="button" class="dw-pdf-btn" data-pdf-target="panel-theme" data-pdf-sub="' + esc(opts.sub) + '" aria-label="' + esc(s.label) + ' 내용을 PDF로 저장" title="' + esc(s.label) + ' PDF 저장">' +
+        '<span class="dw-pdf-ico" aria-hidden="true">📄</span><span class="dw-pdf-lb">' + esc(s.label) + ' PDF</span></button></div>';
+    }
+    var meta = TABS[key];
+    if (!meta) return "";
+    var aria = meta.title + " 내용을 PDF로 저장";
+    return '<div class="dw-pdf-bar" data-pdf-bar="' + esc(key) + '">' +
+      '<button type="button" class="dw-pdf-btn" data-pdf-target="' + esc(meta.panel) + '" aria-label="' + esc(aria) + '" title="' + esc(aria) + '">' +
+      '<span class="dw-pdf-ico" aria-hidden="true">📄</span><span class="dw-pdf-lb">PDF 저장</span></button></div>';
+  }
+
+  /* ---------- 인쇄용 CSS (항상 밝은 종이 테마 · 오행 색 보존) ---------- */
+  var DOC_CSS = [
+    "/* 동월 명리사주풀이 · PDF 리포트(인쇄/파일) 공용 — 항상 밝은 종이 테마, 오행 색 보존 */",
+    ".dw-print-doc{--bg:#ffffff;--bg-2:#f6f2e8;--surface:#ffffff;--surface-2:#f8f4ea;--ink:#18202f;--ink-2:#37435a;--muted:#5b6475;--line:rgba(24,32,47,.18);--line-2:rgba(24,32,47,.09);--navy:#0f1930;--navy-2:#1a2946;--navy-ink:#f6efd9;--gold:#7a5a1c;--gold-2:#a8813a;--gold-line:rgba(150,115,50,.55);--gold-soft:#f4e7c5;--btn-bg:#101a30;--btn-ink:#f8f1dc;--shadow:0 0 0 rgba(0,0,0,0);--shadow-sm:0 0 0 rgba(0,0,0,0);--ok:#0b6b63;--warn:#a4491b;--info:#1d4ed8;--muted-tag:#5b6475;--track:#e6dfcd;background:#fff;color:var(--ink);font-family:var(--sans);line-height:1.55;max-width:860px;margin:0 auto;padding:4px 2px 8px;-webkit-print-color-adjust:exact;print-color-adjust:exact;color-adjust:exact}",
+    ".dw-print-doc,.dw-print-doc *{-webkit-print-color-adjust:exact;print-color-adjust:exact}",
+    ".dw-print-doc .card{box-shadow:none}",
+    ".dw-print-doc .dw-pdf-bar,.dw-print-doc .dw-pdf-subbar,.dw-print-doc .learn-sub,.dw-print-doc .nm-subtabs,.dw-print-doc .th-subtabs{display:none!important}",
+    ".dw-print-doc .panel{display:block!important;padding-top:0}",
+    ".dw-print-doc .learn-panel{display:block!important}",
+    ".dw-print-doc .nm-pane{display:none!important}",
+    ".dw-print-doc .nm-pane.on{display:block!important}",
+    ".dw-print-doc .cal-cell{cursor:default}",
+    ".dw-print-doc .cal-cell.dim{opacity:1!important;filter:none!important}",
+    ".dw-print-doc .dw-row{flex-wrap:wrap!important;overflow:visible!important;margin:0 0 10px!important}",
+    ".dw-print-doc .rcard-head{cursor:default}",
+    ".dw-print-doc .rcard.closed .rcard-body{display:flex!important}",
+    ".dw-print-doc .auth-gate{display:none!important}",
+    ".dw-print-doc .dw-print-lock{margin:8px 0;padding:10px 12px;border:1px dashed var(--gold-line);border-radius:12px;background:var(--gold-soft);font-size:12.5px;font-weight:700;color:var(--ink-2)}",
+    ".dw-print-doc img,.dw-print-doc svg{max-width:100%}",
+    ".dw-print-doc .dw-print-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:0 0 10px;margin:0 0 14px;border-bottom:2px solid var(--gold)}",
+    ".dw-print-doc .dw-ph-brand{display:flex;align-items:center;gap:9px}",
+    ".dw-print-doc .dw-ph-mark{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:18px;background:linear-gradient(135deg,#f4e0af,#b08a3e);color:#0c1526;flex:none}",
+    ".dw-print-doc .dw-ph-brand b{display:block;font-family:var(--serif);font-size:17px;letter-spacing:.04em;line-height:1.2}",
+    ".dw-print-doc .dw-ph-brand small{display:block;font-size:9.5px;letter-spacing:.14em;color:var(--muted)}",
+    ".dw-print-doc .dw-ph-meta{text-align:right}",
+    ".dw-print-doc .dw-ph-meta h1{margin:0;font-family:var(--serif);font-size:19px;color:var(--ink);line-height:1.3}",
+    ".dw-print-doc .dw-ph-meta span{display:block;font-size:11px;font-weight:700;color:var(--muted);margin-top:2px}",
+    ".dw-print-doc .dw-print-foot{margin-top:16px;padding-top:10px;border-top:1px solid var(--line);font-size:10.5px;color:var(--muted);line-height:1.6;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}",
+    "@media print{",
+    ".dw-print-doc{max-width:none;padding:0}",
+    ".dw-print-doc .card,.dw-print-doc .rcard,.dw-print-doc .lk-card,.dw-print-doc .cal-detail,.dw-print-doc .tk-item,.dw-print-doc .ms-card,.dw-print-doc .ms-sec,.dw-print-doc .nm-block,.dw-print-doc .nm-story,.dw-print-doc .lk-row,.dw-print-doc .sinsal-item,.dw-print-doc .ritem,.dw-print-doc .dw-card,.dw-print-doc .cal-tk-tile{break-inside:avoid;page-break-inside:avoid}",
+    ".dw-print-doc h2,.dw-print-doc h3,.dw-print-doc h4,.dw-print-doc .subhead{break-after:avoid;page-break-after:avoid}",
+    ".dw-print-doc .dw-print-head,.dw-print-doc .dw-print-foot{break-inside:avoid;page-break-inside:avoid}",
+    "}"
+  ].join("\n");
+
+  var PAGE_PRINT_CSS = [
+    "@page{size:A4;margin:14mm}",
+    "#dwPrintArea{display:none}",
+    "@media print{",
+    "html,body{background:#fff!important}",
+    "html body > *:not(#dwPrintArea){display:none!important}",
+    "html body > #dwPrintArea{display:block!important}",
+    "#dwPrintArea .dw-print-doc{max-width:none;padding:0}",
+    "}"
+  ].join("\n");
+
+  var STANDALONE_CSS = [
+    "@page{size:A4;margin:14mm}",
+    ".dw-print-body{margin:0!important;background:#f6f1e3!important;color:#18202f;font-family:var(--sans);-webkit-print-color-adjust:exact;print-color-adjust:exact}",
+    ".dw-print-body .dw-print-toolbar{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 14px;background:#0f1930;color:#f6efd9;font-size:12.5px;font-weight:700;line-height:1.45}",
+    ".dw-print-body .dw-print-toolbar button{min-height:40px;padding:0 16px;border-radius:999px;border:0;background:linear-gradient(135deg,#e2c077,#b08a3e);color:#0c1526;font-weight:900;font-size:13px;cursor:pointer;white-space:nowrap}",
+    ".dw-print-body .dw-print-doc{background:#fff;max-width:860px;margin:0 auto;padding:18px 14px 28px}",
+    "@media print{",
+    ".dw-print-body{background:#fff!important}",
+    ".dw-print-body .dw-print-toolbar{display:none!important}",
+    ".dw-print-body .dw-print-doc{max-width:none!important;padding:0!important}",
+    "}"
+  ].join("\n");
+
+  /* ---------- 인쇄용 클론 정리 ---------- */
+  /* PDF에서 뺄 것: 입력 폼·검색·탭 버튼·스크래치 캔버스·잠금 카드·조작 UI */
+  var DROP_SEL = [
+    "#inputCard", "#compatInputCard", "#nmHanja", ".ms-browse", ".si-act",
+    ".dw-pdf-bar", ".dw-pdf-subbar", ".learn-sub", ".nm-subtabs", ".th-subtabs",
+    "script", "noscript", "style", "link", "canvas",
+    ".seg", ".dr-chips", ".cal-filter", ".cal-arrow", ".cal-tap-guide",
+    ".tt-modes", ".tt-slider", ".tt-prog", ".tt-bar", ".tt-btns", ".tt-foil-tip",
+    ".tip-btn", ".chip-btn", ".nm-goto-row", ".hs-box", ".toast", ".modal", ".dw-print-toolbar",
+    ".nact", ".ms-act", ".input-actions", "[hidden]"
+  ].join(",");
+  /* 내용을 담고 있는 버튼은 글자 그대로 남기고 <div>로 바꾼다 (달력 날짜·대운 카드·설명 카드 머리) */
+  var CONTENT_BTN = ".cal-cell,.dw-card,.sw-item,.rcard-head,.tt-fan-card";
+
+  function toDiv(b) {
+    var d = document.createElement("div");
+    if (b.className) d.className = b.className;
+    d.innerHTML = b.innerHTML;
+    return d;
+  }
+
+  function sanitizeClone(clone, panelKey) {
+    /* 접힌 설명(<details>)은 전부 펼쳐서 PDF에 싣는다 */
+    qsa(clone, "details").forEach(function (d) { d.setAttribute("open", "open"); });
+    qsa(clone, ".rcard.closed").forEach(function (el) { el.classList.remove("closed"); });
+    qsa(clone, ".cal-cell.dim").forEach(function (el) { el.classList.remove("dim"); });
+    /* 성명학: 지금 보고 있는 서브 탭(① 이름 풀이 / ② 셀프 이름짓기)만 남긴다 */
+    if (panelKey === "name") {
+      var act = clone.querySelector(".nm-pane.on");
+      qsa(clone, ".nm-pane").forEach(function (p) { if (p !== act && p.parentNode) p.parentNode.removeChild(p); });
+    }
+    /* 폼 입력칸을 감싼 라벨은 통째로 제거 */
+    qsa(clone, "label").forEach(function (l) {
+      if (l.querySelector("input,select,textarea") && l.parentNode) l.parentNode.removeChild(l);
+    });
+    /* 내용 있는 버튼 → 정적 div */
+    qsa(clone, "button").forEach(function (b) {
+      if (b.matches && b.matches(CONTENT_BTN) && b.parentNode) b.parentNode.replaceChild(toDiv(b), b);
+    });
+    /* 선택 세그먼트(.seg)밖에 없는 입력 필드는 라벨까지 통째로 제거 */
+    qsa(clone, ".seg").forEach(function (s) {
+      var par = s.parentNode;
+      if (par && par.classList && par.classList.contains("field")) par.setAttribute("data-dw-drop", "1");
+    });
+    qsa(clone, "[data-dw-drop]").forEach(function (el) { if (el.parentNode) el.parentNode.removeChild(el); });
+    /* 조작 UI 제거 */
+    qsa(clone, DROP_SEL).forEach(function (el) { if (el.parentNode) el.parentNode.removeChild(el); });
+    /* 남은 버튼(동작 전용) 제거 */
+    qsa(clone, "button").forEach(function (b) { if (b.parentNode) b.parentNode.removeChild(b); });
+    /* 부분 잠금 카드(무료 회원의 유료 전용 영역)는 안내 문구로 대체 */
+    qsa(clone, ".auth-gate").forEach(function (g) {
+      if (!g.parentNode) return;
+      var d = document.createElement("div");
+      d.className = "dw-print-lock";
+      d.textContent = "🔒 유료 회원 전용 콘텐츠입니다.";
+      g.parentNode.replaceChild(d, g);
+    });
+    /* 남은 입력 요소 제거 */
+    qsa(clone, "input,select,textarea").forEach(function (el) { if (el.parentNode) el.parentNode.removeChild(el); });
+    /* 중복 id·비활성·인라인 핸들러 제거 (복제한 패널 자신의 id 포함) */
+    if (clone.removeAttribute) clone.removeAttribute("id");
+    qsa(clone, "[id]").forEach(function (el) { el.removeAttribute("id"); });
+    qsa(clone, "[disabled]").forEach(function (el) { el.removeAttribute("disabled"); });
+    qsa(clone, "[onclick],[onchange],[oninput],[onsubmit]").forEach(function (el) {
+      ["onclick", "onchange", "oninput", "onsubmit"].forEach(function (a) { el.removeAttribute(a); });
+    });
+    return clone;
+  }
+
+  /* ---------- 잠금(게이트) 판별 ---------- */
+  /* 패널 전체가 게이트(성명학·물상·테마운세)거나, 결과 영역이 게이트로 채워진 경우(만세력·궁합·일진·대운·내 명식) */
+  var GATE_HOST_IDS = ["resArea", "compatArea", "iljinArea", "dwArea", "savedList"];
+  function topGate(panel) {
+    if (!panel || !panel.children) return null;
+    var kids = panel.children, i;
+    for (i = 0; i < kids.length; i++) {
+      var k = kids[i];
+      if (k.classList && k.classList.contains("auth-gate")) return k;
+    }
+    for (i = 0; i < GATE_HOST_IDS.length; i++) {
+      var h = panel.querySelector("#" + GATE_HOST_IDS[i]);
+      if (h && h.firstElementChild && h.firstElementChild.classList && h.firstElementChild.classList.contains("auth-gate")) return h.firstElementChild;
+    }
+    return null;
+  }
+
+  /* ---------- 리포트 본문 만들기 ---------- */
+  function buildArticle(panelKey, titleLabel) {
+    var meta = TABS[panelKey];
+    if (!meta) return null;
+    var panel = document.getElementById(meta.panel);
+    if (!panel) return null;
+    var clone = panel.cloneNode(true);
+    sanitizeClone(clone, panelKey);
+    var text = String(clone.textContent || "").replace(/\s+/g, "");
+    var isEmpty = !!(clone.querySelector && clone.querySelector(".empty")) || text.length < 20;
+    var now = kstNow();
+    var html = '<article class="dw-print-doc" data-pdf-doc="' + esc(panelKey) + '">' +
+      '<header class="dw-print-head">' +
+        '<div class="dw-ph-brand"><span class="dw-ph-mark" aria-hidden="true">☯</span><div><b>동월 명리사주풀이</b><small>東月命理學 · DONGWOL MYEONGRIGAK</small></div></div>' +
+        '<div class="dw-ph-meta"><h1>' + esc(titleLabel) + '</h1><span>출력 일시 ' + esc(now.label) + ' (KST)</span></div>' +
+      '</header>' +
+      '<div class="dw-print-content">' + clone.outerHTML + '</div>' +
+      '<footer class="dw-print-foot"><span>동월 명리사주풀이 · https://a29438923-design.github.io/yeoncheon-scrap/dongwol-myeongri/</span><span>전통 명리 규칙에 기반한 참고·학습용 리포트입니다.</span></footer>' +
+      '</article>';
+    return { html: html, empty: isEmpty, text: text };
+  }
+
+  /* ---------- 환경 · 알림 ---------- */
+  function isMiniApp() {
+    try { return !!(document.documentElement && document.documentElement.hasAttribute("data-miniapp")); } catch (e) { return false; }
+  }
+  var _toastTimer = null;
+  function notify(msg) {
+    var extra = window.DWApp && window.DWApp.extra;
+    if (extra && typeof extra.toast === "function") { try { extra.toast(msg); return; } catch (e) {} }
+    var el = document.getElementById("dwToast");
+    if (!el) return;
+    el.textContent = msg;
+    if (el.classList) el.classList.add("on");
+    if (typeof setTimeout === "function") {
+      if (_toastTimer) clearTimeout(_toastTimer);
+      _toastTimer = setTimeout(function () { if (el.classList) el.classList.remove("on"); }, 2600);
+    }
+  }
+
+  /* ---------- 웹: 인쇄 창 → 'PDF로 저장' ---------- */
+  function ensurePrintStyle() {
+    if (typeof document === "undefined" || !document.createElement) return;
+    if (document.getElementById("dwPrintStyle")) return;
+    var st = document.createElement("style");
+    st.id = "dwPrintStyle";
+    st.textContent = DOC_CSS + "\n" + PAGE_PRINT_CSS;
+    (document.head || document.documentElement).appendChild(st);
+  }
+
+  function printHTML(articleHTML, filename) {
+    if (typeof window.print !== "function") return false;
+    var area = document.getElementById("dwPrintArea");
+    if (!area) {
+      area = document.createElement("div");
+      area.id = "dwPrintArea";
+      area.setAttribute("aria-hidden", "true");
+      document.body.appendChild(area);
+    }
+    area.innerHTML = articleHTML;
+    ensurePrintStyle();
+    var prevTitle = document.title;
+    var prevTheme = document.documentElement.getAttribute("data-theme");
+    var done = false;
+    function restore() {
+      if (done) return;
+      done = true;
+      document.title = prevTitle;
+      if (prevTheme != null) document.documentElement.setAttribute("data-theme", prevTheme);
+      var a = document.getElementById("dwPrintArea");
+      if (a && a.parentNode && a.parentNode.removeChild) a.parentNode.removeChild(a);
+    }
+    /* 인쇄는 항상 밝은 종이 테마로 */
+    document.documentElement.setAttribute("data-theme", "light");
+    document.title = String(filename).replace(/\.pdf$/i, "");
+    if (window.addEventListener) window.addEventListener("afterprint", restore);
+    try {
+      window.print();
+    } catch (e) {
+      restore();
+      return false;
+    }
+    /* afterprint가 오지 않는 브라우저(Safari 등) 대비 — print()가 돌아오면 잠시 뒤 원복 */
+    if (typeof setTimeout === "function") {
+      setTimeout(function () { restore(); }, 1500);
+    } else {
+      restore();
+    }
+    return true;
+  }
+
+  /* ---------- 미니앱/폴백: 자체 완결형 HTML 리포트 파일 ---------- */
+  function collectDocCSS() {
+    var out = [];
+    if (!document.querySelectorAll) return "";
+    var sts = document.querySelectorAll("style");
+    for (var i = 0; i < sts.length; i++) {
+      if (sts[i].id === "dwPrintStyle") continue;
+      out.push(sts[i].textContent || "");
+    }
+    return out.join("\n");
+  }
+  function standaloneHTML(articleHTML, filename, titleLabel) {
+    var css = (collectDocCSS() + "\n" + DOC_CSS + "\n" + STANDALONE_CSS).replace(/<\/style/gi, "<\\/style");
+    var t = String(filename || "동월명리_리포트").replace(/\.pdf$/i, "");
+    return '<!DOCTYPE html>\n<html lang="ko" data-theme="light">\n<head>\n<meta charset="UTF-8">\n<meta name="viewport" content="width=device-width, initial-scale=1.0">\n<title>' + esc(t) + '</title>\n<style>\n' + css + '\n</style>\n</head>\n<body class="dw-print-body">\n' +
+      '<div class="dw-print-toolbar"><span>🖨️ ' + esc(titleLabel || "동월 명리사주풀이") + ' 리포트 — 브라우저 공유/인쇄에서 “PDF로 저장”을 선택하세요.</span><button type="button" onclick="window.print()">📄 PDF로 저장 (인쇄)</button></div>\n' +
+      articleHTML + '\n</body>\n</html>';
+  }
+  function downloadHTML(filename, html) {
+    try {
+      var blob = new Blob([html], { type: "text/html;charset=utf-8" });
+      var U = window.URL || window.webkitURL;
+      var url = U.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      a.rel = "noopener";
+      a.style.display = "none";
+      document.body.appendChild(a);
+      a.click();
+      if (typeof setTimeout === "function") {
+        setTimeout(function () {
+          try { if (a.parentNode && a.parentNode.removeChild) a.parentNode.removeChild(a); } catch (e) {}
+          try { U.revokeObjectURL(url); } catch (e) {}
+        }, 4000);
+      }
+      return true;
+    } catch (e) { return false; }
+  }
+
+  /* ---------- 메인 진입: DWExportPDF(panelId, titleLabel, opts) ---------- */
+  function resolveTitle(panelKey, panel, opts) {
+    var meta = TABS[panelKey];
+    var out = { title: meta.title, fileBase: meta.file, sub: "" };
+    if (panelKey === "theme") {
+      var sub = (opts && opts.sub && THEME_SUBS[opts.sub]) ? opts.sub : "";
+      if (!sub) {
+        var onBtn = panel.querySelector("#themeSub button.on");
+        sub = (onBtn && onBtn.getAttribute("data-th")) || "luck";
+      }
+      out.sub = sub;
+      if (THEME_SUBS[sub]) {
+        out.title = "테마운세 · " + THEME_SUBS[sub].label;
+        if (opts && opts.sub) out.fileBase = THEME_SUBS[sub].file;
+      }
+    } else if (panelKey === "name") {
+      var onNm = panel.querySelector("#nameSub button.on");
+      var ns = (onNm && onNm.getAttribute("data-ns")) || "analyze";
+      out.title = "성명학 · " + (NAME_SUBS[ns] || NAME_SUBS.analyze);
+    }
+    return out;
+  }
+
+  function exportPanel(panelId, titleLabel, opts) {
+    opts = opts || {};
+    var key = String(panelId == null ? "" : panelId).replace(/^panel-/, "");
+    var meta = TABS[key];
+    if (!meta) { notify("내보낼 수 있는 탭이 아닙니다."); return false; }
+    var panel = document.getElementById(meta.panel);
+    if (!panel) { notify("내보낼 내용을 찾지 못했어요."); return false; }
+
+    /* 잠금 게이트 — 우회 금지, 안내만 */
+    var g = topGate(panel);
+    if (g) {
+      var extra = (window.DWApp && window.DWApp.extra) || null;
+      var logged = !!(extra && extra.isLogged && extra.isLogged());
+      var paid = !!(extra && extra.isPaid && extra.isPaid());
+      notify(logged && !paid ? TOAST_PAID : TOAST_LOGIN);
+      return false;
+    }
+
+    var rt = resolveTitle(key, panel, opts);
+    var title = titleLabel ? String(titleLabel) : rt.title;
+    var filename = fileName(rt.fileBase);
+    var built = buildArticle(key, title);
+    if (!built) { notify("내보낼 내용을 찾지 못했어요."); return false; }
+    if (built.empty) {
+      notify(key === "saved" ? "저장한 명식이 없어 내보낼 내용이 없어요." : key === "name" ? "먼저 풀이할 이름을 입력해 주세요." : "먼저 만세력 탭에서 생년월일시를 조회해 주세요.");
+      return false;
+    }
+
+    /* Pickle 미니앱(WebView) · 인쇄 불가 환경 → HTML 리포트 파일 자동 폴백 */
+    if (isMiniApp() || typeof window.print !== "function") {
+      var okDl = downloadHTML(filename.replace(/\.pdf$/i, ".html"), standaloneHTML(built.html, filename, title));
+      notify(okDl ? TOAST_MINI : "리포트 파일을 만들지 못했어요. 브라우저에서 다시 시도해 주세요.");
+      return okDl;
+    }
+    var ok = false;
+    try { ok = printHTML(built.html, filename); } catch (e) { ok = false; }
+    if (!ok) {
+      var ok2 = downloadHTML(filename.replace(/\.pdf$/i, ".html"), standaloneHTML(built.html, filename, title));
+      notify(ok2 ? TOAST_MINI : "PDF 창을 열지 못했어요.");
+      return ok2;
+    }
+    notify(TOAST_WEB);
+    return true;
+  }
+
+  /* ---------- 버튼 배치 · 클릭 위임 ---------- */
+  function onDocumentClick(e) {
+    var t = e && e.target && e.target.closest ? e.target.closest(".dw-pdf-btn") : null;
+    if (!t) return;
+    if (e.preventDefault) e.preventDefault();
+    var target = t.getAttribute("data-pdf-target");
+    var sub = t.getAttribute("data-pdf-sub") || "";
+    exportPanel(target, null, sub ? { sub: sub } : null);
+  }
+
+  function enhance() {
+    if (typeof document === "undefined") return;
+    ensurePrintStyle();
+    if (!document._dwPdfBound) {
+      document._dwPdfBound = true;
+      if (document.addEventListener) document.addEventListener("click", onDocumentClick, false);
+    }
+    /* 정적 패널 6개(만세력·궁합·일진·대운·세운·아카데미·내 명식) 맨 위에 버튼 배치 */
+    STATIC_TABS.forEach(function (k) {
+      var p = document.getElementById(TABS[k].panel);
+      if (!p || p.querySelector(".dw-pdf-bar[data-pdf-bar='" + k + "']")) return;
+      var bar = barHTML(k);
+      if (p.insertAdjacentHTML) p.insertAdjacentHTML("afterbegin", bar);
+      else p.innerHTML = bar + p.innerHTML;
+    });
+  }
+
+  /* ---------- 공개 API ---------- */
+  window.DWPDF = {
+    VERSION: "1.0.0",
+    TABS: TABS,
+    TAB_ORDER: TAB_ORDER,
+    THEME_SUBS: THEME_SUBS,
+    THEME_ORDER: THEME_ORDER,
+    NAME_SUBS: NAME_SUBS,
+    TOAST: { web: TOAST_WEB, mini: TOAST_MINI, login: TOAST_LOGIN, paid: TOAST_PAID },
+    DOC_CSS: DOC_CSS,
+    PAGE_PRINT_CSS: PAGE_PRINT_CSS,
+    STANDALONE_CSS: STANDALONE_CSS,
+    barHTML: barHTML,
+    fileName: fileName,
+    kstNow: kstNow,
+    sanitize: sanitizeClone,
+    topGate: topGate,
+    isMiniApp: isMiniApp,
+    enhance: enhance,
+    exportPanel: exportPanel,
+    printHTML: printHTML,
+    downloadHTML: downloadHTML,
+    standaloneHTML: standaloneHTML,
+    buildHTML: function (panelId, titleLabel, opts) {
+      var key = String(panelId == null ? "" : panelId).replace(/^panel-/, "");
+      var meta = TABS[key];
+      if (!meta) return "";
+      var panel = document.getElementById(meta.panel);
+      if (!panel) return "";
+      var rt = resolveTitle(key, panel, opts || {});
+      var b = buildArticle(key, titleLabel ? String(titleLabel) : rt.title);
+      return b ? b.html : "";
+    }
+  };
+  window.DWExportPDF = exportPanel;
+
+  /* ---------- 부팅: DWApp.mount 가 DOM을 그린 뒤 버튼 배치 ---------- */
+  function scheduleBoot() {
+    if (typeof setTimeout !== "function") return;
+    try { setTimeout(function () { enhance(); }, 0); } catch (e) {}
+  }
+  if (typeof document !== "undefined" && document.addEventListener) {
+    var rs = document.readyState;
+    if (rs === "complete" || rs === "interactive") scheduleBoot();
+    else document.addEventListener("DOMContentLoaded", scheduleBoot);
+  }
 })();
 
 </script>
