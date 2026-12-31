@@ -5606,8 +5606,10 @@ window.DW_HANJA_DB = [{"h":"김","c":"金","m":"쇠","s":8,"e":3,"g":"u","bul":f
         adv = "원국 오행이 고르게 갖춰져 있어 이름에 크게 기댈 필요가 없어요. 발음오행과 4격 수리를 중심으로 보세요.";
       } else if (cov >= 60) {
         adv = "이름의 " + weak.filter(function (e2) { return have[e2] > 0; }).map(function (e2) { return EK[e2]; }).join("·") + " 자원오행이 사주에서 부족한 " + weak.slice(0, 2).map(function (e2) { return EK[e2]; }).join("·") + " 기운을 잘 채워 줍니다.";
+      } else if (cov >= 40) {
+        adv = "사주에서 부족한 " + weak.slice(0, 2).map(function (e2) { return EK[e2] + "(" + res.count8[e2] + "개)"; }).join("·") + " 기운을 이름의 자원오행이 절반 정도 채워 줍니다. 자원오행이 " + weak.slice(0, 2).map(function (e2) { return EK[e2]; }).join("·") + "인 한자를 더하면 점수가 더 올라갑니다.";
       } else {
-        adv = "사주는 " + weak.slice(0, 2).map(function (e2) { return EK[e2] + "(" + res.count8[e2] + "개)"; }).join("·") + "가 부족한데 이름의 자원오행이 그 기운을 덜 채워요. 자원오행이 " + weak.slice(0, 2).map(function (e2) { return EK[e2]; }).join("·") + "인 한자로 바꾸면 점수가 올라갑니다.";
+        adv = "사주에서 부족한 " + weak.slice(0, 2).map(function (e2) { return EK[e2] + "(" + res.count8[e2] + "개)"; }).join("·") + " 기운을 이름의 자원오행이 거의 채우지 못해요. 자원오행이 " + weak.slice(0, 2).map(function (e2) { return EK[e2]; }).join("·") + "인 한자로 바꾸면 점수가 올라갑니다.";
       }
       out = { cov: cov, weak: weak, targets: targets, advice: adv, have: have, needSum: needSum, got: got };
     }
