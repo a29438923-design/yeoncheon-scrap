@@ -6196,7 +6196,7 @@ var DWMyeongri = (function () {
     var h = '<div class="card"><h3>길일 · 택일 <small>향후 30일 · 내 명식 기준</small></h3>' +
       '<div class="seg th-purpose" id="thPurpose">' + PURPOSES.map(function (p) { return '<button type="button" data-p="' + p.key + '"' + (p.key === cur.key ? ' class="on"' : '') + '>' + p.emoji + ' ' + p.label + '</button>'; }).join("") + '</div>' +
       '<p class="hint" style="margin-top:8px"><b>' + cur.emoji + ' ' + cur.label + '</b> — ' + esc(cur.desc) + '. 내 일간·일지와 그날의 간지(십신·합충)·부족 오행으로 점수를 매겼어요.</p>' +
-      '<div class="subhead">📅 월간 길일 달력</div>' + C.html +
+      '<div class="subhead">📅 택일 만세력 달력</div>' + C.html +
       '<div class="subhead">🏆 추천 길일 Top 5</div><div class="tk-list">';
     R.top.forEach(function (t, i) {
       var inf = t.info;
