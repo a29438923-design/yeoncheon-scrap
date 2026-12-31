@@ -9444,7 +9444,9 @@ window.DW_HANJA_CURATED_N = 450;
 
   function ensureDirectState() {
     var c = ex.name.create;
-    if (!c.d) c.d = { sur: "", given: "", gender: "u", mood: "all", needAuto: true, need: [], mode: "auto", last: null, fromSearch: "" };
+    if (!c.d) c.d = { sur: "", surHanja: "", given: "", givenHanja: "", gender: "u", mood: "all", needAuto: true, need: [], mode: "auto", last: null, fromSearch: "" };
+    if (c.d.surHanja == null) c.d.surHanja = "";
+    if (c.d.givenHanja == null) c.d.givenHanja = "";
     if (!c.d.sur) c.d.sur = c.surName || "김";
     return c.d;
   }
@@ -9452,16 +9454,18 @@ window.DW_HANJA_CURATED_N = 450;
   function directFormHTML(res) {
     var d = ensureDirectState();
     var h = '<div class="card nc-direct">' +
-      '<h3>✍️ 직접 이름 넣어서 채점하기 <small>한글·한자 섞어도 OK (예: 김서윤 · 金瑞潤 · 다온)</small></h3>' +
-      '<p class="hint" style="margin:0 0 10px">성과 이름을 직접 넣고 <b>이 이름 채점·풀이하기</b>를 누르면 점수표와 <b>✨ 이름 총평 스토리</b>가 바로 나옵니다. 순우리말 이름(하늘·다온·윤슬 등)은 자동으로 순우리말 풀이로 바뀌어요.</p>' +
+      '<h3>✍️ 직접 이름 넣어서 채점하기 <small>한글 · 한자 칸을 나눠 나란히 입력 (예: 김 / 金 · 서윤 / 瑞潤)</small></h3>' +
+      '<p class="hint" style="margin:0 0 10px">한글과 한자를 칸을 나눠 함께 적고 <b>이 이름 채점·풀이하기</b>를 누르면 점수표와 <b>✨ 이름 총평 스토리</b>가 바로 나옵니다. 순우리말 이름(하늘·다온·윤슬 등)은 한자 칸을 비워 두면 자동으로 순우리말 풀이로 바뀌어요.</p>' +
       '<div class="nc-d-mode seg" id="ncDMode" role="group" aria-label="이름 종류">' +
         '<button type="button" data-v="auto"' + (d.mode === "auto" ? ' class="on"' : '') + '>자동 감지</button>' +
         '<button type="button" data-v="hanja"' + (d.mode === "hanja" ? ' class="on"' : '') + '>한자 이름</button>' +
         '<button type="button" data-v="pure"' + (d.mode === "pure" ? ' class="on"' : '') + '>🌿 순우리말</button>' +
       '</div>' +
       '<div class="form-grid" style="margin-top:8px">' +
-        '<label class="field"><span>성 (한글/한자)</span><input id="ncDSur" type="text" maxlength="4" value="' + esc(d.sur) + '" placeholder="김 / 金 / 남궁" autocomplete="off"></label>' +
-        '<label class="field"><span>이름 (한글/한자)</span><input id="ncDGiven" type="text" maxlength="4" value="' + esc(d.given) + '" placeholder="서윤 / 瑞潤 / 다온" autocomplete="off"></label>' +
+        '<label class="field"><span>성 (한글)</span><input id="ncDSur" type="text" maxlength="2" value="' + esc(d.sur) + '" placeholder="김 / 남궁" autocomplete="off"></label>' +
+        '<label class="field"><span>성 (한자)</span><input id="ncDSurH" type="text" maxlength="2" value="' + esc(d.surHanja) + '" placeholder="金 (선택)" autocomplete="off"></label>' +
+        '<label class="field"><span>이름 (한글)</span><input id="ncDGiven" type="text" maxlength="2" value="' + esc(d.given) + '" placeholder="서윤 / 다온" autocomplete="off"></label>' +
+        '<label class="field"><span>이름 (한자)</span><input id="ncDGivenH" type="text" maxlength="2" value="' + esc(d.givenHanja) + '" placeholder="瑞潤 (선택)" autocomplete="off"></label>' +
       '</div>' +
       '<div class="form-grid" style="margin-top:8px">' +
         '<div class="field"><span>성별</span><div class="seg" id="ncDGender">' +
@@ -9483,10 +9487,29 @@ window.DW_HANJA_CURATED_N = 450;
     return h;
   }
 
+  function mergeHanjaIntoPart(base, extraH) {
+    var eh = String(extraH || "").replace(/\s+/g, "");
+    if (!eh) return base;
+    var p = parseMixedPart(eh);
+    if (!p.ok) return p;
+    var out = { ok: true, text: base.text, hanja: base.hanja.slice(), anyHanja: base.anyHanja };
+    for (var i = 0; i < p.hanja.length; i++) {
+      if (p.hanja[i] && i < out.hanja.length) {
+        out.hanja[i] = p.hanja[i];
+        out.anyHanja = true;
+      }
+    }
+    return out;
+  }
+
   function directResolve() {
     var d = ensureDirectState();
     var a = app(); var res = a ? a.getRes() : null;
     var sur = parseMixedPart(d.sur), giv = parseMixedPart(d.given);
+    if (!sur.ok) return { ok: false, error: sur.error };
+    if (!giv.ok) return { ok: false, error: giv.error };
+    sur = mergeHanjaIntoPart(sur, d.surHanja);
+    giv = mergeHanjaIntoPart(giv, d.givenHanja);
     if (!sur.ok) return { ok: false, error: sur.error };
     if (!giv.ok) return { ok: false, error: giv.error };
     if (!/^[가-힣]{1,2}$/.test(sur.text)) return { ok: false, error: "성은 한글 1~2자로 넣어 주세요 (예: 김, 남궁)." };
@@ -9538,20 +9561,25 @@ window.DW_HANJA_CURATED_N = 450;
     });
   }
 
-  /* ② 사전 [선택] → 직접 입력칸의 같은 음 글자를 한자로 바꿔 넣기 */
+  /* ② 사전 [선택] → 한자 칸에 채워 넣고 한글 칸은 그대로 유지 */
   function pickDirectHanja(x) {
     var d = ensureDirectState();
-    var sur = parseMixedPart(d.sur), giv = parseMixedPart(d.given);
+    var sur = mergeHanjaIntoPart(parseMixedPart(d.sur), d.surHanja);
+    var giv = mergeHanjaIntoPart(parseMixedPart(d.given), d.givenHanja);
     var hit = false;
-    /* 이름칸(뒤 글자부터) 우선, 다음 성칸 — 같은 음의 빈 자리 한 곳에만 넣는다 */
-    if (giv.ok && gotHanjaSlot(giv, x)) { d.given = rebuildMixed(giv); hit = true; }
-    else if (sur.ok && gotHanjaSlot(sur, x)) { d.sur = rebuildMixed(sur); hit = true; }
+    function toHanjaStr(part) {
+      var s = "";
+      for (var i = 0; i < part.hanja.length; i++) s += part.hanja[i] ? part.hanja[i].c : "";
+      return s;
+    }
+    if (giv.ok && gotHanjaSlot(giv, x)) { d.givenHanja = toHanjaStr(giv); hit = true; }
+    else if (sur.ok && gotHanjaSlot(sur, x)) { d.surHanja = toHanjaStr(sur); hit = true; }
     if (!hit) {
       var a = app(); if (a && a.toast) a.toast("성·이름에 음이 '" + x.h + "'인 빈 글자 자리가 없어요 — 먼저 한글로 이름을 넣어 주세요");
       return;
     }
     var panel = $("panel-name"); if (panel) renderName(panel);
-    var a2 = app(); if (a2 && a2.toast) a2.toast(x.c + "(" + x.m + ")를 넣었어요");
+    var a2 = app(); if (a2 && a2.toast) a2.toast(x.c + "(" + x.m + ")를 한자 칸에 넣었어요");
   }
   function gotHanjaSlot(part, x) {
     if (!part || !part.ok) return false;
@@ -9573,12 +9601,13 @@ window.DW_HANJA_CURATED_N = 450;
   function bindDirectPanel(root) {
     root = root || document;
     var d = ensureDirectState();
-    var sur = root.querySelector("#ncDSur"), giv = root.querySelector("#ncDGiven");
-    function bindIme(inp, field) {
+    var sur = root.querySelector("#ncDSur"), surH = root.querySelector("#ncDSurH");
+    var giv = root.querySelector("#ncDGiven"), givH = root.querySelector("#ncDGivenH");
+    function bindIme(inp, field, maxLen) {
       if (!inp) return;
       var composing = false;
       var apply = function () {
-        var v = inp.value.replace(/\s+/g, "").slice(0, 4);
+        var v = inp.value.replace(/\s+/g, "").slice(0, maxLen || 2);
         if (v !== inp.value) inp.value = v;
         d[field] = v;
       };
@@ -9587,7 +9616,8 @@ window.DW_HANJA_CURATED_N = 450;
       inp.addEventListener("input", function (e) { if (composing || (e && e.isComposing)) return; apply(); });
       inp.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); var g = root.querySelector("#ncDGo"); if (g) g.click(); } });
     }
-    bindIme(sur, "sur"); bindIme(giv, "given");
+    bindIme(sur, "sur", 2); bindIme(surH, "surHanja", 2);
+    bindIme(giv, "given", 2); bindIme(givH, "givenHanja", 2);
     var modeBar = root.querySelector("#ncDMode");
     if (modeBar) Array.prototype.forEach.call(modeBar.querySelectorAll("button"), function (b) {
       b.addEventListener("click", function () {
