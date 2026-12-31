@@ -5793,7 +5793,7 @@ window.DW_HANJA_CURATED_N = 450;
     }
     var sug = pureKoreanLookup(chars.slice(surnameLen).join(""));
     var h = '<div class="nm-hja-wrap">';
-    if (sug) h += '<div class="pk-suggest">🌿 ‘' + esc(sug.word) + '’은(는) 순우리말 이름이에요 <button type="button" class="btn ghost sm" id="nmPureGo">순우리말로 풀이하기 →</button></div>';
+    if (sug) h += '<div class="pk-suggest">🌿 ‘' + esc(sug.word) + '’' + msJosa(sug.word, "은", "는") + ' 순우리말 이름이에요 <button type="button" class="btn ghost sm" id="nmPureGo">순우리말로 풀이하기 →</button></div>';
 
     chars.forEach(function (ch, i) {
       var isS = i < surnameLen;
