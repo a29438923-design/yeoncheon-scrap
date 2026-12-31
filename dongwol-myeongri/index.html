@@ -913,12 +913,19 @@ html[data-theme="dark"] .dr-badge.d-sim{color:#9dc4f0}
 .ms-gz em{font-style:normal;color:var(--ec)}
 @media(max-width:640px){.dw-app .tabbar button{min-height:38px;font-size:11.5px;padding:0 2px}}
 
-/* ============ 길일 월간 달력 (테마운세 · 택일) ============ */
+/* ============ 택일 만세력 달력 (테마운세 · 길일) ============ */
 .cal-wrap{margin-top:2px}
 .cal-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 0 8px}
 .cal-arrow{flex:none;min-height:40px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);font-weight:800;font-size:12.5px;font-family:inherit;cursor:pointer;white-space:nowrap}
 .cal-arrow:active{transform:scale(.96)}
 .cal-title{font-family:var(--serif);font-size:17px;font-weight:900;color:var(--ink);letter-spacing:-.01em;text-align:center;white-space:nowrap}
+.cal-filter{display:flex;gap:4px;margin:0 0 8px;padding:0 0 1px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.cal-filter::-webkit-scrollbar{display:none}
+.cal-filter button{flex:1 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:3px;min-height:36px;padding:0 8px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface-2);color:var(--ink-2);font-family:inherit;font-size:11.5px;font-weight:800;white-space:nowrap;cursor:pointer}
+.cal-filter button small{font-size:10px;font-weight:700;color:var(--muted)}
+.cal-filter button.on{background:linear-gradient(135deg,#e2c077,#b08a3e);border-color:transparent;color:#141c2e}
+.cal-filter button.on small{color:#141c2e;opacity:.78}
+.cal-filter button:active{transform:scale(.97)}
 .cal-dow{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;margin-bottom:4px}
 .cal-dow span{text-align:center;font-size:11px;font-weight:800;color:var(--muted);padding:2px 0}
 .cal-dow span.sun{color:#b43a2e}
@@ -926,41 +933,73 @@ html[data-theme="dark"] .dr-badge.d-sim{color:#9dc4f0}
 html[data-theme="dark"] .cal-dow span.sun{color:#ff9a8f}
 html[data-theme="dark"] .cal-dow span.sat{color:#93b4ff}
 .cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
-.cal-blank{min-height:56px}
-.cal-cell{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;min-width:0;min-height:56px;padding:3px 1px;border-radius:10px;border:1.5px solid var(--line-2);background:var(--surface-2);color:var(--ink);cursor:pointer;font-family:inherit;line-height:1.12;-webkit-appearance:none;appearance:none}
-.cal-cell .cal-d{font-size:14.5px;font-weight:900}
-.cal-cell .cal-gz{font-size:9.5px;font-weight:800;color:var(--ec);letter-spacing:-.03em;white-space:nowrap}
+.cal-blank{min-height:68px}
+.cal-cell{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-width:0;min-height:68px;padding:4px 1px 3px;border-radius:10px;border:1.5px solid var(--line-2);background:var(--surface-2);color:var(--ink);cursor:pointer;font-family:inherit;line-height:1.08;-webkit-appearance:none;appearance:none;overflow:hidden;transition:opacity .15s ease}
+.cal-cell .cal-d{display:inline-flex;align-items:baseline;gap:2px;font-size:14.5px;font-weight:900;line-height:1.05}
+.cal-cell .cal-sc{font-style:normal;font-size:8.5px;font-weight:800;color:var(--muted);letter-spacing:-.02em}
+.cal-cell .cal-lu{font-size:8px;font-weight:700;color:var(--muted);white-space:nowrap;letter-spacing:-.04em;line-height:1.15}
+.cal-cell .cal-lu.lu1{color:#b43a2e;font-weight:900}
+.cal-cell .cal-lu.lu15{color:var(--gold);font-weight:900}
+html[data-theme="dark"] .cal-cell .cal-lu.lu1{color:#ff9a8f}
+.cal-cell .cal-gz{font-size:9.5px;font-weight:800;color:var(--ec);letter-spacing:-.03em;white-space:nowrap;line-height:1.15}
 .cal-cell .cal-gz i{font-style:normal;color:var(--ec)}
-.cal-cell .cal-sc{display:inline-flex;align-items:center;gap:2px;font-size:10px;font-weight:800;color:var(--muted)}
-.cal-cell .cal-sc em{font-style:normal;font-size:9px;font-weight:900;padding:0 3px;border-radius:4px;line-height:1.35}
+.cal-cell .cal-term{position:absolute;top:2px;right:3px;font-size:7.5px;font-weight:900;color:#1f7a4f;background:rgba(46,158,107,.14);border-radius:4px;padding:0 2px;line-height:1.4;white-space:nowrap}
+html[data-theme="dark"] .cal-cell .cal-term{color:#7ee0b0;background:rgba(46,158,107,.24)}
+.cal-cell .cal-bd{display:inline-flex;align-items:center;justify-content:center;gap:1px;min-height:11px;line-height:1}
+.cal-cell .cal-bd i{font-style:normal;font-size:7.5px;font-weight:900;line-height:1.3;border-radius:4px;padding:0 2px;white-space:nowrap}
+.cal-bd-h{background:linear-gradient(135deg,#f6dc94,#c99b3f);color:#241806;box-shadow:0 0 0 1px rgba(201,155,63,.55) inset}
+.cal-bd-hw.hwang{color:#8a6520;background:rgba(226,192,119,.22);border:1px solid rgba(176,138,62,.45)}
+.cal-bd-hw.heuk{color:var(--muted);background:rgba(91,100,117,.10);border:1px solid var(--line)}
+.cal-bd-jik{color:var(--ink-2);border:1px solid var(--line);background:var(--surface)}
+.cal-bd-jik.r-g{color:#1f7a4f;border-color:rgba(46,158,107,.5);background:rgba(46,158,107,.12)}
+.cal-bd-jik.r-j{color:#b43a2e;border-color:rgba(180,58,46,.45);background:rgba(180,58,46,.08)}
+html[data-theme="dark"] .cal-bd-hw.hwang{color:#f2d68a}
+html[data-theme="dark"] .cal-bd-jik.r-g{color:#7ee0b0}
+html[data-theme="dark"] .cal-bd-jik.r-j{color:#ff9a8f}
 .cal-cell.gil{border-color:rgba(46,158,107,.55);background:linear-gradient(160deg,rgba(46,158,107,.16),rgba(226,192,119,.14))}
 .cal-cell.gil .cal-sc{color:#1f7a4f}
-.cal-cell.gil .cal-sc em{color:#1f7a4f;background:rgba(46,158,107,.18)}
 .cal-cell.ju{border-color:rgba(180,58,46,.45);background:rgba(180,58,46,.08)}
 .cal-cell.ju .cal-sc{color:#b43a2e}
-.cal-cell.ju .cal-sc em{color:#b43a2e;background:rgba(180,58,46,.14)}
 html[data-theme="dark"] .cal-cell.gil{border-color:rgba(126,224,176,.55);background:linear-gradient(160deg,rgba(46,158,107,.24),rgba(226,192,119,.10))}
-html[data-theme="dark"] .cal-cell.gil .cal-sc,html[data-theme="dark"] .cal-cell.gil .cal-sc em{color:#7ee0b0}
+html[data-theme="dark"] .cal-cell.gil .cal-sc{color:#7ee0b0}
 html[data-theme="dark"] .cal-cell.ju{border-color:rgba(255,154,143,.5);background:rgba(180,58,46,.18)}
-html[data-theme="dark"] .cal-cell.ju .cal-sc,html[data-theme="dark"] .cal-cell.ju .cal-sc em{color:#ff9a8f}
+html[data-theme="dark"] .cal-cell.ju .cal-sc{color:#ff9a8f}
+.cal-cell.dim{opacity:.24}
+.cal-cell.dim.sel{opacity:.6}
 .cal-cell.today{box-shadow:0 0 0 2px var(--gold-2)}
 .cal-cell.sel{box-shadow:0 0 0 2.5px var(--ink);transform:translateY(-1px);z-index:1}
 .cal-cell.today.sel{box-shadow:0 0 0 2px var(--gold-2),0 0 0 4px var(--ink)}
 .cal-cell:active{transform:scale(.96)}
-.cal-legend{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin:8px 0 0;font-size:11px;font-weight:700;color:var(--muted)}
-.cal-legend span{display:inline-flex;align-items:center;gap:4px}
-.cal-lg{display:inline-block;width:11px;height:11px;border-radius:3px;border:1.5px solid var(--line)}
+@media(max-width:400px){
+  .cal-cell{min-height:66px;padding:3px 0 2px}
+  .cal-blank{min-height:66px}
+  .cal-cell .cal-d{font-size:13.5px}
+  .cal-cell .cal-sc{font-size:8px}
+  .cal-cell .cal-lu{font-size:7.5px}
+  .cal-cell .cal-bd i{font-size:7px;padding:0 1.5px}
+}
+.cal-legend{display:flex;flex-wrap:wrap;align-items:center;gap:4px 9px;margin:8px 0 0;font-size:10.5px;font-weight:700;color:var(--muted)}
+.cal-legend span{display:inline-flex;align-items:center;gap:3px}
+.cal-lg{display:inline-block;width:11px;height:11px;border-radius:3px;border:1.5px solid var(--line);flex:none}
 .cal-lg.gil{background:rgba(46,158,107,.55);border-color:rgba(46,158,107,.85)}
 .cal-lg.neu{background:var(--surface-2)}
 .cal-lg.ju{background:rgba(180,58,46,.45);border-color:rgba(180,58,46,.75)}
-.cal-lg.today{background:transparent;border:2px solid var(--gold-2)}
+.cal-lg.today{background:transparent;border:2px solid var(--gold-2);border-radius:999px}
+.cal-lg-hand,.cal-lg-hw,.cal-lg-jik{display:inline-flex;align-items:center;justify-content:center;font-style:normal;font-size:9px;font-weight:900;line-height:1;border-radius:4px;padding:1px 3px;white-space:nowrap;flex:none}
+.cal-lg-hand{background:linear-gradient(135deg,#f6dc94,#c99b3f);color:#241806}
+.cal-lg-hw{color:#8a6520;background:rgba(226,192,119,.22);border:1px solid rgba(176,138,62,.45)}
+.cal-lg-hw.heuk{color:var(--muted);background:rgba(91,100,117,.10);border:1px solid var(--line)}
+.cal-lg-jik{color:var(--ink-2);border:1px solid var(--line);background:var(--surface)}
+html[data-theme="dark"] .cal-lg-hw{color:#f2d68a}
 .cal-lg-hint{margin-left:auto;font-weight:600}
 .cal-detail{margin-top:10px;padding:12px;border-radius:14px;border:1.5px solid var(--gold-line);background:linear-gradient(160deg,var(--gold-soft),var(--surface-2))}
 .cal-dt-hd{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.cal-dt-hd>div{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;flex:1 1 auto;min-width:0}
+.cal-dt-hd>div{display:flex;align-items:center;gap:5px 6px;flex-wrap:wrap;flex:1 1 auto;min-width:0}
 .cal-dt-hd b{font-size:15.5px;font-weight:900;color:var(--ink)}
-.cal-dt-gz{display:inline-flex;gap:4px}
-.cal-dt-gz i{font-style:normal;font-size:12px;font-weight:900;color:var(--ec);background:var(--ebg);border:1px solid var(--ebd);border-radius:7px;padding:1px 6px;white-space:nowrap}
+.cal-dt-lu{font-size:11.5px;font-weight:800;color:var(--ink-2);white-space:nowrap}
+.cal-dt-gz{display:inline-flex;gap:4px;flex-wrap:wrap}
+.cal-dt-gz i{font-style:normal;font-size:11.5px;font-weight:900;color:var(--ec);background:var(--ebg);border:1px solid var(--ebd);border-radius:7px;padding:1px 6px;white-space:nowrap}
+.cal-dt-gz i:last-child{color:var(--gold);background:var(--gold-soft);border-color:var(--gold-line)}
 .cal-tag2{font-size:10.5px;font-weight:900;padding:2px 8px;border-radius:999px;border:1px solid var(--line);white-space:nowrap}
 .cal-tag2.gil{color:#1f7a4f;border-color:rgba(46,158,107,.5);background:rgba(46,158,107,.12)}
 .cal-tag2.ju{color:#b43a2e;border-color:rgba(180,58,46,.45);background:rgba(180,58,46,.09)}
@@ -969,8 +1008,19 @@ html[data-theme="dark"] .cal-tag2.gil{color:#7ee0b0}
 html[data-theme="dark"] .cal-tag2.ju{color:#ff9a8f}
 .cal-dt-sc{margin-left:auto;font-family:var(--serif);font-size:20px;font-weight:900;color:var(--gold);white-space:nowrap}
 .cal-dt-sc small{font-size:10px;font-weight:800;margin-left:1px}
-.cal-dt-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:9px}
-@media(max-width:420px){.cal-dt-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cal-tk-hd,.cal-dt-sub{margin:10px 0 5px;font-size:10.5px;font-weight:900;color:var(--gold);letter-spacing:.01em}
+.cal-tk-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+@media(min-width:760px){.cal-tk-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.cal-tk-tile{padding:8px 9px;border-radius:11px;border:1px solid var(--line-2);background:var(--surface);min-width:0}
+.cal-tk-tile.t-hand{border-color:var(--gold-line);background:linear-gradient(150deg,var(--gold-soft),var(--surface))}
+.cal-tk-tile.t-hwang,.cal-tk-tile.t-gil{border-color:rgba(46,158,107,.42)}
+.cal-tk-tile.t-ju,.cal-tk-tile.t-heuk{border-color:rgba(180,58,46,.28)}
+.cal-tk-tile.t-dir{grid-column:1/-1}
+.cal-tk-tile span{display:block;font-size:10px;font-weight:800;color:var(--muted)}
+.cal-tk-tile b{display:block;font-size:12.5px;font-weight:900;color:var(--ink);line-height:1.35;word-break:keep-all;margin-top:1px}
+.cal-tk-tile small{display:block;font-size:10.5px;font-weight:600;color:var(--ink-2);line-height:1.42;margin-top:2px;word-break:keep-all}
+.cal-dt-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:2px}
+@media(max-width:420px){.cal-dt-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}}
 .cal-dt-grid>div{padding:7px 8px;border-radius:10px;border:1px solid var(--line-2);background:var(--surface);min-width:0}
 .cal-dt-grid span{display:block;font-size:10.5px;font-weight:800;color:var(--muted)}
 .cal-dt-grid b{display:block;font-size:13px;font-weight:900;color:var(--ink)}
@@ -984,6 +1034,15 @@ html[data-theme="dark"] .cal-tag2.ju{color:#ff9a8f}
 html[data-theme="dark"] .cal-rc.good{color:#7ee0b0}
 html[data-theme="dark"] .cal-rc.bad{color:#ff9a8f}
 .cal-why{font-style:normal;font-size:11px;font-weight:700;color:var(--ink-2);padding:2px 7px;border-radius:8px;border:1px solid var(--line);background:var(--surface)}
+/* Top 5 추천 길일 — 전통 택일 칩 */
+.tk-trad{display:flex;flex-wrap:wrap;gap:3px;margin:3px 0 2px}
+.tk-chip{font-style:normal;font-size:10px;font-weight:800;color:var(--ink-2);border:1px solid var(--line);background:var(--surface);border-radius:6px;padding:1px 5px;white-space:nowrap;line-height:1.45}
+.tk-chip.gold{background:linear-gradient(135deg,#f6dc94,#c99b3f);color:#241806;border-color:transparent}
+.tk-chip.hwang{color:#8a6520;border-color:var(--gold-line);background:var(--gold-soft)}
+.tk-chip.heuk{color:var(--muted)}
+.tk-chip.term{color:#1f7a4f;border-color:rgba(46,158,107,.4)}
+html[data-theme="dark"] .tk-chip.hwang{color:#f2d68a}
+html[data-theme="dark"] .tk-chip.term{color:#7ee0b0}
 
 /* ============ 꿈해몽 조합 해석 카드 ============ */
 .dr-count small{font-weight:600;font-size:10.5px;color:var(--muted);margin-left:3px}
@@ -6029,6 +6088,22 @@ var DWMyeongri = (function () {
       if (ze !== de && res.count8[ze] <= 1) { sc += 2; reasons.push('부족한 ' + EK[ze] + ' 기운 보충'); }
     }
     if (P.bz.indexOf(info.dayZhi) >= 0) { sc += P.bzBonus; reasons.push(P.bzNote); }
+    /* 정통 택일 가점 — 손 없는 날 · 황도일 · 건제 12직 · 28수 */
+    var tk = null;
+    try { tk = taekilInfo(info.y, info.m, info.d); } catch (e) { tk = null; }
+    if (tk && P.key) {
+      var jsc = JIK_SCORE[P.key] ? JIK_SCORE[P.key][tk.jik] : 0;
+      if (jsc) { sc += jsc; reasons.push('12직 ' + tk.jikHan + '(' + tk.jikKr + ') — ' + JIK_MEAN[tk.jik] + (jsc < 0 ? ' 주의' : '')); }
+      if (tk.hand) {
+        var hsc = P.key === 'move' ? 6 : P.key === 'startup' ? 3 : P.key === 'contract' ? 1 : 0;
+        sc += hsc;
+        if (P.key === 'move' || P.key === 'startup') reasons.push('손 없는 날 — 어느 방향에도 손이 없음');
+      }
+      if (tk.hwangdo) { sc += 3; reasons.push('황도일(' + tk.hwangName + ') — ' + HWANG_DESC[tk.hwang]); }
+      else sc -= 1;
+      if (tk.su28[5] === 2) { sc += 2; reasons.push(tk.su28[0] + '수(' + tk.su28[1] + ') — 길한 별'); }
+      else if (tk.su28[5] === 0) { sc -= 2; reasons.push(tk.su28[0] + '수(' + tk.su28[1] + ') — 흉한 별 주의'); }
+    }
     if (!reasons.length) reasons.push('무난한 중립일 — 큰 기복 없는 날');
     sc = Math.max(5, Math.min(98, Math.round(sc)));
     return { score: sc, reasons: reasons };
@@ -6061,6 +6136,202 @@ var DWMyeongri = (function () {
   /* ---------- 길일·택일 월간 달력 ---------- */
   var CAL_GIL_MIN = 65, CAL_JU_MAX = 44;
   var DOW_KR = ["일", "월", "화", "수", "목", "금", "토"];
+
+  /* ============================================================
+     정통 택일 만세력 엔진
+     ① 손 없는 날(음력 끝자리 9·0)  ② 건제 12직  ③ 황도·흑도 12신
+     ④ 28수(二十八宿)  ⑤ 24절기(절 + 중기)  ⑥ 대장군방·삼살방
+     ※ 택일의 절기 월지는 날짜 단위(절입일 = 새 달)로 셈한다.
+     ============================================================ */
+  var JIK_HAN = ["建", "除", "滿", "平", "定", "執", "破", "危", "成", "收", "開", "閉"];
+  var JIK_KR = ["건", "제", "만", "평", "정", "집", "파", "위", "성", "수", "개", "폐"];
+  var JIK_MEAN = ["그달 기운이 서는 날", "묵은 것을 덜어 내는 날", "가득 차는 날", "고르게 펴는 날", "자리를 정하는 날", "붙잡아 지키는 날", "깨지는 날(월파)", "위태로움을 삼가는 날", "이루는 날", "거두어들이는 날", "열리는 날", "닫히는 날"];
+  var JIK_GOOD = ["출행·취임·면담·계획 시작", "청소·정리·치료·제사·면접", "제사·기도·모임·저장", "길 닦기·집 정리·평소 일", "계약·혼인·입학·약속·이사", "계약 이행·수리·수금·건축 착수", "허물기·철거·청소·치료", "제사·기도·차분한 일", "혼인·개업·이사·입학·계약", "수확·수금·저장·마무리", "개업·입학·혼인·이사·계약", "저장·담 쌓기·매장·마무리"];
+  var JIK_BAD = ["흙 파기·이사·혼인·소송", "큰 경사·혼인", "매장·취임·소송·혼인", "큰 결정·계약·이사·개업", "소송·먼 길", "이사·출행·개업", "혼인·계약·개업·이사 등 큰일", "높은 곳·배·모험·출행", "소송·다툼", "장례·출행·혼인·이사", "장례·흙 파기", "개업·출행·치료·혼인·이사"];
+  var JIK_TONE = ["heuk", "hwang", "heuk", "heuk", "hwang", "hwang", "heuk", "hwang", "hwang", "heuk", "hwang", "heuk"]; /* 구결: 建滿平收黑 除危定執黃 成開皆可用 閉破不相當 */
+  var JIK_RANK = ["보통", "길", "보통", "보통", "길", "길", "흉", "보통", "길", "보통", "길", "흉"];
+  /* 목적별 12직 가점 — move·contract·startup·interview·love·travel 순 */
+  var JIK_SCORE = {
+    move: [-2, 2, -1, -3, 3, -2, -8, -1, 5, -2, 5, -6],
+    contract: [-1, 0, 1, -2, 5, 2, -8, -1, 4, 0, 4, -5],
+    startup: [1, 0, 2, -3, 2, -2, -8, -1, 4, 0, 6, -6],
+    interview: [1, 1, 0, 0, 2, 1, -4, -1, 3, 0, 4, -4],
+    love: [-1, -1, 2, -2, 4, 0, -7, -2, 5, -1, 3, -5],
+    travel: [3, 1, 0, 0, 0, -1, -6, -2, 2, -2, 3, -4]
+  };
+
+  var HWANG_ORDER = ["청룡", "명당", "천형", "주작", "금궤", "천덕", "백호", "옥당", "천뢰", "현무", "사명", "구진"];
+  var HWANG_HAN = ["靑龍", "明堂", "天刑", "朱雀", "金匱", "天德", "白虎", "玉堂", "天牢", "玄武", "司命", "勾陳"];
+  var HWANG_GIL = [1, 1, 0, 0, 1, 1, 0, 1, 0, 0, 1, 0];
+  var HWANG_DESC = ["만사에 두루 길한 으뜸 황도일", "귀인의 도움·문서·면담에 좋은 날", "형벌·다툼·소송을 조심하는 날", "구설·말다툼·문서 분쟁을 조심하는 날", "재물·계약·혼인·출산에 좋은 날", "덕이 두터워 두루 길한 날", "다침·사고·상복 등 흑도 중 가장 꺼리는 날", "학업·문서·면접·입택에 좋은 날", "갇힘·막힘을 조심하는 날", "도난·유실·속임을 조심하는 날", "건강·수명·낮 일에 길한 날", "다툼·지체·토목을 조심하는 날"];
+
+  /* 28수: [한자, 한글, 짐승, 칠요, 방위·사신, 길흉(2길·1반길·0흉), 한 줄 풀이] */
+  var SU28 = [
+    ["角", "각", "교룡", "木", "동방 청룡", 1, "새 일을 벌이기엔 좋고 큰 성사는 절반만 기대하는 날"],
+    ["亢", "항", "용", "金", "동방 청룡", 0, "서두르면 탈이 나기 쉬워 큰일은 미루는 날"],
+    ["氐", "저", "학", "土", "동방 청룡", 0, "쓰임과 곳간을 단속해야 하는 날"],
+    ["房", "방", "토끼", "日", "동방 청룡", 2, "재물과 집터가 들어오는 큰 길일"],
+    ["心", "심", "여우", "月", "동방 청룡", 0, "큰일은 멈추고 다툼·구설을 조심하는 날"],
+    ["尾", "미", "호랑이", "火", "동방 청룡", 2, "복과 재물이 따르는 큰 길일"],
+    ["箕", "기", "표범", "水", "동방 청룡", 2, "무엇을 해도 복이 드는 날"],
+    ["斗", "두", "해태", "木", "북방 현무", 2, "재물과 터전이 불어나는 날"],
+    ["牛", "우", "소", "金", "북방 현무", 0, "서두름을 접고 재물을 아끼는 날"],
+    ["女", "여", "박쥐", "土", "북방 현무", 0, "말과 돈을 아끼고 조심하는 날"],
+    ["虛", "허", "쥐", "日", "북방 현무", 0, "서두르지 말고 몸을 낮추는 날"],
+    ["危", "위", "제비", "月", "북방 현무", 0, "높은 곳과 물가를 삼가는 날"],
+    ["室", "실", "돼지", "火", "북방 현무", 2, "집 짓고 혼인하기 좋은 큰 길일"],
+    ["壁", "벽", "유", "水", "북방 현무", 2, "문을 열고 새 일을 시작하기 좋은 날"],
+    ["奎", "규", "이리", "木", "서방 백호", 1, "좋은 일과 조심할 일이 반씩인 날"],
+    ["婁", "루", "개", "金", "서방 백호", 2, "집안이 일어서고 혼인·재물에 길한 날"],
+    ["胃", "위", "꿩", "土", "서방 백호", 2, "재물과 혼인·계약에 두루 좋은 날"],
+    ["昴", "묘", "닭", "日", "서방 백호", 0, "짓는 일 외에는 조심하는 날"],
+    ["畢", "필", "까마귀", "月", "서방 백호", 2, "앞길이 환히 트이는 큰 길일"],
+    ["觜", "자", "원숭이", "火", "서방 백호", 0, "서두르면 막히기 쉬운 날"],
+    ["參", "삼", "긴팔원숭이", "水", "서방 백호", 1, "짓고 여는 일엔 좋고 다른 일은 절반인 날"],
+    ["井", "정", "들개", "木", "남방 주작", 2, "집 짓고 터 닦기 좋은 날"],
+    ["鬼", "귀", "양", "金", "남방 주작", 0, "마무리 외에는 조심하는 날"],
+    ["柳", "류", "노루", "土", "남방 주작", 0, "일이 꼬이기 쉬워 쉬어 가는 날"],
+    ["星", "성", "말", "日", "남방 주작", 1, "새로 짓는 일엔 좋고 나머지는 반반인 날"],
+    ["張", "장", "사슴", "月", "남방 주작", 2, "정자 짓고 곳간 채우는 큰 길일"],
+    ["翼", "익", "뱀", "火", "남방 주작", 0, "집과 혼인을 서두르지 않는 날"],
+    ["軫", "진", "지렁이", "水", "남방 주작", 2, "수레가 굴러가듯 만사가 순조로운 날"]
+  ];
+  var SU28_RANK = ["흉", "반길", "길"];
+
+  /* 24절기: [이름, 태양황경(도), 양력 월] — 짝수 번째가 절(節·월주 경계), 홀수 번째가 중기 */
+  var TERM24 = [
+    ["소한", 285, 1], ["대한", 300, 1], ["입춘", 315, 2], ["우수", 330, 2],
+    ["경칩", 345, 3], ["춘분", 0, 3], ["청명", 15, 4], ["곡우", 30, 4],
+    ["입하", 45, 5], ["소만", 60, 5], ["망종", 75, 6], ["하지", 90, 6],
+    ["소서", 105, 7], ["대서", 120, 7], ["입추", 135, 8], ["처서", 150, 8],
+    ["백로", 165, 9], ["추분", 180, 9], ["한로", 195, 10], ["상강", 210, 10],
+    ["입동", 225, 11], ["소설", 240, 11], ["대설", 255, 12], ["동지", 270, 12]
+  ];
+  var JIE_NAMES = ["소한", "입춘", "경칩", "청명", "입하", "망종", "소서", "입추", "백로", "한로", "입동", "대설"];
+  var JIE_ZHI = { "소한": 1, "입춘": 2, "경칩": 3, "청명": 4, "입하": 5, "망종": 6, "소서": 7, "입추": 8, "백로": 9, "한로": 10, "입동": 11, "대설": 0 };
+  var ZHI_HA = ["子", "丑", "寅", "卯", "辰", "巳", "午", "未", "申", "酉", "戌", "亥"];
+  var ZHI_KO = ["자", "축", "인", "묘", "진", "사", "오", "미", "신", "유", "술", "해"];
+  var DIR_KO = { "북": "북쪽", "동": "동쪽", "남": "남쪽", "서": "서쪽" };
+  var DIR_HAN = { "북": "子", "동": "卯", "남": "午", "서": "酉" };
+  var HAND_DIR = ["없음", "동", "동", "남", "남", "서", "서", "북", "북", "없음"]; /* 음력 일자 끝자리 */
+  var DST = (typeof DW_ST !== "undefined" && typeof DW_ST_Y0 !== "undefined") ? DW_ST : null;
+  var DST_Y0 = (typeof DW_ST_Y0 !== "undefined") ? DW_ST_Y0 : 1899;
+
+  function jdnOf(y, m, d) {
+    var a = Math.floor((14 - m) / 12), y2 = y + 4800 - a, m2 = m + 12 * a - 3;
+    return d + Math.floor((153 * m2 + 2) / 5) + 365 * y2 + Math.floor(y2 / 4) - Math.floor(y2 / 100) + Math.floor(y2 / 400) - 32045;
+  }
+  function jieTerm(y, k) { /* k 0..11 소한~대설, DW_ST 정확값 */
+    if (!DST) return null;
+    var row = DST[y - DST_Y0];
+    if (!row) return null;
+    var v = row[k];
+    return { name: JIE_NAMES[k], y: y, m: Math.floor(v / 1000000) % 100, d: Math.floor(v / 10000) % 100, hh: Math.floor(v / 100) % 100, mi: v % 100 };
+  }
+  function sunLongitude(jd) { /* 태양 겉보기 황경(도) — 저정밀식(오차 ~0.01° ≒ 15분 이내) */
+    var T = (jd - 2451545.0) / 36525.0;
+    var L0 = 280.46646 + 36000.76983 * T + 0.0003032 * T * T;
+    var M = 357.52911 + 35999.05029 * T - 0.0001537 * T * T;
+    var Mr = M * Math.PI / 180;
+    var C = (1.914602 - 0.004817 * T - 0.000014 * T * T) * Math.sin(Mr) + (0.019993 - 0.000101 * T) * Math.sin(2 * Mr) + 0.000289 * Math.sin(3 * Mr);
+    var om = (125.04 - 1934.136 * T) * Math.PI / 180;
+    var lam = L0 + C - 0.00569 - 0.00478 * Math.sin(om);
+    return lam - 360 * Math.floor(lam / 360);
+  }
+  function termCrossJd(lon, y, approxMonth) { /* 그 달 안에서 태양황경=lon 이 되는 순간(JD, UT) */
+    var lo = Date.UTC(y, approxMonth - 1, 1) / 86400000 + 2440587.5 - 2;
+    var hi = lo + 34;
+    function diff(jd) { var d = sunLongitude(jd) - lon; while (d > 180) d -= 360; while (d < -180) d += 360; return d; }
+    var guard = 0;
+    while (diff(lo) > 0 && guard++ < 40) lo -= 1;
+    guard = 0;
+    while (diff(hi) < 0 && guard++ < 40) hi += 1;
+    for (var i = 0; i < 48; i++) { var mid = (lo + hi) / 2; if (diff(mid) < 0) lo = mid; else hi = mid; }
+    return (lo + hi) / 2;
+  }
+  var termYearCache = {};
+  function termListOfYear(y) {
+    if (termYearCache[y]) return termYearCache[y];
+    var out = [];
+    for (var i = 0; i < TERM24.length; i++) {
+      var nm = TERM24[i][0], lon = TERM24[i][1], am = TERM24[i][2], isJie = (i % 2 === 0), t = null;
+      if (isJie) { var jt = jieTerm(y, i / 2); if (jt) t = { y: jt.y, m: jt.m, d: jt.d, hh: jt.hh, mi: jt.mi }; }
+      if (!t) {
+        var jd = termCrossJd(lon, y, am);
+        var dt = new Date(Math.round((jd - 2440587.5) * 86400000 + 9 * 3600000));
+        t = { y: dt.getUTCFullYear(), m: dt.getUTCMonth() + 1, d: dt.getUTCDate(), hh: dt.getUTCHours(), mi: dt.getUTCMinutes() };
+      }
+      t.name = nm; t.jie = isJie;
+      out.push(t);
+    }
+    out.sort(function (a, b) { return (a.m * 100 + a.d) - (b.m * 100 + b.d); });
+    termYearCache[y] = out;
+    return out;
+  }
+  function termOn(y, m, d) {
+    var list = termListOfYear(y);
+    for (var i = 0; i < list.length; i++) if (list[i].m === m && list[i].d === d) return list[i];
+    return null;
+  }
+  function jieSegment(y, m, d) { /* 그 날짜가 속한 절월의 절과 다음 절 */
+    var list = termListOfYear(y), cur = null, next = null, i;
+    for (i = 0; i < list.length; i++) {
+      if (!list[i].jie) continue;
+      if (list[i].m * 100 + list[i].d <= m * 100 + d) cur = list[i];
+      else if (!next) next = list[i];
+    }
+    if (!cur) { var p = jieTerm(y - 1, 11); cur = p ? { name: "대설", m: p.m, d: p.d, y: y - 1, jie: true } : { name: "대설", m: 12, d: 7, y: y - 1, jie: true }; }
+    if (!next) { var n = jieTerm(y + 1, 0); next = n ? { name: "소한", m: n.m, d: n.d, y: y + 1, jie: true } : { name: "소한", m: 1, d: 5, y: y + 1, jie: true }; }
+    return { cur: cur, next: next };
+  }
+  function taekilMonthZhi(y, m, d) { /* 절기 월지 — 절입일부터 새 달 */
+    var seg = jieSegment(y, m, d);
+    return JIE_ZHI[seg.cur.name];
+  }
+  function taekilYearGZ(y, m, d) { /* 입춘 기준 사주 연주 */
+    var lc = jieTerm(y, 1);
+    var before = lc && (m * 100 + d < lc.m * 100 + lc.d);
+    var yy = before ? y - 1 : y;
+    var si = ((yy - 4) % 10 + 10) % 10, zi = ((yy - 4) % 12 + 12) % 12;
+    return { y: yy, stem: si, zhi: zi, gan: T.GAN[si], zhiChar: T.ZHI[zi], text: T.GAN[si] + T.ZHI[zi] };
+  }
+  function directionInfo(y, m, d) { /* 대장군방(3년) · 삼살방(해마다) */
+    var yg = taekilYearGZ(y, m, d), z = yg.zhi;
+    var dgDir = ["서", "북", "동", "남"][Math.floor(((z + 1) % 12) / 3)]; /* 亥子丑→서, 寅卯辰→북, 巳午未→동, 申酉戌→남 */
+    var ssDir = ["남", "동", "북", "서"][z % 4]; /* 申子辰→남, 巳酉丑→동, 寅午戌→북, 亥卯未→서 */
+    var dgHan = DIR_HAN[dgDir], ssHan = DIR_HAN[ssDir];
+    var ssSet = { "남": "巳午未", "동": "寅卯辰", "북": "亥子丑", "서": "申酉戌" }[ssDir];
+    return {
+      year: yg.y, gz: yg.text, gan: yg.gan, zhi: yg.zhiChar,
+      dgDir: dgDir, dgText: DIR_KO[dgDir] + " " + dgHan + "(" + ZHI_KO[T.ZHI.indexOf(dgHan)] + ")",
+      ssDir: ssDir, ssText: DIR_KO[ssDir] + " " + ssSet,
+      note: "대장군 " + DIR_KO[dgDir] + "·삼살 " + DIR_KO[ssDir] + " — 이 방향으로의 이사·큰 공사는 그 해 피하는 쪽이 무난"
+    };
+  }
+  function taekilInfo(y, m, d) {
+    var lun = (DW && DW.solarToLunar) ? DW.solarToLunar(y, m, d) : null;
+    var ld = lun ? lun.d : 0;
+    var hand = ld > 0 && (ld % 10 === 9 || ld % 10 === 0);
+    var j = jdnOf(y, m, d);
+    var dayIdx = ((j + 49) % 60 + 60) % 60;
+    var dz = dayIdx % 12, ds = dayIdx % 10;
+    var mz = taekilMonthZhi(y, m, d);
+    var jik = ((dz - mz) % 12 + 12) % 12;
+    var hw = ((dz - 2 * mz + 4) % 12 + 12) % 12;
+    var su = ((j + 11) % 28 + 28) % 28;
+    var seg = jieSegment(y, m, d);
+    return {
+      lunar: lun, lunarTxt: lun ? ((lun.leap ? "윤" : "") + lun.m + "." + lun.d) : "",
+      hand: hand, handDir: ld ? HAND_DIR[ld % 10] : "없음",
+      dayStem: ds, dayZhi: dz, monthZhi: mz,
+      jik: jik, jikHan: JIK_HAN[jik], jikKr: JIK_KR[jik], jikRank: JIK_RANK[jik],
+      hwang: hw, hwangName: HWANG_ORDER[hw], hwangHan: HWANG_HAN[hw], hwangdo: !!HWANG_GIL[hw],
+      su: su, su28: SU28[su], suRank: SU28_RANK[SU28[su][5]],
+      term: termOn(y, m, d), jieSeg: seg,
+      dir: directionInfo(y, m, d)
+    };
+  }
+
   function dateKeyInfo(inf) { return inf.y + "-" + pad2(inf.m) + "-" + pad2(inf.d); }
   function calPurpose(purposeKey) {
     var P = null;
@@ -6079,6 +6350,7 @@ var DWMyeongri = (function () {
     var n = now || new Date();
     return {
       info: info, score: s.score, reasons: s.reasons, kind: classifyDay(s.score, info),
+      tk: taekilInfo(info.y, info.m, info.d),
       isToday: n.getFullYear() === info.y && (n.getMonth() + 1) === info.m && n.getDate() === info.d
     };
   }
@@ -6111,13 +6383,48 @@ var DWMyeongri = (function () {
     return out;
   }
   function kindLabel(k) { return k === "gil" ? "길일 추천" : k === "ju" ? "주의일" : "무난"; }
+
+  /* 택일 필터 — 전체 / 손 없는 날 / 황도일 / 추천 길일 */
+  var CAL_FILTERS = [["all", "전체"], ["hand", "손 없는 날"], ["hwang", "황도일"], ["gil", "추천 길일"]];
+  function calFilterMatch(d, f) {
+    if (f === "hand") return !!(d.tk && d.tk.hand);
+    if (f === "hwang") return !!(d.tk && d.tk.hwangdo);
+    if (f === "gil") return d.kind === "gil";
+    return true;
+  }
+
+  function tkTile(label, value, desc, tone) {
+    return '<div class="cal-tk-tile t-' + tone + '"><span>' + esc(label) + '</span><b>' + esc(value) + '</b><small>' + esc(desc) + '</small></div>';
+  }
   function dayDetailHTML(res, dd, P, y, m0) {
     var inf = dd.info;
+    var tk = dd.tk || taekilInfo(inf.y, inf.m, inf.d);
     var rels = dayRelations(res, inf);
+    var lun = tk.lunar;
+    var lunTxt = lun ? ('음력 ' + (lun.leap ? '윤' : '') + lun.m + '월 ' + lun.d + '일' + (lun.d === 1 ? ' · 삭' : lun.d === 15 ? ' · 망' : '')) : '음력 범위 밖';
+    var termTxt = tk.term ? ('절기 ' + tk.term.name + (tk.term.jie ? ' 절입' : ' · 중기')) : ('절기 ' + tk.jieSeg.cur.name + '~' + tk.jieSeg.next.name);
+    var handVal = tk.hand ? '손 없는 날' : '손 있는 날';
+    var handDesc = tk.hand ? '어느 방향에도 손이 없어 이사·개업에 길한 날' : ('손은 ' + tk.handDir + '쪽 — 그 방향으로 옮기지 않으면 무난');
+    var jikVal = tk.jikHan + ' ' + tk.jikKr + ' · ' + tk.jikRank;
+    var jikDesc = '적합 ' + JIK_GOOD[tk.jik] + ' / 비추천 ' + JIK_BAD[tk.jik];
+    var hwVal2 = (tk.hwangdo ? '황도일 · ' : '흑도일 · ') + tk.hwangName + ' ' + tk.hwangHan;
+    var suVal = tk.su28[0] + '宿 ' + tk.su28[1] + ' · ' + tk.suRank;
+    var suDesc = tk.su28[4] + ' ' + tk.su28[3] + '曜 · ' + tk.su28[6];
+    var dirVal = tk.dir.gz + '년 · 대장군 ' + tk.dir.dgText + ' · 삼살 ' + tk.dir.ssText;
     return '<div class="cal-detail">' +
-      '<div class="cal-dt-hd"><div><b>' + (m0 + 1) + '월 ' + inf.d + '일 (' + inf.weekday + ')</b>' +
-      '<span class="cal-dt-gz"><i class="e' + inf.dayElem + '">' + inf.dayGan + ' ' + EK[inf.dayElem] + '</i><i class="e' + inf.dayZhiElem + '">' + inf.dayZhiChar + ' ' + EK[inf.dayZhiElem] + '</i></span></div>' +
+      '<div class="cal-dt-hd"><div><b>' + inf.y + '년 ' + inf.m + '월 ' + inf.d + '일 (' + inf.weekday + '요일)</b>' +
+      '<span class="cal-dt-lu">' + esc(lunTxt) + ' · ' + esc(termTxt) + '</span>' +
+      '<span class="cal-dt-gz"><i class="e' + inf.dayElem + '">' + inf.dayGan + ' ' + EK[inf.dayElem] + '</i><i class="e' + inf.dayZhiElem + '">' + inf.dayZhiChar + ' ' + EK[inf.dayZhiElem] + '</i><i>' + esc(tk.jikHan + '일') + '</i></span></div>' +
       '<span class="cal-tag2 ' + dd.kind + '">' + kindLabel(dd.kind) + '</span><span class="cal-dt-sc">' + dd.score + '<small>점</small></span></div>' +
+      '<div class="cal-tk-hd">전통 택일 핵심 5지표</div>' +
+      '<div class="cal-tk-grid">' +
+        tkTile('① 손 없는 날', handVal, handDesc, tk.hand ? 'hand' : 'plain') +
+        tkTile('② 황도 · 흑도 12신', hwVal2, HWANG_DESC[tk.hwang], tk.hwangdo ? 'hwang' : 'heuk') +
+        tkTile('③ 건제 12직', jikVal, jikDesc, tk.jikRank === '길' ? 'gil' : tk.jikRank === '흉' ? 'ju' : 'plain') +
+        tkTile('④ 28수', suVal, suDesc, tk.su28[5] === 2 ? 'gil' : tk.su28[5] === 0 ? 'ju' : 'plain') +
+        '<div class="cal-tk-tile t-dir"><span>⑤ 올해 방위 참고</span><b>' + esc(dirVal) + '</b><small>' + esc(tk.dir.note) + '</small></div>' +
+      '</div>' +
+      '<div class="cal-dt-sub">내 사주(원국) 대조 · ' + esc(P.emoji + ' ' + P.label) + '</div>' +
       '<div class="cal-dt-grid">' +
         '<div><span>천간 십신</span><b>' + esc(inf.tenGod) + '</b><small>' + esc(GOD_SHORT[inf.tenGod] || "") + '</small></div>' +
         '<div><span>지지 십성</span><b>' + esc(inf.tenGodZhi) + '</b><small>' + esc(GOD_SHORT[inf.tenGodZhi] || "") + '</small></div>' +
@@ -6132,6 +6439,7 @@ var DWMyeongri = (function () {
       var n = new Date();
       ex.theme.calY = n.getFullYear(); ex.theme.calM = n.getMonth();
     }
+    if (!ex.theme.calFilter) ex.theme.calFilter = "all";
   }
   function renderCalendar(res, P, now) {
     calEnsureMonth();
@@ -6145,27 +6453,51 @@ var DWMyeongri = (function () {
     if (!sel) sel = days.slice().sort(function (a, b) { return b.score - a.score || a.info.d - b.info.d; })[0];
     if (!sel) return { html: "", sel: null, days: days };
     ex.theme.selDate = dateKeyInfo(sel.info);
+    var f = ex.theme.calFilter || "all";
+    var cnt = { all: days.length, hand: 0, hwang: 0, gil: 0 };
+    days.forEach(function (d) {
+      if (d.tk && d.tk.hand) cnt.hand++;
+      if (d.tk && d.tk.hwangdo) cnt.hwang++;
+      if (d.kind === "gil") cnt.gil++;
+    });
     var h = '<div class="cal-wrap">' +
       '<div class="cal-nav"><button type="button" class="cal-arrow" id="calPrev" aria-label="이전 달">◀ 이전 달</button>' +
       '<div class="cal-title" id="calTitle">' + y + '년 ' + (m0 + 1) + '월</div>' +
       '<button type="button" class="cal-arrow" id="calNext" aria-label="다음 달">다음 달 ▶</button></div>' +
+      '<div class="cal-filter" id="calFilter" role="tablist" aria-label="택일 달력 빠른 필터">' +
+      CAL_FILTERS.map(function (ft) {
+        return '<button type="button" role="tab" data-f="' + ft[0] + '"' + (ft[0] === f ? ' class="on" aria-selected="true"' : '') + '>' + ft[1] + '<small>' + cnt[ft[0]] + '일</small></button>';
+      }).join("") + '</div>' +
       '<div class="cal-dow">' + DOW_KR.map(function (w, k) { return '<span' + (k === 0 ? ' class="sun"' : k === 6 ? ' class="sat"' : '') + '>' + w + '</span>'; }).join("") + '</div>' +
       '<div class="cal-grid" id="calGrid">';
     for (i = 0; i < M.firstDow; i++) h += '<span class="cal-blank" aria-hidden="true"></span>';
     days.forEach(function (d) {
-      var inf = d.info, key = dateKeyInfo(inf);
-      var tag = d.kind === "gil" ? "길" : d.kind === "ju" ? "주" : "";
-      h += '<button type="button" class="cal-cell ' + d.kind + (d.isToday ? ' today' : '') + (key === ex.theme.selDate ? ' sel' : '') + '" data-date="' + key + '" aria-label="' + (m0 + 1) + '월 ' + inf.d + '일 ' + d.score + '점' + (d.kind === 'gil' ? ' 길일' : d.kind === 'ju' ? ' 주의' : '') + '">' +
-        '<span class="cal-d">' + inf.d + '</span>' +
+      var inf = d.info, tk = d.tk, key = dateKeyInfo(inf);
+      var dim = calFilterMatch(d, f) ? "" : " dim";
+      var luCls = tk && tk.lunar ? (tk.lunar.d === 1 ? " lu1" : tk.lunar.d === 15 ? " lu15" : "") : "";
+      var luTxt = tk && tk.lunar ? "음" + (tk.lunar.leap ? "윤" : "") + tk.lunar.m + "." + tk.lunar.d : "";
+      var bd = "";
+      if (tk) {
+        if (tk.hand) bd += '<i class="cal-bd-h">손</i>';
+        bd += '<i class="cal-bd-hw ' + (tk.hwangdo ? 'hwang' : 'heuk') + '">' + (tk.hwangdo ? '황' : '흑') + '</i>';
+        bd += '<i class="cal-bd-jik r-' + (tk.jikRank === '길' ? 'g' : tk.jikRank === '흉' ? 'j' : 'p') + '">' + tk.jikHan + '</i>';
+      }
+      var aria = (m0 + 1) + '월 ' + inf.d + '일 ' + d.score + '점' +
+        (tk ? ' · ' + (tk.hand ? '손 없는 날' : '손 ' + tk.handDir + '쪽') + ' · 12직 ' + tk.jikHan + '(' + tk.jikKr + ')' + ' · ' + (tk.hwangdo ? '황도일 ' : '흑도일 ') + tk.hwangName + ' · ' + tk.su28[0] + '수' + (tk.term ? ' · 절기 ' + tk.term.name : '') : '') +
+        (d.kind === 'gil' ? ' · 길일' : d.kind === 'ju' ? ' · 주의' : '');
+      h += '<button type="button" class="cal-cell ' + d.kind + (d.isToday ? ' today' : '') + (key === ex.theme.selDate ? ' sel' : '') + dim + '" data-date="' + key + '" aria-label="' + esc(aria) + '">' +
+        (tk && tk.term ? '<span class="cal-term">' + esc(tk.term.name) + '</span>' : '') +
+        '<span class="cal-d">' + inf.d + '<i class="cal-sc">' + d.score + '</i></span>' +
+        '<span class="cal-lu' + luCls + '">' + luTxt + '</span>' +
         '<span class="cal-gz e' + inf.dayElem + '">' + inf.dayGan + '<i class="e' + inf.dayZhiElem + '">' + inf.dayZhiChar + '</i></span>' +
-        '<span class="cal-sc">' + (tag ? '<em>' + tag + '</em>' : '') + d.score + '</span></button>';
+        '<span class="cal-bd">' + bd + '</span></button>';
     });
     var tail = (7 - ((M.firstDow + days.length) % 7)) % 7;
     for (i = 0; i < tail; i++) h += '<span class="cal-blank" aria-hidden="true"></span>';
     h += '</div>' +
-      '<div class="cal-legend"><span><i class="cal-lg gil"></i>길일</span><span><i class="cal-lg neu"></i>무난</span><span><i class="cal-lg ju"></i>주의</span><span><i class="cal-lg today"></i>오늘</span><span class="cal-lg-hint">날짜를 누르면 상세 해설</span></div>' +
+      '<div class="cal-legend"><span><i class="cal-lg gil"></i>길일</span><span><i class="cal-lg neu"></i>무난</span><span><i class="cal-lg ju"></i>주의</span><span><i class="cal-lg today"></i>오늘</span><span><i class="cal-lg-hand">손</i>손 없는 날</span><span><i class="cal-lg-hw">황</i>황도일 · <i class="cal-lg-hw heuk">흑</i>흑도일</span><span><i class="cal-lg-jik">成</i>12직</span><span class="cal-lg-hint">날짜를 누르면 상세 해설</span></div>' +
       '<div id="calDetail">' + dayDetailHTML(res, sel, P, y, m0) + '</div></div>';
-    return { html: h, sel: sel, y: y, m0: m0, days: days };
+    return { html: h, sel: sel, y: y, m0: m0, days: days, filter: f, counts: cnt };
   }
   function selectCalDate(res, key) {
     ex.theme.selDate = key;
@@ -6181,6 +6513,10 @@ var DWMyeongri = (function () {
     var det = $("calDetail");
     if (det) det.innerHTML = dayDetailHTML(res, dd, P, pr[0], pr[1] - 1);
   }
+  function setCalFilter(f, panel) {
+    ex.theme.calFilter = f;
+    renderThemeBody(panel);
+  }
   function shiftCal(delta, panel) {
     calEnsureMonth();
     var y = ex.theme.calY, m = ex.theme.calM + delta;
@@ -6193,17 +6529,25 @@ var DWMyeongri = (function () {
     var cur = calPurpose(ex.theme.purpose);
     var R = pickDays(res, cur.key);
     var C = renderCalendar(res, cur);
-    var h = '<div class="card"><h3>길일 · 택일 <small>향후 30일 · 내 명식 기준</small></h3>' +
+    var h = '<div class="card"><h3>길일 · 택일 <small>향후 30일 · 내 명식 + 정통 택일 기준</small></h3>' +
       '<div class="seg th-purpose" id="thPurpose">' + PURPOSES.map(function (p) { return '<button type="button" data-p="' + p.key + '"' + (p.key === cur.key ? ' class="on"' : '') + '>' + p.emoji + ' ' + p.label + '</button>'; }).join("") + '</div>' +
-      '<p class="hint" style="margin-top:8px"><b>' + cur.emoji + ' ' + cur.label + '</b> — ' + esc(cur.desc) + '. 내 일간·일지와 그날의 간지(십신·합충)·부족 오행으로 점수를 매겼어요.</p>' +
+      '<p class="hint" style="margin-top:8px"><b>' + cur.emoji + ' ' + cur.label + '</b> — ' + esc(cur.desc) + '. 내 일간·일지와 그날의 간지(십신·합충)·부족 오행에 <b>손 없는 날 · 황도일 · 건제 12직 · 28수</b> 가점을 함께 반영했어요.</p>' +
       '<div class="subhead">📅 택일 만세력 달력</div>' + C.html +
       '<div class="subhead">🏆 추천 길일 Top 5</div><div class="tk-list">';
     R.top.forEach(function (t, i) {
       var inf = t.info;
+      var tk = taekilInfo(inf.y, inf.m, inf.d);
       var medal = ['🥇', '🥈', '🥉', '4️⃣', '5️⃣'][i];
       h += '<div class="tk-item' + (i === 0 ? ' best' : '') + '">' +
         '<div class="tk-rank">' + medal + '</div>' +
         '<div class="tk-main"><div class="tk-date"><b>' + (inf.m) + '월 ' + (inf.d) + '일 (' + inf.weekday + ')</b><span>' + offLabel(inf._off) + '</span><em>' + inf.dayGan + inf.dayZhiChar + '일</em></div>' +
+        '<div class="tk-trad">' +
+          (tk.hand ? '<em class="tk-chip gold">손 없는 날</em>' : '') +
+          '<em class="tk-chip ' + (tk.hwangdo ? 'hwang' : 'heuk') + '">' + (tk.hwangdo ? '황도 ' : '흑도 ') + tk.hwangName + '</em>' +
+          '<em class="tk-chip">12직 ' + tk.jikHan + '(' + tk.jikKr + ')</em>' +
+          '<em class="tk-chip">' + tk.su28[0] + '수 ' + tk.suRank + '</em>' +
+          (tk.term ? '<em class="tk-chip term">' + tk.term.name + '</em>' : '') +
+        '</div>' +
         '<div class="tk-god">천간 <b>' + esc(inf.tenGod) + '</b> · 지지 <b>' + esc(inf.tenGodZhi) + '</b></div>' +
         '<div class="tk-reasons">' + t.reasons.slice(0, 3).map(function (r) { return '<span>' + esc(r) + '</span>'; }).join('') + '</div></div>' +
         '<div class="tk-score"><b>' + t.score + '</b><small>점</small></div></div>';
@@ -6216,7 +6560,7 @@ var DWMyeongri = (function () {
         '<div class="tk-reasons">' + t.reasons.slice(0, 2).map(function (r) { return '<span>' + esc(r) + '</span>'; }).join('') + '</div></div>' +
         '<div class="tk-score low"><b>' + t.score + '</b><small>점</small></div></div>';
     });
-    h += '</div><p class="disclaimer">점수는 전통 십신·합충·오행 보완 규칙을 자동 적용한 상대적 참고 지표입니다. 중요한 계약·이사는 실제 조건과 일정을 함께 확인하세요.</p></div>';
+    h += '</div><p class="disclaimer">점수는 전통 십신·합충·오행 보완 규칙에 손 없는 날(음력 끝자리 9·0)·황도일·건제 12직·28수 기준을 함께 반영한 상대적 참고 지표입니다. 절기 월지는 절입일부터 새 달로 셈하며, 택일 풍습은 집안·지역마다 다를 수 있습니다. 중요한 계약·이사는 실제 조건과 일정을 함께 확인하세요.</p></div>';
     return { html: h, cur: cur, top: R.top, caution: R.caution, cal: C };
   }
 
@@ -6779,6 +7123,10 @@ var DWMyeongri = (function () {
       });
       var cp = $("calPrev"); if (cp) cp.addEventListener("click", function () { shiftCal(-1, panel); });
       var cn = $("calNext"); if (cn) cn.addEventListener("click", function () { shiftCal(1, panel); });
+      var cf = $("calFilter");
+      if (cf) Array.prototype.forEach.call(cf.querySelectorAll("button"), function (b) {
+        b.addEventListener("click", function () { setCalFilter(b.getAttribute("data-f"), panel); });
+      });
       var cg = $("calGrid");
       if (cg) Array.prototype.forEach.call(cg.querySelectorAll("button.cal-cell"), function (b) {
         b.addEventListener("click", function () { selectCalDate(res, b.getAttribute("data-date")); });
@@ -6835,7 +7183,7 @@ var DWMyeongri = (function () {
     onChart: onChart,
     _state: ex,
     _data: { MULSANG: MULSANG, TAROT: TAROT, DREAMS: DREAMS, DREAM_CATS: DREAM_CATS, SURIGI: SURIGI, LUCK: LUCK, PURPOSES: PURPOSES, DSYM: DSYM, DACT: DACT, DMOD: DMOD, COMBO_TOTAL: COMBO_TOTAL },
-    _fn: { nameAnalysis: nameAnalysis, hangulStroke: hangulStroke, isHangulName: isHangulName, scoreDay: scoreDay, dayList: dayList, pickDays: pickDays, luckAnalysis: luckAnalysis, tarotDaily: tarotDaily, reduce81: reduce81, monthDays: monthDays, classifyDay: classifyDay, dayDetailHTML: dayDetailHTML, dayRelations: dayRelations, renderCalendar: renderCalendar, selectCalDate: selectCalDate, shiftCal: shiftCal, tokenizeDream: tokenizeDream, interpretDreamQuery: interpretDreamQuery, comboCardHTML: comboCardHTML, rankCuratedDreams: rankCuratedDreams, relatedCuratedDreams: relatedCuratedDreams, CAL_GIL_MIN: CAL_GIL_MIN, CAL_JU_MAX: CAL_JU_MAX }
+    _fn: { nameAnalysis: nameAnalysis, hangulStroke: hangulStroke, isHangulName: isHangulName, scoreDay: scoreDay, dayList: dayList, pickDays: pickDays, luckAnalysis: luckAnalysis, tarotDaily: tarotDaily, reduce81: reduce81, monthDays: monthDays, classifyDay: classifyDay, taekilInfo: taekilInfo, termListOfYear: termListOfYear, termOn: termOn, directionInfo: directionInfo, taekilMonthZhi: taekilMonthZhi, calFilterMatch: calFilterMatch, setCalFilter: setCalFilter, CAL_FILTERS: CAL_FILTERS, JIK_HAN: JIK_HAN, JIK_KR: JIK_KR, HWANG_ORDER: HWANG_ORDER, SU28: SU28, taekilTables: function () { return { JIK_HAN: JIK_HAN, JIK_KR: JIK_KR, JIK_RANK: JIK_RANK, HWANG_ORDER: HWANG_ORDER, HWANG_GIL: HWANG_GIL, SU28: SU28, HWANG_DESC: HWANG_DESC, JIK_GOOD: JIK_GOOD, JIK_BAD: JIK_BAD }; }, dayDetailHTML: dayDetailHTML, dayRelations: dayRelations, renderCalendar: renderCalendar, selectCalDate: selectCalDate, shiftCal: shiftCal, tokenizeDream: tokenizeDream, interpretDreamQuery: interpretDreamQuery, comboCardHTML: comboCardHTML, rankCuratedDreams: rankCuratedDreams, relatedCuratedDreams: relatedCuratedDreams, CAL_GIL_MIN: CAL_GIL_MIN, CAL_JU_MAX: CAL_JU_MAX }
   };
 })();
 
