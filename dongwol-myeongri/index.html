@@ -2602,7 +2602,7 @@ var DWMyeongri = (function () {
     ];
     var s = '<h4>추천 학습 로드맵 (4주)</h4><div class="roadmap">';
     steps.forEach(function (x, i) { s += '<div class="rm"><div class="rmn">' + (i + 1) + '</div><div><b>' + x[0] + '</b><span>' + x[1] + '</span></div></div>'; });
-    s += '</div><p class="hint">매주 같은 명식(내 명식 또는 기준 예시 2026-12-30 21:10)으로 복습하면 십신·격국·대운이 연결되어 기억에 남습니다. 배운 내용은 <b>내 학습 노트</b>에 주제 태그와 함께 저장해 두세요.</p>';
+    s += '</div><p class="hint">매주 같은 명식(내 명식 또는 기준 예시 2026-12-30 21:10)으로 복습하면 십신·격국·대운이 연결되어 기억에 남습니다.</p>';
     return s;
   }
 
@@ -2947,7 +2947,6 @@ var DWMyeongri = (function () {
           '<button type="button" data-ls="sipsin">③ 십신·격국·용신</button>' +
           '<button type="button" data-ls="hapchung">④ 합충형파해</button>' +
           '<button type="button" data-ls="roadmap">⑤ 학습 로드맵</button>' +
-          '<button type="button" data-ls="notes">⑥ 내 학습 노트</button>' +
         '</div>' +
         '<div class="card learn-panel on" id="ls-frame">' +
           '<h3>동월 4대 통변 프레임 <small>같은 명식을 네 각도에서 읽는 자체 규칙</small></h3>' +
@@ -2958,23 +2957,10 @@ var DWMyeongri = (function () {
         '<div class="card learn-panel" id="ls-sipsin">' + learnSipsinHTML() + '</div>' +
         '<div class="card learn-panel" id="ls-hapchung">' + learnHapchungHTML() + '</div>' +
         '<div class="card learn-panel" id="ls-roadmap">' + learnRoadmapHTML() + '</div>' +
-        '<div class="card learn-panel" id="ls-notes">' +
-          '<h3>내 학습 노트 <small>주제 태그와 함께 저장 — 이 기기에 보관</small></h3>' +
-          '<div class="note-form">' +
-            '<label class="field wide"><span>제목</span><input id="nTitle" type="text" maxlength="80" placeholder="예: 식상생재 사례 정리"></label>' +
-            '<label class="field"><span>주제 태그</span><select id="nTag"><option value="">선택 안 함</option>' + NOTE_TAGS.map(function (t) { return '<option>' + t + '</option>'; }).join("") + '</select></label>' +
-            '<label class="field"><span>출처 (링크·강의명)</span><input id="nSrc" type="text" maxlength="120" placeholder="출처 링크 또는 메모"></label>' +
-            '<label class="field wide"><span>내용</span><textarea id="nBody" placeholder="배운 핵심·내 명식에 적용한 내용을 적어 두세요."></textarea></label>' +
-          '</div>' +
-          '<div class="input-actions"><button class="btn primary sm" id="btnNoteSave" type="button">노트 저장</button><button class="btn ghost sm" id="btnNoteCancel" type="button" hidden>수정 취소</button></div>' +
-          '<div class="note-tools"><label class="field"><span>태그 필터</span><select id="noteFilter"><option value="">전체</option>' + NOTE_TAGS.map(function (t) { return '<option>' + t + '</option>'; }).join("") + '</select></label></div>' +
-          '<div id="noteList" class="js-notes" style="margin-top:6px"></div>' +
-        '</div>' +
       '</section>' +
 
       '<section class="panel" id="panel-saved">' +
         '<div class="card"><h3>저장한 명식 <small>이 기기에 보관 · 불러오기 / 궁합 상대로 보내기</small></h3><div id="savedList"></div></div>' +
-        '<div class="card"><h3>내 학습 노트 <small>주제 태그별 정리</small></h3><div id="savedNotes" class="js-notes"></div></div>' +
       '</section>' +
       memberPanelHTML() +
       policyPanelHTML() +
@@ -4435,8 +4421,7 @@ var DWMyeongri = (function () {
   function switchLearn(name) {
     state.learnSub = name;
     Array.prototype.forEach.call($("learnSub").querySelectorAll("button"), function (b) { b.classList.toggle("on", b.getAttribute("data-ls") === name); });
-    ["frame", "basic", "sipsin", "hapchung", "roadmap", "notes"].forEach(function (n) { var el = $("ls-" + n); if (el) el.classList.toggle("on", n === name); });
-    if (name === "notes") renderNotes();
+    ["frame", "basic", "sipsin", "hapchung", "roadmap"].forEach(function (n) { var el = $("ls-" + n); if (el) el.classList.toggle("on", n === name); });
   }
 
   /* ---------- 공유 ---------- */
@@ -4516,9 +4501,9 @@ var DWMyeongri = (function () {
     $("btnTheme").addEventListener("click", toggleTheme);
     if ($("gnbTheme")) $("gnbTheme").addEventListener("click", toggleTheme);
 
-    $("btnNoteSave").addEventListener("click", saveNote);
-    $("btnNoteCancel").addEventListener("click", function () { resetNoteForm(); });
-    $("noteFilter").addEventListener("change", function () { state.noteFilter = $("noteFilter").value; renderNotes(); });
+    if ($("btnNoteSave")) $("btnNoteSave").addEventListener("click", saveNote);
+    if ($("btnNoteCancel")) $("btnNoteCancel").addEventListener("click", function () { resetNoteForm(); });
+    if ($("noteFilter")) $("noteFilter").addEventListener("change", function () { state.noteFilter = $("noteFilter").value; renderNotes(); });
 
     // 궁합 입력
     $("cASource").addEventListener("change", function () { state.compatSource = $("cASource").value; recalcCompat(false); });
