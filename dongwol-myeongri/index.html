@@ -140,6 +140,17 @@ html[data-theme="dark"] .tabbar button.on{background:var(--gold-soft);color:var(
   .tabbar{grid-template-columns:repeat(4,minmax(0,1fr));padding:6px 8px;gap:4px}
   .tabbar button{font-size:12px;min-height:40px;padding:0 2px}
 }
+html.view-mobile .tabbar,
+html.view-mobile .dw-app.wide .tabbar{
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  padding:6px 8px!important;
+  gap:4px!important;
+}
+html.view-mobile .tabbar button{
+  font-size:11.5px!important;
+  min-height:38px!important;
+  padding:0 2px!important;
+}
 @media(max-width:360px){.tabbar button{font-size:11px}}
 .panel{display:none;padding-top:14px}
 .panel.on{display:block}
