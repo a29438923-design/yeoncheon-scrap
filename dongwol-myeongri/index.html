@@ -9828,18 +9828,12 @@ window.DW_HANJA_CURATED_N = 450;
     opts = opts || {};
     var key = String(target == null ? "" : target).replace(/^panel-/, "");
     if (key === "theme" && opts.sub && THEME_SUBS[opts.sub]) {
-      var s = THEME_SUBS[opts.sub];
       return '<div class="dw-pdf-bar dw-pdf-subbar" data-pdf-subbar="' + esc(opts.sub) + '">' +
-        '<button type="button" class="dw-pdf-btn" data-pdf-target="panel-theme" data-pdf-sub="' + esc(opts.sub) + '" aria-label="' + esc(s.label) + ' 내용을 PDF로 저장" title="' + esc(s.label) + ' PDF 저장">' +
-        '<span class="dw-pdf-ico" aria-hidden="true">📄</span><span class="dw-pdf-lb">' + esc(s.label) + ' PDF</span></button>' +
         pptBtnHTML("theme", { sub: opts.sub }) + '</div>';
     }
     var meta = TABS[key];
     if (!meta) return "";
-    var aria = meta.title + " 내용을 PDF로 저장";
     return '<div class="dw-pdf-bar" data-pdf-bar="' + esc(key) + '">' +
-      '<button type="button" class="dw-pdf-btn" data-pdf-target="' + esc(meta.panel) + '" aria-label="' + esc(aria) + '" title="' + esc(aria) + '">' +
-      '<span class="dw-pdf-ico" aria-hidden="true">📄</span><span class="dw-pdf-lb">PDF 저장</span></button>' +
       pptBtnHTML(key, {}) + '</div>';
   }
 
