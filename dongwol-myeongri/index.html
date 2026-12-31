@@ -1074,6 +1074,8 @@ html[data-theme="dark"] .cal-cell.ju .cal-sc{color:#ff9a8f}
   .cal-cell .cal-bd i{font-size:7px;padding:0 1.5px}
 }
 .cal-legend{display:flex;flex-wrap:wrap;align-items:center;gap:4px 9px;margin:8px 0 0;font-size:10.5px;font-weight:700;color:var(--muted)}
+.cal-tap-guide{margin:10px 0 2px;padding:8px 12px;border-radius:10px;text-align:center;font-size:13px;font-weight:800;letter-spacing:-.01em;color:#7a5508;background:linear-gradient(135deg,rgba(230,199,119,.24),rgba(198,159,75,.14));border:1px solid rgba(198,159,75,.52)}
+html[data-theme="dark"] .cal-tap-guide{color:#f6df9b;background:linear-gradient(135deg,rgba(230,199,119,.18),rgba(198,159,75,.10));border-color:rgba(230,199,119,.45)}
 .cal-legend span{display:inline-flex;align-items:center;gap:3px}
 .cal-lg{display:inline-block;width:11px;height:11px;border-radius:3px;border:1.5px solid var(--line);flex:none}
 .cal-lg.gil{background:rgba(46,158,107,.55);border-color:rgba(46,158,107,.85)}
@@ -7049,7 +7051,6 @@ window.DW_HANJA_CURATED_N = 450;
         (c.link ? ' <span class="tt-link2">' + esc(c.link) + '</span>' : '') + '</div>' +
       '<div class="tt-btns">' +
         '<button type="button" class="btn gold" id="ttAgain">🃏 다른 카드 다시 뽑기</button>' +
-        '<button type="button" class="btn ghost" id="ttDailyBtn">📅 오늘의 카드로</button>' +
       '</div>' +
       '<p class="hint">정통 타로 78장(메이저 22 · 마이너 56)에서 뽑은 카드예요. 타로는 사주와 함께 재미로 읽는 참고 카드입니다.</p>' +
       '</div>';
@@ -8070,7 +8071,8 @@ window.DW_HANJA_CURATED_N = 450;
     var tail = (7 - ((M.firstDow + days.length) % 7)) % 7;
     for (i = 0; i < tail; i++) h += '<span class="cal-blank" aria-hidden="true"></span>';
     h += '</div>' +
-      '<div class="cal-legend"><span><i class="cal-lg gil"></i>길일</span><span><i class="cal-lg neu"></i>무난</span><span><i class="cal-lg ju"></i>주의</span><span><i class="cal-lg today"></i>오늘</span><span><i class="cal-lg-hand">손</i>손 없는 날</span><span><i class="cal-lg-hw">황</i>황도일 · <i class="cal-lg-hw heuk">흑</i>흑도일</span><span><i class="cal-lg-jik">成</i>12직</span><span class="cal-lg-hint">날짜를 누르면 상세 해설</span></div>' +
+      '<div class="cal-legend"><span><i class="cal-lg gil"></i>길일</span><span><i class="cal-lg neu"></i>무난</span><span><i class="cal-lg ju"></i>주의</span><span><i class="cal-lg today"></i>오늘</span><span><i class="cal-lg-hand">손</i>손 없는 날</span><span><i class="cal-lg-hw">황</i>황도일 · <i class="cal-lg-hw heuk">흑</i>흑도일</span><span><i class="cal-lg-jik">成</i>12직</span></div>' +
+      '<div class="cal-tap-guide">👆 <b>날짜를 누르면</b> 아래에 상세 설명이 바로 열려요</div>' +
       '<div id="calDetail">' + dayDetailHTML(res, sel, P, y, m0) + '</div></div>';
     return { html: h, sel: sel, y: y, m0: m0, days: days, filter: f, counts: cnt };
   }
