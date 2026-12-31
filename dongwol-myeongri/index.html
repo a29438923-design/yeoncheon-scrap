@@ -994,7 +994,7 @@ html[data-theme="dark"] .cm-chip.cm-act{border-color:rgba(157,196,240,.45);color
 .cm-line{font-size:12.5px;font-weight:600;color:var(--ink-2);line-height:1.55;margin:0;word-break:keep-all}
 .cm-k{display:inline-block;font-style:normal;font-size:10px;font-weight:900;color:var(--gold);border:1px solid var(--gold-line);background:var(--surface);border-radius:6px;padding:0 5px;margin-right:5px;vertical-align:1px}
 .cm-rel{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin-top:8px}
-.cm-rel>span{flex:0 0 100%;font-size:10.5px;font-weight:800;color:var(--muted)}
+.cm-rel>.cm-rel-h{flex:0 0 100%;font-style:normal;font-size:10.5px;font-weight:800;color:var(--muted)}
 .cm-rel-i{font-size:11px;font-weight:700;padding:2px 7px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink-2)}
 
 /* ============ 공식 홈페이지 전용 (고급 동양 에디토리얼) ============ */
@@ -6552,14 +6552,22 @@ var DWMyeongri = (function () {
   }
 
   function relatedCuratedDreams(tk, limit) {
-    var kws = [];
-    tk.syms.forEach(function (s) { kws.push(s[0]); });
-    tk.acts.forEach(function (a) { kws.push(a[0]); });
     var out = [];
     DREAMS.forEach(function (d, i) {
-      var hay = (d[0] + " " + d[2]).toLowerCase();
+      var title = d[0], keys = d[2];
+      var karr = keys.split(",").map(function (k) { return k.trim(); });
       var n = 0;
-      kws.forEach(function (k) { if (k && hay.indexOf(k.toLowerCase()) >= 0) n++; });
+      tk.syms.forEach(function (s) {
+        if (karr.indexOf(s[0]) >= 0) n += 2;
+        else if (s[0].length >= 2 && title.indexOf(s[0]) >= 0) n += 2;
+      });
+      tk.acts.forEach(function (a) {
+        var al = String(a[1]).split("|");
+        for (var j = 0; j < al.length; j++) {
+          var k = al[j].trim();
+          if (k.length >= 2 && (title.indexOf(k) >= 0 || keys.indexOf(k) >= 0)) { n += 1; break; }
+        }
+      });
       if (n > 0) out.push({ i: i, n: n });
     });
     out.sort(function (a, b) { return b.n - a.n || a.i - b.i; });
@@ -6628,7 +6636,7 @@ var DWMyeongri = (function () {
       '<div class="cm-lines">' + c.lines.map(function (l) { return '<p class="cm-line"><i class="cm-k">' + esc(l.k) + '</i>' + esc(l.t) + '</p>'; }).join("") + '</div>' +
       '<div class="dr-tip good">' + esc(c.elemTip) + '</div>';
     if (c.related.length) {
-      h += '<div class="cm-rel"><span>관련 정통 해몽</span>' + c.related.map(function (r) { return '<span class="cm-rel-i">' + esc(r.d[0]) + '</span>'; }).join("") + '</div>';
+      h += '<div class="cm-rel"><em class="cm-rel-h">관련 정통 해몽</em>' + c.related.map(function (r) { return '<span class="cm-rel-i">' + esc(r.d[0]) + '</span>'; }).join("") + '</div>';
     }
     h += '</div>';
     return h;
