@@ -1076,6 +1076,16 @@ html[data-theme="dark"] .cal-cell.ju .cal-sc{color:#ff9a8f}
 .cal-legend{display:flex;flex-wrap:wrap;align-items:center;gap:4px 9px;margin:8px 0 0;font-size:10.5px;font-weight:700;color:var(--muted)}
 .cal-tap-guide{margin:10px 0 2px;padding:8px 12px;border-radius:10px;text-align:center;font-size:13px;font-weight:800;letter-spacing:-.01em;color:#7a5508;background:linear-gradient(135deg,rgba(230,199,119,.24),rgba(198,159,75,.14));border:1px solid rgba(198,159,75,.52)}
 html[data-theme="dark"] .cal-tap-guide{color:#f6df9b;background:linear-gradient(135deg,rgba(230,199,119,.18),rgba(198,159,75,.10));border-color:rgba(230,199,119,.45)}
+.nc-d-fold{border:1.5px solid var(--gold-line)!important;padding:0!important;overflow:hidden}
+.nc-d-fold-sum{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:13px 15px;cursor:pointer;background:linear-gradient(135deg,rgba(230,199,119,.16),rgba(198,159,75,.07));user-select:none}
+.nc-d-fold-sum::-webkit-details-marker{display:none}
+.nc-d-fold-sum .nc-d-top{margin:0;padding:0;border:0;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.nc-d-toggle{font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px;border:1px solid var(--gold-line);background:var(--surface);color:var(--gold);white-space:nowrap;flex:none}
+.nc-d-fold[open] .nc-d-toggle .lbl-close,.nc-d-fold:not([open]) .nc-d-toggle .lbl-open{display:none}
+.nc-d-fold-body{padding:12px 15px 15px;border-top:1px solid var(--line-2)}
+.nc-sec-div{display:flex;align-items:center;gap:10px;margin:20px 0 12px;color:var(--gold);font-size:12.5px;font-weight:800;letter-spacing:-.01em}
+.nc-sec-div::before,.nc-sec-div::after{content:"";flex:1;height:1px;background:var(--gold-line);opacity:.55}
+.nc-sec-div span{white-space:nowrap;padding:4px 12px;border-radius:999px;border:1px solid var(--gold-line);background:var(--surface)}
 .cal-legend span{display:inline-flex;align-items:center;gap:3px}
 .cal-lg{display:inline-block;width:11px;height:11px;border-radius:3px;border:1.5px solid var(--line);flex:none}
 .cal-lg.gil{background:rgba(46,158,107,.55);border-color:rgba(46,158,107,.85)}
@@ -9455,7 +9465,7 @@ window.DW_HANJA_CURATED_N = 450;
     var d = ensureDirectState();
     var h = '<div class="card nc-direct">' +
       '<h3>✍️ 직접 이름 넣어서 채점하기 <small>한글 · 한자 칸을 나눠 나란히 입력 (예: 김 / 金 · 서윤 / 瑞潤)</small></h3>' +
-      '<p class="hint" style="margin:0 0 10px">한글과 한자를 칸을 나눠 함께 적고 <b>이 이름 채점·풀이하기</b>를 누르면 점수표와 <b>✨ 이름 총평 스토리</b>가 바로 나옵니다. 순우리말 이름(하늘·다온·윤슬 등)은 한자 칸을 비워 두면 자동으로 순우리말 풀이로 바뀌어요.</p>' +
+      '<p class="hint" style="margin:0 0 10px">한글과 한자를 칸을 나눠 함께 적고 <b>이름 채점·풀이보기</b>를 누르면 점수표와 <b>✨ 이름 총평 스토리</b>가 바로 나옵니다. 순우리말 이름(하늘·다온·윤슬 등)은 한자 칸을 비워 두면 자동으로 순우리말 풀이로 바뀌어요.</p>' +
       '<div class="nc-d-mode seg" id="ncDMode" role="group" aria-label="이름 종류">' +
         '<button type="button" data-v="auto"' + (d.mode === "auto" ? ' class="on"' : '') + '>자동 감지</button>' +
         '<button type="button" data-v="hanja"' + (d.mode === "hanja" ? ' class="on"' : '') + '>한자 이름</button>' +
@@ -9480,10 +9490,10 @@ window.DW_HANJA_CURATED_N = 450;
         '</div></div>' +
       '</div>' +
       '<div class="input-actions" style="margin-top:12px">' +
-        '<button type="button" class="btn gold" id="ncDGo" style="flex:1 1 200px;font-weight:800">✨ 이 이름 채점·풀이하기</button>' +
+        '<button type="button" class="btn gold" id="ncDGo" style="flex:1 1 200px;font-weight:800">✨ 이름 채점·풀이보기</button>' +
       '</div>' +
       '<div class="nc-d-hs-wrap">' + hanjaSearchBoxHTML("C") + '</div>' +
-      '</div><div id="ncDResult"></div>';
+      '</div><div id="ncDResult"></div><div class="nc-sec-div"><span>✨ 조건별 자동 추천 · 셀프 이름짓기</span></div>';
     return h;
   }
 
@@ -9531,9 +9541,12 @@ window.DW_HANJA_CURATED_N = 450;
     var d = ensureDirectState();
     if (!D.ok) { box.innerHTML = '<div class="card"><div class="empty">' + esc(D.error) + '</div></div>'; return; }
     var res = D.res;
-    var h = '<div class="card nc-d-card">' +
-      '<div class="nc-d-top"><span class="nc-d-name">' + esc(D.text) + '</span>' +
-      '<span class="nc-d-kind ' + D.mode + '">' + (D.mode === "pure" ? "🌿 순우리말 풀이" : (D.anyHanja ? "한자 이름 풀이" : "한글 이름 풀이")) + '</span></div>';
+    var kindTxt = D.mode === "pure" ? "🌿 순우리말 풀이" : (D.anyHanja ? "한자 이름 풀이" : "한글 이름 풀이");
+    var h = '<details open class="card nc-d-card nc-d-fold">' +
+      '<summary class="nc-d-fold-sum"><span class="nc-d-top"><span class="nc-d-name">📊 ' + esc(D.text) + ' 채점·풀이 결과</span>' +
+      '<span class="nc-d-kind ' + D.mode + '">' + kindTxt + '</span></span>' +
+      '<span class="nc-d-toggle"><span class="lbl-open">접기 ▴</span><span class="lbl-close">펼치기 ▾</span></span></summary>' +
+      '<div class="nc-d-fold-body">';
     if (D.mode === "pure") {
       var P = pureKoreanAnalysis(D.text, D.surnameLen, res, D.need);
       d.last = { mode: "pure", P: P };
@@ -9544,7 +9557,7 @@ window.DW_HANJA_CURATED_N = 450;
       h += nameResultHTML(A, res, { compact: true, gotoAnalyze: true });
       if (!D.anyHanja) h += '<p class="hint" style="margin:8px 0 0">💡 한글만 넣으면 한글 획수 추정으로 <b>4격 수리</b>만 계산돼요. 위 <b>🔍 한자 사전 검색</b>에서 한자를 골라 넣거나 이름칸에 한자를 직접 입력하면(예: 瑞潤) 자원오행·불용한자까지 정확히 채점합니다.</p>';
     }
-    h += '</div>';
+    h += '</div></details>';
     box.innerHTML = h;
     var go = box.querySelector("[data-nm-goto-analyze]");
     if (go) go.addEventListener("click", function () {
