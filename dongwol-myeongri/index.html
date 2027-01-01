@@ -127,6 +127,20 @@ a{color:var(--info)}
 .hero-chips{display:none;gap:4px;flex-wrap:wrap;margin-top:7px;position:relative}
 html[data-miniapp] .hero-chips{display:flex}
 .hero-chips span{font-size:9.5px;font-weight:700;padding:2px 7px;border-radius:999px;border:1px solid rgba(230,199,119,.28);color:#e3d8bb;background:rgba(255,255,255,.04);white-space:nowrap;letter-spacing:-.01em;line-height:1.3;opacity:.88}
+/* 미니앱 전용 상단 임팩트 접기·펼치기 인사말 */
+.dw-app-greet{display:none;margin-top:6px;border-radius:9px;overflow:hidden;border:1px solid rgba(251,191,36,.62);background:linear-gradient(135deg,rgba(251,191,36,.16) 0%,rgba(16,185,129,.11) 55%,rgba(15,23,42,.42) 100%);box-shadow:0 0 0 1px rgba(251,191,36,.12),0 3px 10px rgba(0,0,0,.20)}
+html[data-miniapp] .dw-app-greet{display:block}
+.dw-app-greet > summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:6px;padding:4.5px 9px;line-height:1.2}
+.dw-app-greet > summary::-webkit-details-marker{display:none}
+.dw-ag-l{display:flex;align-items:center;gap:6px;min-width:0}
+.dw-ag-badge{flex:none;font-size:8.5px;font-weight:900;padding:1.5px 6px;border-radius:999px;background:linear-gradient(135deg,#fbbf24,#f59e0b);color:#111827;letter-spacing:.02em;box-shadow:0 1px 5px rgba(245,158,11,.35);line-height:1.2}
+.dw-ag-title{font-size:10.5px;font-weight:800;color:#fef3c7;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.2}
+.dw-ag-chev{flex:none;font-size:9px;font-weight:900;color:#fbbf24;transition:transform .18s ease}
+.dw-app-greet[open] .dw-ag-chev{transform:rotate(180deg)}
+.dw-ag-body{padding:4px 13px 13px;font-size:12.5px;line-height:1.78;color:#f1f5f9;border-top:1px solid rgba(251,191,36,.24);background:rgba(15,23,42,.38)}
+.dw-ag-body p{margin:9px 0 0}
+.dw-ag-quote{margin-top:10px;padding:9px 11px;border-radius:9px;border-left:3px solid #34d399;background:rgba(16,185,129,.12);color:#ecfdf5;font-weight:700;line-height:1.68}
+.dw-ag-sign{margin-top:11px;text-align:right;font-size:12px;font-weight:800;color:#fcd34d}
 
 /* ---------- 탭바 ---------- */
 .tabbar{position:sticky;top:0;z-index:30;display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:4px;margin:0 -14px;padding:8px 10px;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line-2)}
@@ -2693,7 +2707,7 @@ html[data-theme="dark"] .app-dl-guide{
 html[data-theme="light"] .app-dl-guide b{color:#047857}
 html[data-theme="dark"] .app-dl-guide b{color:#6ee7b7}
 /* ============ 상단 접기·펼치기 동월 인사말 ============ */
-.dw-greet-wrap{max-width:1180px;margin:0 auto;padding:10px 18px 8px}
+.dw-greet-wrap{max-width:560px;margin:10px 0 0;padding:0}
 .dw-greet-fold{border-radius:14px;overflow:hidden;transition:box-shadow .18s ease}
 html[data-theme="light"] .dw-greet-fold{
   background:rgba(255,255,255,.94);
@@ -2766,26 +2780,6 @@ html[data-theme="dark"] .dw-greet-sign{color:#fcd34d}
   </div>
 </header>
 
-<div class="dw-greet-wrap">
-  <details class="dw-greet-fold" id="dwGreetFold">
-    <summary>
-      <span class="dw-greet-sum-l">
-        <span class="dw-greet-badge">인사말</span>
-        <span class="dw-greet-title">동월 명리사주풀이가 드리는 약속 · 8년의 기록</span>
-      </span>
-      <span class="dw-greet-chev" aria-hidden="true">▼</span>
-    </summary>
-    <div class="dw-greet-body">
-      <p>안녕하세요. <b>동월 명리사주풀이</b>입니다.</p>
-      <p>저희는 지난 <b>8년 동안</b> 수많은 현직 명리 전문가들과 함께 연구하고 강의를 이어 오며, 실제 상담 현장에서 많은 분들의 사주를 마주해 왔습니다. 그 시간 속에서 가장 많이 들었던 아쉬움은 단 하나였습니다. <i>“온라인 사주풀이는 결국 누구에게나 똑같은 뻔한 말뿐이더라.”</i></p>
-      <p>그래서 동월은 다르게 시작했습니다. 현장의 노하우와 8년간 축적해 온 방대한 자료를 한 데 정리하고, 실제 전문 상담사와 마주 앉아 묻는 것과 견주어도 부족하지 않은 깊이를 온라인에 그대로 담아내고자 끊임없이 다듬었습니다. 동시에 어려운 한자와 전문 용어에 막히지 않도록, <b>누구나 쉽고 편안하게 자신의 사주를 읽을 수 있게</b> 설계했습니다.</p>
-      <div class="dw-greet-quote">저희가 생각하는 진짜 명리학은 다릅니다. 사주는 누군가에게 겁을 주거나 앞날을 단정 짓는 도구가 아니라, <b>타고난 기질과 지금 흐르는 때를 정확히 읽고 더 나은 선택을 내리도록 돕는 인생의 지도</b>여야 합니다. 좋은 것은 왜 좋은지, 조심할 것은 왜 조심해야 하는지까지 근거 있게 투명하게 보여 드리는 이유입니다.</div>
-      <p>화려한 과장 대신 <b>정직</b>을, 그럴듯한 말 대신 <b>신뢰</b>를 지키겠습니다. 한 번 보고 잊히는 풀이가 아니라 삶의 중요한 갈림길마다 <b>다시 찾게 되는 동월 명리사주풀이</b>가 되겠습니다. 지금까지 경험해 오신 사주풀이와는 분명히 다른 해답을 만나실 것이라 확신합니다.</p>
-      <div class="dw-greet-sign">— 동월 명리사주풀이 올림</div>
-    </div>
-  </details>
-</div>
-
 <section class="hero" id="top">
   <div class="hero_in">
     <div class="hero-copy">
@@ -2819,6 +2813,25 @@ html[data-theme="dark"] .dw-greet-sign{color:#fcd34d}
           <div><b>크롬 (Android)</b> · 우측 상단 <b>⋮</b> → <b>홈 화면에 추가 / 앱 설치</b></div>
           <div><b>아이폰 (Safari)</b> · 하단 공유 <b>↑</b> 버튼 → <b>홈 화면에 추가</b></div>
         </div>
+      </div>
+      <div class="dw-greet-wrap">
+        <details class="dw-greet-fold" id="dwGreetFold">
+          <summary>
+            <span class="dw-greet-sum-l">
+              <span class="dw-greet-badge">인사말</span>
+              <span class="dw-greet-title">동월 명리사주풀이가 드리는 약속 · 8년의 기록</span>
+            </span>
+            <span class="dw-greet-chev" aria-hidden="true">▼</span>
+          </summary>
+          <div class="dw-greet-body">
+            <p>안녕하세요. <b>동월 명리사주풀이</b>입니다.</p>
+            <p>저희는 지난 <b>8년 동안</b> 수많은 현직 명리 전문가들과 함께 연구하고 강의를 이어 오며, 실제 상담 현장에서 많은 분들의 사주를 마주해 왔습니다. 그 시간 속에서 가장 많이 들었던 아쉬움은 단 하나였습니다. <i>“온라인 사주풀이는 결국 누구에게나 똑같은 뻔한 말뿐이더라.”</i></p>
+            <p>그래서 동월은 다르게 시작했습니다. 현장의 노하우와 8년간 축적해 온 방대한 자료를 한 데 정리하고, 실제 전문 상담사와 마주 앉아 묻는 것과 견주어도 부족하지 않은 깊이를 온라인에 그대로 담아내고자 끊임없이 다듬었습니다. 동시에 어려운 한자와 전문 용어에 막히지 않도록, <b>누구나 쉽고 편안하게 자신의 사주를 읽을 수 있게</b> 설계했습니다.</p>
+            <div class="dw-greet-quote">저희가 생각하는 진짜 명리학은 다릅니다. 사주는 누군가에게 겁을 주거나 앞날을 단정 짓는 도구가 아니라, <b>타고난 기질과 지금 흐르는 때를 정확히 읽고 더 나은 선택을 내리도록 돕는 인생의 지도</b>여야 합니다. 좋은 것은 왜 좋은지, 조심할 것은 왜 조심해야 하는지까지 근거 있게 투명하게 보여 드리는 이유입니다.</div>
+            <p>화려한 과장 대신 <b>정직</b>을, 그럴듯한 말 대신 <b>신뢰</b>를 지키겠습니다. 한 번 보고 잊히는 풀이가 아니라 삶의 중요한 갈림길마다 <b>다시 찾게 되는 동월 명리사주풀이</b>가 되겠습니다. 지금까지 경험해 오신 사주풀이와는 분명히 다른 해답을 만나실 것이라 확신합니다.</p>
+            <div class="dw-greet-sign">— 동월 명리사주풀이 올림</div>
+          </div>
+        </details>
       </div>
       <div class="share-msg" id="heroShareMsg" hidden></div>
     </div>
@@ -4863,6 +4876,17 @@ var DWMyeongri = (function () {
           '<div class="hero-btns"><button class="hbtn member" id="btnMember" type="button">👤 로그인</button><button class="hbtn logout" id="btnLogoutHero" type="button" hidden>🚪 로그아웃</button><button class="hbtn" id="btnTheme" type="button" aria-label="낮/밤 테마">☾</button><button class="hbtn" id="btnShare" type="button">공유</button></div>' +
         '</div>' +
         '<div class="hero-chips"><span>1900~2050 절기·음력</span><span>정시 KOR-30 보정</span><span>4대 통변 엔진</span><span>궁합·택일 포함</span></div>' +
+        '<details class="dw-app-greet" id="dwAppGreet">' +
+          '<summary><span class="dw-ag-l"><span class="dw-ag-badge">인사말</span><span class="dw-ag-title">동월이 드리는 약속 · 8년의 기록</span></span><span class="dw-ag-chev" aria-hidden="true">▼</span></summary>' +
+          '<div class="dw-ag-body">' +
+            '<p>안녕하세요. <b>동월 명리사주풀이</b>입니다.</p>' +
+            '<p>저희는 지난 <b>8년 동안</b> 수많은 현직 명리 전문가들과 함께 연구하고 강의를 이어 오며, 실제 상담 현장에서 많은 분들의 사주를 마주해 왔습니다. 그 시간 속에서 가장 많이 들었던 아쉬움은 단 하나였습니다. <i>“온라인 사주풀이는 결국 누구에게나 똑같은 뻔한 말뿐이더라.”</i></p>' +
+            '<p>그래서 동월은 다르게 시작했습니다. 현장의 노하우와 8년간 축적해 온 방대한 자료를 한 데 정리하고, 실제 전문 상담사와 마주 앉아 묻는 것과 견주어도 부족하지 않은 깊이를 온라인에 그대로 담아내고자 끊임없이 다듬었습니다. 동시에 어려운 한자와 전문 용어에 막히지 않도록, <b>누구나 쉽고 편안하게 자신의 사주를 읽을 수 있게</b> 설계했습니다.</p>' +
+            '<div class="dw-ag-quote">저희가 생각하는 진짜 명리학은 다릅니다. 사주는 누군가에게 겁을 주거나 앞날을 단정 짓는 도구가 아니라, <b>타고난 기질과 지금 흐르는 때를 정확히 읽고 더 나은 선택을 내리도록 돕는 인생의 지도</b>여야 합니다. 좋은 것은 왜 좋은지, 조심할 것은 왜 조심해야 하는지까지 근거 있게 투명하게 보여 드리는 이유입니다.</div>' +
+            '<p>화려한 과장 대신 <b>정직</b>을, 그럴듯한 말 대신 <b>신뢰</b>를 지키겠습니다. 한 번 보고 잊히는 풀이가 아니라 삶의 중요한 갈림길마다 <b>다시 찾게 되는 동월 명리사주풀이</b>가 되겠습니다. 지금까지 경험해 오신 사주풀이와는 분명히 다른 해답을 만나실 것이라 확신합니다.</p>' +
+            '<div class="dw-ag-sign">— 동월 명리사주풀이 올림</div>' +
+          '</div>' +
+        '</details>' +
       '</header>' +
       '<div class="sharebox" id="shareBox" hidden></div>' +
       '<nav class="tabbar" id="tabbar" role="tablist" aria-label="동월 명리사주풀이 메뉴">' +
