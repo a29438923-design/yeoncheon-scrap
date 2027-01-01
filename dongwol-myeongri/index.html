@@ -1993,6 +1993,18 @@ html[data-miniapp] .dwcp-send{min-height:36px; padding:0 10px; font-size:12px; b
 html[data-miniapp] .dwcp-comp-foot{margin-top:3px;}
 html[data-miniapp] .dwcp-reset{min-height:26px; padding:0 8px; font-size:10.5px; border-radius:8px;}
 
+/* 사주 근거 접기·펼치기 */
+.dwcp-ev-fold{border:1px solid rgba(185,138,52,.28); border-radius:11px; padding:0; background:rgba(185,138,52,.04); overflow:hidden;}
+.dwcp-ev-sum{display:flex; align-items:center; justify-content:space-between; gap:8px; padding:9px 12px; cursor:pointer; list-style:none; user-select:none;}
+.dwcp-ev-sum::-webkit-details-marker{display:none;}
+.dwcp-ev-sum .dwcp-k{margin:0;}
+.dwcp-ev-hint{font-size:11px; font-weight:700; color:#9a6f1e; display:inline-flex; align-items:center; gap:4px; white-space:nowrap;}
+html[data-theme="dark"] .dwcp-ev-hint{color:#f3d489;}
+.dwcp-ev-hint::after{content:"▾"; font-size:11px; transition:transform .18s;}
+.dwcp-ev-fold[open] .dwcp-ev-hint::after{transform:rotate(180deg);}
+.dwcp-ev-fold .dwcp-evidence{padding:0 12px 10px 26px; margin:0;}
+.dwcp-ev-fold[open] .dwcp-ev-sum{border-bottom:1px solid rgba(185,138,52,.18); margin-bottom:8px;}
+
 /* 동월 태극마크 연속 회전 */
 @keyframes dwTaegeukSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
 .tg-spin{display:inline-flex; align-items:center; justify-content:center; line-height:1; animation:dwTaegeukSpin 40s linear infinite; will-change:transform;}
@@ -13868,7 +13880,7 @@ var DWMyeongri = (function () {
       '<div class="dwcp-card">' +
         '<div class="dwcp-card-hd"><b>동월 대표 상담사</b><span class="dwcp-topic-tag">' + esc(ans.icon) + ' ' + esc(ans.label) + '</span></div>' +
         '<div class="dwcp-conclusion"><div class="dwcp-k">한 줄 결론</div><p>' + esc(ans.conclusion) + '</p></div>' +
-        '<div class="dwcp-block"><div class="dwcp-k">사주 근거 딱 짚어 드리기</div><ul class="dwcp-evidence">' + ev + '</ul></div>' +
+        '<details class="dwcp-block dwcp-ev-fold"><summary class="dwcp-ev-sum"><span class="dwcp-k">사주 근거 딱 짚어 드리기</span><span class="dwcp-ev-hint">펼쳐 보기 · ' + arr(ans.evidence).length + '건</span></summary><ul class="dwcp-evidence">' + ev + '</ul></details>' +
         '<div class="dwcp-block"><div class="dwcp-k">깊이 있는 실전 풀이</div><div class="dwcp-body">' + bd + '</div></div>' +
         '<div class="dwcp-block dwcp-action"><div class="dwcp-k">오늘부터 실천할 한 가지</div><p>' + esc(ans.action) + '</p></div>' +
         lk +
