@@ -4738,6 +4738,7 @@ var DWMyeongri = (function () {
           '<div class="input-head"><h2>생년월일시 입력</h2><button type="button" class="chip-btn" id="btnExample">기준 예시 (2026-12-30 21:10)</button></div>' +
           '<div class="form-grid">' +
             '<label class="field wide"><span>이름·메모 <small style="font-weight:600;color:var(--muted)">(선택)</small></span><input id="fName" type="text" maxlength="24" placeholder="예: 나, 홍길동" autocomplete="off"></label>' +
+            '<label class="field wide" id="wrapFSaved"><span>내 명식에서 불러오기 <small style="font-weight:600;color:var(--muted)">(선택 시 즉시 적용)</small></span><select id="fSavedSource"></select></label>' +
             '<div class="field"><span>성별</span><div class="seg" id="segGender"><button type="button" data-v="M" class="on">남</button><button type="button" data-v="F">여</button></div></div>' +
             '<div class="field"><span>력(달력)</span><div class="seg" id="segCal"><button type="button" data-v="solar" class="on">양력</button><button type="button" data-v="lunar">음력</button></div></div>' +
             '<div class="field wide"><span>생년월일 <small id="lunarRange" style="font-weight:600;color:var(--muted)"></small></span>' +
@@ -5066,6 +5067,7 @@ var DWMyeongri = (function () {
     state.compatSource = loadCompatSource();
     state.compatRes = null;
     syncFormFromInput();
+    if ($("cASource") || $("fSavedSource")) buildCompatSource();
     if ($("cBName")) syncCompatForm(true);
     recalc(true);
     if ($("compatArea")) recalcCompat(true);
@@ -5549,8 +5551,20 @@ var DWMyeongri = (function () {
   function buildCompatSource() {
     var sel = $("cASource");
     var selB = $("cBSource");
+    var selF = $("fSavedSource");
     var cur = state.input;
     var charts = getMember() ? getCharts() : [];
+    if (selF) {
+      var prevF = selF.value || "";
+      var fOpts = [{ v: "", t: charts.length ? "직접 입력 (저장 명식 " + charts.length + "건)" : "저장된 명식 없음 (로그인·저장 후 선택)" }];
+      charts.forEach(function (c) {
+        var roleTag = c.role === "partner" ? " [상대]" : "";
+        fOpts.push({ v: c._key, t: "저장 · " + c.name + roleTag + " (" + c.summary + ")" });
+      });
+      var hasPrev = false;
+      fOpts.forEach(function (o) { if (o.v === prevF) hasPrev = true; });
+      selF.innerHTML = fOpts.map(function (o) { return '<option value="' + esc(o.v) + '"' + (hasPrev && o.v === prevF ? " selected" : "") + '>' + esc(o.t) + '</option>'; }).join("");
+    }
     if (sel) {
       var opts = [{ v: "__current__", t: "지금 입력한 명식" + (cur.name ? " · " + cur.name : "") + " (" + cur.y + "." + pad2(cur.m) + "." + pad2(cur.d) + ")" }];
       charts.forEach(function (c) { opts.push({ v: "chart:" + c._key, t: "저장 · " + c.name + " (" + c.summary + ")" }); });
@@ -6436,6 +6450,7 @@ var DWMyeongri = (function () {
     Array.prototype.forEach.call($("tabbar").querySelectorAll("button"), function (b) { b.classList.toggle("on", b.getAttribute("data-tab") === name); });
     PANELS.forEach(function (t) { var p = $("panel-" + t); if (p) p.classList.toggle("on", t === name); });
     if (name === "saved") { renderSaved(); renderNotes(); }
+    if (name === "chart") { buildCompatSource(); }
     if (name === "learn") { renderNotes(); }
     if (name === "compat") { buildCompatSource(); recalcCompat(true); }
     if (name === "iljin") renderIljin();
@@ -6530,6 +6545,19 @@ var DWMyeongri = (function () {
     if ($("noteFilter")) $("noteFilter").addEventListener("change", function () { state.noteFilter = $("noteFilter").value; renderNotes(); });
 
     // 궁합 입력
+    if ($("fSavedSource")) {
+      $("fSavedSource").addEventListener("change", function () {
+        var key = $("fSavedSource").value;
+        if (!key) return;
+        var o = null;
+        try { o = JSON.parse(lsGet(key)); } catch (e) {}
+        if (!o || !o.input) return;
+        state.input = clone(o.input);
+        if (state.input.leap == null) state.input.leap = false;
+        syncFormFromInput(); saveProfile(); recalc(false);
+        toast("'" + o.name + "' 명식을 만세력으로 불러왔어요");
+      });
+    }
     $("cASource").addEventListener("change", function () { state.compatSource = $("cASource").value; saveCompatSource(); recalcCompat(false); });
     if ($("btnSavePartner")) $("btnSavePartner").addEventListener("click", savePartnerToCharts);
     if ($("cBSource")) {
