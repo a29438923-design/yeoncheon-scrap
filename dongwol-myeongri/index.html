@@ -3732,7 +3732,8 @@ var DWMyeongri = (function () {
       }
       var cA = compMe(A, B), cB = compMe(B, A);
       var compScore = Math.round((cA.score + cB.score) / 2);
-      var overallScore = Math.max(20, Math.min(98, Math.round(55 + gan.adj + zAdj + (compScore - 55) * 0.35)));
+      var rawScore = Math.max(20, Math.min(98, Math.round(55 + gan.adj + zAdj + (compScore - 55) * 0.35)));
+      var overallScore = Math.max(20, Math.min(98, Math.round(100 * Math.pow(rawScore / 100, 0.90))));
       var level = overallScore >= 80 ? { label: "매우 조화로운 궁합", tone: "good" } : overallScore >= 65 ? { label: "잘 맞는 궁합", tone: "good" } : overallScore >= 50 ? { label: "무난한 조합 · 노력형", tone: "mid" } : overallScore >= 35 ? { label: "조율이 필요한 궁합", tone: "warn" } : { label: "상극이 강해 신중한 접근", tone: "warn" };
       var zTypes = zrei.map(function (r) { return r.type; });
       var el = function (e) { return ELEM[e]; };
@@ -3775,7 +3776,7 @@ var DWMyeongri = (function () {
         gan: gan, zhi: { rels: zrei, adj: zAdj },
         comp: { a: cA, b: cB, score: compScore },
         combined: [0, 1, 2, 3, 4].map(function (e) { return A.count8[e] + B.count8[e]; }),
-        overall: { score: overallScore, label: level.label, tone: level.tone },
+        overall: { score: overallScore, rawScore: rawScore, label: level.label, tone: level.tone },
         tips: { love: love, biz: biz, conflict: conflict }
       };
     } catch (e) { return { ok: false, err: "궁합 계산 중 오류: " + (e && e.message ? e.message : e) }; }
@@ -5608,7 +5609,7 @@ var DWMyeongri = (function () {
         '<div class="cp-mid" aria-hidden="true">×</div>' +
         '<div class="cp-person b"><span class="cp-role">상대</span><b>' + esc(bName) + '</b><div class="cp-gz"><span class="e' + b.dayElem + '">' + b.dayGan + '</span><span class="e' + b.dayZhiElem + '">' + b.dayZhiChar + '</span></div><div class="cp-meta">' + esc(b.solar) + ' · 일주 ' + b.dayGZ + ' · 일간 ' + T.ELEM[b.dayElem] + '</div><div class="cp-four">' + esc(b.ganZhiLine) + '</div></div>' +
       '</div>' +
-      '<div class="cp-score tone-' + c.overall.tone + '"><div class="cps-num">' + c.overall.score + '<small>점</small></div><div class="cps-body"><b>' + esc(c.overall.label) + '</b><div class="cps-bar"><span style="width:' + c.overall.score + '%"></span></div><div class="cps-sub">일간 ' + esc(c.gan.label) + ' · 일지 ' + (c.zhi.rels.length ? esc(c.zhi.rels.map(function (r) { return r.label; }).join(", ")) : "두드러진 관계 없음") + ' · 오행 보완 ' + c.comp.score + '%</div></div></div>' +
+      '<div class="cp-score tone-' + c.overall.tone + '"><div class="cps-num">' + c.overall.score + '<small>점</small></div><div class="cps-body"><b>' + esc(c.overall.label) + (c.overall.rawScore != null && c.overall.rawScore !== c.overall.score ? ' <span class="dw-raw-score" style="font-size:12px;font-weight:500;opacity:.78">(원점수 ' + c.overall.rawScore + '점 · 곡선 보정)</span>' : '') + '</b><div class="cps-bar"><span style="width:' + c.overall.score + '%"></span></div><div class="cps-sub">일간 ' + esc(c.gan.label) + ' · 일지 ' + (c.zhi.rels.length ? esc(c.zhi.rels.map(function (r) { return r.label; }).join(", ")) : "두드러진 관계 없음") + ' · 오행 보완 ' + c.comp.score + '%</div></div></div>' +
       '</div>';
 
     h += '<div class="card cp-panel"><h3><span class="cpt-no">①</span> 일간 오행 상생·상극 · 천간합/충</h3>' +
