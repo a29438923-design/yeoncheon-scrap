@@ -2072,13 +2072,41 @@ html[data-theme="light"] .gnb-btn.logout-gnb{border-color:rgba(190,18,60,.30);ba
       </div>
       <div class="share-msg" id="heroShareMsg" hidden></div>
     </div>
-    <div class="hero-art">
-      <div class="hero-illo">
-        <img src="./assets/hero-illust.jpg" alt="초승달과 떠오르는 해, 사주 두루마리, 복숭아꽃과 민트 잎, 구름 위의 토끼가 어우러진 동월 명리 정원 일러스트" width="900" height="900" fetchpriority="high" decoding="async">
-        <span class="hero-tag t1">🔮 무료 만세력</span>
-        <span class="hero-tag t2">📜 4대 통변</span>
-        <span class="hero-tag t3">🃏 타로 · 택일 · 꿈해몽</span>
-      </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg class="ring" viewBox="0 0 440 440" role="img" aria-label="오행 상생상극 순환 그래픽" style="width:100%;max-width:410px;height:auto;display:block">
+        <defs>
+          <radialGradient id="hGold" cx="35%" cy="30%" r="80%">
+            <stop offset="0%" stop-color="#fff4d1"/><stop offset="68%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#b45309"/>
+          </radialGradient>
+          <radialGradient id="hGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="rgba(59,130,246,.22)"/><stop offset="100%" stop-color="rgba(59,130,246,0)"/>
+          </radialGradient>
+        </defs>
+        <circle cx="220" cy="220" r="214" fill="url(#hGlow)"/>
+        <circle class="ring-dash" cx="220" cy="220" r="208" fill="none" stroke="rgba(37,99,235,.28)" stroke-width="1.6" stroke-dasharray="4 7"/>
+        <g class="branches branch-lbl" font-family="Hahmlet,serif" font-size="15" font-weight="700" fill="#1e3a8a" text-anchor="middle" dominant-baseline="central">
+          <text x="220" y="42">子</text><text x="309" y="66">丑</text><text x="374" y="131">寅</text><text x="398" y="220">卯</text>
+          <text x="374" y="309">辰</text><text x="309" y="374">巳</text><text x="220" y="398">午</text><text x="131" y="374">未</text>
+          <text x="66" y="309">申</text><text x="42" y="220">酉</text><text x="66" y="131">戌</text><text x="131" y="66">亥</text>
+        </g>
+        <circle class="ring-outer" cx="220" cy="220" r="152" fill="none" stroke="rgba(37,99,235,.24)" stroke-width="1.6"/>
+        <circle class="ring-mid" cx="220" cy="220" r="152" fill="none" stroke="rgba(124,58,237,.45)" stroke-width="2.4" stroke-dasharray="14 20"/>
+        <g class="el-lines" stroke="rgba(37,99,235,.20)" stroke-width="1.4">
+          <line x1="220" y1="68" x2="309" y2="343"/><line x1="309" y1="343" x2="75" y2="173"/>
+          <line x1="75" y1="173" x2="365" y2="173"/><line x1="365" y1="173" x2="131" y2="343"/>
+          <line x1="131" y1="343" x2="220" y2="68"/>
+        </g>
+        <g font-family="Hahmlet,serif" font-size="25" font-weight="700" text-anchor="middle" dominant-baseline="central">
+          <g class="el-node wood"><circle cx="220" cy="68" r="30" fill="#ecfdf5" stroke="#059669" stroke-width="2.6"/><text x="220" y="68" fill="#047857">木</text></g>
+          <g class="el-node fire"><circle cx="365" cy="173" r="30" fill="#fff1f2" stroke="#e11d48" stroke-width="2.6"/><text x="365" y="173" fill="#be123c">火</text></g>
+          <g class="el-node earth"><circle cx="309" cy="343" r="30" fill="#fffbeb" stroke="#d97706" stroke-width="2.6"/><text x="309" y="343" fill="#b45309">土</text></g>
+          <g class="el-node metal"><circle cx="131" cy="343" r="30" fill="#f8fafc" stroke="#64748b" stroke-width="2.6"/><text x="131" y="343" fill="#334155">金</text></g>
+          <g class="el-node water"><circle cx="75" cy="173" r="30" fill="#eff6ff" stroke="#2563eb" stroke-width="2.6"/><text x="75" y="173" fill="#1d4ed8">水</text></g>
+        </g>
+        <circle cx="220" cy="220" r="64" fill="none" stroke="rgba(245,158,11,.55)" stroke-width="1.6"/>
+        <circle cx="220" cy="220" r="55" fill="url(#hGold)"/>
+        <text x="220" y="220" font-size="46" fill="#111827" text-anchor="middle" dominant-baseline="central">☯</text>
+      </svg>
     </div>
   </div>
 </section>
@@ -4269,6 +4297,8 @@ var DWMyeongri = (function () {
   function initTheme() {
     var saved = lsGet(K_THEME);
     if (saved === "dark" || saved === "light") { applyTheme(saved); return; }
+    var isWeb = document.documentElement.hasAttribute("data-wide") && !document.documentElement.hasAttribute("data-miniapp");
+    if (isWeb) { applyTheme("light"); return; }
     var dark = false;
     try { dark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches; } catch (e) {}
     applyTheme(dark ? "dark" : "light");
@@ -14233,13 +14263,14 @@ window.DW_HANJA_CURATED_N=450;
     }).join("");
   }
   try {
-    if (!localStorage.getItem("dw_theme_v3_fresh")) {
+    if (!localStorage.getItem("dw_theme_v4_light")) {
       localStorage.setItem("mr_theme", "light");
-      localStorage.setItem("dw_theme_v3_fresh", "1");
+      localStorage.setItem("dw_theme_v4_light", "1");
     } else if (!localStorage.getItem("mr_theme")) {
       localStorage.setItem("mr_theme", "light");
     }
   } catch (e) {}
+  document.documentElement.setAttribute("data-theme", "light");
   DWApp.mount("dwApp");
   // ── 오늘 뭐 볼까요? 카드 → 포털의 해당 탭(테마운세는 서브탭까지) 바로 열기 ──
   (function () {
