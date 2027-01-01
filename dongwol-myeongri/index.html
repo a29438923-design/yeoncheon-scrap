@@ -12934,8 +12934,9 @@ window.DW_HANJA_CURATED_N=450;
       else if (tk.su28[5] === 0) { sc -= 2; reasons.push(tk.su28[0] + '수(' + tk.su28[1] + ') — 흉한 별 주의'); }
     }
     if (!reasons.length) reasons.push('무난한 중립일 — 큰 기복 없는 날');
-    sc = Math.max(5, Math.min(98, Math.round(sc)));
-    return { score: sc, reasons: reasons };
+    var rawScore = Math.max(5, Math.min(98, Math.round(sc)));
+    sc = Math.max(5, Math.min(98, Math.round(100 * Math.pow(rawScore / 100, 0.90))));
+    return { score: sc, rawScore: rawScore, reasons: reasons };
   }
   function dayList(res, fromDate) {
     var myStem = T.GAN.indexOf(res.dayPillar.gan);
@@ -12956,9 +12957,9 @@ window.DW_HANJA_CURATED_N=450;
     P = P || PURPOSES[0];
     var list = dayList(res, fromDate).map(function (info) {
       var s = scoreDay(info, P, res);
-      return { info: info, score: s.score, reasons: s.reasons };
+      return { info: info, score: s.score, rawScore: s.rawScore, reasons: s.reasons };
     });
-    var sorted = list.slice().sort(function (a, b) { return b.score - a.score || a.info._off - b.info._off; });
+    var sorted = list.slice().sort(function (a, b) { return b.score - a.score || (b.rawScore || 0) - (a.rawScore || 0) || a.info._off - b.info._off; });
     return { purpose: P, top: sorted.slice(0, 5), caution: sorted.slice(-2).reverse(), all: list };
   }
   function offLabel(off) { return off === 0 ? '오늘' : off === 1 ? '내일' : off === 2 ? '모레' : off + '일 후'; }
@@ -13177,8 +13178,9 @@ window.DW_HANJA_CURATED_N=450;
   function makeDayObj(res, info, P, now) {
     var s = scoreDay(info, P, res);
     var n = now || new Date();
+    var baseScore = (typeof s.rawScore === "number") ? s.rawScore : s.score;
     return {
-      info: info, score: s.score, reasons: s.reasons, kind: classifyDay(s.score, info),
+      info: info, score: s.score, rawScore: s.rawScore, reasons: s.reasons, kind: classifyDay(baseScore, info),
       tk: taekilInfo(info.y, info.m, info.d),
       isToday: n.getFullYear() === info.y && (n.getMonth() + 1) === info.m && n.getDate() === info.d
     };
@@ -13257,7 +13259,7 @@ window.DW_HANJA_CURATED_N=450;
       '<div class="cal-dt-grid">' +
         '<div><span>천간 십신</span><b>' + esc(inf.tenGod) + '</b><small>' + esc(GOD_SHORT[inf.tenGod] || "") + '</small></div>' +
         '<div><span>지지 십성</span><b>' + esc(inf.tenGodZhi) + '</b><small>' + esc(GOD_SHORT[inf.tenGodZhi] || "") + '</small></div>' +
-        '<div><span>' + esc(P.emoji + " " + P.label) + ' 점수</span><b>' + dd.score + '점</b><small>' + esc(inf.dayGan + inf.dayZhiChar + '일') + '</small></div>' +
+        '<div><span>' + esc(P.emoji + " " + P.label) + ' 점수</span><b>' + dd.score + '점</b><small>' + (typeof dd.rawScore === 'number' ? '원점수 ' + dd.rawScore + '점 · 곡선 보정' : esc(inf.dayGan + inf.dayZhiChar + '일')) + '</small></div>' +
       '</div>' +
       '<div class="cal-dt-rel"><span>원국·일지 합·충·형</span>' + (rels.length ? rels.map(function (r) { return '<em class="cal-rc ' + r.cls + '">' + esc(r.src + ' · ' + r.label) + '</em>'; }).join("") : '<em>특별한 합·충·형 없음 — 무난</em>') + '</div>' +
       '<div class="cal-dt-why"><span>' + (dd.kind === "ju" ? "주의 이유" : "추천·해석 이유") + '</span>' + dd.reasons.map(function (r) { return '<em class="cal-why">' + esc(r) + '</em>'; }).join("") + '</div>' +
@@ -13380,7 +13382,7 @@ window.DW_HANJA_CURATED_N=450;
         '</div>' +
         '<div class="tk-god">천간 <b>' + esc(inf.tenGod) + '</b> · 지지 <b>' + esc(inf.tenGodZhi) + '</b></div>' +
         '<div class="tk-reasons">' + t.reasons.slice(0, 3).map(function (r) { return '<span>' + esc(r) + '</span>'; }).join('') + '</div></div>' +
-        '<div class="tk-score"><b>' + t.score + '</b><small>점</small></div></div>';
+        '<div class="tk-score"><b>' + t.score + '</b><small>점</small>' + (typeof t.rawScore === 'number' ? '<div style="font-size:10px;color:var(--muted);margin-top:2px;white-space:nowrap">원 ' + t.rawScore + '점</div>' : '') + '</div></div>';
     });
     h += '</div><div class="subhead">⚠️ 피하면 좋은 날</div><div class="tk-list warn">';
     R.caution.forEach(function (t) {
@@ -13388,9 +13390,9 @@ window.DW_HANJA_CURATED_N=450;
       h += '<div class="tk-item caution">' +
         '<div class="tk-rank">⚠️</div><div class="tk-main"><div class="tk-date"><b>' + inf.m + '월 ' + inf.d + '일 (' + inf.weekday + ')</b><span>' + offLabel(inf._off) + '</span><em>' + inf.dayGan + inf.dayZhiChar + '일</em></div>' +
         '<div class="tk-reasons">' + t.reasons.slice(0, 2).map(function (r) { return '<span>' + esc(r) + '</span>'; }).join('') + '</div></div>' +
-        '<div class="tk-score low"><b>' + t.score + '</b><small>점</small></div></div>';
+        '<div class="tk-score low"><b>' + t.score + '</b><small>점</small>' + (typeof t.rawScore === 'number' ? '<div style="font-size:10px;color:var(--muted);margin-top:2px;white-space:nowrap">원 ' + t.rawScore + '점</div>' : '') + '</div></div>';
     });
-    h += '</div><p class="disclaimer">점수는 전통 십신·합충·오행 보완 규칙에 손 없는 날(음력 끝자리 9·0)·황도일·건제 12직·28수 기준을 함께 반영한 상대적 참고 지표입니다. 절기 월지는 절입일부터 새 달로 셈하며, 택일 풍습은 집안·지역마다 다를 수 있습니다. 중요한 계약·이사는 실제 조건과 일정을 함께 확인하세요.</p></div>';
+    h += '</div><p class="disclaimer">점수는 전통 십신·합충·오행 보완 규칙에 손 없는 날(음력 끝자리 9·0)·황도일·건제 12직·28수 기준을 함께 반영한 상대적 참고 지표입니다. 표시 점수는 곡선 보정(p=0.90) 적용 값이며 길일(65점↑)·주의일(44점↓) 판정은 원점수 기준입니다. 절기 월지는 절입일부터 새 달로 셈하며, 중요한 계약·이사는 실제 조건과 일정을 함께 확인하세요.</p></div>';
     return { html: h, cur: cur, top: R.top, caution: R.caution, cal: C };
   }
 
