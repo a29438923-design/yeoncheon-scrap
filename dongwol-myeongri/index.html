@@ -3396,7 +3396,7 @@ var DWMyeongri = (function () {
       var timeKnown = !!input.timeKnown;
       var hh = timeKnown ? +input.hh : 12, mm = timeKnown ? +input.mm : 0;
       var kor30 = input.kor30 !== false;
-      var jasi = input.jasi === "joja" ? "joja" : "yaja";
+      var jasi = input.jasi === "yaja" ? "yaja" : "joja";
       if (!(y >= 1900 && y <= 2050)) { res.err = "지원 범위는 1900~2050년입니다."; return res; }
       if (!(m >= 1 && m <= 12) || !(d >= 1 && d <= 31)) { res.err = "생년월일을 올바르게 입력해 주세요."; return res; }
       // 1) 양력 변환
@@ -3866,7 +3866,10 @@ var DWMyeongri = (function () {
     if (YUKHAP[za] === zb) out.push({ type: "yukhap", label: "육합 " + ZHI[za] + ZHI[zb] + " (" + ELEM[YUKHAP_ELEM[Math.min(za, zb)]] + ")", note: YUKHAP_NOTE[Math.min(za, zb)] || "가까운 결합·협력 — 서로 끌리고 맞물리는 관계", adj: 12 });
     var ga = -1, gb = -1;
     for (var i = 0; i < SAMHAP.length; i++) { if (SAMHAP[i].zhi.indexOf(za) >= 0) ga = i; if (SAMHAP[i].zhi.indexOf(zb) >= 0) gb = i; }
-    if (ga >= 0 && ga === gb && za !== zb) out.push({ type: "samhap", label: "삼합 " + SAMHAP[ga].name, note: "같은 국의 두 글자 — 반합을 이루어 " + ELEM[SAMHAP[ga].elem] + " 기운이 결집", adj: 8 });
+    if (ga >= 0 && ga === gb && za !== zb) {
+      var hasWangPair = WANGJI.indexOf(za) >= 0 || WANGJI.indexOf(zb) >= 0;
+      out.push({ type: "samhap", label: "반합 " + SAMHAP[ga].name + " (" + ZHI[za] + ZHI[zb] + ")", note: "같은 국의 두 글자 — " + (hasWangPair ? "왕지 포함 반합으로 " : "왕지 없는 약한 반합으로 ") + ELEM[SAMHAP[ga].elem] + " 기운이 결집", adj: 8 });
+    }
     if (CHUNG[za] === zb) out.push({ type: "chung", label: "충 " + ZHI[za] + ZHI[zb], note: (WANGJI.indexOf(za) >= 0 && WANGJI.indexOf(zb) >= 0 ? "왕지충 — 반대 계절 기운의 충돌. " : "") + "정면 충돌·변화·이동 — 솔직한 대화와 거리 조절로 전환 동력이 됨", adj: -8 });
     if (za !== zb) {
       for (var h = 0; h < HYEONG_GROUPS.length; h++) {
