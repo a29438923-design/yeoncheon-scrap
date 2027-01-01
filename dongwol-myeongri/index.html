@@ -2533,6 +2533,54 @@ html[data-theme="dark"] .seg button.on{background:#34d399;color:#052e16}
 html[data-theme="dark"] .wframe{background:#131c2e !important;border-top:3px solid #34d399 !important}
 html[data-theme="dark"] .site-foot{background:#070b14;color:#94a3b8;border-top:1px solid rgba(148,163,184,.14)}
 html[data-theme="dark"] .site-foot .share-btn{background:#10b981;color:#052e16;border-color:#10b981}
+
+/* ============ 멤버십(회원·결제) 탭 & 요금제 카드 시안성 강화 ============ */
+html[data-theme="light"] .dw-app .tabbar button[data-tab="member"]:not(.on){
+  background:linear-gradient(135deg,#fffbeb 0%,#fef3c7 100%);
+  color:#92400e;
+  border:1.5px solid #f59e0b;
+  box-shadow:0 4px 12px rgba(245,158,11,.18);
+}
+html[data-theme="light"] .dw-app .tabbar button[data-tab="member"]:hover:not(.on){
+  background:linear-gradient(135deg,#fef3c7 0%,#fde68a 100%);
+  color:#78350f;
+  border-color:#d97706;
+}
+html[data-theme="light"] .dw-app .tabbar button[data-tab="member"].on{
+  background:linear-gradient(135deg,#f59e0b 0%,#d97706 100%);
+  color:#ffffff;
+  border:1.5px solid #d97706;
+  box-shadow:0 8px 20px rgba(217,119,6,.34);
+}
+html[data-theme="dark"] .dw-app .tabbar button[data-tab="member"]:not(.on){
+  background:linear-gradient(135deg,rgba(245,158,11,.18) 0%,rgba(217,119,6,.10) 100%);
+  color:#fcd34d;
+  border:1.5px solid rgba(251,191,36,.52);
+  box-shadow:0 4px 14px rgba(245,158,11,.16);
+}
+html[data-theme="dark"] .dw-app .tabbar button[data-tab="member"]:hover:not(.on){
+  background:rgba(251,191,36,.26);
+  color:#fef3c7;
+  border-color:#fbbf24;
+}
+html[data-theme="dark"] .dw-app .tabbar button[data-tab="member"].on{
+  background:linear-gradient(135deg,#fbbf24 0%,#f59e0b 100%);
+  color:#0a0f1a;
+  border:1.5px solid #fbbf24;
+  box-shadow:0 8px 22px rgba(251,191,36,.34);
+}
+.plan-card{border-width:1.5px !important;border-radius:16px !important;padding:18px !important;transition:transform .14s,box-shadow .16s}
+.plan-card:hover{transform:translateY(-2px)}
+html[data-theme="light"] .plan-card.feat{
+  border:2px solid #f59e0b !important;
+  background:linear-gradient(180deg,#fffdf5 0%,#ffffff 100%) !important;
+  box-shadow:0 12px 28px rgba(245,158,11,.16) !important;
+}
+html[data-theme="dark"] .plan-card.feat{
+  border:2px solid #fbbf24 !important;
+  background:linear-gradient(180deg,rgba(251,191,36,.10) 0%,#131c2e 100%) !important;
+  box-shadow:0 12px 30px rgba(0,0,0,.40) !important;
+}
 </style>
 </head>
 <body>
@@ -2546,7 +2594,6 @@ html[data-theme="dark"] .site-foot .share-btn{background:#10b981;color:#052e16;b
       <a href="#frame">4대 통변</a>
       <a href="#portal">만세력·궁합</a>
       <a href="#theory">명리 아카데미</a>
-      <a href="#guide">학습 가이드</a>
     </nav>
     <div class="gnb-actions">
       <div class="vm-toggle" role="group" aria-label="화면 모드 전환">
@@ -2745,23 +2792,6 @@ html[data-theme="dark"] .site-foot .share-btn{background:#10b981;color:#052e16;b
       </div>
     </details>
 
-    <details class="sec-fold" id="guide">
-      <summary><span class="sf-title"><span class="eb">학습 가이드</span><h2>4주 추천 학습 로드맵</h2></span><span class="sf-pill"></span></summary>
-      <div class="sf-body">
-        <p class="sf-lead">같은 명식 하나를 매주 다른 프레임으로 다시 풀어 보면 십신·격국·대운이 하나로 이어집니다.</p>
-        <div class="roadmap">
-          <div class="rm"><div class="rmn">1</div><div><b>1주차 · 기초</b><span>음양·오행·천간 10·지지 12를 손으로 써 보며 내 명식의 글자마다 음양·오행을 표시해 봅니다.</span></div></div>
-          <div class="rm"><div class="rmn">2</div><div><b>2주차 · 구조·논리 (01)</b><span>일간 외 월·연·시간 십신 구조와 지지 본기 십신을 정리합니다. 12운성·공망은 보조 참고로만 보고, 신강·신약은 단정하지 않고 참고값으로 둡니다.</span></div></div>
-          <div class="rm"><div class="rmn">3</div><div><b>3주차 · 정통·십성궁합 (02)</b><span>월지 사령·투출·격국과 식상생재·관인상생·식신제살·상관견관, 합·충 물상(午未合 드러남 / 子丑合 감춤)을 내 명식에 적용해 봅니다.</span></div></div>
-          <div class="rm"><div class="rmn">4</div><div><b>4주차 · 인문·실천 + 시주·대운 (03·04)</b><span>오행 편중과 부족 오행의 생활 보완, 왕지충의 전환 동력을 정리하고, 시주 영향과 현재 대운의 교운기·페이싱을 점검합니다.</span></div></div>
-        </div>
-        <div class="cta-band">
-          <h3>오늘 바로 내 사주로 시작해 보세요</h3>
-          <p>명식 풀이 화면 아래에서 동월 4대 통변 리포트가 펼쳐지고, 궁합 분석과 오늘의 일진·7일 캘린더가 함께 열립니다.</p>
-          <a class="btn golden" href="#portal">무료로 명식 풀기</a>
-        </div>
-      </div>
-    </details>
   </div>
 </section>
 
