@@ -10067,13 +10067,14 @@ window.DW_HANJA_CURATED_N=450;
       out = { cov: cov, weak: weak, targets: targets, advice: adv, have: have, needSum: needSum, got: got };
     }
 
-    /* ⑦ 종합 점수 (100점) */
+    /* ⑦ 종합 점수 (100점) — 정직한 원점수 보존 + 객관적 곡선 보정(p=0.80) */
     var scSaju = givenHasHanja && out ? Math.round(30 * out.cov / 100) : 0;
     var scSound = Math.round(20 * flowAvg);
     var scSuri = Math.round(30 * suriAvg);
     var scEye = (sHasBoth ? 5 : 0) + (vOpp ? 5 : (vAllSame ? 0 : 2));
     var scBul = bul.length === 0 ? 10 : (bul.length === 1 ? 3 : 0);
-    var total = scSaju + scSound + scSuri + scEye + scBul;
+    var rawTotal = Math.max(0, Math.min(100, scSaju + scSound + scSuri + scEye + scBul));
+    var total = rawTotal > 0 ? Math.min(100, Math.round(Math.pow(rawTotal / 100, 0.80) * 100)) : 0;
     var grade;
     if (total >= 90) grade = { key: "dae", label: "최상급 · 대길", emoji: "🌟" };
     else if (total >= 80) grade = { key: "gil", label: "상급 · 길", emoji: "✨" };
@@ -10089,7 +10090,7 @@ window.DW_HANJA_CURATED_N=450;
       suriEumyang: { arr: sYang, hasBoth: sHasBoth, allSame: sAllSame, verdict: suriEyVerdict },
       bul: bul, hasHanja: hasHanja, givenHasHanja: givenHasHanja,
       ohaeng: out,
-      score: { total: total, grade: grade, breakdown: { saju: scSaju, sound: scSound, suri: scSuri, eumyang: scEye, bul: scBul } }
+      score: { total: total, rawTotal: rawTotal, grade: grade, breakdown: { saju: scSaju, sound: scSound, suri: scSuri, eumyang: scEye, bul: scBul } }
     };
   }
 
@@ -10228,7 +10229,7 @@ window.DW_HANJA_CURATED_N=450;
     var S = A.score, B = S.breakdown;
     var h = '<div class="nm-scorecard g-' + S.grade.key + '">' +
       '<div class="nm-sc-top"><div class="nm-sc-num"><b>' + S.total + '</b><small>점 / 100</small></div>' +
-      '<div class="nm-sc-grade"><b>' + S.grade.emoji + ' ' + esc(S.grade.label) + '</b><span>동월 성명학 종합 성적표 · 6가지 정통 조건</span></div></div>' +
+      '<div class="nm-sc-grade"><b>' + S.grade.emoji + ' ' + esc(S.grade.label) + '</b><span>동월 성명학 종합 성적표 · 6가지 정통 조건 (원점수 ' + S.rawTotal + '점 · 곡선 보정)</span></div></div>' +
       '<div class="nm-bd">' +
       breakdownRow("① 사주 보완 (자원오행)", B.saju, 30) +
       breakdownRow("② 발음오행 흐름", B.sound, 20) +
@@ -13387,8 +13388,8 @@ window.DW_HANJA_CURATED_N=450;
     var scMeaning = Math.min(20, 12 + entries.length * 2 + Math.min(5, hitTags.length));
     if (look) scMeaning = Math.min(20, scMeaning + 1);
 
-    var total = Math.round(scSaju + Math.round(25 * flowAvg) + scRhythm + scMeaning);
-    if (total > 100) total = 100;
+    var rawTotal = Math.max(0, Math.min(100, Math.round(scSaju + Math.round(25 * flowAvg) + scRhythm + scMeaning)));
+    var total = rawTotal > 0 ? Math.min(100, Math.round(Math.pow(rawTotal / 100, 0.80) * 100)) : 0;
     var grade;
     if (total >= 90) grade = { key: "dae", label: "최상급 · 대길", emoji: "🌟" };
     else if (total >= 80) grade = { key: "gil", label: "상급 · 길", emoji: "✨" };
@@ -13405,7 +13406,7 @@ window.DW_HANJA_CURATED_N=450;
       eumyang: { arr: yArr, opp: opp, hasY: hasY, hasU: hasU, verdict: eumVerdict },
       rhythmVerdict: rhythmVerdict,
       saju: { weak: weak, targets: targets, elems: elems, sc: scSaju },
-      score: { total: total, grade: grade, breakdown: { saju: scSaju, sound: Math.round(25 * flowAvg), rhythm: scRhythm, meaning: scMeaning } }
+      score: { total: total, rawTotal: rawTotal, grade: grade, breakdown: { saju: scSaju, sound: Math.round(25 * flowAvg), rhythm: scRhythm, meaning: scMeaning } }
     };
   }
 
@@ -13414,7 +13415,7 @@ window.DW_HANJA_CURATED_N=450;
     var S = P.score, B = S.breakdown;
     var h = '<div class="nm-scorecard g-' + S.grade.key + '">' +
       '<div class="nm-sc-top"><div class="nm-sc-num"><b>' + S.total + '</b><small>점 / 100</small></div>' +
-      '<div class="nm-sc-grade"><b>' + S.grade.emoji + ' ' + esc(S.grade.label) + '</b><span>동월 순우리말 이름 성적표 · 뜻·소리·오행 4가지</span></div></div>' +
+      '<div class="nm-sc-grade"><b>' + S.grade.emoji + ' ' + esc(S.grade.label) + '</b><span>동월 순우리말 이름 성적표 · 뜻·소리·오행 4가지 (원점수 ' + S.rawTotal + '점 · 곡선 보정)</span></div></div>' +
       '<div class="nm-bd">' +
       breakdownRow("① 사주 오행 보완 (뜻의 기운)", B.saju, 35) +
       breakdownRow("② 발음오행 상생 흐름", B.sound, 25) +
