@@ -12926,7 +12926,7 @@ var DWMyeongri = (function () {
       "양인": "결단과 기술이 필요한 전문 분야에서 강한 명식이에요"
     };
     var conclusion = pickV(c, "c:concl", [
-      (gkMap[c.gyeokGod] || (c.gyeokName ? c.gyeokName + "으로 사회 무대가 잡히는 명식이에요" : "월지의 사회 무대가 직업의 색을 결정하는 명식이에요")) + " 성향은 " + tendencyText + "이 더 잘 맞아요.",
+      (gkMap[c.gyeokGod] || (c.gyeokName ? c.gyeokName + "으로 사회 무대가 잡히는 명식이에요" : "월지의 사회 무대가 직업의 색을 결정하는 명식이에요")) + ". 성향은 " + tendencyText + "이 더 잘 맞아요.",
       "일에서 승부를 볼 때는 " + (c.gyeokName || "월지 격국") + "의 결이 중요해요. " + (GOD_FIELD[c.gyeokGod] ? GOD_FIELD[c.gyeokGod] + " 쪽이 잘 맞고, " : "") + tendencyText + "이 이 명식의 방향이에요."
     ]);
 
@@ -14369,7 +14369,7 @@ var DWMyeongri = (function () {
     var aev = a.evidence.slice(0, 3); if (a.evidence.length > 4) aev = aev.concat(a.evidence.slice(-1));
     var bev = b.evidence.slice(0, 3); if (b.evidence.length > 4) bev = bev.concat(b.evidence.slice(-1));
     var bConcl = b.conclusion;
-    var bOps = OPENER_POOL[b.topicIds[1]] || [];
+    var bOps = OPENER_POOL[b.topicIds[0]] || [];
     for (var oi = 0; oi < bOps.length; oi++) { if (bConcl.indexOf(bOps[oi]) === 0) { bConcl = bConcl.slice(bOps[oi].length).trim(); break; } }
     return {
       topicId: a.topicId + "+" + b.topicId, topicIds: [a.topicId, b.topicId],
