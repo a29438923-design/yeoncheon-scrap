@@ -13978,8 +13978,7 @@ window.DW_HANJA_CURATED_N=450;
   function renderTheme(panel) {
     var g = gateHTML("theme"); if (g) { paintGate(panel, g); return; }
     var sub = ex.theme.sub || 'luck';
-    panel.innerHTML = ((window.DWPDF && window.DWPDF.barHTML) ? window.DWPDF.barHTML("theme") : "") +
-      '<div class="learn-sub th-subtabs" id="themeSub">' + THEME_SUBS.map(function (s) { return '<button type="button" data-th="' + s[0] + '"' + (s[0] === sub ? ' class="on"' : '') + '>' + s[1] + '</button>'; }).join('') + '</div><div id="thBody"></div>';
+    panel.innerHTML = '<div class="learn-sub th-subtabs" id="themeSub">' + THEME_SUBS.map(function (s) { return '<button type="button" data-th="' + s[0] + '"' + (s[0] === sub ? ' class="on"' : '') + '>' + s[1] + '</button>'; }).join('') + '</div><div id="thBody"></div>';
     var bar = $("themeSub");
     if (bar) Array.prototype.forEach.call(bar.querySelectorAll("button"), function (b) {
       b.addEventListener("click", function () {
