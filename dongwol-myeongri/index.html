@@ -15811,6 +15811,9 @@ window.DW_HANJA_CURATED_N=450;
     if (total > availH - 0.004) {
       paras = truncateParas(paras, availW, availH - 0.004);
       total = measureParas(paras, availW);
+      /* 최소 글자 크기까지 줄여도 넘쳐 일부 문장이 잘린 경우 — 요약 PPT 테스트가 0건을 확인한다 */
+      s.trunc = (s.trunc || 0) + 1;
+      (s.truncNames = s.truncNames || []).push((o.name || "Text") + "@" + (o.y == null ? "" : Math.round(o.y * 100) / 100));
     }
     if (!paras.length) return 0;
     var id = s.nid++;
@@ -15897,7 +15900,7 @@ window.DW_HANJA_CURATED_N=450;
     var rows = [
       ["의뢰인", who],
       ["기준일", "출력 일시 " + info.now.label + " (KST)"],
-      ["리포트", info.tabTitle + "  ·  " + (info.summary ? "핵심 요약 (3~5장)" : (info.sub || "결과 보고서"))]
+      ["리포트", info.tabTitle + "  ·  " + (info.summary ? "핵심 요약 (전체 대비 약 50%)" : (info.sub || "결과 보고서"))]
     ];
     var my = 4.50, rh = 0.46;
     for (var i = 0; i < rows.length; i++) {
@@ -17760,12 +17763,14 @@ window.DW_HANJA_CURATED_N=450;
 
 
   /* ============================================================
-     12-b) 📑 요약 PPT (SUMMARY · 3~5장) — 핵심만 선별한 압축 보고서
+     12-b) 📑 요약 PPT (SUMMARY · 전체 대비 약 50%) — 전체 리포트의 핵심을 알차게 추린 정밀 요약 보고서
      · 전체 보고서(v2.0)와 같은 밝은 보고서 디자인·레이아웃 엔진을 100% 재사용한다.
-     · 표지 1 + (히어로 1 + 핵심 요약 카드 1~2) + 엔딩 1 → 3~5장, 절대 6장을 넘기지 않는다.
+     · 표지 1 + 탭별 본문(전체 페이지 수의 약 45~60%) + 엔딩 1.
+     · 본문 카드는 sumStackSlide / sumCellsSlide 가 글자 크기를 자동 조절해 넘침·겹침을 막고,
+       끝내 담지 못한 행·셀은 s.dropped 에 기록한다(테스트가 0건 확인).
      · 게이트 우회 없음(auth-gate는 호출 전에 차단).
      ============================================================ */
-  var TOAST_SUM = "요약 PPT(.pptx) 파일을 만들었어요! 핵심만 3~5장으로 정리했어요.";
+  var TOAST_SUM = "요약 PPT(.pptx) 파일을 만들었어요! 전체 분량의 약 50%로 핵심만 알차게 정리했어요.";
   var SUM_TONE = { teal: COL.teal, gold: COL.goldL, red: COL.red, navy: COL.navy, slate: COL.slate };
 
   /* 문장 단위 자르기 — 소수점(30.8%)·날짜(2023.2월)의 마침표는 문장 끝으로 보지 않는다 */
@@ -17782,6 +17787,15 @@ window.DW_HANJA_CURATED_N=450;
     }
     return clean(out);
   }
+  /* 글자 수 상한으로 깔끔하게 접기 (문장이 길 때) */
+  function clip(s, n) {
+    s = clean(s || "");
+    if (!s || s.length <= n) return s;
+    var out = s.slice(0, n - 1);
+    var sp = out.lastIndexOf(" ");
+    if (sp > n * 0.55) out = out.slice(0, sp);
+    return clean(out) + "…";
+  }
 
   /* ---------- 공용 요약 카드 스택 슬라이드 ---------- */
   function sumStackSlide(info, pageTag, cfg) {
@@ -17795,7 +17809,9 @@ window.DW_HANJA_CURATED_N=450;
       placeText(s, { x: M, y: y, w: CW, h: lh, anchor: "t", name: "SumLead", minSize: 7.6, paras: lp });
       y += lh + 0.10;
     }
-    var rows = (cfg.rows || []).filter(function (r) { return r && (r.text || r.lead || r.sub); }).slice(0, cfg.maxRows || 6);
+    var allRows = (cfg.rows || []).filter(function (r) { return r && (r.text || r.lead || r.sub); });
+    var maxRows = cfg.maxRows || 6;
+    var rows = allRows.slice(0, maxRows);
     if (!rows.length) return s;
     var avail = bot - y;
     var gap = cfg.gap == null ? 0.09 : cfg.gap;
@@ -17852,6 +17868,10 @@ window.DW_HANJA_CURATED_N=450;
       placeText(s, { x: textX, y: yy + padY, w: textW, h: hh - padY * 2, anchor: "ctr", name: "SumRowText", minSize: 7.0, paras: b.paras });
       yy += hh + gap;
     }
+    /* 담지 못한 행(상한 초과·높이 초과로 잘린 행) — 테스트가 0건인지 확인한다 */
+    s.dropped = (s.dropped || 0) + Math.max(0, allRows.length - built.length);
+    s.rowsTotal = allRows.length;
+    s.rowsUsed = built.length;
     return s;
   }
 
@@ -17867,7 +17887,8 @@ window.DW_HANJA_CURATED_N=450;
       placeText(s, { x: M, y: y, w: CW, h: lh, anchor: "t", name: "SumLead", minSize: 7.6, paras: lp });
       y += lh + 0.10;
     }
-    var cells = (cfg.cells || []).slice(0, 12);
+    var allCells = (cfg.cells || []).filter(function (c) { return c && (c.h || c.text || c.sub); });
+    var cells = allCells.slice(0, 12);
     if (!cells.length) return s;
     var cols = Math.max(1, Math.min(cfg.cols || cells.length, cells.length));
     var gap = cfg.gap == null ? 0.14 : cfg.gap;
@@ -17909,24 +17930,26 @@ window.DW_HANJA_CURATED_N=450;
       size = nxt; cur = trial;
     }
     var built = cur.built, rowH = cur.rowH, tot = cur.tot;
-    while (nrows > 1 && tot > avail + 0.001) {
-      nrows--; rowH.pop(); tot = 0;
-      for (var r4 = 0; r4 < nrows; r4++) tot += rowH[r4] + (r4 ? gap : 0);
+    var nrowsUsed = nrows;
+    while (nrowsUsed > 1 && tot > avail + 0.001) {
+      nrowsUsed--; rowH.pop(); tot = 0;
+      for (var r4 = 0; r4 < nrowsUsed; r4++) tot += rowH[r4] + (r4 ? gap : 0);
     }
     var ry = y;
-    for (var r = 0; r < nrows; r++) {
-      var rh = Math.min(rowH[r] + Math.max(0, Math.min(0.42, (avail - tot) / nrows)), bot - ry);
+    for (var r = 0; r < nrowsUsed; r++) {
+      var rh = Math.min(rowH[r] + Math.max(0, Math.min(0.42, (avail - tot) / nrowsUsed)), bot - ry);
       for (var c2 = r * cols; c2 < cells.length && c2 < (r + 1) * cols; c2++) {
         var b = built[c2], cc = b.c;
         var x = M + (c2 % cols) * (cw + gap);
         card(s, x, ry, cw, rh, { name: "SumCell" });
         placeText(s, { x: x + padX, y: ry + 0.05, w: cw - padX * 2, h: headH - 0.02, anchor: "ctr", name: "SumCellH", minSize: 10,
           paras: [P(cc.h, cc.hSize || 17, { bold: true, color: cc.color || COL.ink, lh: 1.12 })] });
-        placeText(s, { x: x + padX, y: ry + padY + headH, w: cw - padX * 2, h: Math.max(0.2, rh - padY * 2 - headH), anchor: "t", name: "SumCellT", minSize: 6.8, paras: b.tp });
+        placeText(s, { x: x + padX, y: ry + padY + headH, w: cw - padX * 2, h: Math.max(0.2, rh - padY * 2 - headH), anchor: "t", name: "SumCellT", minSize: 6.6, paras: b.tp });
       }
       ry += rh + gap;
     }
     if (cfg.foot) placeText(s, { x: M, y: bot - 0.30, w: CW, h: 0.28, anchor: "ctr", name: "SumFoot", minSize: 7, paras: [P(cfg.foot, 8.6, { color: COL.muted, lh: 1.3 })] });
+    s.dropped = (s.dropped || 0) + Math.max(0, allCells.length - Math.min(cells.length, nrowsUsed * cols));
     return s;
   }
 
@@ -17956,7 +17979,7 @@ window.DW_HANJA_CURATED_N=450;
         var lab = rt ? stripEmoji(clean(rt.textContent)).replace(/^(해석|참고)\s*/, "") : "";
         return { t: lab, p: tt(it, "p") };
       });
-      d.rcs[key] = { style: tt(rc, ".rstyle"), items: items };
+      d.rcs[key] = { name: tt(rc, ".rname"), style: tt(rc, ".rstyle"), items: items };
     });
     /* 기둥 순서 정리: DOM은 時·日·月·年 순서 → 년·월·일·시 로 재배열 */
     var by = {};
@@ -17972,51 +17995,6 @@ window.DW_HANJA_CURATED_N=450;
   function sumFrameItems(d, key) {
     var rc = d.rcs && d.rcs[key];
     return (rc && rc.items) || [];
-  }
-  function sumPickPic(d) {
-    /* 지지 본기 십신·천간 구조를 한 줄로: 천간 戊(정재)·丁(식신)·戊(정재) / 지지 午(식신)·巳(상관)·酉(편관)·寅(겁재) */
-    var up = [], dn = [], st = [];
-    d.porder.forEach(function (k) {
-      var p = d.pb[k];
-      if (k !== "일") up.push(p.up + "(" + p.tgUp + ")");
-      dn.push(p.dn + "(" + p.tgDn + ")");
-      st.push(p.stage);
-    });
-    return { chun: up.join("·"), ji: dn.join("·"), stage: st.join("·") };
-  }
-  function sumChartFrameRows(d) {
-    var pk = sumPickPic(d);
-    var day = d.pb["일"] || {};
-    var jch = (d.jo && d.jo.chips) || [];
-    var gk = jch.filter(function (x) { return /^격국/.test(x); })[0] || "";
-    var sc = jch.filter(function (x) { return /^사령/.test(x); })[0] || "";
-    gk = clean(gk.replace(/^격국\s*[·:]\s*/, ""));
-    sc = clean(sc.replace(/^사령\s+/, ""));
-    var kwList = ["식상생재", "식신제살", "상관견관", "관인상생", "재관쌍미", "양인합살", "관살혼잡", "식상과다", "재다신약", "무인"];
-    var cl = sumFrameItems(d, "classic");
-    var clTxt = cl.map(function (x) { return x.p; }).join(" ");
-    var sheng = kwList.filter(function (k) { return clTxt.indexOf(k) >= 0; });
-    var row1 = "일간 " + (day.up || "-") + " — 천간 " + (pk.chun || "-") + " / 지지 " + (pk.ji || "-") + " · 12운성 " + (pk.stage || "-");
-    var row2 = "격국 " + (gk || "-") + (sc ? " · 사령 " + sc : "") + (sheng.length ? " · 십성 흐름 " + sheng.join("·") : "") + (cl[2] ? " · " + firstSentence(cl[2].p, 70) : "");
-    var hp = sumFrameItems(d, "human");
-    var row3 = hp[0] ? firstSentence(hp[0].p, 120) : "";
-    var fp = sumFrameItems(d, "flow");
-    var shi = d.pb["시"] || {};
-    var hab = (d.rels || []).filter(function (x) { return /합/.test(x); }).join(" · ");
-    var row4 = "시주 " + (shi.up || "") + (shi.dn || "") + "(" + (shi.tgUp || "") + "·" + (shi.stage || "") + ")" + (hab ? " · " + hab : "") + (fp[2] ? " · " + firstSentence(fp[2].p, 80) : "");
-    return [
-      { lead: "01 구조·논리", text: row1, tone: "teal" },
-      { lead: "02 정통·십성궁합", text: row2, tone: "teal" },
-      { lead: "03 인문·실천 경영", text: row3, tone: "gold" },
-      { lead: "04 실전·시주·대운", text: row4, tone: "teal" }
-    ];
-  }
-  function sumChartFrameSlide(info, tag, d) {
-    return sumStackSlide(info, tag, {
-      title: "동월 4대 통변 — 핵심 요약 4줄",
-      lead: "같은 명식을 네 각도에서 읽은 동월 4대 통변의 핵심만 한 줄씩 추렸습니다.",
-      rows: sumChartFrameRows(d), size: 10.0
-    });
   }
   function sumChartGaugeRows(d) {
     var hp = sumFrameItems(d, "human");
@@ -18050,7 +18028,235 @@ window.DW_HANJA_CURATED_N=450;
     return sumStackSlide(info, tag, {
       title: "일간 · 격국 · 조후 · 부족 오행 — 한눈에",
       lead: "명식을 읽는 네 가지 기준과, 오늘부터 실천할 보완 습관입니다.",
-      rows: sumChartGaugeRows(d), size: 10.0
+      rows: sumChartGaugeRows(d), size: 10.4
+    });
+  }
+
+  /* ---- 만세력 · 명식 상세 해설 4종 (십성 · 신살 · 12운성 · 형충회합) ---- */
+  function exOne(el, sel) { return el ? q1(el, sel) : null; }
+  function exClean(n) { return n ? stripEmoji(clean(n.textContent)) : ""; }
+  function exTitle(el) { return exClean(exOne(el, ".exd-hero-title")); }
+  function exLead(el) { return exClean(exOne(el, ".exd-lead")); }
+  function exPats(el) {
+    return qa(el, ".exd-pat").map(function (p) {
+      var hd = q1(p, ".exd-pat-hd");
+      var b = hd ? q1(hd, "b") : null, tg = hd ? q1(hd, ".exd-tag") : null;
+      var wh = q1(p, ".exd-pat-where");
+      var cls = String(p.getAttribute("class") || "");
+      return {
+        kind: /is-good/.test(cls) ? "good" : /is-warn/.test(cls) ? "warn" : "note",
+        title: b ? stripEmoji(clean(b.textContent)) : "",
+        tag: tg ? stripEmoji(clean(tg.textContent)) : "",
+        where: wh ? stripEmoji(clean(wh.textContent)) : "",
+        read: tt(p, ".exd-pat-read"),
+        tip: stripEmoji(tt(p, ".exd-tip"))
+      };
+    }).filter(function (x) { return x.title || x.read; });
+  }
+  /* 항목의 직계 dl.exd-dl (기본 뜻 보기 dl.exd-dl-base 는 제외) → { 라벨: 값 } */
+  function exDl(el) {
+    var out = {};
+    var kids = (el && el.children) || [];
+    for (var i = 0; i < kids.length; i++) {
+      var k = kids[i];
+      var cls = String((k.getAttribute && k.getAttribute("class")) || "");
+      if (k.tagName === "DL" && /exd-dl/.test(cls) && !/exd-dl-base/.test(cls)) {
+        var ds = k.children || [];
+        for (var j = 0; j < ds.length; j++) {
+          var dt = q1(ds[j], "dt"), dd = q1(ds[j], "dd");
+          if (dt && dd) out[stripEmoji(clean(dt.textContent))] = stripEmoji(clean(dd.textContent));
+        }
+      }
+    }
+    return out;
+  }
+  function exItems(el) {
+    return qa(el, ".exd-item").map(function (it) {
+      var hd = q1(it, ".exd-item-hd");
+      var b = hd ? q1(hd, "b") : null;
+      var nm = b ? stripEmoji(clean(b.textContent)) : "", sub = "";
+      if (b) {
+        var sm = q1(b, "small");
+        if (sm) { sub = stripEmoji(clean(sm.textContent)); nm = clean(nm.replace(sub, "")); }
+      }
+      var cls = String(it.getAttribute("class") || "");
+      return {
+        name: nm, sub: sub,
+        where: exClean(hd ? q1(hd, ".exd-where") : null),
+        power: exClean(hd ? q1(hd, ".exd-power") : null),
+        cat: exClean(hd ? q1(hd, ".exd-cat") : null),
+        good: /is-good/.test(cls),
+        lead: exLead(it),
+        dl: exDl(it)
+      };
+    }).filter(function (x) { return x.name || x.lead; });
+  }
+  function sumChartDeep(root) {
+    var sp = q1(root, ".exd-sipsin"), sn = q1(root, ".exd-sinsal"), st = q1(root, ".exd-stage"), sr = q1(root, ".exd-rel");
+    var g = null;
+    if (sp) {
+      g = {
+        title: exTitle(sp), lead: exLead(sp),
+        bars: qa(sp, ".exd-bar").map(function (b) {
+          return { lb: exClean(q1(b, ".exd-bar-lb")), v: tt(b, ".exd-bar-v"), g: tt(b, ".exd-bar-g") };
+        }).filter(function (b) { return b.lb; }),
+        points: qa(sp, ".exd-points li").map(function (li) {
+          var bb = q1(li, "b");
+          var all = stripEmoji(clean(li.textContent));
+          var lead = bb ? stripEmoji(clean(bb.textContent)) : "";
+          return { lead: lead, text: clean(all.slice(lead.length)) };
+        }).filter(function (p) { return p.lead || p.text; }),
+        pats: exPats(sp),
+        gods: exItems(sp)
+      };
+    }
+    var s2 = null;
+    if (sn) {
+      var gm = q1(sn, ".exd-gm");
+      s2 = {
+        title: exTitle(sn), lead: exLead(sn),
+        chips: qa(sn, ".exd-chip").map(function (c) { return stripEmoji(clean(c.textContent)); }),
+        pats: exPats(sn),
+        gm: gm ? { h: exClean(q1(gm, ".exd-mini-h")), read: exClean(q1(gm, ".exd-read")) } : null,
+        items: exItems(sn)
+      };
+    }
+    var s3 = null;
+    if (st) {
+      s3 = {
+        title: exTitle(st), lead: exLead(st),
+        chips: qa(st, ".exd-chip").map(function (c) { return stripEmoji(clean(c.textContent)); }),
+        acts: qa(st, ".exd-act").map(function (a) {
+          var hd = q1(a, ".exd-act-hd");
+          return { hd: exClean(hd ? q1(hd, "b") : null), sub: exClean(hd ? q1(hd, "span") : null), p: exClean(q1(a, "p")) };
+        }).filter(function (a) { return a.hd || a.p; }),
+        flows: qa(st, ".exd-subcard .exd-posline").map(function (x) { return stripEmoji(clean(x.textContent)); }),
+        tip: stripEmoji(tt(st, ".exd-subcard .exd-tip")),
+        items: exItems(st)
+      };
+    }
+    var s4 = null;
+    if (sr) {
+      s4 = {
+        title: exTitle(sr), lead: exLead(sr),
+        chips: qa(sr, ".exd-chip").map(function (c) { return stripEmoji(clean(c.textContent)); }),
+        pats: exPats(sr),
+        items: exItems(sr)
+      };
+    }
+    return { sipsin: g, sinsal: s2, stage: s3, rel: s4 };
+  }
+  var SUM_FRAME_KEYS = ["logic", "classic", "human", "flow"];
+  function sumChartFrameSlide(info, tag, d, key) {
+    var rc = (d.rcs && d.rcs[key]) || { items: [] };
+    var rows = (rc.items || []).map(function (it, i) {
+      return { lead: it.t, text: it.p, tone: i === 0 ? "gold" : "teal" };
+    }).filter(function (r) { return r.lead || r.text; });
+    if (!rows.length) return null;
+    return sumStackSlide(info, tag, {
+      title: "동월 4대 통변 " + clean(rc.name || key) + " — 핵심 문단",
+      lead: (rc.style ? ("시선 — " + rc.style + ". ") : "") + "전체 리포트의 통변 문단을 빠짐없이 실었습니다.",
+      rows: rows, maxRows: 6, size: 10.8, minSize: 8.4
+    });
+  }
+  function sumChartBoardSlide(info, tag, g) {
+    var rows = [];
+    if (g.bars.length) rows.push({ lead: "십성 세력", text: g.bars.map(function (b) { return b.lb + " " + b.v + (b.g ? " (" + b.g + ")" : ""); }).join("   ·   "), tone: "gold" });
+    (g.points || []).forEach(function (p, i) { rows.push({ lead: p.lead, text: p.text, tone: i === 0 ? "gold" : "teal" }); });
+    return sumStackSlide(info, tag, { title: "십성 판도 — 다섯 기운의 세력 지도", lead: g.lead, rows: rows, maxRows: 6, size: 10.0, minSize: 8.0 });
+  }
+  function sumChartPatsSlide(info, tag, title, lead, pats, size) {
+    var rows = pats.map(function (p) {
+      return { lead: p.title + (p.tag ? " — " + p.tag : ""), text: p.read, sub: p.tip ? ("TIP  " + p.tip) : "",
+        tone: p.kind === "good" ? "teal" : p.kind === "warn" ? "red" : "gold" };
+    });
+    return sumStackSlide(info, tag, { title: title, lead: lead, rows: rows, maxRows: 8, size: size || 9.8, minSize: 7.9 });
+  }
+  function sumChartGodsSlide(info, tag, gods) {
+    var cells = gods.slice(0, 8).map(function (gd, i) {
+      var tx = gd.dl["빛"] || gd.dl["강점"] || clip(gd.lead, 90);
+      return { h: gd.name, sub: gd.where || "", text: (gd.power ? gd.power + " · " : "") + tx,
+        color: i === 0 ? COL.teal : COL.navy, hSize: 16 };
+    });
+    return sumCellsSlide(info, tag, {
+      title: "십성별 핵심 — 이 명식에 앉은 " + gods.length + "종 한눈에",
+      lead: "세력이 큰 순서입니다. 각 십성이 어느 자리에 앉아 무엇으로 빛나는지 한 장에 정리했고, 그림자·팀워크·상담은 전체 PPT에 담겨 있습니다.",
+      cells: cells, cols: 4, size: 8.8, minSize: 7.0, gap: 0.12
+    });
+  }
+  function sumChartSinsalSlide(info, tag, sn) {
+    var cats = {}, order = [];
+    (sn.items || []).forEach(function (it) {
+      var k = it.cat || "기타";
+      if (!cats[k]) { cats[k] = []; order.push(k); }
+      cats[k].push(it);
+    });
+    var rows = order.map(function (k) {
+      var txt = cats[k].map(function (it) {
+        var ld = it.lead || "";
+        var ix = ld.indexOf(" — ");
+        var body = ix >= 0 ? ld.slice(ix + 3) : ld;
+        return it.name + (it.where ? "(" + it.where + ")" : "") + " " + clip(body, 62);
+      }).join("   /   ");
+      return { lead: k + "  " + cats[k].length + "종", text: txt, tone: /귀인|길신/.test(k) ? "gold" : "teal" };
+    });
+    if (sn.gm && sn.gm.read) rows.push({ lead: "공망(空亡) 읽기", text: sn.gm.read, tone: "slate" });
+    return sumStackSlide(info, tag, {
+      title: "신살 핵심 — 내 명식에 들어온 " + (sn.items || []).length + "종",
+      lead: firstSentence(sn.lead, 230), rows: rows, maxRows: 6, size: 9.4, minSize: 7.9
+    });
+  }
+  function sumChartStageCurveSlide(info, tag, st) {
+    var rows = (st.acts || []).map(function (a, i) {
+      return { lead: a.hd + (a.sub ? " · " + a.sub : ""), text: a.p, tone: i === st.acts.length - 1 ? "gold" : "teal" };
+    });
+    if (st.flows && st.flows.length) rows.push({ lead: "기둥 사이 기세 흐름", text: st.flows.join("  ") + (st.tip ? "  " + st.tip : ""), tone: "gold" });
+    var lead = ((st.chips && st.chips.length) ? ("판독 — " + st.chips.join("  ·  ") + ". ") : "") + firstSentence(st.lead, 200);
+    return sumStackSlide(info, tag, { title: "12운성 — 인생 4막 에너지 곡선", lead: lead, rows: rows, maxRows: 6, size: 10.0, minSize: 8.0 });
+  }
+  function sumChartStageItemsSlide(info, tag, st) {
+    var rows = (st.items || []).map(function (it) {
+      var dl = it.dl || {};
+      var parts = [];
+      if (dl["빛"]) parts.push("빛 — " + dl["빛"]);
+      if (dl["그림자"]) parts.push("그림자 — " + dl["그림자"]);
+      return {
+        lead: it.name + (it.sub ? " " + it.sub : "") + (it.where ? " · " + it.where : "") + (it.power ? " · " + it.power : ""),
+        text: parts.join("  "), sub: dl["상담"] ? ("상담  " + dl["상담"]) : "", tone: "teal"
+      };
+    });
+    return sumStackSlide(info, tag, {
+      title: "12운성별 핵심 — 이 사주에 놓인 " + (st.items || []).length + "개 운성",
+      lead: "같은 운성도 어느 자리에 앉는지에 따라 결이 달라집니다. 지금 내 명식에 놓인 운성만 골라 빛·그림자·상담을 한 줄씩 추렸습니다.",
+      rows: rows, maxRows: 5, size: 9.6, minSize: 7.9
+    });
+  }
+  function sumChartRelBoardSlide(info, tag, rl) {
+    var rows = [];
+    (rl.pats || []).forEach(function (p) {
+      rows.push({ lead: p.title + (p.tag ? " — " + p.tag : ""), text: p.read, sub: p.tip ? ("TIP  " + p.tip) : "", tone: p.kind === "warn" ? "red" : "gold" });
+    });
+    (rl.items || []).forEach(function (it) {
+      var dl = it.dl || {};
+      rows.push({ lead: it.name + (it.where ? " · " + it.where : ""), text: "좋은 일 — " + (dl["좋은 일"] || firstSentence(it.lead, 70)), tone: "teal" });
+    });
+    var lead = ((rl.chips && rl.chips.length) ? ("관계 분포 — " + rl.chips.join(" · ") + ". ") : "") + firstSentence(rl.lead, 200);
+    return sumStackSlide(info, tag, { title: "형·충·회·합 — 원국 관계망 종합 진단", lead: lead, rows: rows, maxRows: 8, size: 9.4, minSize: 7.6 });
+  }
+  function sumChartRelItemsSlide(info, tag, rl) {
+    var rows = (rl.items || []).map(function (it) {
+      var dl = it.dl || {};
+      var t1 = [], t2 = [];
+      if (dl["좋은 일"]) t1.push("좋은 일 — " + dl["좋은 일"]);
+      if (dl["힘든 일"]) t1.push("힘든 일 — " + dl["힘든 일"]);
+      if (dl["대처"]) t2.push("대처  " + dl["대처"]);
+      if (dl["운에서"]) t2.push("운에서  " + dl["운에서"]);
+      return { lead: it.name + (it.where ? " · " + it.where : ""), text: t1.join("  "), sub: t2.join("  ·  "), tone: it.good ? "gold" : "teal" };
+    });
+    return sumStackSlide(info, tag, {
+      title: "형·충·회·합 — 관계별 좋은 일 · 힘든 일 · 대처",
+      lead: "원국 4기둥에서 찾은 관계를 하나씩, 실제로 어떤 일이 좋고 무엇을 조심하면 되는지까지 풀었습니다.",
+      rows: rows, maxRows: 5, size: 9.4, minSize: 7.6
     });
   }
 
@@ -18076,7 +18282,8 @@ window.DW_HANJA_CURATED_N=450;
         var m = st.match(/width\s*:\s*([\d.]+)%/);
         return { label: stripEmoji(tt(g, ".cpd-g-hd span")), val: tt(g, ".cpd-g-hd b"), pct: m ? parseFloat(m[1]) : 0 };
       }),
-      panels: [], hero: null, rels: [], script: null, donts: []
+      panels: [], hero: null, heroSay: "", heroTip: "", comp: [], sumBars: [],
+      rels: [], scripts: [], years: [], pts: [], dos: [], donts: []
     };
     qa(root, ".cp-panel").slice(0, 3).forEach(function (p) {
       var no = tt(p, ".cpt-no");
@@ -18087,31 +18294,66 @@ window.DW_HANJA_CURATED_N=450;
     });
     var ht = q1(root, ".cpd-hero-top");
     if (ht) d.hero = { title: tt(ht, ".cpd-hero-title"), sub: tt(ht, ".cpd-hero-sub"), chips: qa(ht, ".cpd-chip").map(function (c) { return stripEmoji(clean(c.textContent)); }) };
-    var relKw = { love: "끌림", marry: "배우자궁", biz: "시너지", friend: "오래 가는" };
+    var hs = q1(root, ".cpd-hero-say");
+    if (hs) d.heroSay = tt(hs, ".cpd-p");
+    var htip = q1(root, ".cpd-hero .cpd-tip");
+    if (htip) d.heroTip = stripEmoji(clean(htip.textContent));
+    d.comp = qa(root, ".comp-grid .comp-row").map(function (r) {
+      return { head: stripEmoji(tt(r, ".cr-head")), note: tt(r, ".cr-note"),
+        chips: qa(r, ".chips span").map(function (x) { return stripEmoji(clean(x.textContent)); }).filter(Boolean) };
+    });
+    var sb = q1(root, ".comp-grid .bars");
+    if (sb) d.sumBars = qa(sb, ".bar-row").map(function (r) { return stripEmoji(clean(r.textContent)); });
     qa(root, "details.cpd-rel").forEach(function (dt) {
       var cls = String(dt.getAttribute("class") || "");
       var key = /cpd-rel-love/.test(cls) ? "love" : /cpd-rel-marry/.test(cls) ? "marry" : /cpd-rel-biz/.test(cls) ? "biz" : /cpd-rel-friend/.test(cls) ? "friend" : "";
-      var title = tt(dt, ".cpd-rel-tt b"), deg = tt(dt, ".cpd-rel-key");
-      var line = "", kw = relKw[key] || "";
-      var subs = qa(dt, ".cpd-sub");
-      for (var i = 0; i < subs.length; i++) {
-        var h = tt(subs[i], ".cpd-sub-h");
-        if (kw && h.indexOf(kw) >= 0) {
-          var pp = q1(subs[i], ".cpd-p");
-          if (pp) { line = firstSentence(tt(subs[i], ".cpd-p"), 120); break; }
-        }
-      }
-      if (!line && subs.length) { var p0 = q1(subs[0], ".cpd-p"); if (p0) line = firstSentence(tt(subs[0], ".cpd-p"), 120); }
-      if (title) d.rels.push({ key: key, title: title, deg: deg, line: line });
+      var tb = q1(dt, ".cpd-rel-tt b");
+      var title = tb ? stripEmoji(clean(tb.textContent)) : "";
+      var deg = tt(dt, ".cpd-rel-key");
+      var subs = qa(dt, ".cpd-sub").map(function (sbx) {
+        var h = stripEmoji(tt(sbx, ".cpd-sub-h"));
+        var p = tt(sbx, ".cpd-p");
+        var duo = qa(sbx, ".cpd-duo-col").map(function (c) { return stripEmoji(clean(c.textContent)); }).filter(Boolean);
+        var steps = qa(sbx, ".cpd-step").map(function (x) { return stripEmoji(clean(x.textContent)); });
+        var lis = qa(sbx, ".cpd-ul li").map(function (x) { return stripEmoji(clean(x.textContent)); });
+        var tip = stripEmoji(tt(sbx, ".cpd-tip"));
+        var body = "";
+        if (duo.length) body = duo.join("  /  ") + (p ? "  —  " + p : "");
+        else if (p) body = p;
+        else if (lis.length) body = lis.join("  ");
+        else if (tip) body = tip;
+        if (steps.length) body = clean(body + "  " + steps.join("  "));
+        if (body && tip && !duo.length && body.indexOf(tip) < 0) body = clean(body + "  " + tip);
+        return { h: h, p: body };
+      }).filter(function (x) { return x.h || x.p; });
+      if (title) d.rels.push({ key: key, title: title, deg: deg, subs: subs });
     });
-    var scr = q1(root, ".cpd-script");
-    if (scr) d.script = { hd: tt(scr, ".cpd-sc-hd"), bg: tt(scr, ".cpd-sc-bg"), bad: tt(scr, ".cpd-sc-row.bad q"), good: tt(scr, ".cpd-sc-row.good q"), why: tt(scr, ".cpd-sc-why") };
-    qa(root, ".cpd-dont li").slice(0, 3).forEach(function (li) {
-      var b = tt(li, "b");
-      var sp = q1(li, "span");
-      var st = sp ? stripEmoji(clean(sp.textContent)) : "";
-      if (b) d.donts.push({ b: b, s: st });
-    });
+    d.scripts = qa(root, ".cpd-script").map(function (sx) {
+      var hd = stripEmoji(clean((q1(sx, ".cpd-sc-hd") || {}).textContent || ""));
+      hd = clean(hd.replace(/\s*—\s*[甲乙丙丁戊己庚辛壬癸][^\s]*\s*×\s*[甲乙丙丁戊己庚辛壬癸][^\s]*\s*$/, ""));
+      return { hd: hd, bg: tt(sx, ".cpd-sc-bg"), bad: tt(sx, ".cpd-sc-row.bad q"), good: tt(sx, ".cpd-sc-row.good q"), why: tt(sx, ".cpd-sc-why") };
+    }).filter(function (x) { return x.hd || x.good; });
+    d.years = qa(root, ".cpd-year").map(function (yr) {
+      var top = q1(yr, ".cpd-yr-top");
+      var b = top ? q1(top, "b") : null, sm = top ? q1(top, "small") : null;
+      var who = qa(yr, ".cpd-yr-p").map(function (wp) {
+        var wb = q1(wp, "b");
+        return { who: wb ? clean(wb.textContent) : "",
+          tags: qa(wp, ".cpd-tag").map(function (t2) { return stripEmoji(clean(t2.textContent)); }),
+          p: tt(wp, "p") };
+      }).filter(function (w) { return w.who; });
+      return { nm: b ? stripEmoji(clean(b.textContent)) : "", sm: sm ? clean(sm.textContent) : "", temp: tt(yr, ".cpd-yr-temp"),
+        word: tt(yr, ".cpd-yr-word"), who: who, advice: stripEmoji(tt(yr, ".cpd-yr-advice")) };
+    }).filter(function (y) { return y.nm || y.word; });
+    d.pts = qa(root, ".cpd-pt li").map(function (li) { return stripEmoji(clean(li.textContent)); }).filter(Boolean);
+    d.dos = qa(root, ".cpd-do li").map(function (li) {
+      var b = tt(li, "b"), sp = q1(li, "span");
+      return { b: b, s: sp ? stripEmoji(clean(sp.textContent)) : "" };
+    }).filter(function (x) { return x.b; });
+    d.donts = qa(root, ".cpd-dont li").map(function (li) {
+      var b = tt(li, "b"), sp = q1(li, "span");
+      return { b: b, s: sp ? stripEmoji(clean(sp.textContent)) : "" };
+    }).filter(function (x) { return x.b; });
     return d;
   }
   function sumCompatHero(d, info, tag) {
@@ -18179,30 +18421,77 @@ window.DW_HANJA_CURATED_N=450;
     }
     return s;
   }
-  function sumCompatRelSlide(info, tag, d) {
-    var rows = d.rels.slice(0, 4).map(function (r, i) {
-      return { lead: r.title + (r.deg ? " · " + r.deg : ""), text: r.line, tone: i === 0 ? "gold" : "teal" };
-    });
+  /* 궁합 ② — 일간·일지·오행 보완 3축 + 케미 한 줄 총평 상세 */
+  function sumCompatAxesSlide(info, tag, d) {
+    var rows = [];
+    for (var i = 0; i < 2 && i < d.panels.length; i++) {
+      var pn = d.panels[i];
+      if (!pn.title && !pn.big) continue;
+      rows.push({ lead: (pn.no ? pn.no + " " : "") + pn.title, text: clean((pn.big || "") + " — " + (pn.label || "") + (pn.note ? " · " + pn.note : "")), tone: i === 0 ? "gold" : "teal" });
+    }
+    if (d.comp.length) {
+      rows.push({ lead: "③ 두 사람 오행 보완도", text: d.comp.map(function (c) {
+        return c.head + " — " + c.chips.join(", ") + (c.note ? " (" + c.note + ")" : "");
+      }).join("   /   "), tone: "teal" });
+    }
+    if (d.sumBars.length) rows.push({ lead: "두 사람 합산 오행 분포", text: d.sumBars.join("   ·   "), tone: "gold" });
+    if (d.hero) rows.push({ lead: "케미 별명 — " + d.hero.title, text: d.hero.sub, sub: d.hero.chips.join("  ·  "), tone: "gold" });
+    if (d.heroSay) rows.push({ lead: "궁합 상담 첫 진단", text: d.heroSay, sub: d.heroTip, tone: "teal" });
     return sumStackSlide(info, tag, {
-      title: "4대 관계 한 줄 핵심 — 연인 · 부부 · 동업 · 친구",
-      lead: "관계마다 가장 먼저 챙길 핵심 한 줄만 골랐습니다. 자세한 풀이는 전체 PPT에 담겨 있어요.",
-      rows: rows, size: 10.4
+      title: "일간 · 일지 · 오행 보완 — 세 가지 축 상세",
+      lead: "두 사람의 관계를 결정하는 세 축(일간·일지·오행 보완)을 숫자와 함께 자세히 풀었습니다.",
+      rows: rows, maxRows: 6, size: 9.8, minSize: 7.9
     });
   }
-  function sumCompatScriptSlide(info, tag, d) {
+  /* 궁합 ③④ — 4대 관계(연인·부부 / 동업·친구) 알찬 핵심 */
+  function sumCompatRelGroupSlide(info, tag, d, idxs, title, lead) {
     var rows = [];
-    if (d.script) {
-      rows.push({ lead: "대표 상황", text: d.script.hd, sub: firstSentence(d.script.bg, 96), leadColor: COL.goldD, tone: "gold" });
-      rows.push({ lead: "이렇게 말하면 전쟁", leadColor: COL.red, text: "“" + d.script.bad + "”", tone: "red" });
-      rows.push({ lead: "이렇게 말하면 100% 먹혀요", leadColor: COL.teal, text: "“" + d.script.good + "”", sub: firstSentence(d.script.why, 110), tone: "teal" });
-    }
-    d.donts.slice(0, 3).forEach(function (x, i) {
-      rows.push({ lead: "피할 것 " + (i + 1), leadColor: COL.red, text: x.b + (x.s ? " — " + x.s : ""), tone: "red" });
+    idxs.forEach(function (ri) {
+      var r = d.rels[ri];
+      if (!r) return;
+      (r.subs || []).slice(0, 3).forEach(function (sb, j) {
+        rows.push({
+          lead: (j === 0 ? r.title + (r.deg ? " · " + r.deg : "") + " — " : "") + sb.h,
+          text: sb.p, tone: j === 0 ? "gold" : "teal"
+        });
+      });
     });
+    if (!rows.length) return null;
+    return sumStackSlide(info, tag, { title: title, lead: lead, rows: rows, maxRows: 8, size: 9.4, minSize: 7.8 });
+  }
+  /* 궁합 ⑤ — 맞춤 대화 스크립트 3개 (전쟁 vs 먹혀요 + 이유) */
+  function sumCompatScriptSlide(info, tag, d) {
+    var rows = d.scripts.slice(0, 3).map(function (s) {
+      return {
+        lead: s.hd,
+        text: "전쟁 — “" + s.bad + "”   /   먹혀요 — “" + s.good + "”",
+        sub: s.why ? ("왜 통하나  " + clip(s.why, 150)) : "",
+        tone: "teal"
+      };
+    });
+    if (!rows.length) return null;
     return sumStackSlide(info, tag, {
-      title: "대표 대화 스크립트 — 전쟁 vs 100% 먹혀요 · 주의 3",
-      lead: "가장 자주 부딪히는 상황 하나를 골라 말의 순서만 바꿔 봤고, 피해야 할 말 3가지를 함께 실었습니다.",
-      rows: rows, size: 9.6
+      title: "맞춤 대화 스크립트 3 — 이렇게 말하면 전쟁 vs 100% 먹혀요",
+      lead: "가장 자주 부딪히는 세 상황을 골라, 같은 속마음을 어떻게 말로 꺼내는지 문장으로 비교했습니다.",
+      rows: rows, maxRows: 4, size: 9.8, minSize: 7.9
+    });
+  }
+  /* 궁합 ⑥ — 연도별 세운 온도계 & 미리 대비할 것 */
+  function sumCompatFlowSlide(info, tag, d) {
+    var rows = d.years.slice(0, 3).map(function (y) {
+      var who = (y.who || []).map(function (w) {
+        return w.who + "(" + (w.tags.join("·") || "—") + ") " + clip(w.p, 72);
+      }).join("   /   ");
+      return { lead: clean(y.nm + " " + y.sm) + (y.temp ? " · " + y.temp : ""), text: clip(y.word, 100) + (who ? "  —  " + who : ""),
+        sub: y.advice ? ("대비  " + clip(y.advice, 130)) : "", tone: "teal" };
+    });
+    if (d.pts.length) rows.push({ lead: "미리 대비할 포인트", text: d.pts.join("   "), tone: "gold" });
+    if (d.donts.length) rows.push({ lead: "이것만은 제발 피하세요", text: d.donts.map(function (x) { return x.b + (x.s ? " — " + clip(x.s, 60) : ""); }).join("   /   "), tone: "red" });
+    if (!rows.length) return null;
+    return sumStackSlide(info, tag, {
+      title: "연도별 세운 온도계 & 미리 대비할 것",
+      lead: "앞으로 3년(2027 · 2028 · 2029)의 관계 온도와 그해의 대비 포인트, 그리고 피해야 할 말·행동입니다.",
+      rows: rows, maxRows: 6, size: 9.4, minSize: 7.8
     });
   }
 
@@ -18229,7 +18518,8 @@ window.DW_HANJA_CURATED_N=450;
         var topT = tt(x, ".ijd-top b"); var topS = q1(x, ".ijd-top span");
         return { top: clean(topT + (topS ? " " + clean(topS.textContent) : "")), gz: tt(x, ".ijd-gz"), tg: tt(x, ".ijd-tg"), score: tt(x, ".ijd-score"), rel: tt(x, ".ijd-rel"), tag: tt(x, ".ijd-tag") };
       }),
-      factors: qa(root, ".ij-factors span").map(function (x) { return clean(x.textContent); }).join(" · ")
+      factors: qa(root, ".ij-factors span").map(function (x) { return clean(x.textContent); }).join(" · "),
+      hint: stripEmoji(tt(root, ".ij-week + p.hint") || tt(root, ".card p.hint"))
     };
     if (!d.overview && !d.score) return null;
     return d;
@@ -18304,7 +18594,7 @@ window.DW_HANJA_CURATED_N=450;
     });
     return sumStackSlide(info, tag, {
       title: "향후 7일 간지 캘린더 — 한눈에",
-      lead: "오늘부터 7일 흐름입니다. 합이 드는 날은 약속·계약에, 충·형이 드는 날은 이동·변화에 참고하세요.",
+      lead: (d.hint ? firstSentence(d.hint, 120) + " " : "") + "오늘부터 7일 흐름입니다. 합이 드는 날은 약속·계약에, 충·형이 드는 날은 이동·변화에 참고하세요.",
       rows: rows, maxRows: 7, size: 10.4
     });
   }
@@ -18332,7 +18622,7 @@ window.DW_HANJA_CURATED_N=450;
         now: /(^|\s)now(\s|$)/.test(String(x.getAttribute("class") || "")) };
     });
     var sexp = q1(root, ".sw-exp") || root;
-    var boxes = qa(sexp, ".ij-sum-box").map(function (b) { return { b: tt(b, "b"), p: tt(b, "p") }; });
+    var boxes = qa(sexp, ".ij-sum-box").map(function (b) { return { b: stripEmoji(tt(b, "b")), p: tt(b, "p") }; });
     var sinsal = qa(sexp, ".sw-sinsal-item").map(function (x) {
       return { h: clean(tt(x, ".sws-head")).replace(/\s*년지\s*기준\s*$/, ""), tip: tt(x, ".sws-tip") };
     });
@@ -18405,38 +18695,56 @@ window.DW_HANJA_CURATED_N=450;
     }
     return s;
   }
-  function sumDaeunExpSlide(info, tag, d) {
-    var picks = [0, 1, 2, 3, 5];
+  /* 대운·세운 ② — 현재 대운 10년 핵심 + 올해 세운 핵심을 한 장에 */
+  function sumDaeunCoreSlide(info, tag, d) {
     var rows = [];
-    picks.forEach(function (idx) {
-      var it = d.items[idx];
-      if (!it) return;
-      rows.push({ lead: it.t, text: firstSentence(it.p, 150), tone: idx === 0 ? "gold" : "teal" });
+    d.items.slice(0, 4).forEach(function (it, i) {
+      if (it.t || it.p) rows.push({ lead: it.t, text: clip(it.p, 120), tone: i === 0 ? "gold" : "teal" });
     });
-    if (!rows.length) return sumEmptySlide(info, tag, "현재 대운 — 10년 핵심");
-    return sumStackSlide(info, tag, {
-      title: "현재 대운 — 10년 핵심 요약",
-      lead: d.expTitle || "대운 10년 상담 리포트의 핵심만 추렸습니다.",
-      rows: rows.slice(0, 5), size: 9.4
-    });
-  }
-  function sumSeunExpSlide(info, tag, d) {
-    var keys = ["집중", "피해야", "직업", "재물", "대인", "건강"];
-    var rows = [];
+    var keys = ["집중", "피해야", "직업", "재물"];
     keys.forEach(function (kw) {
       var b = d.seunBoxes.filter(function (x) { return x.b.indexOf(kw) >= 0; })[0];
-      if (b) rows.push({ lead: b.b, text: b.p, tone: kw === "집중" ? "gold" : kw === "피해야" ? "red" : "teal" });
+      if (b) rows.push({ lead: "올해 세운 · " + b.b, text: clip(b.p, 100), tone: kw === "피해야" ? "red" : kw === "집중" ? "gold" : "teal" });
     });
-    d.seunBoxes.forEach(function (b) { if (rows.length < 6 && !rows.some(function (r) { return r.lead === b.b; })) rows.push({ lead: b.b, text: b.p }); });
-    if (!rows.length) return sumEmptySlide(info, tag, "올해 세운 — 핵심 요약");
+    if (!rows.length) return null;
     return sumStackSlide(info, tag, {
-      title: "올해 세운 — 집중 · 주의 · 영역별 핵심",
-      lead: "올해 세운의 실전 포인트만 한 줄씩 정리했습니다.",
-      rows: rows.slice(0, 6), size: 9.4
+      title: "현재 대운 10년 & 올해 세운 — 핵심 한눈에",
+      lead: clip(d.expTitle || "대운 10년 상담 리포트", 60) + (d.overview ? " — " + firstSentence(d.overview, 130) : ""),
+      rows: rows, maxRows: 9, size: 9.2, minSize: 7.7
     });
   }
 
   /* ---- 아카데미 ---- */
+  function sumLearnTables(root) {
+    var out = { cheongan: [], jiji: [], unseong: [], hab: [] };
+    qa(root, "table.tbl").forEach(function (tb) {
+      var trs = qa(tb, "tr");
+      if (!trs.length) return;
+      var ths = qa(trs[0], "th").map(function (x) { return stripEmoji(clean(x.textContent)); });
+      if (ths.length && ths[0] === "천간") {
+        trs.slice(1).forEach(function (tr) {
+          var td = qa(tr, "td").map(function (x) { return stripEmoji(clean(x.textContent)); });
+          if (td.length >= 4) out.cheongan.push({ a: td[0], b: td[1], c: td[2], d: td[3] });
+        });
+      } else if (ths.length && ths[0] === "지지") {
+        trs.slice(1).forEach(function (tr) {
+          var td = qa(tr, "td").map(function (x) { return stripEmoji(clean(x.textContent)); });
+          if (td.length >= 4) out.jiji.push({ a: td[0], b: td[1], c: td[2], d: td[3] });
+        });
+      } else if (ths.length && ths[0] === "운성") {
+        trs.slice(1).forEach(function (tr) {
+          var td = qa(tr, "td").map(function (x) { return stripEmoji(clean(x.textContent)); });
+          for (var i = 0; i + 1 < td.length; i += 2) if (td[i]) out.unseong.push(td[i] + " " + td[i + 1]);
+        });
+      } else if (ths.length === 1 && /합/.test(ths[0])) {
+        trs.forEach(function (tr) {
+          var k = q1(tr, "th"), v = q1(tr, "td");
+          if (k && v) out.hab.push({ k: stripEmoji(clean(k.textContent)), v: stripEmoji(clean(v.textContent)) });
+        });
+      }
+    });
+    return out;
+  }
   function sumLearnData(root) {
     var frames = qa(root, ".frame-card").map(function (f) {
       var body = q1(f, ".fc-body") || f;
@@ -18457,7 +18765,7 @@ window.DW_HANJA_CURATED_N=450;
       });
     });
     if (!frames.length && !els.length) return null;
-    return { frames: frames, els: els, sip: sip };
+    return { frames: frames, els: els, sip: sip, tables: sumLearnTables(root) };
   }
   function sumLearnHero(d, info, tag) {
     var s = new Slide(COL.bg);
@@ -18522,6 +18830,20 @@ window.DW_HANJA_CURATED_N=450;
       lead: "오행은 계절·색·천간·지지와 함께 읽고, 십신은 나와 다른 글자의 관계를 다섯 쌍으로 묶습니다.",
       cells: cells, cols: 5, size: 9.2,
       foot: "천간 10 · 지지 12 · 지장간 · 12운성 · 합충형파해 — 아카데미 탭 기초 편에서 표로 정리해 두었습니다."
+    });
+  }
+  function sumLearnBasicsSlide(info, tag, d) {
+    var tb = d.tables || {};
+    var rows = [];
+    if (tb.cheongan && tb.cheongan.length) rows.push({ lead: "천간 10", text: tb.cheongan.map(function (r) { return r.a + " " + r.d + " (" + r.b + "·" + r.c + ")"; }).join("  ·  "), tone: "teal" });
+    if (tb.jiji && tb.jiji.length) rows.push({ lead: "지지 12", text: tb.jiji.map(function (r) { return r.a + " " + r.b + " " + r.c + " " + r.d; }).join("  ·  "), tone: "teal" });
+    if (tb.unseong && tb.unseong.length) rows.push({ lead: "12운성 12단계", text: tb.unseong.join("  ·  "), tone: "gold" });
+    if (tb.hab && tb.hab.length) rows.push({ lead: "합(合) · 충(沖) · 형(刑) · 파(破) · 해(害)", text: tb.hab.map(function (x) { return x.k + " " + x.v; }).join("   /   "), tone: "teal" });
+    if (!rows.length) return null;
+    return sumStackSlide(info, tag, {
+      title: "명리 기초 — 천간 10 · 지지 12 · 12운성 · 합충형파해",
+      lead: "아카데미 탭의 기초 표를 한 장으로 압축했습니다. 표 전체와 실전 해석 메모는 아카데미 탭에서 볼 수 있어요.",
+      rows: rows, maxRows: 4, size: 9.6, minSize: 7.9
     });
   }
 
@@ -18590,10 +18912,14 @@ window.DW_HANJA_CURATED_N=450;
   }
   function sumNameTipsSlide(info, tag, d) {
     var rows = [{ lead: "종합 점수", text: d.num + "점 / 100 · " + d.grade + (d.gsub ? " · " + d.gsub : ""), leadColor: COL.goldD, tone: "gold" }];
-    d.guide.slice(0, 5).forEach(function (g, i) { rows.push({ lead: "개선 " + (i + 1), text: g, tone: "teal" }); });
+    if (d.rows && d.rows.length) {
+      rows.push({ lead: "6가지 조건별 점수", text: d.rows.map(function (r) { return r.label + " " + r.score; }).join("   ·   "), tone: "teal" });
+    }
+    if (d.story && d.story.subp) rows.push({ lead: "사주 보완", text: clip(d.story.subp, 160), tone: "teal" });
+    d.guide.slice(0, 3).forEach(function (g, i) { rows.push({ lead: "개선 " + (i + 1), text: g, tone: "gold" }); });
     return sumStackSlide(info, tag, {
       title: "성명학 · 이름 보완 핵심",
-      lead: "점수가 낮은 항목부터 하나씩 바꾸면 이름의 균형이 잡힙니다.",
+      lead: "점수가 낮은 항목부터 하나씩 바꾸면 이름의 균형이 잡힙니다. ⑥ 조건별 점수와 ⑦ 개선 팁을 추렸습니다.",
       rows: rows.slice(0, 6), size: 9.8
     });
   }
@@ -18610,23 +18936,29 @@ window.DW_HANJA_CURATED_N=450;
       return { gz: hd, name: sm ? clean(sm.textContent) : "", why: rs.join(" · "), p: stripEmoji(tt(m, "p")), good: /(^|\s)good(\s|$)/.test(String(m.getAttribute("class") || "")) };
     });
     d.sum = stripEmoji(tt(root, ".ms-sum"));
+    d.pano = stripEmoji(tt(root, ".ms-pano"));
     return d;
   }
   function sumMulsangTipsSlide(info, tag, d) {
     function sec(kw) { for (var i = 0; i < d.secs.length; i++) if (d.secs[i].h.indexOf(kw) >= 0) return d.secs[i]; return null; }
     var rows = [];
-    var s1 = sec("인간관계"), s2 = sec("주의");
-    if (s1) rows.push({ lead: s1.h, text: s1.p, tone: "teal" });
-    if (s2) rows.push({ lead: s2.h, text: s2.p, tone: "red" });
+    var s0 = sec("기질"), s1 = sec("인간관계"), s2 = sec("주의"), s3 = sec("일 · 재물") || sec("재물"), s4 = sec("연애");
+    if (s3) rows.push({ lead: s3.h || "일 · 재물 스타일", text: s3.p, tone: "teal" });
+    if (s4) rows.push({ lead: s4.h || "연애 스타일", text: s4.p, tone: "teal" });
+    if (s1 && s1.p && (!s4 || s1.p !== s4.p)) rows.push({ lead: s1.h || "인간관계 한 줄", text: s1.p, tone: "teal" });
+    if (s2) rows.push({ lead: s2.h || "주의할 점", text: s2.p, tone: "red" });
     var good = d.matches.filter(function (m) { return m.good; }).slice(0, 2);
     var tune = d.matches.filter(function (m) { return !m.good; }).slice(0, 1);
     if (good.length) rows.push({ lead: "잘 맞는 물상", tone: "gold", text: good.map(function (m) { return m.gz + (m.name && m.gz.indexOf(m.name) < 0 ? " " + m.name : "") + " — " + m.p + (m.why ? " (" + m.why + ")" : ""); }).join("   /   ") });
     if (tune.length) rows.push({ lead: "조율이 필요한 물상", tone: "red", text: tune.map(function (m) { return m.gz + (m.name && m.gz.indexOf(m.name) < 0 ? " " + m.name : "") + " — " + m.p + (m.why ? " (" + m.why + ")" : ""); }).join("   /   ") });
     if (d.pillars && d.pillars.length) rows.push({ lead: "내 사주 한 폭의 풍경", tone: "teal", text: d.pillars.map(function (p) { return p.pos + " " + p.gz + " — " + p.desc; }).join("   ·   ") });
+    else if (d.sum) rows.push({ lead: "원국 조합", text: d.sum, tone: "teal" });
+    if (d.quote) rows.push({ lead: "한 줄", text: d.quote, tone: "gold" });
+    if (!rows.length) return sumEmptySlide(info, tag, "물상 · 관계 · 주의 · 잘 맞는 물상");
     return sumStackSlide(info, tag, {
-      title: "물상 · 관계 · 주의 · 잘 맞는 물상",
-      lead: "일주 물상에서 뽑은 관계 한 줄과 주의점, 잘 맞는 물상입니다.",
-      rows: rows.slice(0, 6), size: 9.8
+      title: "물상 · 일·연애 · 주의 · 잘 맞는 물상",
+      lead: "일주 물상에서 뽑은 일·재물과 연애 스타일, 관계 한 줄과 주의점, 잘 맞는 물상입니다.",
+      rows: rows.slice(0, 7), maxRows: 7, size: 9.6, minSize: 7.8
     });
   }
 
@@ -18646,13 +18978,15 @@ window.DW_HANJA_CURATED_N=450;
   }
   function sumLuckAuxSlide(info, tag, d) {
     var rows = [];
+    if (d.mini.length) rows.push({ lead: "보조 개운 — " + (d.el || "함께 채우면 더 좋은 기운"), text: "주 오행 보완과 함께 쓰면 좋은 보조 카드입니다. 행운색 · 숫자·방위 · 음식·차 · 취미·습관 순으로 정리했습니다.", tone: "gold" });
+    d.mini.forEach(function (m) { rows.push({ lead: "보조 개운 · " + m.k, text: m.v, tone: "teal" }); });
     if (d.mirror) rows.push({ lead: "오늘의 한 줄", text: d.mirror, leadColor: COL.goldD, tone: "gold" });
-    d.mini.forEach(function (m) { rows.push({ lead: "보조 개운 " + m.k, text: m.v, tone: "teal" }); });
     if (d.disc) rows.push({ lead: "참고", text: d.disc, tone: "slate" });
+    if (!rows.length) return sumEmptySlide(info, tag, "개운법 · 보조 개운");
     return sumStackSlide(info, tag, {
-      title: "개운법 · 보조 개운과 실천 한 줄",
-      lead: "주 오행과 함께 보조로 채우면 좋은 기운과 오늘의 한 줄입니다.",
-      rows: rows.slice(0, 6), size: 9.8
+      title: "개운법 · 보조 개운과 오늘의 한 줄",
+      lead: "주 오행과 함께 보조로 채우면 좋은 기운, 그리고 오늘 하루의 태도를 한 줄로 정리했습니다.",
+      rows: rows, maxRows: 7, size: 9.8, minSize: 8.0
     });
   }
 
@@ -18665,19 +18999,20 @@ window.DW_HANJA_CURATED_N=450;
   function sumTarotTipsSlide(info, tag, d) {
     var ori = clean(String(d.ori || "").replace(/^[▲▼]\s*/, ""));
     var rows = [];
-    rows.push({ lead: "카드", text: d.cn + (d.en ? " (" + d.en + ")" : "") + (ori ? " · " + ori : "") + (d.arc ? " · " + d.arc : ""), tone: "gold" });
-    if (d.chips && d.chips.length) rows.push({ lead: "키워드", text: d.chips.join(" · "), tone: "teal" });
+    rows.push({ lead: "카드", text: d.cn + (d.en ? " (" + d.en + ")" : "") + (ori ? " · " + ori : "") + (d.arc ? " · " + d.arc : "") + (d.num ? " · " + d.num : ""), tone: "gold" });
+    if (d.chips && d.chips.length) rows.push({ lead: "키워드", text: d.chips.join("  ·  "), tone: "teal" });
     if (d.desc) rows.push({ lead: "카드 뜻", text: d.desc, tone: "teal" });
-    if (d.link) rows.push({ lead: "내 일간과의 관계", text: stripEmoji(d.link), tone: "gold" });
+    if (d.tiles && d.tiles.length) rows.push({ lead: "오늘의 4가지 해석", text: d.tiles.map(function (t) { return t.h + " — " + t.p; }).join("   /   "), tone: "teal" });
     if (d.oppTiles && d.oppTiles.length) {
       var oc = (d.oppChips || []).join(" · ");
-      rows.push({ lead: "반대 방향 관점", text: (oc ? oc + " — " : "") + d.oppTiles[0].p, tone: "slate" });
+      rows.push({ lead: "반대 방향 관점", text: (oc ? oc + " — " : "") + d.oppTiles.map(function (t) { return t.h + " — " + t.p; }).join("   /   "), tone: "slate" });
     }
+    if (d.link) rows.push({ lead: "내 일간과의 관계", text: stripEmoji(d.link), tone: "gold" });
     if (d.hint) rows.push({ lead: "참고", text: d.hint, tone: "slate" });
     return sumStackSlide(info, tag, {
       title: "타로 1장 · " + d.cn + " 핵심",
       lead: "카드 한 장의 뜻과 오늘의 실천만 압축했습니다.",
-      rows: rows.slice(0, 6), size: 9.8
+      rows: rows.slice(0, 7), maxRows: 7, size: 9.8
     });
   }
 
@@ -18765,18 +19100,18 @@ window.DW_HANJA_CURATED_N=450;
     return s;
   }
   function sumDreamTipsSlide(info, tag, d) {
-    var rows = d.list.slice(0, 5).map(function (it, i) {
-      return { lead: it.title, text: firstSentence(it.p, 95), sub: it.tip, tone: it.badge === "길몽" ? "gold" : "teal", leadColor: it.badge === "길몽" ? COL.goldD : COL.teal };
+    var rows = d.list.slice(0, 6).map(function (it) {
+      return { lead: it.title + (it.badge ? " · " + it.badge : ""), text: firstSentence(it.p, 120), sub: it.tip, tone: it.badge === "길몽" ? "gold" : "teal", leadColor: it.badge === "길몽" ? COL.goldD : COL.teal };
     });
     return sumStackSlide(info, tag, {
       title: "많이 찾는 꿈 Top " + rows.length + " — 정통 해석 한 줄",
       lead: d.more || "정통 해석의 핵심 문장과, 내 사주 오행과 이어지는 신호만 추렸습니다.",
-      rows: rows, size: 9.8
+      rows: rows, maxRows: 6, size: 9.6
     });
   }
 
   /* ============================================================
-     12-d) 요약 덱 조립 · 내보내기
+     12-d) 요약 덱 조립 · 내보내기 (탭별 약 50% 분량)
      ============================================================ */
   function sumPlan(key, clone, info, live) {
     var plan = [];
@@ -18785,16 +19120,58 @@ window.DW_HANJA_CURATED_N=450;
     if (key === "chart") {
       var cd = sumChartData(clone);
       if (cd) {
+        var dp = sumChartDeep(clone);
         add(function (i, tag) { i.pageTag = tag; return heroChart(cd, i); });
-        add(function (i, tag) { return sumChartFrameSlide(i, tag, cd); });
+        SUM_FRAME_KEYS.forEach(function (fk) {
+          var rcx = cd.rcs && cd.rcs[fk];
+          if (rcx && rcx.items && rcx.items.length) add(function (i, tag) { return sumChartFrameSlide(i, tag, cd, fk); });
+        });
+        if (dp.sipsin) {
+          if (dp.sipsin.bars.length || dp.sipsin.points.length) add(function (i, tag) { return sumChartBoardSlide(i, tag, dp.sipsin); });
+          var gp = dp.sipsin.pats.filter(function (p) { return p.kind === "good"; });
+          var bp2 = dp.sipsin.pats.filter(function (p) { return p.kind !== "good"; });
+          if (gp.length) add(function (i, tag) {
+            return sumChartPatsSlide(i, tag, "십성 상호작용 ① — 이 사주를 살려 주는 좋은 구조 " + gp.length,
+              "십성끼리 이렇게 얽혀 있습니다 — 이 사주에서 감지된 상호작용 " + dp.sipsin.pats.length + "가지 중 좋은 구조입니다.", gp);
+          });
+          if (bp2.length) add(function (i, tag) {
+            return sumChartPatsSlide(i, tag, "십성 상호작용 ② — 조심할 패턴 · 참고 구조 " + bp2.length,
+              "좋은 흐름만큼 챙겨야 할 주의 패턴과 참고 구조입니다. 과해질 때의 그림자를 알고 쓰는 것이 핵심입니다.", bp2);
+          });
+          if (dp.sipsin.gods.length) add(function (i, tag) { return sumChartGodsSlide(i, tag, dp.sipsin.gods); });
+        }
+        if (dp.sinsal) {
+          if (dp.sinsal.pats.length) add(function (i, tag) {
+            return sumChartPatsSlide(i, tag, "신살 케미 — 이 사주에서 감지된 조합 " + dp.sinsal.pats.length,
+              dp.sinsal.lead ? firstSentence(dp.sinsal.lead, 170) : "신살들이 서로 빚어내는 케미와 변수입니다.", dp.sinsal.pats, 9.4);
+          });
+          if (dp.sinsal.items.length || (dp.sinsal.gm && dp.sinsal.gm.read)) add(function (i, tag) { return sumChartSinsalSlide(i, tag, dp.sinsal); });
+        }
+        if (dp.stage) {
+          if (dp.stage.acts.length || dp.stage.flows.length) add(function (i, tag) { return sumChartStageCurveSlide(i, tag, dp.stage); });
+          if (dp.stage.items.length) add(function (i, tag) { return sumChartStageItemsSlide(i, tag, dp.stage); });
+        }
+        if (dp.rel) {
+          if (dp.rel.pats.length || dp.rel.items.length) add(function (i, tag) { return sumChartRelBoardSlide(i, tag, dp.rel); });
+          if (dp.rel.items.length) add(function (i, tag) { return sumChartRelItemsSlide(i, tag, dp.rel); });
+        }
         add(function (i, tag) { return sumChartGaugeSlide(i, tag, cd); });
       }
     } else if (key === "compat") {
       var kd = sumCompatData(clone);
       if (kd) {
         add(function (i, tag) { return sumCompatHero(kd, i, tag); });
-        add(function (i, tag) { return sumCompatRelSlide(i, tag, kd); });
-        add(function (i, tag) { return sumCompatScriptSlide(i, tag, kd); });
+        add(function (i, tag) { return sumCompatAxesSlide(i, tag, kd); });
+        if (kd.rels.length >= 2) add(function (i, tag) {
+          return sumCompatRelGroupSlide(i, tag, kd, [0, 1], "4대 관계 핵심 ① — 연인 · 부부",
+            "연인 궁합과 부부·장기 동반자 — 두 관계에서 가장 먼저 챙길 핵심을 세 줄씩 추렸습니다.");
+        });
+        if (kd.rels.length >= 4) add(function (i, tag) {
+          return sumCompatRelGroupSlide(i, tag, kd, [2, 3], "4대 관계 핵심 ② — 동업 · 친구",
+            "동업자·직장 동료와 인간관계·친구·가족 — 역할 배분과 오래 가는 이유, 지뢰를 정리했습니다.");
+        });
+        if (kd.scripts.length) add(function (i, tag) { return sumCompatScriptSlide(i, tag, kd); });
+        if (kd.years.length || kd.pts.length || kd.donts.length) add(function (i, tag) { return sumCompatFlowSlide(i, tag, kd); });
       }
     } else if (key === "iljin") {
       var jd = sumIljinData(clone);
@@ -18806,14 +19183,15 @@ window.DW_HANJA_CURATED_N=450;
       var ud = sumDaeunData(clone);
       if (ud) {
         add(function (i, tag) { return sumDaeunHero(ud, i, tag); });
-        add(function (i, tag) { return sumDaeunExpSlide(i, tag, ud); });
-        add(function (i, tag) { return sumSeunExpSlide(i, tag, ud); });
+        add(function (i, tag) { return sumDaeunCoreSlide(i, tag, ud); });
       }
     } else if (key === "learn") {
       var ld = sumLearnData(clone);
       if (ld) {
         add(function (i, tag) { return sumLearnHero(ld, i, tag); });
         add(function (i, tag) { return sumLearnCellsSlide(i, tag, ld); });
+        var lt = ld.tables || {};
+        if ((lt.cheongan || []).length || (lt.hab || []).length) add(function (i, tag) { return sumLearnBasicsSlide(i, tag, ld); });
       }
     } else if (key === "saved") {
       var sd = sumSavedData(clone);
@@ -18871,7 +19249,7 @@ window.DW_HANJA_CURATED_N=450;
     var plan = [];
     try { plan = sumPlan(key, clone, info, panel) || []; } catch (e) { plan = []; }
     if (!plan.length) return { empty: true, info: info };
-    if (plan.length > 3) plan = plan.slice(0, 3);          /* 최대 5장 (표지+3+엔딩) */
+    if (plan.length > 24) plan = plan.slice(0, 24);          /* 안전 상한 (표지·엔딩 포함 최대 26장) */
     var total = plan.length + 2;
     var slides = [];
     slides.push(coverSlide(info, "1 / " + total));
@@ -18883,14 +19261,19 @@ window.DW_HANJA_CURATED_N=450;
       slides.push(sl);
     }
     slides.push(closingSlide(info, total + " / " + total));
+    var dropped = 0, truncated = 0, truncNames = [];
+    for (var d2 = 0; d2 < slides.length; d2++) {
+      if (slides[d2] && slides[d2].dropped) dropped += slides[d2].dropped;
+      if (slides[d2] && slides[d2].trunc) { truncated += slides[d2].trunc; truncNames = truncNames.concat(slides[d2].truncNames || []); }
+    }
     var meta = {
       title: "동월 명리사주풀이 · " + info.tabTitle + " 핵심 요약",
       subject: info.tabTitle + " — " + info.sub + " (요약)",
-      desc: "동월 명리사주풀이에서 생성한 " + info.tabTitle + " 핵심 요약 보고서 (3~5장 · 편집 가능한 PowerPoint)",
+      desc: "동월 명리사주풀이에서 생성한 " + info.tabTitle + " 핵심 요약 보고서 (전체 대비 약 50% 분량 · 편집 가능한 PowerPoint)",
       iso: info.iso
     };
     var xmls = slides.map(function (x) { return x.xml(); });
-    return { empty: false, info: info, xmls: xmls, meta: meta, slides: slides, slideCount: slides.length, summary: true };
+    return { empty: false, info: info, xmls: xmls, meta: meta, slides: slides, slideCount: slides.length, summary: true, dropped: dropped, truncated: truncated, truncNames: truncNames };
   }
 
   function sumFileName(info) {
@@ -18905,7 +19288,7 @@ window.DW_HANJA_CURATED_N=450;
     if (!meta) return "";
     var sub = opts.sub ? ' data-sum-sub="' + escAttr(opts.sub) + '"' : "";
     var lb = (k === "theme" && opts.sub && THEME_META[opts.sub]) ? THEME_META[opts.sub].label : meta.title;
-    var aria = lb + " 핵심 요약을 PowerPoint(.pptx)로 저장 (3~5장)";
+    var aria = lb + " 핵심 요약을 PowerPoint(.pptx)로 저장 (전체 대비 약 50% 분량)";
     return '<button type="button" class="dw-sum-btn" data-sum-target="panel-' + escAttr(k) + '"' + sub + ' aria-label="' + escAttr(aria) + '" title="' + escAttr(aria) + '">' +
       '<span class="dw-pdf-ico" aria-hidden="true">📑</span><span class="dw-pdf-lb">요약 PPT</span></button>';
   }
@@ -19112,7 +19495,7 @@ window.DW_HANJA_CURATED_N=450;
       var d = renderDeck(key, document.getElementById("panel-" + key), opts || null);
       return d.empty ? "" : fileName(d.info);
     },
-    /* ---- 📑 요약 PPT(3~5장) ---- */
+    /* ---- 📑 요약 PPT(전체 대비 약 50% 분량) ---- */
     _sumRender: function (panelId, opts) { var key = String(panelId).replace(/^panel-/, ""); return renderSummary(key, document.getElementById("panel-" + key), opts || null); },
     _sumAudit: function (panelId, opts) {
       var key = String(panelId).replace(/^panel-/, "");
