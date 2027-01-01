@@ -9146,7 +9146,7 @@ var DWMyeongri = (function () {
       }
       h += pTxt("두 사람의 주력이 둘 다 「" + X.A.mainGrp + "」로 겹쳐요 — 같은 재능끼리 부딪히면 주도권 다툼이 나거나 역할이 비기 쉬워요. " + josa(X.aName, "은", "는") + " 주력 「" + GINFO[X.A.mainGrp].role + "」, " + josa(X.bName, "은", "는") + " 보조 「" + rb.second + "」 쪽을 맡고, 비는 「" + GINFO[empty.g].role + "」 자리는 셋째 사람이나 체크리스트·도구로 채우세요.");
     } else {
-      h += pTxt("두 사람의 주력이 「" + X.A.mainGrp + "」와 「" + X.B.mainGrp + "」로 갈려 역할이 깔끔하게 나뉘어요 — " + josa(X.aName, "은", "는") + " 「" + ra.main + "」, " + josa(X.bName, "은", "는") + " 「" + rb.main + "」. 다만 최종 의사결정권과 돈의 경계만은 둘이 함께 문서로 못 박아 두세요.");
+      h += pTxt("두 사람의 주력이 " + josa("「" + X.A.mainGrp + "」", "과", "와") + " 「" + X.B.mainGrp + "」로 갈려 역할이 깔끔하게 나뉘어요 — " + josa(X.aName, "은", "는") + " 「" + ra.main + "」, " + josa(X.bName, "은", "는") + " 「" + rb.main + "」. 다만 최종 의사결정권과 돈의 경계만은 둘이 함께 문서로 못 박아 두세요.");
     }
     return h;
   }
@@ -9203,7 +9203,7 @@ var DWMyeongri = (function () {
     };
     var f = flow[ga + "|" + gb];
     var s;
-    if (f) s = "「" + f + "」 — " + desc[f] + ". " + josa(X.aName, "의", "의") + " 「" + GINFO[ga].role + "」와 " + josa(X.bName, "의", "의") + " 「" + GINFO[gb].role + "」가 이어져요.";
+    if (f) s = "「" + f + "」 — " + desc[f] + ". " + josa(X.aName, "의", "의") + " 「" + GINFO[ga].role + "」" + (hasBatchim(GINFO[ga].role) ? "과 " : "와 ") + josa(X.bName, "의", "의") + " 「" + GINFO[gb].role + josa(GINFO[gb].role, "이", "가") + " 이어져요.";
     else if (ga === gb) s = "두 사람 주력이 같은 「" + ga + "」 — 속도는 빠르지만 검증·마무리 역할이 비기 쉬워요. 그 자리는 셋째 사람이나 체크리스트로 채우세요.";
     else s = "「" + ga + " × " + gb + "」 — 서로 다른 무기를 가진 조합이라 역할을 나누면 시너지가 커요.";
     var af = X.comp.a.filled || [], bf = X.comp.b.filled || [];
