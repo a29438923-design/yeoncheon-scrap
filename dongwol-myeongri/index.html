@@ -5227,8 +5227,6 @@ var DWMyeongri = (function () {
 
     s += explainCardHTML(res);
 
-    s += '<p class="disclaimer">이 리포트는 위 명리 규칙을 자동 적용한 참고 자료입니다. 같은 명식이라도 해석 관점에 따라 달라질 수 있습니다.</p>';
-
     $("resArea").innerHTML = s;
     if (!logged) bindAuthGate($("resArea"));
     bindExplain($("resArea"));
