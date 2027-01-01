@@ -1030,6 +1030,90 @@
   var K_LANG = "dongwol_lang";
 
   function $(id) { return document.getElementById(id); }
+
+  /* ============================================================
+     뒤로가기(popstate) 도우미 — 모바일 뒤로가기로 모달·드로어 닫기
+     (화면에 뒤로가기 버튼은 추가하지 않는다)
+     ============================================================ */
+  var DWBack = (function () {
+    var layers = {};
+    function state() { try { return window.history.state; } catch (e) { return null; } }
+    function has(k) { return Object.prototype.hasOwnProperty.call(layers, k); }
+    function layer(name, api) { layers[name] = api; }
+    function push(name, extra) {
+      if (!window.history || typeof window.history.pushState !== "function") return;
+      var s = state();
+      var next = { __dwBack: name, dwExtra: extra == null ? null : extra };
+      try {
+        if (s && s.__dwBack) {
+          if (s.__dwBack === name) return; /* 이미 이 레이어 기록이면 그대로 */
+          window.history.replaceState(next, "", window.location.href);
+        } else {
+          window.history.pushState(next, "", window.location.href);
+        }
+      } catch (e) {}
+    }
+    function isTop(name) { var s = state(); return !!(s && s.__dwBack === name); }
+    /* 화면의 닫기(✕·바깥 클릭·Esc 등): DOM은 바로 닫고, 이 기록이 우리 것이면 history.back()으로 정리 */
+    function syncedClose(name) {
+      if (!isTop(name)) return false;
+      try { window.history.back(); return true; } catch (e) { return false; }
+    }
+    /* 기록 정리(history.back) 뒤 브라우저 스크롤 복원이 끝난 다음에 실행할 동작 예약 */
+    function after(backed, fn) {
+      if (!backed) { fn(); return; }
+      var done = false;
+      function run() {
+        if (done) return;
+        done = true;
+        try { window.removeEventListener("popstate", run); } catch (e) {}
+        setTimeout(fn, 30);
+      }
+      window.addEventListener("popstate", run);
+      setTimeout(run, 400);
+    }
+    /* 드로어의 앵커 링크: 열어 둔 드로어 기록을 그 섹션(#hash) 기록으로 바꿔치기 —
+       뒤로가기 한 번이면 드로어를 열기 전 자리로 돌아간다 (군더더기 기록 없음) */
+    function rewriteHash(name, hash) {
+      if (!isTop(name)) return false;
+      try {
+        window.history.replaceState(null, "", window.location.href.split("#")[0] + hash);
+        return true;
+      } catch (e) { return false; }
+    }
+    /* 드로어·모달에서 다른 페이지로 이동할 때: 남긴 기록을 먼저 되돌린 뒤 이동해 군더더기 기록을 남기지 않는다 */
+    function leave(name, url) {
+      if (!isTop(name) || typeof window.history.back !== "function") { window.location.href = url; return; }
+      var done = false;
+      function go() {
+        if (done) return;
+        done = true;
+        try { window.removeEventListener("popstate", go); } catch (e) {}
+        window.location.href = url;
+      }
+      window.addEventListener("popstate", go);
+      try { window.history.back(); } catch (e) { go(); }
+      setTimeout(go, 600);
+    }
+    function closeAll(except) {
+      for (var k in layers) { if (k !== except && has(k) && layers[k].isOpen()) layers[k].close(); }
+    }
+    function onPop(ev) {
+      var want = ev.state && ev.state.__dwBack;
+      if (want && has(want)) {
+        closeAll(want);
+        if (!layers[want].isOpen()) layers[want].open(ev.state.dwExtra == null ? null : ev.state.dwExtra);
+      } else {
+        closeAll(null);
+      }
+    }
+    if (window.history && typeof window.history.replaceState === "function") {
+      /* 새로고침·다른 페이지에서 되돌아온 진입 기록에 남은 표시 정리 */
+      try { var s0 = state(); if (s0 && s0.__dwBack) window.history.replaceState(null, "", window.location.href); } catch (e) {}
+    }
+    window.addEventListener("popstate", onPop);
+    return { layer: layer, push: push, isTop: isTop, syncedClose: syncedClose, after: after, rewriteHash: rewriteHash, leave: leave };
+  })();
   function norm(s) { return String(s || "").replace(/[\s\-()]/g, "").toLowerCase(); }
   function esc(s) {
     return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -1436,11 +1520,17 @@
     var open = mobileMenu.classList.contains("open");
     hamburger.setAttribute("aria-label", open ? t("menu.close") : t("menu.open"));
   }
-  function closeMobileMenu() {
+  function closeMobileMenuDom() {
     mobileMenu.classList.remove("open");
     mobileMenu.setAttribute("aria-hidden", "true");
     hamburger.setAttribute("aria-expanded", "false");
     updateHamburgerAria();
+  }
+  function closeMobileMenu(skipHistory) {
+    var wasOpen = mobileMenu.classList.contains("open");
+    closeMobileMenuDom();
+    if (!wasOpen || skipHistory) return;
+    DWBack.syncedClose("menu");
   }
   function toggleMobileMenu() {
     var open = !mobileMenu.classList.contains("open");
@@ -1448,10 +1538,35 @@
     mobileMenu.setAttribute("aria-hidden", open ? "false" : "true");
     hamburger.setAttribute("aria-expanded", open ? "true" : "false");
     updateHamburgerAria();
+    if (open) DWBack.push("menu"); else DWBack.syncedClose("menu");
   }
+  DWBack.layer("menu", {
+    isOpen: function () { return mobileMenu.classList.contains("open"); },
+    open: function () { toggleMobileMenu(); },
+    close: closeMobileMenuDom
+  });
   hamburger.addEventListener("click", toggleMobileMenu);
   Array.prototype.forEach.call(mobileMenu.querySelectorAll("a"), function (a) {
-    a.addEventListener("click", closeMobileMenu);
+    a.addEventListener("click", function (e) {
+      var href = a.getAttribute("href") || "";
+      if (href.charAt(0) === "#" && DWBack.isTop("menu")) {
+        e.preventDefault();
+        if (DWBack.rewriteHash("menu", href)) {
+          closeMobileMenu(true);
+          var el = document.getElementById(href.slice(1));
+          if (el && el.scrollIntoView) el.scrollIntoView({ block: "start" });
+          else window.location.hash = href;
+        }
+      } else if (/^(sms:|tel:|mailto:)/i.test(href)) {
+        closeMobileMenu();
+      } else if (DWBack.isTop("menu")) {
+        e.preventDefault();
+        closeMobileMenu(true);
+        DWBack.leave("menu", a.href);
+      } else {
+        closeMobileMenu(true);
+      }
+    });
   });
 
   /* ============================================================
@@ -1738,6 +1853,7 @@
     $("viewWelcome").hidden = view !== "welcome";
   }
   function openModal(view) {
+    if (!view) view = "join";
     $("joinErr").textContent = ""; state.lastErrJoin = null;
     $("loginErr").textContent = ""; state.lastErrLogin = null;
     showView(view);
@@ -1746,17 +1862,28 @@
     document.body.style.overflow = "hidden";
     if (view === "join") { try { $("joinName").focus(); } catch (e) {} }
     if (view === "login") { try { $("loginContact").focus(); } catch (e) {} }
+    DWBack.push("modal", { view: view });
   }
-  function closeModal() {
+  function closeModalDom() {
     overlay.classList.remove("open");
     overlay.setAttribute("aria-hidden", "true");
     document.body.style.overflow = "";
     state.modalView = null;
   }
+  function closeModal() {
+    if (!overlay.classList.contains("open")) return false;
+    closeModalDom();
+    return DWBack.syncedClose("modal");
+  }
+  DWBack.layer("modal", {
+    isOpen: function () { return overlay.classList.contains("open"); },
+    open: function (extra) { openModal((extra && extra.view) || "join"); },
+    close: closeModalDom
+  });
   function openAuth(tab) { openModal(tab === "login" ? "login" : "join"); }
   Array.prototype.forEach.call(document.querySelectorAll("[data-open-auth]"), function (b) {
     b.addEventListener("click", function () {
-      closeMobileMenu();
+      closeMobileMenu(true); /* 바로 뒤에 모달이 이 기록을 대체한다 */
       openAuth(b.getAttribute("data-open-auth"));
     });
   });
@@ -1830,10 +1957,11 @@
   }
   $("welcomeOk").addEventListener("click", function () { closeModal(); });
   $("welcomeConsult").addEventListener("click", function () {
-    closeModal();
-    pickModel("C");
     var c = $("contact");
-    if (c) c.scrollIntoView({ behavior: "smooth", block: "start" });
+    var backed = closeModal();
+    pickModel("C");
+    /* 뒤로가기 기록 정리 뒤 브라우저 스크롤 복원이 끝난 다음에 상담 섹션으로 이동 */
+    DWBack.after(backed, function () { if (c) c.scrollIntoView({ behavior: "smooth", block: "start" }); });
     setTimeout(function () { try { regionInput.focus({ preventScroll: true }); } catch (e) {} }, 500);
   });
 
@@ -1875,15 +2003,18 @@
 
   /* ---- 헤더 배지 / 드로어 멤버 버튼 → 멤버십 카드로 스크롤 ---- */
   function goMembership() {
-    closeMobileMenu();
+    var backed = DWBack.syncedClose("menu");
+    closeMobileMenu(true);
     var el = $("membership");
-    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
     var card = $("memCard");
-    if (card && !card.hidden) {
-      card.style.animation = "none";
-      void card.offsetWidth;
-      card.style.animation = "cardIn .55s ease";
-    }
+    DWBack.after(backed, function () {
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      if (card && !card.hidden) {
+        card.style.animation = "none";
+        void card.offsetWidth;
+        card.style.animation = "cardIn .55s ease";
+      }
+    });
   }
   $("memberBadge").addEventListener("click", goMembership);
   $("drawerMemberBtn").addEventListener("click", goMembership);

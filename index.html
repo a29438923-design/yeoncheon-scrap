@@ -887,12 +887,26 @@
     }).join("");
   }
 
+  /* ---------- 뒤로가기(popstate): 계산기로 건너간 기록을 남겨 뒤로가기 때 보던 자리로 복귀 ---------- */
+  function pushScrollJump(el) {
+    if (!window.history || typeof window.history.pushState !== "function" || !el) return;
+    try {
+      window.history.replaceState({ dwScrollY: Math.round(window.pageYOffset || 0) }, "", window.location.href);
+      var y = Math.max(0, Math.round(el.getBoundingClientRect().top + (window.pageYOffset || 0) - 10));
+      window.history.pushState({ dwScrollY: y }, "", window.location.href);
+    } catch (err) {}
+  }
+  window.addEventListener("popstate", function (ev) {
+    if (ev.state && typeof ev.state.dwScrollY === "number") window.scrollTo(0, ev.state.dwScrollY);
+  });
+
   $("priceGrid").addEventListener("click", function (e) {
     var tile = e.target.closest("[data-price-id]");
     if (!tile) return;
     state.itemId = tile.dataset.priceId;
     renderAll();
     var calc = $("calc");
+    if (calc) pushScrollJump(calc);
     if (calc && calc.scrollIntoView) calc.scrollIntoView({ behavior: "smooth", block: "start" });
     toast(currentItem().name + " 품목을 선택했어요");
   });
