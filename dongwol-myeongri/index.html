@@ -124,9 +124,9 @@ a{color:var(--info)}
   .hbtn{height:38px;min-width:38px;padding:0 10px;font-size:12px}
 }
 .hbtn:active{transform:scale(.96)}
-.hero-chips{display:none;gap:6px;flex-wrap:wrap;margin-top:11px;position:relative}
+.hero-chips{display:none;gap:4px;flex-wrap:wrap;margin-top:7px;position:relative}
 html[data-miniapp] .hero-chips{display:flex}
-.hero-chips span{font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;border:1px solid rgba(230,199,119,.32);color:#e3d8bb;background:rgba(255,255,255,.045);white-space:nowrap}
+.hero-chips span{font-size:9.5px;font-weight:700;padding:2px 7px;border-radius:999px;border:1px solid rgba(230,199,119,.28);color:#e3d8bb;background:rgba(255,255,255,.04);white-space:nowrap;letter-spacing:-.01em;line-height:1.3;opacity:.88}
 
 /* ---------- 탭바 ---------- */
 .tabbar{position:sticky;top:0;z-index:30;display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:4px;margin:0 -14px;padding:8px 10px;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line-2)}
@@ -2029,11 +2029,11 @@ html[data-theme="light"] .site-foot p.disc{color:#4b5563}
 .hero .btn.golden{background:linear-gradient(135deg,#e8c885,#b08a3e);color:#0c1526;box-shadow:0 10px 26px rgba(176,138,62,.35)}
 .hero .btn.ghost-w{background:rgba(255,255,255,.06);border:1px solid rgba(230,199,119,.5);color:#f8f1dc}
 .hero .btn.ghost-w:hover{background:rgba(255,255,255,.12)}
-.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:28px;max-width:620px}
-@media(max-width:720px){.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.metric{border:1px solid rgba(230,199,119,.26);border-radius:14px;padding:11px 12px;background:rgba(255,255,255,.04);min-width:0}
-.metric b{display:block;font-family:var(--serif);font-size:17px;color:#f2ddab;letter-spacing:.02em;white-space:nowrap}
-.metric span{display:block;font-size:11.5px;font-weight:700;color:#c9bb96;margin-top:2px}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-top:16px;max-width:560px}
+@media(max-width:720px){.metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}}
+.metric{border:1px solid rgba(230,199,119,.24);border-radius:11px;padding:7px 10px;background:rgba(255,255,255,.04);min-width:0}
+.metric b{display:block;font-family:var(--serif);font-size:13.5px;color:#f2ddab;letter-spacing:.01em;white-space:nowrap;line-height:1.25}
+.metric span{display:block;font-size:10px;font-weight:700;color:#c9bb96;margin-top:1px;line-height:1.25}
 .hero-art{display:grid;place-items:center;min-width:0;padding:10px 8px}
 .ring .branches{transform-origin:220px 220px;animation:ringSpin 120s linear infinite}
 @keyframes ringSpin{to{transform:rotate(360deg)}}
