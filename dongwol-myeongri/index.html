@@ -24491,6 +24491,1525 @@ window.DW_HANJA_CURATED_N=450;
 
 </script>
 <script>
+/* =====================================================================
+   동월 사주정리학 — 글로벌 언어 전환 1단계 (i18n.js)
+   ---------------------------------------------------------------------
+   · 상단 언어 선택 버튼(#dwLangBtn) + 4개 언어(ko/en/ja/zh) 드롭다운
+   · 핵심 화면(헤더·히어로·탭바·만세력 입력/명식표·궁합 핵심·1:1 상담 UI) 현지화
+   · KO 모드: 기존 한국어 DOM/문구/동작을 건드리지 않음(버튼만 추가)
+   · 번역은 "한국어 원문 → 언어별 문자열" 사전(D) + 동적 패턴(PAT) 방식.
+   · DOM 이 바뀌면(탭 전환·재계산) MutationObserver 로 새 노드만 다시 번역.
+   · 저장: 웹=localStorage('dw_lang_v1'), 미니앱=sessionStorage('dw_lang_v1')
+           (미니앱 공유 저장값 15건을 건드리지 않기 위함)
+   ===================================================================== */
+(function () {
+  "use strict";
+
+  var LANGS = ["ko", "en", "ja", "zh"];
+  var LANG_LABEL = { ko: "한국어", en: "English", ja: "日本語", zh: "中文" };
+  var LANG_FLAG = { ko: "🇰🇷", en: "🇺🇸", ja: "🇯🇵", zh: "🇨🇳" };
+  var LANG_OPT_LABEL = { ko: "한국어", en: "English", ja: "日本語", zh: "中文 (简体)" };
+  var HTML_LANG = { ko: "ko", en: "en", ja: "ja", zh: "zh-CN" };
+  var LS_KEY = "dw_lang_v1";
+  var IS_MINI = !!(document.documentElement && document.documentElement.hasAttribute("data-miniapp"));
+
+  var lang = "ko";
+  var applying = false;
+
+  /* ---------- 현재 언어로 3개국어 중 고르기 ---------- */
+  function L(en, ja, zh) { return lang === "en" ? en : lang === "ja" ? ja : zh; }
+  function pick(o) { return o ? (o[lang] || o.en || "") : ""; }
+
+  /* =====================================================================
+     1) 정적 번역 사전  [한국어 원문, English, 日本語, 中文(简体)]
+     ===================================================================== */
+  var RAW = [
+    /* ---- 브랜드 ---- */
+    ["동월 사주정리학", "Dongwol Saju Jeongrihak", "東月 四柱整理学", "东月 四柱整理学"],
+    ["DONGWOL SAJU JEONGRIHAK", "Korean Four Pillars & Life Insight", "韓国伝統・四柱推命＆人生リーディング", "韩国正统四柱八字与人生解析"],
+    ["✨ 東月四柱整理學 · DONGWOL SAJU JEONGRIHAK", "✨ Dongwol Saju Jeongrihak · Korean Four Pillars & Life Insight", "✨ 東月 四柱整理学 · 韓国伝統・四柱推命＆人生リーディング", "✨ 东月 四柱整理学 · 韩国正统四柱八字与人生解析"],
+    ["東 月 四 柱 整 理 學", "SAJU JEONGRIHAK", "東 月 四 柱 整 理 学", "东 月 四 柱 整 理 学"],
+    ["東月四柱整理學 · DONGWOL SAJU JEONGRIHAK", "DONGWOL SAJU JEONGRIHAK · Korean Four Pillars & Life Insight", "東月四柱整理学 · 韓国伝統・四柱推命＆人生リーディング", "东月四柱整理学 · 韩国正统四柱八字与人生解析"],
+    ["東月四柱整理學 · 만세력 · 궁합 · 일진 · 4대 통변", "Dongwol Saju Jeongrihak · Chart · Compat · Daily · 4-Lens", "東月 四柱整理学 · 命式・相性・今日の運気・4大リーディング", "东月 四柱整理学 · 排盘·合婚·今日运势·四大解读"],
+    ["🌐 공식 홈페이지 ↗", "🌐 Official Site ↗", "🌐 公式サイト ↗", "🌐 官方网站 ↗"],
+
+    /* ---- 홈페이지 GNB / 헤더 ---- */
+    ["4대 통변", "4 Lens", "4大鑑定", "四大解读"],
+    ["만세력·궁합", "Chart · Compat", "命式・相性", "排盘·合婚"],
+    ["명리 아카데미", "Academy", "命理学アカデミー", "命理学堂"],
+    ["📱 모바일", "📱 Mobile", "📱 モバイル", "📱 手机"],
+    ["👤 로그인", "👤 Log in", "👤 ログイン", "👤 登录"],
+    ["👤 로그인 / 회원가입", "👤 Log in / Sign up", "👤 ログイン / 会員登録", "👤 登录 / 注册"],
+    ["🚪 로그아웃", "🚪 Log out", "🚪 ログアウト", "🚪 退出"],
+    ["💳 결제", "💳 Plans", "💳 決済", "💳 支付"],
+    ["🔗 공유", "🔗 Share", "🔗 共有", "🔗 分享"],
+    ["공유", "Share", "共有", "分享"],
+    ["내 회원 정보 보기", "View my account", "会員情報を見る", "查看我的会员信息"],
+    ["화면 모드 전환", "Switch view mode", "表示モード切替", "切换显示模式"],
+    ["라이트/다크 전환", "Light/dark theme", "ライト/ダーク切替", "切换浅色/深色"],
+    ["화면 테마 전환", "Switch screen theme", "画面テーマ切替", "切换界面主题"],
+    ["낮/밤 테마", "Light/dark theme", "昼/夜テーマ", "日间/夜间主题"],
+    ["운영자", "Admin", "管理者", "管理员"],
+
+    /* ---- 홈페이지 히어로 ---- */
+    ["🔮 무료 만세력 바로 풀기", "🔮 Free Birth Chart Reading", "🔮 無料四柱推命を占う", "🔮 免费排盘批八字"],
+    ["오늘 뭐 볼까요? ✨", "What to explore today? ✨", "今日は何を見る？ ✨", "今天看点什么？✨"],
+    ["절기·음력 변환", "Solar terms · Lunar", "節気・旧暦変換", "节气·农历转换"],
+    ["정시 KOR-30", "True solar KOR-30", "定時 KOR-30", "真太阳时 KOR-30"],
+    ["남성", "Male", "男性", "男性"],
+    ["여성", "Female", "女性", "女性"],
+    ["시간 모름 · 시주 미상", "Time unknown · no hour pillar", "時刻不明・時柱なし", "时间不详 · 无时柱"],
+    ["형", "Punishment", "刑", "刑"],
+    ["충", "Clash", "冲", "冲"],
+    ["파", "Break", "破", "破"],
+    ["해", "Harm", "害", "害"],
+    ["자형", "Self-punishment", "自刑", "自刑"],
+    ["상형", "Improper punishment", "相刑", "相刑"],
+    ["천간합", "Stem harmony", "天干合", "天干合"],
+    ["천간충", "Stem clash", "天干冲", "天干冲"],
+    ["육합", "Six harmony", "六合", "六合"],
+    ["삼합", "Three harmony", "三合", "三合"],
+    ["반합", "Half harmony", "半合", "半合"],
+    ["방합", "Directional harmony", "方合", "方合"],
+    ["태양시 보정", "True solar time", "太陽時補正", "真太阳时校正"],
+    ["4대 통변 엔진", "4-Lens Engine", "4大リーディング", "四大解读引擎"],
+    ["자체 규칙 리포트", "Original rule-based reports", "独自ルールの鑑定", "自研规则报告"],
+    ["궁합·택일 포함", "Compat & dates included", "相性・吉日選定付き", "含合婚·择日"],
+    ["일진 7일 캘린더", "7-day daily calendar", "7日間の運気暦", "7日运势日历"],
+    ["방문 현황", "Visitors", "訪問状況", "访问统计"],
+    ["방문자 현황", "Visitor status", "訪問者状況", "访客统计"],
+    ["오늘", "Today", "今日", "今日"],
+    ["누적", "Total", "累計", "累计"],
+    ["· 누적", "· Total", "· 累計", "· 累计"],
+    ["📲 앱 다운로드", "📲 Get the App", "📲 アプリを入手", "📲 下载应用"],
+    ["스토어 출시 전 · 홈 화면에 추가해 앱처럼 바로 실행", "Pre-launch · Add to home screen to run it like an app", "ストア公開前・ホーム画面に追加してアプリのように起動", "尚未上架 · 添加到主屏幕即可像应用一样打开"],
+    ["앱 다운로드 안내", "App download guide", "アプリ入手案内", "应用下载指南"],
+    ["인사말", "Letter", "ご挨拶", "致辞"],
+    ["동월 사주정리학이 드리는 약속 · 8년의 기록", "Our promise · 8 years of practice", "東月からの約束・8年の記録", "东月的承诺 · 八年记录"],
+    ["동월이 드리는 약속 · 8년의 기록", "Our promise · 8 years of practice", "東月からの約束・8年の記録", "东月的承诺 · 八年记录"],
+
+    /* ---- 홈페이지 히어로 CTA / 포털 ---- */
+    ["동월 1:1 상담", "Dongwol 1:1 Counseling", "東月 1:1 カウンセリング", "东月 1:1 咨询"],
+    ["명식에 맞춰 사주·궁합·타로까지 — 바로 물어보세요", "Charts · compatibility · tarot, matched to your chart — ask now", "命式に合わせて四柱・相性・タロットまで — すぐ聞けます", "结合命盘，四柱·合婚·塔罗 — 随时提问"],
+    ["상담실 입장", "Enter Room", "相談室へ", "进入咨询室"],
+    ["동월 1:1 상담 — 사주·궁합·타로 통합 상담실 바로 열기", "Dongwol 1:1 Counseling — open the integrated counseling room", "東月 1:1 カウンセリング — 四柱・相性・タロット統合相談室を開く", "东月 1:1 咨询 — 打开四柱·合婚·塔罗综合咨询室"],
+    ["동월 1:1 상담 — 유료 전용 · 현재 일시 개방", "Dongwol 1:1 Counseling — Premium · open for now", "東月 1:1 カウンセリング — 有料限定・期間限定公開", "东月 1:1 咨询 — 付费专享 · 限时开放"],
+    ["SPECIAL · 유료 전용 · 현재 일시 개방", "SPECIAL · Premium · Open for now", "SPECIAL · 有料限定 · 期間限定公開", "SPECIAL · 付费专享 · 限时开放"],
+    ["사주 · 궁합 · 꿈해몽 · 택일 · 성명학 · 물상 · 타로 통합 — 마주 앉아 묻는 듯 바로 짚어 드립니다", "Charts · Compat · Dreams · Dates · Names · Imagery · Tarot — answered like a face-to-face session", "四柱・相性・夢占い・吉日選定・姓名学・物象・タロットを統合 — 対面のようにすぐお答えします", "四柱·合婚·解梦·择日·姓名·物象·塔罗一站式 — 像面对面一样为您解答"],
+    ["무료 만세력 · 궁합 · 일진 포털", "Free Chart · Compatibility · Daily Fortune Portal", "無料四柱・相性・今日の運気ポータル", "免费排盘·合婚·每日运势门户"],
+    ["생년월일시만 넣으면 명식·궁합·일진까지", "Just enter your birth details — chart, compatibility and daily fortune", "生年月日時を入れれば命式・相性・今日の運気まで", "输入出生年月日时，命盘·合婚·今日运势一应俱全"],
+
+    /* ---- 홈페이지 오늘 뭐 볼까요? 카드 ---- */
+    ["무료 · 인기", "Free · Popular", "無料・人気", "免费·热门"],
+    ["만세력 · 4대 통변", "Birth Chart · 4-Lens Reading", "四柱推命・4大リーディング", "排盘 · 四大解读"],
+    ["생년월일시만 넣으면 명식·십신·12운성·대운, 그리고 동월 4대 통변 리포트까지 한 번에.", "Enter your birth date and time — chart, ten gods, 12 stages, luck cycles and the Dongwol 4-lens report at once.", "生年月日時を入れるだけで命式・十神・十二運・大運、そして東月4大リーディングまで一度に。", "只需输入出生年月日时，命盘·十神·十二长生·大运与东月四大解读一次看全。"],
+    ["명식 풀러 가기", "Read my chart", "命式を見る", "去排盘"],
+    ["한자 성명학", "Hanja Name Study", "漢字姓名学", "汉字姓名学"],
+    ["한자 성명학 · 이름짓기", "Hanja Name Study · Naming", "漢字姓名学・名付け", "汉字姓名学 · 起名"],
+    ["발음오행·자원오행·원형이정 4격으로 내 이름을 채점하고, 새 이름도 지어 봐요.", "Score your name by sound, resource elements and the four grids — and craft a new name too.", "発音五行・字源五行・元亨利貞の四格で名前を採点し、新しい名前も作れます。", "以发音五行·字源五行·元亨利贞四格为名字打分，还能起新名字。"],
+    ["이름 풀러 가기", "Analyze my name", "名前を見る", "去看名字"],
+    ["60일주 도감", "60 Day Pillars", "60日柱図鑑", "60日柱图鉴"],
+    ["60일주 물상 도감", "60 Day-Pillar Imagery", "60日柱 物象図鑑", "60日柱物象图鉴"],
+    ["태어난 날의 일주를 한 폭의 풍경으로 읽어요. 내 일주는 어떤 물상일까요?", "Read the day pillar you were born on as a landscape. What scene is your day pillar?", "生まれた日の日柱を一枚の風景として読みます。あなたの日柱はどんな物象？", "把出生当天的日柱读成一幅风景。你的日柱是什么物象？"],
+    ["물상 구경 가기", "Explore imagery", "物象を見る", "去看物象"],
+    ["78장 타로", "78-card Tarot", "78枚タロット", "78张塔罗"],
+    ["78장 타로 긁기·밀기", "78-card Tarot · Scratch & Slide", "78枚タロット スクラッチ＆スライド", "78张塔罗 刮卡·滑动"],
+    ["메이저 22장 + 마이너 56장. 카드를 직접 긁고 밀어서 오늘의 한 장을 뽑아요.", "22 Major + 56 Minor Arcana. Scratch or slide a card yourself to draw today's card.", "メジャー22枚＋マイナー56枚。カードを自分で削って、押し出して今日の一枚を引きます。", "大阿卡纳22张＋小阿卡纳56张。亲手刮开、推开，抽出今天的牌。"],
+    ["타로 뽑으러 가기", "Draw a card", "タロットを引く", "去抽塔罗"],
+    ["택일 달력", "Auspicious Dates", "吉日カレンダー", "择日日历"],
+    ["택일 만세력 달력", "Auspicious-Date Calendar", "択日万年暦カレンダー", "择日万年历"],
+    ["손 없는 날·황도일·길일을 달력에서 한눈에 보고, 약속 날짜를 골라요.", "See hand-free days, yellow-path days and auspicious dates at a glance, and pick your date.", "手無し日・黄道日・吉日をカレンダーで一目で確認し、約束の日を選びます。", "在日历上一眼看清无手日·黄道日·吉日，挑选约定日期。"],
+    ["길일 찾으러 가기", "Find a lucky day", "吉日を探す", "去找吉日"],
+    ["37만 조합", "378k combos", "37万通り", "37万种组合"],
+    ["37만 조합 꿈해몽", "Dream Dictionary · 378k Combos", "37万通りの夢占い", "37万种组合解梦"],
+    ["간밤에 꾼 꿈을 검색해 오늘의 운세와 오행 힌트까지 이어서 봐요.", "Search last night's dream and follow through to today's luck and element hints.", "昨夜見た夢を検索し、今日の運勢と五行ヒントまで続けて見ます。", "搜索昨夜做的梦，连今日运势与五行提示一起看。"],
+    ["꿈 풀러 가기", "Interpret a dream", "夢を見る", "去解梦"],
+    ["대나무 두루마리와 다섯 빛 오행 오브 일러스트", "Illustration of a bamboo scroll and five colored element orbs", "竹の巻物と五色の五行オーブのイラスト", "竹简与五色五行球插画"],
+    ["붓으로 황금 꽃과 별을 그리는 일러스트", "Illustration of a brush painting golden flowers and stars", "筆で黄金の花と星を描くイラスト", "毛笔描绘金色花朵与星星的插画"],
+    ["복숭아꽃 정원에 앉은 아기 호랑이와 토끼 일러스트", "Illustration of a baby tiger and rabbit in a peach garden", "桃の花畑に座る子虎と兎のイラスト", "坐在桃花庭院里的小老虎与兔子插画"],
+    ["달과 해, 별이 그려진 파스텔 타로 카드 세 장 일러스트", "Illustration of three pastel tarot cards with sun, moon and stars", "月と太陽、星が描かれたパステル調タロットカード3枚のイラスト", "绘有日月星辰的三张粉彩塔罗牌插画"],
+    ["꽃이 핀 달력과 행운의 금화, 웃는 해와 달 일러스트", "Illustration of a blooming calendar, lucky gold coins and smiling sun and moon", "花咲くカレンダーと幸運の金貨、微笑む太陽と月のイラスト", "鲜花日历、幸运金币与微笑的日月插画"],
+    ["무지개와 구름 성, 금빛 물고기가 있는 꿈 일러스트", "Illustration of a dream with rainbow, cloud castle and golden fish", "虹と雲の城、金色の魚がいる夢のイラスト", "彩虹、云中城堡与金色鱼儿的梦境插画"],
+
+    /* ---- 홈페이지 푸터 ---- */
+    ["🔗 동월 사주정리학 공유하기", "🔗 Share Dongwol Saju Jeongrihak", "🔗 東月 四柱整理学を共有", "🔗 分享东月四柱整理学"],
+    ["오행 분포 도넛 차트", "Five Elements donut chart", "五行分布ドーナツチャート", "五行分布环形图"],
+
+    /* ---- 앱 상단 히어로 / 탭바 ---- */
+    ["1900~2050 절기·음력", "1900–2050 solar terms & lunar", "1900〜2050 節気・旧暦", "1900~2050 节气·农历"],
+    ["정시 KOR-30 보정", "True solar KOR-30", "定時 KOR-30 補正", "真太阳时 KOR-30 校正"],
+    ["만세력", "Chart", "命式", "排盘"],
+    ["궁합", "Compat", "相性", "合婚"],
+    ["일진", "Daily", "今日", "日运"],
+    ["대운·세운", "Cycles", "大運・歳運", "大运·流年"],
+    ["아카데미", "Academy", "学び", "学堂"],
+    ["내 명식", "My Charts", "マイ命式", "我的命盘"],
+    ["성명학", "Name", "姓名学", "姓名学"],
+    ["물상", "Imagery", "物象", "物象"],
+    ["테마운세", "Themes", "テーマ運勢", "主题运势"],
+    ["회원·결제", "Membership", "会員・決済", "会员·支付"],
+    ["운영방침", "Policy", "運営方針", "运营方针"],
+    ["제휴·광고", "Partners", "提携・広告", "合作·广告"],
+    ["동월 사주정리학 메뉴", "Dongwol Saju Jeongrihak menu", "東月 四柱整理学 メニュー", "东月四柱整理学 菜单"],
+
+    /* ---- 만세력 입력 폼 ---- */
+    ["생년월일시 입력", "Enter your birth details", "生年月日時を入力", "输入出生年月日时"],
+    ["기준 예시 (2026-12-30 21:10)", "Sample (2026-12-30 21:10)", "基準例 (2026-12-30 21:10)", "示例 (2026-12-30 21:10)"],
+    ["내 명식에서 불러오기", "Load from my charts", "マイ命式から読込", "从我的命盘载入"],
+    ["(선택 시 즉시 적용)", "(applies instantly)", "（選択ですぐ反映）", "（选择后立即应用）"],
+    ["저장된 명식 없음 (로그인·저장 후 선택)", "No saved charts (log in and save first)", "保存された命式なし（ログイン・保存後に選択）", "暂无保存的命盘（登录并保存后可选）"],
+    ["이름·메모", "Name / Note", "名前・メモ", "姓名·备注"],
+    ["(선택)", "(optional)", "（任意）", "（选填）"],
+    ["예: 나, 홍길동", "e.g. Me, Alex", "例：自分、山田太郎", "例：本人、张三"],
+    ["예: 배우자, 동업자", "e.g. Spouse, Business partner", "例：配偶者、事業パートナー", "例：配偶、合伙人"],
+    ["성별", "Gender", "性別", "性别"],
+    ["남", "Male", "男性", "男"],
+    ["여", "Female", "女性", "女"],
+    ["력(달력)", "Calendar", "暦", "历法"],
+    ["양력", "Solar", "新暦(陽暦)", "公历"],
+    ["음력", "Lunar", "旧暦(陰暦)", "农历"],
+    ["생년월일", "Birth date", "生年月日", "出生日期"],
+    ["윤달(윤월)로 입력", "Leap month", "閏月として入力", "按闰月输入"],
+    ["윤달", "Leap month", "閏月", "闰月"],
+    ["출생 시간", "Birth time", "出生時刻", "出生时间"],
+    ["시간 모름", "Time unknown", "時刻不明", "时间不详"],
+    ["시간 모름 (시주 제외)", "Time unknown (no hour pillar)", "時刻不明（時柱なし）", "时间不详（不计时柱）"],
+    ["정시 보정", "True solar time", "定時補正", "真太阳时校正"],
+    ["보정 없음", "No correction", "補正なし", "不校正"],
+    ["표준시(135°E) − 30분 = 실제 태양시(약 127.5°E)", "Standard time (135°E) − 30 min = true solar time (about 127.5°E)", "標準時(135°E) − 30分 = 実際の太陽時(約127.5°E)", "标准时(135°E) − 30分钟 = 真太阳时(约127.5°E)"],
+    ["자시 기준", "Zi-hour rule", "子時の基準", "子时基准"],
+    ["자시 기준 안내", "Zi-hour rule guide", "子時の基準案内", "子时基准说明"],
+    ["조자시", "Jo-ja-si", "朝子時", "早子时"],
+    ["야자시", "Ya-ja-si", "夜子時", "夜子时"],
+    ["조자시는 동양학의 전통 기준(한국 표준시 보정)대로 자시가 넘어가는 순간 일주도 다음 날로 넘기는 방식입니다. 야자시는 23:00~24:00 출생자의 일주를 그날로 둡니다. 자시 출생이 아니면 두 기준의 결과는 같습니다.", "Jo-ja-si follows the traditional East Asian standard (with Korean standard-time correction): the moment the Zi hour begins, the day pillar also advances to the next day. Ya-ja-si keeps the day pillar on the same day for those born between 23:00 and 24:00. If you were not born in the Zi hour, both rules give the same result.", "朝子時は東洋学の伝統基準（韓国標準時補正）どおり、子時に入った瞬間に日柱も翌日へ進める方式です。夜子時は23:00〜24:00生まれの日柱をその日のままにします。子時の出生でなければ両基準の結果は同じです。", "早子时依照东方传统基准（韩国标准时校正），子时一到日柱也随即进入次日。夜子时则将23:00~24:00出生者的日柱保留在当天。若非子时出生，两种基准结果相同。"],
+    ["🔮 사주 조회하기", "🔮 Read My Chart", "🔮 四柱を見る", "🔮 查询命盘"],
+    ["＋ 이 명식 저장", "＋ Save this chart", "＋ この命式を保存", "＋ 保存此命盘"],
+    ["초기화", "Reset", "初期化", "重置"],
+
+    /* ---- 오행 ---- */
+    ["木", "Wood", "木", "木"],
+    ["火", "Fire", "火", "火"],
+    ["土", "Earth", "土", "土"],
+    ["金", "Metal", "金", "金"],
+    ["水", "Water", "水", "水"],
+
+    /* ---- 십성 10종 (직역 금지 · 현지화 의미) ---- */
+    ["비견", "Self Ally", "比肩(自立)", "比肩(自立)"],
+    ["겁재", "Rival Drive", "劫財(競争)", "劫财(竞争)"],
+    ["식신", "Creator Star", "食神(創造)", "食神(表达创造)"],
+    ["상관", "Spark Talent", "傷官(才気)", "伤官(才气锋芒)"],
+    ["편재", "Venture Wealth", "偏財(機会)", "偏财(机遇)"],
+    ["정재", "Steady Wealth", "正財(堅実)", "正财(稳健)"],
+    ["편관", "Pressure Forge", "偏官(突破)", "偏官(突破)"],
+    ["정관", "Honor & Order", "正官(秩序)", "正官(秩序)"],
+    ["편인", "Intuition Lens", "偏印(直感)", "偏印(直觉)"],
+    ["정인", "Mentor Star", "正印(後援)", "正印(庇护)"],
+    ["일간(元)", "Day Master", "日干(本元)", "日干(本元)"],
+    ["일간", "Day Master", "日干", "日干"],
+
+    /* ---- 12운성 ---- */
+    ["장생", "Birth", "長生", "长生"],
+    ["목욕", "Awakening", "沐浴", "沐浴"],
+    ["관대", "Rising", "冠帯", "冠带"],
+    ["건록", "Prime", "建禄", "建禄"],
+    ["제왕", "Peak", "帝旺", "帝旺"],
+    ["쇠", "Easing", "衰", "衰"],
+    ["병", "Faltering", "病", "病"],
+    ["사", "Stillness", "死", "死"],
+    ["묘", "Rest", "墓", "墓"],
+    ["절", "Turning Point", "絶", "绝"],
+    ["태", "Seed", "胎", "胎"],
+    ["양", "Nurture", "養", "养"],
+
+    /* ---- 신살·용신 용어 (직역 금지) ---- */
+    ["도화살", "Magnetic Aura", "魅力オーラ", "魅力人缘(桃花)"],
+    ["홍염살", "Allure Star", "紅艶オーラ", "红艳魅力"],
+    ["천을귀인", "Heavenly Noble", "天乙貴人", "天乙贵人"],
+    ["역마살", "Wanderer Star", "移動の星", "驿马星"],
+    ["화개살", "Artist Star", "華蓋の星", "华盖星"],
+    ["용신", "Yongsin (Favorable Element)", "用神（幸運の五行）", "用神（喜用五行）"],
+    ["희신", "Huisin (Supporting Element)", "喜神（補助の五行）", "喜神（辅助五行）"],
+    ["기신", "Gisin (Caution Element)", "忌神（注意の五行）", "忌神（忌讳五行）"],
+
+    /* ---- 사주 명식표 / 결과 핵심 ---- */
+    ["사주 명식표", "Four Pillars Chart", "四柱命式表", "四柱命盘"],
+    ["時 · 日 · 月 · 年 — 천간 십신 · 지지 십성 · 지장간 · 12운성", "Hour · Day · Month · Year — stems & ten gods · branches · hidden stems · 12 stages", "時・日・月・年 — 天干十神・地支十神・蔵干・十二運", "时·日·月·年 — 天干十神·地支十神·藏干·十二长生"],
+    ["일지", "Day Branch", "日支", "日支"],
+    ["공망", "Void", "空亡", "空亡"],
+    ["월지 사령", "Month Command", "月支司令", "月支司令"],
+    ["오행 분포", "Five Elements", "五行分布", "五行分布"],
+    ["8글자 기준 · 가중치는 지장간 일수 반영", "Based on 8 characters · weighted by hidden-stem days", "8文字基準・重みは蔵干日数を反映", "以8字为基准 · 权重反映藏干日数"],
+    ["📅 달력 구조 안내 — 12지지 중 土가 4개(辰戌丑未)라 달력상 평균 土 비율이 약 25~27%(월지 33%)로 높고, 水 결핍(31~34%)은 누구에게나 가장 흔하게 나타납니다. 결핍은 큰 흉이 아니라 달력 기저율과 비교해 가볍게 읽으세요.", "📅 Calendar note — 4 of the 12 branches are Earth (Chen, Xu, Chou, Wei), so the calendar baseline for Earth is high (about 25–27%; 33% for the month branch), while a Water gap (31–34%) is the most common of all. A gap is not a bad omen; read it lightly against the calendar baseline.", "📅 暦の構造メモ — 十二支のうち土が4つ（辰戌丑未）のため、暦上の土の平均比率は約25〜27%（月支は33%）と高く、水の不足（31〜34%）は誰にでも最も多く現れます。不足は大きな凶ではなく、暦の基準率と比べて軽く読んでください。", "📅 历法结构说明 — 十二地支中土占4个（辰戌丑未），故历法上土的平均比例偏高（约25~27%，月支33%），而水不足（31~34%）最为常见。缺元素并非大凶，请对照历法基准率轻松看待。"],
+    ["조후 · 신강약 · 격국", "Thermal Balance · Chart Strength · Structure", "調候・身強弱・格局", "调候·身强弱·格局"],
+    ["간이 규칙 기반 참고 지표", "Quick rule-based reference indicators", "簡易ルールに基づく参考指標", "基于简易规则的参考指标"],
+    ["한랭", "Cold", "寒冷", "寒凉"],
+    ["냉습", "Cool-Damp", "冷湿", "湿冷"],
+    ["온조", "Warm-Dry", "温燥", "温燥"],
+    ["조열", "Hot-Dry", "燥熱", "燥热"],
+    ["중화", "Neutral", "中和", "中和"],
+    ["신약", "Gentle", "身弱", "身弱"],
+    ["신강", "Strong", "身強", "身强"],
+    ["한랭·냉습 쪽 — 화(火)의 온기와 활동량이 균형을 돕는 구조", "Cool, cold side — warmth and activity (Fire) help restore balance", "寒冷・冷湿寄り — 火の温かさと活動量がバランスを助ける構造", "偏寒凉湿冷 — 火的温暖与活动量有助于平衡"],
+    ["서늘·냉습 쪽 — 화(火)의 온기가 완충 역할", "Cool, damp side — the warmth of Fire buffers the chart", "涼しく湿った側 — 火の温もりが緩衝役", "偏凉爽湿冷 — 火的温暖起缓冲作用"],
+    ["계절·오행이 비교적 균형 — 조후상 큰 치우침 없음", "Season and elements are fairly balanced — no strong thermal skew", "季節・五行が比較的均衡 — 調候上の大きな偏りなし", "季节与五行较为均衡 — 调候无明显偏颇"],
+    ["따뜻한 쪽으로 기울어 있음 — 수(水)로 균형을 맞추면 좋음", "Leaning warm — Water helps restore balance", "暖かい側に傾き — 水でバランスを取ると良い", "偏温暖 — 以水调和更佳"],
+    ["월지 계절과 화(火) 기운이 강해 건조·조열 쪽 — 수(水)의 윤택함이 완충 역할", "Strong season and Fire energy — hot and dry; Water brings moisture and buffer", "月支の季節と火気が強く乾燥・燥熱側 — 水の潤いが緩衝役", "月令季节与火气偏强，偏干燥燥热 — 水的润泽起缓冲作用"],
+    ["신강·중화·신약 컷은 121,038명식 실측 세력 비율 분포(평균 48%)를 균등 3등분한 균형 기준(41.5% / 54.5%)이에요. 세력 비율은 일간과 그를 생조하는 인성·비겁의 가중 몫입니다.", "The Strong / Balanced / Gentle cut-offs split the measured strength-share distribution of 121,038 charts (average 48%) into equal thirds (41.5% / 54.5%). Strength share is the weighted portion of the Day Master plus the Resource and Companion elements that support it.", "身強・中和・身弱のカットは、121,038命式の実測勢力比率分布（平均48%）を均等に3分割した均衡基準（41.5% / 54.5%）です。勢力比率は日干とそれを生じる印星・比劫の加重分です。", "身强·中和·身弱的界限，是按121,038个命式实测势力比例分布（均值48%）三等分的均衡基准（41.5% / 54.5%）。势力比例是日干及其生扶的印星、比劫的加权份额。"],
+    ["격국 · 사령", "Structure · Month Command", "格局・司令", "格局·司令"],
+    ["원국에 두드러진 합·충·형·파·해 없음", "No major combinations, clashes or punishments in the natal chart", "原局に目立つ合・沖・刑・破・害なし", "原局无明显合·冲·刑·破·害"],
+    ["형 · 충 · 회 · 합 · 파 · 해", "Punishments · Clashes · Combinations · Breaks · Harms", "刑・沖・会・合・破・害", "刑·冲·会·合·破·害"],
+    ["원국 4기둥 기준 · 무료 요약 칩 — 상세 해설은 아래 접기 카드", "Based on the four pillars · free summary chips — details in the fold cards below", "原局4柱基準・無料要約チップ — 詳細解説は下の折りたたみカード", "以原局四柱为准 · 免费摘要标签 — 详细解读见下方折叠卡片"],
+
+    /* ---- 명식 상세 해설 4종 (프레임/제목) ---- */
+    ["명식 상세 해설 4종", "Detailed Chart Readings (4)", "命式 詳細解説 4種", "命盘详细解读4种"],
+    ["접기·펼치기 · 유료회원 전용 일시 개방 중", "Tap to open/close · premium readings temporarily open to all", "開閉 · 有料会員限定を期間限定公開中", "折叠·展开 · 付费会阅读限时开放中"],
+    ["유료회원 전용 일시 개방 안내", "Limited-time open notice", "有料会員限定 期間限定公開のお知らせ", "付费会员专享限时开放通知"],
+    ["십성(십신) · 신살 · 12운성 · 형·충·회·합·파·해", "Ten Gods · Special Stars · 12 Stages · Punishments & Combinations", "十神・神煞・十二運・刑沖会合破害", "十神·神煞·十二长生·刑冲会合破害"],
+    ["궁합 · 대운·세운 · 성명학 · 물상", "Compatibility · Luck Cycles · Name Study · Imagery", "相性・大運歳運・姓名学・物象", "合婚·大运流年·姓名学·物象"],
+    ["일시 개방", "Open now", "期間限定公開", "限时开放"],
+    ["십성(십신) 상세 설명", "Ten Gods in Detail", "十神の詳細解説", "十神详细说明"],
+    ["신살 상세 설명", "Special Stars in Detail", "神煞の詳細解説", "神煞详细说明"],
+    ["12운성 상세 설명", "12 Life Stages in Detail", "十二運の詳細解説", "十二长生详细说明"],
+    ["형·충·회·합·파·해 상세 설명", "Clashes & Combinations in Detail", "刑・沖・会・合・破・害の詳細解説", "刑·冲·会·合·破·害详细说明"],
+
+    /* ---- 4대 통변 리포트 머리 ---- */
+    ["동월 4대 통변 리포트", "Dongwol Four-Lens Reading", "東月 4大リーディングレポート", "东月四大解读报告"],
+    ["동월 상담실 · 내 사주 1:1 심층 풀이", "Dongwol Counseling Room · 1:1 In-depth Chart Reading", "東月相談室・私の四柱 1:1 深層鑑定", "东月咨询室 · 我的四柱1对1深度解读"],
+    ["01 · 구조·논리 분석", "01 · Structure & Logic", "01 · 構造・論理分析", "01 · 结构·逻辑分析"],
+    ["일간·천간·지지 전체 유기 구조", "Organic structure of Day Master, stems and branches", "日干・天干・地支 全体の有機構造", "日干·天干·地支的整体有机结构"],
+    ["02 · 정통·십성궁합", "02 · Classical Ten-God Synergy", "02 · 正統・十神相性", "02 · 正统·十神合参"],
+    ["월지 사령·투출·격국 · 십성 생극", "Month command, exposure, structure · ten-god flow", "月支司令・透出・格局・十神の生剋", "月支司令·透出·格局 · 十神生克"],
+    ["03 · 인문·실천 경영", "03 · Humanist Practical Management", "03 · 人文・実践マネジメント", "03 · 人文·实践经营"],
+    ["오행 편중 재해석 · 주술 없는 보완", "Reframing element skew · no-superstition balance", "五行の偏り再解釈・呪術なしの補完", "五行偏重再解读 · 无迷信补足"],
+    ["04 · 실전·시주/대운 흐름", "04 · Practical: Hour Pillar & Luck Flow", "04 · 実戦・時柱/大運の流れ", "04 · 实战·时柱/大运走势"],
+    ["시주 영향 · 삼합 · 교운기 페이싱", "Hour-pillar influence · trines · luck-transition pacing", "時柱の影響・三合・交運期ペーシング", "时柱影响·三合·交运期节奏"],
+
+    /* ---- 로그인/유료 게이트 ---- */
+    ["사주 명식은 로그인 후 볼 수 있어요", "Log in to see your chart", "ログインすると命式が見られます", "登录后即可查看命盘"],
+    ["만세력 조회는 회원가입 · 로그인 후 이용할 수 있어요", "Sign up or log in to read your birth chart", "会員登録・ログイン後に四柱を鑑定できます", "注册或登录后即可查询命盘"],
+    ["유료 회원 전용 기능이에요", "Premium-only feature", "有料会員限定の機能です", "付费会员专享功能"],
+    ["💳 유료 플랜 보기", "💳 See plans", "💳 有料プランを見る", "💳 查看付费方案"],
+    ["유료 플랜 보기", "See plans", "有料プランを見る", "查看付费方案"],
+    ["4대 통변 심층 리포트는 유료 회원 전용이에요", "The in-depth 4-lens report is for premium members", "4大リーディング詳細レポートは有料会員限定です", "四大解读深度报告为付费会员专享"],
+    ["대운·세운 10년 풀이는 로그인 후 이용할 수 있어요", "Log in to view the 10-year luck cycles", "ログインすると大運・歳運10年鑑定を利用できます", "登录后可查看10年大运·流年解读"],
+    ["대운·세운 10년 풀이는 유료 회원 전용이에요", "The 10-year luck-cycle reading is for premium members", "大運・歳運10年鑑定は有料会員限定です", "10年大运·流年解读为付费会员专享"],
+
+    /* ---- 궁합 입력/핵심 ---- */
+    ["두 사람 궁합 분석", "Two-Person Compatibility", "二人の相性分析", "两人合婚分析"],
+    ["입력 즉시 자동 계산", "Auto-calculated as you type", "入力と同時に自動計算", "输入即自动计算"],
+    ["나", "Me", "自分", "我"],
+    ["본인 명식", "My chart", "本人の命式", "我的命盘"],
+    ["어떤 명식으로 볼까요", "Which chart to use", "どの命式で見ますか", "选择哪个命盘"],
+    ["상대", "Partner", "相手", "对方"],
+    ["상대방 명식", "Partner's chart", "相手の命式", "对方命盘"],
+    ["저장 명식에서 불러오기", "Load from saved charts", "保存した命式から読込", "从已存命盘载入"],
+    ["직접 입력", "Enter manually", "直接入力", "手动输入"],
+    ["💾 상대 명식 저장", "💾 Save partner's chart", "💾 相手の命式を保存", "💾 保存对方命盘"],
+    ["매우 조화로운 궁합", "Beautifully matched", "とても調和のとれた相性", "非常和谐的合婚"],
+    ["잘 맞는 궁합", "A strong match", "相性が良い", "很合拍"],
+    ["무난한 조합 · 노력형", "Solid match · grows with effort", "無難な組み合わせ・努力型", "尚可组合 · 努力型"],
+    ["조율이 필요한 궁합", "Needs tuning", "調整が必要な相性", "需要磨合"],
+    ["상극이 강해 신중한 접근", "Strong friction — approach with care", "相克が強く慎重に", "相克较强，宜谨慎"],
+    ["점", " pts", "点", "分"],
+    ["① 일간 오행 상생·상극 · 천간합/충", "① Day Masters: element flow & stem harmony/clash", "① 日干の五行 相生・相克・天干合/冲", "① 日干五行生克 · 天干合/冲"],
+    ["일간 오행 상생·상극 · 천간합/충", "Day Masters: element flow & stem harmony/clash", "日干の五行 相生・相克・天干合/冲", "日干五行生克 · 天干合/冲"],
+    ["② 일지 육합·삼합·충·형·해", "② Day Branches: harmony, clash, punishment, harm", "② 日支の六合・三合・冲・刑・害", "② 日支六合·三合·冲·刑·害"],
+    ["일지 육합·삼합·충·형·해", "Day Branches: harmony, clash, punishment, harm", "日支の六合・三合・冲・刑・害", "日支六合·三合·冲·刑·害"],
+    ["③ 두 사람 오행 보완도", "③ Element Balance Between You", "③ 二人の五行補完度", "③ 两人五行互补度"],
+    ["두 사람 오행 보완도", "Element Balance Between You", "二人の五行補完度", "两人五行互补度"],
+    ["부족한 오행을 상대가 채워 주는지", "Does your partner fill what's missing?", "不足する五行を相手が補えるか", "对方能否补足所缺五行"],
+    ["두 사람 합산 오행 분포", "Combined Five Elements", "二人合算の五行分布", "两人合计五行分布"],
+    ["④ 두 사람 케미 한 줄 총평", "④ One-line Chemistry Verdict", "④ 二人の相性 ひと言総評", "④ 两人默契一句话总评"],
+    ["두 사람 케미 한 줄 총평", "One-line Chemistry Verdict", "二人の相性 ひと言総評", "两人默契一句话总评"],
+    ["궁합 전문상담가의 쪽집게 한마디", "A pinpoint word from a matchmaking counselor", "相性専門カウンセラーの的確なひと言", "合婚专家的精准一句"],
+    ["💘 오늘의 케미 별명", "💘 Today's Chemistry Nickname", "💘 今日のケミあだ名", "💘 今日默契称号"],
+    ["💘 설렘 온도", "💘 Spark", "💘 ときめき温度", "💘 心动温度"],
+    ["🏠 생활 궁합", "🏠 Daily Life", "🏠 生活相性", "🏠 生活合拍"],
+    ["🤝 동업 시너지", "🤝 Business Synergy", "🤝 事業シナジー", "🤝 事业协同"],
+    ["💬 대화 온도", "💬 Conversation", "💬 会話温度", "💬 沟通温度"],
+    ["※ 위 눈금은 두 사람의 실제 글자 관계(천간합·충, 일지 합·충, 오행 보완)를 재미로 환산한 참고 지수예요. 점수가 낮아도 관계의 답을 정하는 건 아니랍니다.", "※ These gauges are just for fun, converted from the real character relationships (stem harmony/clash, branch harmony/clash, element balance). A low score does not decide the answer for your relationship.", "※ 上の目盛りは二人の実際の文字関係（天干合・冲、日支の合・冲、五行補完）を楽しみとして数値化した参考指数です。低い点数でも関係の答えを決めるものではありません。", "※ 以上刻度只是把两人真实的干支关系（天干合冲、日支合冲、五行互补）换算成趣味参考指数。分数低并不决定关系的答案。"],
+    ["⑤ 4대 관계 유형별 디테일 풀이", "⑤ Detailed Reading of 4 Relationship Types", "⑤ 4つの関係タイプ別 詳細鑑定", "⑤ 四大关系类型详解"],
+    ["4대 관계 유형별 디테일 풀이", "Detailed Reading of 4 Relationship Types", "4つの関係タイプ別 詳細鑑定", "四大关系类型详解"],
+    ["연인 · 부부 · 동업 · 친구 — 카드를 눌러 펼쳐 보세요", "Lovers · Spouses · Business · Friends — tap a card to open", "恋人・夫婦・事業・友達 — カードを押して開く", "恋人·夫妻·合作·朋友 — 点击卡片展开"],
+    ["💘 연인 궁합", "💘 Lovers", "💘 恋人の相性", "💘 恋人合婚"],
+    ["연인 궁합", "Lovers", "恋人の相性", "恋人合婚"],
+    ["💍 부부 · 장기 동반자", "💍 Marriage · Long-term Partner", "💍 夫婦・長期パートナー", "💍 夫妻·长期伴侣"],
+    ["부부 · 장기 동반자", "Marriage · Long-term Partner", "夫婦・長期パートナー", "夫妻·长期伴侣"],
+    ["🤝 동업자 · 직장 동료", "🤝 Business Partner · Coworker", "🤝 事業パートナー・職場の同僚", "🤝 合伙人·职场同事"],
+    ["동업자 · 직장 동료", "Business Partner · Coworker", "事業パートナー・職場の同僚", "合伙人·职场同事"],
+    ["👥 인간관계 · 친구 · 가족", "👥 Relationships · Friends · Family", "👥 人間関係・友人・家族", "👥 人际关系·朋友·家人"],
+    ["인간관계 · 친구 · 가족", "Relationships · Friends · Family", "人間関係・友人・家族", "人际关系·朋友·家人"],
+    ["비화 — 같은 오행", "Same element — resonance", "比和 — 同じ五行", "比和 — 同五行"],
+    ["상생 — 내가 상대를 생함", "Generating — I feed my partner", "相生 — 私が相手を生じる", "相生 — 我生对方"],
+    ["상생 — 상대가 나를 생함", "Generating — my partner feeds me", "相生 — 相手が私を生じる", "相生 — 对方生我"],
+    ["상극 — 내가 상대를 제어", "Controlling — I lead my partner", "相克 — 私が相手を制する", "相克 — 我克对方"],
+    ["상극 — 상대가 나를 제어", "Controlling — my partner leads me", "相克 — 相手が私を制する", "相克 — 对方克我"],
+    ["午未合 — 드러남·들킴(관계·성과가 밖으로 드러나기 쉬움)", "Wu-Wei harmony — visible, revealed (relationships and results tend to show outwardly)", "午未合 — 表に出る・露見（関係や成果が外に現れやすい）", "午未合 — 显露·外露（关系与成果容易显现于外）"],
+    ["子丑合 — 감춤·숨김(속내·준비가 은밀하게 진행)", "Zi-Chou harmony — hidden, concealed (inner matters and preparations proceed quietly)", "子丑合 — 隠す・秘める（本音や準備が密かに進む）", "子丑合 — 隐藏·含蓄（心事与准备暗中推进）"],
+    ["천을귀인 인연", "Heavenly Noble bond", "天乙貴人の縁", "天乙贵人缘"],
+    ["도화·홍염 케미", "Charm & Romance chemistry", "桃花・紅艶ケミ", "桃花·红艳默契"],
+    ["첫 끌림 · 연애 속도 · 데이트 · 싸움과 화해", "First spark · pace · dates · fights & making up", "第一印象・恋の速度・デート・喧嘩と仲直り", "初见心动·恋爱节奏·约会·争吵与和好"],
+    ["배우자궁 · 경제관 · 생활 리듬 · 권태기 · 위기", "Spouse palace · money · daily rhythm · slumps · crises", "配偶者宮・金銭感覚・生活リズム・倦怠期・危機", "配偶宫·金钱观·生活节奏·倦怠期·危机"],
+    ["역할 배분 · 돈과 지분 · 의사결정 · 시너지", "Roles · money & equity · decisions · synergy", "役割分担・お金と持分・意思決定・シナジー", "角色分工·金钱与股份·决策·协同"],
+    ["오래 가는 이유 · 거리감 · 말투 · 지뢰", "Why it lasts · distance · tone · landmines", "長続きする理由・距離感・話し方・地雷", "长久的原因·距离感·说话方式·雷区"],
+    ["💞 속궁합 보기 · 두 사람의 끌림·온도·템포", "💞 Intimacy Compatibility · Attraction, warmth & tempo", "💞 親密相性 · 二人の惹かれ合い・温度・テンポ", "💞 亲密合拍 · 两人的吸引·温度·节奏"],
+    ["눌러서 펼치면 끌림 · 온도 · 템포 · 여운 4축과 무드·대화 팁이 열려요", "Tap to open the 4 axes — attraction, warmth, tempo, afterglow — plus mood and talk tips", "押して開くと惹かれ・温度・テンポ・余韻の4軸とムード・会話のヒントが開きます", "点击展开吸引·温度·节奏·余韵四轴，以及氛围与对话提示"],
+    ["⑥ 미래 흐름 예측", "⑥ Future Flow Forecast", "⑥ 未来の流れ予測", "⑥ 未来走势预测"],
+    ["미래 흐름 예측", "Future Flow Forecast", "未来の流れ予測", "未来走势预测"],
+    ["⑦ 관계 사용설명서", "⑦ Relationship Manual", "⑦ 関係の取扱説明書", "⑦ 关系使用说明"],
+    ["관계 사용설명서", "Relationship Manual", "関係の取扱説明書", "关系使用说明"],
+    ["이렇게 하면 사랑·신뢰, 이것만은 제발 피하세요", "Do this for love and trust — and please avoid just this", "こうすれば愛と信頼、これはだけは避けて", "这样做能收获爱与信任，这些请务必避开"],
+    ["설렘", "Spark", "ときめき", "心动"],
+    ["생활", "Life", "生活", "生活"],
+    ["동업", "Biz", "事業", "事业"],
+    ["대화", "Talk", "会話", "沟通"],
+    ["끌림", "Pull", "惹かれ", "吸引"],
+
+    /* ---- 1:1 상담실 UI ---- */
+    ["👑 동월 1:1 상담", "👑 Dongwol 1:1 Counseling", "👑 東月 1:1 カウンセリング", "👑 东月 1:1 咨询"],
+    ["동월 대표 상담사", "Dongwol Lead Counselor", "東月 代表カウンセラー", "东月首席咨询师"],
+    ["명식 바꾸기 →", "Change chart →", "命式を変更 →", "更换命盘 →"],
+    ["명식 연동 대기", "Waiting for your chart", "命式連携待ち", "等待关联命盘"],
+    ["먼저 만세력 탭에서 생년월일시를 확인해 주세요.", "Please confirm your birth details in the Chart tab first.", "まず命式タブで生年月日時を確認してください。", "请先在排盘页确认出生年月日时。"],
+    ["명식 입력하기 →", "Enter birth details →", "命式を入力 →", "去输入命盘 →"],
+    ["유료 전용 · 현재 일시 개방 중 (실시간 AI 서버 연동 전 — 사주 정밀 계산 엔진 기반 1:1 상담 v2.1 · 전 모듈 통합)", "Premium · open for now (before live AI server — 1:1 counseling powered by the precision chart engine v2.1 · all modules integrated)", "有料限定・期間限定公開中（リアルタイムAIサーバー連携前 — 精密四柱計算エンジンによる1:1相談 v2.1・全モジュール統合）", "付费专享 · 限时开放中（实时AI服务器接入前 — 基于精算命盘引擎的1对1咨询 v2.1 · 全模块整合）"],
+    ["어서 오세요, 동월 대표 상담사입니다.", "Welcome — I'm the Dongwol lead counselor.", "ようこそ、東月 代表カウンセラーです。", "欢迎，我是东月首席咨询师。"],
+    ["지금 연동된 명식", "your linked chart", "現在連携中の命式", "当前关联的命盘"],
+    ["을 펼쳐 놓고, 마주 앉아 이야기하듯 하나씩 짚어 드릴게요.", "is laid out in front of me — let's go through it one point at a time, as if we were sitting face to face.", "を広げて、向かい合って話すように一つずつ見ていきます。", "已铺开在面前 — 像面对面交谈一样逐条为您解读。"],
+    ["궁금한 것을 아래 입력창에 편하게 한 줄로 적어 주세요. “올해 이직해도 될까요?”, “돈이 모이는 구조인가요?”처럼 물으시면 이 명식의 실제 글자로 답해 드려요.", "Type your question in one line below — something like “Should I change jobs this year?” or “Is my chart good at keeping money?” — and I'll answer from the actual characters of your chart.", "気になることを下の入力欄に一行でどうぞ。「今年転職してもいい？」「お金が貯まる構造？」のように聞けば、この命式の実際の文字でお答えします。", "把想问的写进下方输入框，一行即可。比如“今年适合换工作吗？”“我的命盘能聚财吗？”我会用这张命盘的真实干支来回答。"],
+    ["질문하기", "Ask", "質問する", "提问"],
+    ["상담 초기화", "Reset chat", "相談を初期化", "重置咨询"],
+    ["궁금한 것을 편하게 적어 주세요 (예: 올해 이직해도 될까요?)", "Ask anything (e.g. Should I change jobs this year?)", "気になることを気軽に（例：今年転職してもいい？）", "请随意提问（例：今年适合换工作吗？）"],
+    ["1:1 상담 질문 입력", "1:1 counseling question", "1:1 相談の質問入力", "1对1咨询提问输入"],
+    ["음성으로 질문하기", "Ask by voice", "音声で質問する", "语音提问"],
+    ["한 줄 결론", "Bottom line", "ひと言結論", "一句话结论"],
+    ["사주 근거 딱 짚어 드리기", "Show the chart evidence", "命式の根拠をズバリ示す", "直击命盘依据"],
+    ["깊이 있는 실전 풀이", "In-depth practical reading", "深掘り実践鑑定", "深度实战解读"],
+    ["오늘부터 실천할 한 가지", "One thing to do from today", "今日から実践する一つ", "今天就能做的一件事"],
+    ["해당 탭에서 더 보기 →", "See more in that tab →", "該当タブで詳しく見る →", "去对应页面查看更多 →"],
+
+    /* ---- 홈페이지 접기 섹션(4대 통변/명리학) 머리 ---- */
+    ["DONGWOL 4 FRAMES", "DONGWOL 4 FRAMES", "DONGWOL 4 FRAMES", "DONGWOL 4 FRAMES"],
+    ["동월 4대 통변 프레임", "Dongwol Four-Lens Reading Framework", "東月 4大リーディングフレーム", "东月四大解读框架"],
+    ["같은 명식을 네 명의 상담사처럼 네 각도에서 따뜻하고 입체적으로 읽습니다. 명식 풀이 결과의", "We read the same chart warmly and three-dimensionally from four angles, like four counselors. You can find it right in the", "同じ命式を4人のカウンセラーのように4つの角度から温かく立体的に読みます。命式鑑定結果の", "像四位咨询师一样，从四个角度温暖而立体地解读同一命盘。可在命盘解读结果中的"],
+    ["에서 바로 만나 보실 수 있어요.", "of your chart reading.", "ですぐご覧いただけます。", "中立即查看。"],
+    ["한눈에 보는 명리학", "Myeongri at a Glance", "ひと目でわかる命理学", "一图看懂命理"],
+    ["오행 · 십신 · 격국 · 용신", "Five Elements · Ten Gods · Structure · Yongsin", "五行・十神・格局・用神", "五行·十神·格局·用神"],
+    ["만세력 결과를 읽는 데 꼭 필요한 핵심 개념을 다섯 색 오행과 함께 정리했습니다. 앱의", "We've gathered the key concepts for reading your chart alongside the five colored elements. Learn deeper in the", "命式結果を読むのに欠かせない核心概念を、五色の五行とともに整理しました。アプリの", "整理了读懂命盘所需的核心概念与五色五行。可在应用的"],
+    ["탭에서 더 깊게 배울 수 있습니다.", "tab of the app.", "タブでより深く学べます。", "页中深入学习。"],
+
+    /* ---- 기타 UI ---- */
+    ["맨 위로", "Back to top", "ページ上部へ", "回到顶部"],
+    ["닫기", "Close", "閉じる", "关闭"],
+    ["오행 상생상극 순환 그래픽", "Five-element cycle graphic", "五行相生相剋の循環グラフィック", "五行相生相克循环图"],
+    ["체험·설계 모드", "Demo · design mode", "体験・設計モード", "体验·设计模式"],
+    ["PPT 저장", "Save PPT", "PPT保存", "保存PPT"],
+    ["요약 PPT", "Summary PPT", "要約PPT", "摘要PPT"],
+    ["저장한 명식", "Saved Charts", "保存した命式", "已保存的命盘"],
+    ["이 기기에 보관 · 불러오기 / 궁합 상대로 보내기", "Kept on this device · load / send as partner", "この端末に保存・読込 / 相性相手として送る", "保存在本机 · 载入 / 作为合婚对象发送"],
+    ["저장한 명식이 없어요.", "No saved charts yet.", "保存した命式はありません。", "还没有保存的命盘。"],
+    ["명식 풀이 화면에서", "In the chart reading screen, press", "命式鑑定画面で", "在命盘解读页面点击"],
+    ["을 누르면 여기에 쌓입니다.", "and it will appear here.", "を押すとここに貯まります。", "后会显示在这里。"]
+  ];
+
+  var D = {};
+  for (var i = 0; i < RAW.length; i++) {
+    var r = RAW[i];
+    D[r[0]] = { en: r[1], ja: r[2], zh: r[3] };
+  }
+
+  /* =====================================================================
+     2) 용어·문자 매핑 헬퍼
+     ===================================================================== */
+  var STEMS = [
+    { ch: "甲", rom: "Jia", el: 0, yang: true }, { ch: "乙", rom: "Yi", el: 0, yang: false },
+    { ch: "丙", rom: "Bing", el: 1, yang: true }, { ch: "丁", rom: "Ding", el: 1, yang: false },
+    { ch: "戊", rom: "Wu", el: 2, yang: true }, { ch: "己", rom: "Ji", el: 2, yang: false },
+    { ch: "庚", rom: "Geng", el: 3, yang: true }, { ch: "辛", rom: "Xin", el: 3, yang: false },
+    { ch: "壬", rom: "Ren", el: 4, yang: true }, { ch: "癸", rom: "Gui", el: 4, yang: false }
+  ];
+  var BRANCHES = [
+    { ch: "子", rom: "Zi", el: 4, yang: true }, { ch: "丑", rom: "Chou", el: 2, yang: false },
+    { ch: "寅", rom: "Yin", el: 0, yang: true }, { ch: "卯", rom: "Mao", el: 0, yang: false },
+    { ch: "辰", rom: "Chen", el: 2, yang: true }, { ch: "巳", rom: "Si", el: 1, yang: false },
+    { ch: "午", rom: "Wu", el: 1, yang: true }, { ch: "未", rom: "Wei", el: 2, yang: false },
+    { ch: "申", rom: "Shen", el: 3, yang: true }, { ch: "酉", rom: "You", el: 3, yang: false },
+    { ch: "戌", rom: "Xu", el: 2, yang: true }, { ch: "亥", rom: "Hai", el: 4, yang: false }
+  ];
+  var EL_EN = ["Wood", "Fire", "Earth", "Metal", "Water"];
+  var EL_JA = ["木", "火", "土", "金", "水"];
+  var EL_ZH = ["木", "火", "土", "金", "水"];
+  var EL_KR = ["목", "화", "토", "금", "수"];
+  var WD_EN = { "일": "Sun", "월": "Mon", "화": "Tue", "수": "Wed", "목": "Thu", "금": "Fri", "토": "Sat" };
+  var WD_JA = { "일": "日", "월": "月", "화": "火", "수": "水", "목": "木", "금": "金", "토": "土" };
+  var WD_ZH = { "일": "周日", "월": "周一", "화": "周二", "수": "周三", "목": "周四", "금": "周五", "토": "周六" };
+
+  function stemByChar(c) { for (var k = 0; k < STEMS.length; k++) if (STEMS[k].ch === c) return STEMS[k]; return null; }
+  function branchByChar(c) { for (var k = 0; k < BRANCHES.length; k++) if (BRANCHES[k].ch === c) return BRANCHES[k]; return null; }
+  function elemName(e) { return lang === "en" ? EL_EN[e] : lang === "ja" ? EL_JA[e] : EL_ZH[e]; }
+
+  /* 현지화 용어 소사전 (패턴 내부용) */
+  var GYEOK = {
+    "비견격": ["Companion Chart", "比肩格", "比肩格"], "건록격": ["Prime Chart", "建禄格", "建禄格"],
+    "겁재격": ["Rival Chart", "劫財格", "劫财格"], "양인격": ["Yang-Ren Chart", "羊刃格", "羊刃格"],
+    "식신격": ["Creator Chart", "食神格", "食神格"], "상관격": ["Spark Chart", "傷官格", "伤官格"],
+    "편재격": ["Venture-Wealth Chart", "偏財格", "偏财格"], "정재격": ["Steady-Wealth Chart", "正財格", "正财格"],
+    "편관격": ["Pressure-Forge Chart", "偏官格", "偏官格"], "정관격": ["Honor-Order Chart", "正官格", "正官格"],
+    "편인격": ["Intuition Chart", "偏印格", "偏印格"], "정인격": ["Mentor Chart", "正印格", "正印格"]
+  };
+  var GYEOK_TYPE = {
+    "투출": ["exposed stem", "透出", "透出"], "사령(투출 없음)": ["by month command, not exposed", "司令（透出なし）", "司令（无透出）"]
+  };
+  var ROLE = {
+    "초기": ["early", "初気", "初气"], "중기": ["middle", "中気", "中气"], "정기": ["principal", "本気", "本气"]
+  };
+  var JIE = {
+    "입춘": ["Start of Spring", "立春", "立春"], "우수": ["Rain Water", "雨水", "雨水"], "경칩": ["Awakening of Insects", "啓蟄", "惊蛰"],
+    "춘분": ["Spring Equinox", "春分", "春分"], "청명": ["Pure Brightness", "清明", "清明"], "곡우": ["Grain Rain", "穀雨", "谷雨"],
+    "입하": ["Start of Summer", "立夏", "立夏"], "소만": ["Grain Buds", "小満", "小满"], "망종": ["Grain in Ear", "芒種", "芒种"],
+    "하지": ["Summer Solstice", "夏至", "夏至"], "소서": ["Minor Heat", "小暑", "小暑"], "대서": ["Major Heat", "大暑", "大暑"],
+    "입추": ["Start of Autumn", "立秋", "立秋"], "처서": ["End of Heat", "処暑", "处暑"], "백로": ["White Dew", "白露", "白露"],
+    "추분": ["Autumn Equinox", "秋分", "秋分"], "한로": ["Cold Dew", "寒露", "寒露"], "상강": ["Frost's Descent", "霜降", "霜降"],
+    "입동": ["Start of Winter", "立冬", "立冬"], "소설": ["Minor Snow", "小雪", "小雪"], "대설": ["Major Snow", "大雪", "大雪"],
+    "동지": ["Winter Solstice", "冬至", "冬至"], "소한": ["Minor Cold", "小寒", "小寒"], "대한": ["Major Cold", "大寒", "大寒"]
+  };
+  function pickArr(a) { return lang === "en" ? a[0] : lang === "ja" ? a[1] : a[2]; }
+  function trTenGod(g) { var d = D[g]; return d ? pick(d) : g; }
+  function trElList(s) {
+    // "木·水" / "木 32.9%" 같은 문자열 안의 오행 한자 치환(EN만)
+    if (lang !== "en") return s;
+    return s.replace(/[木火土金水]/g, function (c) {
+      var k = "木火土金水".indexOf(c);
+      return EL_EN[k];
+    });
+  }
+  function romBranchStr(s) {
+    var out = [];
+    for (var k = 0; k < s.length; k++) { var b = branchByChar(s.charAt(k)); out.push(b ? b.rom : s.charAt(k)); }
+    return out.join("–");
+  }
+  function romStemStr(c) { var s = stemByChar(c); return s ? s.rom : c; }
+
+  /* =====================================================================
+     3) 동적 패턴 번역
+     ===================================================================== */
+  var PAT = [
+    /* ----- res-head ----- */
+    [/^·\s*양력 (\d{4}\.\d{2}\.\d{2}) \((.)\)$/, function (m) {
+      if (lang === "en") return "· Solar " + m[1] + " (" + (WD_EN[m[2]] || m[2]) + ")";
+      if (lang === "ja") return "· 新暦 " + m[1] + " (" + (WD_JA[m[2]] || m[2]) + ")";
+      return "· 公历 " + m[1] + " (" + (WD_ZH[m[2]] || m[2]) + ")";
+    }],
+    [/^음력 (\d{4}\.\d{2}\.\d{2})( \(윤달\))?$/, function (m) {
+      var leap = m[2] ? L(" (leap)", "（閏月）", "（闰月）") : "";
+      return L("Lunar " + m[1], "旧暦 " + m[1], "农历 " + m[1]) + leap;
+    }],
+    [/^음력 —$/, function () { return L("Lunar —", "旧暦 —", "农历 —"); }],
+    [/^정시 (\d{2}:\d{2}) · KOR-30$/, function (m) { return L("True solar " + m[1] + " · KOR-30", "定時 " + m[1] + " · KOR-30", "真太阳时 " + m[1] + " · KOR-30"); }],
+    [/^정시 (\d{2}:\d{2}) · 보정 없음$/, function (m) { return L("True solar " + m[1] + " · no correction", "定時 " + m[1] + " · 補正なし", "真太阳时 " + m[1] + " · 不校正"); }],
+    [/^연 (\d+)세$/, function (m) { return L("Age " + m[1], m[1] + "歳", "年龄 " + m[1] + "岁"); }],
+    [/^\((\d{4})년 기준\)$/, function (m) { return L("(as of " + m[1] + ")", "（" + m[1] + "年基準）", "（以" + m[1] + "年计）"); }],
+    [/^자시 (조자시|야자시)$/, function (m) {
+      var v = m[1] === "조자시" ? L("Jo-ja-si", "朝子時", "早子时") : L("Ya-ja-si", "夜子時", "夜子时");
+      return L("Zi hour · ", "子時 · ", "子时 · ") + v;
+    }],
+
+    /* ----- dayline ----- */
+    [/^([甲乙丙丁戊己庚辛壬癸])([木火土金水])\(([목화토금수])\) ·$/, function (m) {
+      var st = stemByChar(m[1]), e = EL_KR.indexOf(m[3]);
+      if (lang === "en") return (st ? st.rom : m[1]) + " " + EL_EN[e] + " ·";
+      return m[1] + (lang === "ja" ? EL_JA[e] : EL_ZH[e]) + " ·";
+    }],
+    [/^([子丑寅卯辰巳午未申酉戌亥])([木火土金水]) ·$/, function (m) {
+      var br = branchByChar(m[1]), e = "木火土金水".indexOf(m[2]);
+      if (lang === "en") return (br ? br.rom : m[1]) + " " + EL_EN[e] + " ·";
+      return m[1] + (lang === "ja" ? EL_JA[e] : EL_ZH[e]) + " ·";
+    }],
+    [/^([子丑寅卯辰巳午未申酉戌亥]+), ([子丑寅卯辰巳午未申酉戌亥]+) ·$/, function (m) {
+      if (lang === "en") return romBranchStr(m[1]) + ", " + romBranchStr(m[2]) + " ·";
+      return m[1] + ", " + m[2] + " ·";
+    }],
+    [/^([甲乙丙丁戊己庚辛壬癸])\((초기|중기|정기)\)$/, function (m) {
+      var st = stemByChar(m[1]), role = ROLE[m[2]];
+      if (lang === "en") return (st ? st.rom : m[1]) + " (" + role[0] + ")";
+      return m[1] + "（" + (lang === "ja" ? role[1] : role[2]) + "）";
+    }],
+
+    /* ----- 오행 분포 ----- */
+    [/^(\d+)글자$/, function (m) { return L(m[1] + " chars", m[1] + "文字", m[1] + "字"); }],
+    [/^(\d+)개 · (\d+)%$/, function (m) { return L(m[1] + " · " + m[2] + "%", m[1] + "個・" + m[2] + "%", m[1] + "个·" + m[2] + "%"); }],
+    [/^가중치: (.+)$/, function (m) { return L("Weighted: ", "重み：", "加权：") + trElList(m[1]); }],
+
+    /* ----- 조후 · 신강약 · 격국 ----- */
+    [/^조후 점수 (-?\d+) \(냉습 ↔ 조열\)$/, function (m) { return L("Thermal score " + m[1] + " (cool ↔ hot)", "調候スコア " + m[1] + "（冷湿 ↔ 燥熱）", "调候得分 " + m[1] + "（湿冷 ↔ 燥热）"); }],
+    [/^억부 참고 (\d+)\/100 · 세력 비율 (\d+)% · 12만 명식 균형 기준$/, function (m) { return L("Support score " + m[1] + "/100 · strength share " + m[2] + "% · 120k-chart balance baseline", "抑扶参考 " + m[1] + "/100・勢力比率 " + m[2] + "%・12万命式バランス基準", "扶抑参考 " + m[1] + "/100 · 势力比例 " + m[2] + "% · 12万命盘均衡基准"); }],
+    [/^득령 ([○×])$/, function (m) { return L("Month root " + m[1], "得令 " + m[1], "得令 " + m[1]); }],
+    [/^득지 ([○×])$/, function (m) { return L("Day root " + m[1], "得地 " + m[1], "得地 " + m[1]); }],
+    [/^득세 (\d+)$/, function (m) { return L("Support points " + m[1], "得勢 " + m[1], "得势 " + m[1]); }],
+    [/^격국 · (.+) \((.+)\)$/, function (m) {
+      var g = GYEOK[m[1]], t = GYEOK_TYPE[m[2]];
+      var gs = g ? pickArr(g) : m[1], ts = t ? pickArr(t) : m[2];
+      return L("Structure · " + gs + " (" + ts + ")", "格局・" + gs + "（" + ts + "）", "格局 · " + gs + "（" + ts + "）");
+    }],
+    [/^사령 (.+) \((초기|중기|정기)·(.+)\)$/, function (m) {
+      var role = ROLE[m[2]], tg = trTenGod(m[3]);
+      return L("Command " + romStemStr(m[1]) + " (" + role[0] + " · " + tg + ")", "司令 " + m[1] + "（" + role[1] + "・" + tg + "）", "司令 " + m[1] + "（" + role[2] + "·" + tg + "）");
+    }],
+    [/^(.+) 절입 후 ([\d.]+)일$/, function (m) {
+      var j = JIE[m[1]], js = j ? pickArr(j) : m[1];
+      return L(m[2] + " days after " + js, js + " 入節から " + m[2] + "日", js + " 交节后 " + m[2] + "天");
+    }],
+    [/^월지 지장간: (.+)$/, function (m) {
+      var parts = m[1].split(" / ");
+      return L("Month hidden stems: ", "月支の蔵干：", "月支藏干：") + parts.map(function (seg) {
+        var mm = /^([甲乙丙丁戊己庚辛壬癸])\((초기|중기|정기)·(.+)\)→(투출|미투출)$/.exec(seg.trim());
+        if (!mm) return seg;
+        var role = ROLE[mm[2]], tg = trTenGod(mm[3]);
+        var tou = mm[4] === "투출";
+        if (lang === "en") return romStemStr(mm[1]) + " (" + role[0] + " · " + tg + ") → " + (tou ? "exposed" : "hidden");
+        return mm[1] + "（" + (lang === "ja" ? role[1] : role[2]) + "・" + tg + "）→" + (tou ? L("exposed", "透出", "透出") : L("hidden", "未透出", "未透出"));
+      }).join(" / ");
+    }],
+
+    /* ----- 합·충 관계 칩 ----- */
+    [/^([子丑寅卯辰巳午未申酉戌亥]{2}) (형|충|파|해)$/, function (m) {
+      var a = branchByChar(m[1].charAt(0)), b = branchByChar(m[1].charAt(1));
+      var kindMap = { "형": ["punishment", "刑", "刑"], "충": ["clash", "冲", "冲"], "파": ["break", "破", "破"], "해": ["harm", "害", "害"] };
+      var k = kindMap[m[2]];
+      if (lang === "en") return (a ? a.rom : m[1].charAt(0)) + "–" + (b ? b.rom : m[1].charAt(1)) + " " + k[0];
+      return m[1] + " " + k[lang === "ja" ? 1 : 2];
+    }],
+    [/^([子丑寅卯辰巳午未申酉戌亥]{2})$/, function (m) {
+      if (lang === "en") return romBranchStr(m[1]);
+      return m[1].charAt(0) + "–" + m[1].charAt(1);
+    }],
+
+    /* ----- 명식 상세 해설 4종 부제 ----- */
+    [/^유료회원 전용 · 일시 개방 · (\d+)종 · 뜻 · 강점 · 유의 · 활용$/, function (m) { return L("Premium · open for now · " + m[1] + " types · meaning · strengths · cautions · practice", "有料会員限定・期間限定公開・" + m[1] + "種・意味・強み・注意・活かし方", "付费会员专享·限时开放·" + m[1] + "种·含义·优势·注意·运用"); }],
+    [/^유료회원 전용 · 일시 개방 · (\d+)\/12개 운성 · 뜻 · 강점 · 유의 · 활용$/, function (m) { return L("Premium · open for now · " + m[1] + "/12 stages · meaning · strengths · cautions · practice", "有料会員限定・期間限定公開・" + m[1] + "/12運・意味・強み・注意・活かし方", "付费会员专享·限时开放·" + m[1] + "/12运·含义·优势·注意·运用"); }],
+    [/^유료회원 전용 · 일시 개방 · (\d+)건 · 뜻 · 강점 · 유의 · 활용$/, function (m) { return L("Premium · open for now · " + m[1] + " items · meaning · strengths · cautions · practice", "有料会員限定・期間限定公開・" + m[1] + "件・意味・強み・注意・活かし方", "付费会员专享·限时开放·" + m[1] + "项·含义·优势·注意·运用"); }],
+    [/^(.+) · 일시 개방 · (\d+)종 · 뜻 · 강점 · 유의 · 활용$/, function (m) { return trSub(m[1]) + L(" · open for now · " + m[2] + " types · meaning · strengths · cautions · practice", "・期間限定公開・" + m[2] + "種・意味・強み・注意・活かし方", "·限时开放·" + m[2] + "种·含义·优势·注意·运用"); }],
+
+    /* ----- 궁합 ----- */
+    [/^지금 입력한 명식 · (.+)$/, function (m) { return L("Current chart · " + m[1], "現在入力中の命式・" + m[1], "当前输入的命盘 · " + m[1]); }],
+    [/^일간 (.)\((.)\)$/, function (m) {
+      var st = stemByChar(m[1]), e = EL_KR.indexOf(m[2]);
+      if (lang === "en") return "Day Master " + (st ? st.rom : m[1]) + " (" + EL_EN[e] + ")";
+      return "日干 " + m[1] + "(" + (lang === "ja" ? EL_JA[e] : EL_ZH[e]) + ")";
+    }],
+    [/^(\d{4}\.\d{2}\.\d{2}) \((.)\)$/, function (m) {
+      if (lang === "en") return m[1] + " (" + (WD_EN[m[2]] || m[2]) + ")";
+      if (lang === "ja") return m[1] + " (" + (WD_JA[m[2]] || m[2]) + ")";
+      return m[1] + " (" + (WD_ZH[m[2]] || m[2]) + ")";
+    }],
+    [/^(\d{4}\.\d{2}\.\d{2}) \((.)\) · 일주 (.+) · 일간 (.)$/, function (m) {
+      var e = "木火土金水".indexOf(m[4]);
+      if (lang === "en") return m[1] + " (" + (WD_EN[m[2]] || m[2]) + ") · Day pillar " + m[3] + " · DM " + EL_EN[e];
+      return m[1] + " (" + (lang === "ja" ? WD_JA[m[2]] : WD_ZH[m[2]]) + ") · 日柱 " + m[3] + " · 日干 " + (lang === "ja" ? EL_JA[e] : EL_ZH[e]);
+    }],
+    [/^四柱 (.+)$/, function (m) { return L("Four Pillars: ", "四柱 ", "四柱 ") + m[1]; }],
+    [/^오행 ((?:[木火土金水]\d+\s?)+)$/, function (m) {
+      var s = m[1].trim();
+      if (lang === "en") return "Elements: " + s.replace(/([木火土金水])(\d+)/g, function (_, c, n) { return EL_EN["木火土金水".indexOf(c)] + " " + n; }).replace(/ /g, " · ");
+      return L("Elements: ", "五行 ", "五行 ") + s;
+    }],
+    [/^\(원점수 (\d+)점 · 곡선 보정\)$/, function (m) { return L("(raw " + m[1] + " · curve-adjusted)", "（原点 " + m[1] + "点・曲線補正）", "（原始分 " + m[1] + " · 曲线校准）"); }],
+    [/^일간 (.+) · 일지 (.+) · 오행 보완 (\d+)%$/, function (m) {
+      return L("Day Master: ", "日干：", "日干：") + trPhrase(m[1]) + L(" · Day branch: ", "・日支：", " · 日支：") + trPhrase(m[2]) + L(" · Element balance " + m[3] + "%", "・五行補完 " + m[3] + "%", " · 五行互补 " + m[3] + "%");
+    }],
+    [/^천간합 ([甲乙丙丁戊己庚辛壬癸]{2}) · ([木火土金水])化$/, function (m) {
+      var e = "木火土金水".indexOf(m[2]);
+      if (lang === "en") return "Stem harmony " + romStemStr(m[1].charAt(0)) + "-" + romStemStr(m[1].charAt(1)) + " → " + EL_EN[e];
+      return "天干合 " + m[1] + "・" + (lang === "ja" ? EL_JA[e] : EL_ZH[e]) + "化";
+    }],
+    [/^육합 ([子丑寅卯辰巳午未申酉戌亥]{2}) \(([木火土金水])\)$/, function (m) {
+      var e = "木火土金水".indexOf(m[2]);
+      if (lang === "en") return "Six harmony " + romBranchStr(m[1]) + " (" + EL_EN[e] + ")";
+      return "六合 " + m[1] + "（" + (lang === "ja" ? EL_JA[e] : EL_ZH[e]) + "）";
+    }],
+    [/^(.+)가 (.) (채움|약하게 보탬)$/, function (m) {
+      var e = "木火土金水".indexOf(m[2]);
+      var weak = m[3] === "약하게 보탬";
+      if (lang === "en") return m[1] + (weak ? " lightly supports " : " fills ") + EL_EN[e];
+      return m[1] + "が " + (lang === "ja" ? EL_JA[e] : EL_ZH[e]) + (weak ? L(" lightly", "を少し補う", "稍补") : L(" fills", "を補う", "补足"));
+    }],
+    [/^없는 오행 (.+) · 약한 오행 (.+)$/, function (m) { return L("missing: ", "なし：", "所缺：") + trElList(m[1]) + L(" · weak: ", "・弱め：", " · 偏弱：") + trElList(m[2]); }],
+    [/^없는 오행 (.+)$/, function (m) { return L("missing: ", "なし：", "所缺：") + trElList(m[1]); }],
+    [/^약한 오행 (.+)$/, function (m) { return L("weak: ", "弱め：", "偏弱：") + trElList(m[1]); }],
+    [/^(설렘|생활|동업|대화|끌림) (\d+)°$/, function (m) { return pickArr({ "설렘": ["Spark", "ときめき", "心动"], "생활": ["Life", "生活", "生活"], "동업": ["Biz", "事業", "事业"], "대화": ["Talk", "会話", "沟通"], "끌림": ["Pull", "惹かれ", "吸引"] }[m[1]]) + " " + m[2] + "°"; }],
+    [/^([甲乙丙丁戊己庚辛壬癸]{2}) 천간합$/, function (m) {
+      if (lang === "en") return "Stem harmony " + romStemStr(m[1].charAt(0)) + "-" + romStemStr(m[1].charAt(1));
+      return "天干合 " + m[1];
+    }],
+    [/^오행 보완 (\d+)%$/, function (m) { return L("Element balance " + m[1] + "%", "五行補完 " + m[1] + "%", "五行互补 " + m[1] + "%"); }],
+    [/^(.+) — 우리 관계 온도계$/, function (m) { return m[1] + L(" — our relationship thermometer", " — ふたりの関係温度計", " — 我们的关系温度计"); }],
+    [/^일간이 천간합을 이룬 강한 끌림 — 합화 ([木火土金水]) 기운이 두 사람 관계의 색을 만듭니다$/, function (m) {
+      var e = "木火土金水".indexOf(m[1]);
+      return L("Strong pull from a Day-Master stem harmony — the combined " + EL_EN[e] + " energy colors the relationship", "日干が天干合を結ぶ強い惹かれ — 合化した" + EL_JA[e] + "の気が二人の関係の色を作ります", "日干天干相合带来强烈吸引 — 合化的" + EL_ZH[e] + "之气为两人的关系定色");
+    }],
+    [/^([木火土金水]) (×|→) ([木火土金水]) · (.+)$/, function (m) {
+      var a = "木火土金水".indexOf(m[1]), b = "木火土金水".indexOf(m[3]);
+      var phrase = { "같은 기운: 공감은 크지만 경쟁·고집은 조절": ["same energy: strong empathy, but keep competition and stubbornness in check", "同じ気：共感は大きいが競争・頑固さは調整", "同气：共鸣大，竞争与固执需调节"], "내가 베풀고 이끄는 관계 (내 기운 소모에 주의)": ["I give and lead the relationship (watch my energy drain)", "私が与え導く関係（自分の気の消耗に注意）", "我付出并引领的关系（注意自身能量消耗）"], "상대가 나를 돕고 채워 주는 관계": ["my partner supports and replenishes me", "相手が私を助け満たしてくれる関係", "对方扶持并补足我的关系"], "내가 주도하되 조절이 필요": ["I take the lead, but moderation is needed", "私が主導するが調整が必要", "我主导但需克制"], "압박을 성장으로 바꾸는 조율이 필요": ["tuning needed to turn pressure into growth", "圧力を成長に変える調和が必要", "需要把压力转化为成长的调和"] }[m[4]];
+      if (!phrase) return null;
+      var ea = elemName(a), eb = elemName(b), sep = m[2] === "→" ? "→" : "×";
+      return ea + " " + sep + " " + eb + " · " + phrase[lang === "en" ? 0 : lang === "ja" ? 1 : 2];
+    }],
+
+    /* ----- 상담실 ----- */
+    [/^펼쳐 보기 · (\d+)건$/, function (m) { return L("Show · " + m[1] + " items", "開いて見る・" + m[1] + "件", "展开查看 · " + m[1] + "条"); }],
+    [/^· (.)\((.)\) 일간 · 일주 (.+)$/, function (m) {
+      var e = "木火土金水".indexOf(m[2]);
+      if (lang === "en") return " · Day Master " + romStemStr(m[1]) + " (" + EL_EN[e] + ") · Day pillar " + m[3];
+      return " · 日干 " + m[1] + "(" + (lang === "ja" ? EL_JA[e] : EL_ZH[e]) + ") · 日柱 " + m[3];
+    }],
+    [/^양력 (\d{4})\.(\d+)\.(\d+) (\d{2}:\d{2}) · 현재 (\d+)세 · (.+) 대운\((.+)·(.+)\)$/, function (m) {
+      var tg1 = trTenGod(m[7]), tg2 = trTenGod(m[8]);
+      if (lang === "en") return "Solar " + m[1] + "." + m[2] + "." + m[3] + " " + m[4] + " · age " + m[5] + " · " + m[6] + " luck cycle (" + tg1 + " · " + tg2 + ")";
+      if (lang === "ja") return "新暦 " + m[1] + "." + m[2] + "." + m[3] + " " + m[4] + " · 現在" + m[5] + "歳 · " + m[6] + " 大運（" + tg1 + "・" + tg2 + "）";
+      return "公历 " + m[1] + "." + m[2] + "." + m[3] + " " + m[4] + " · 现年" + m[5] + "岁 · " + m[6] + " 大运（" + tg1 + "·" + tg2 + "）";
+    }],
+    [/^보통 · (\d+)%$/, function (m) { return L("Moderate · " + m[1] + "%", "普通・" + m[1] + "%", "普通·" + m[1] + "%"); }],
+    [/^흔함 · (\d+)%$/, function (m) { return L("Common · " + m[1] + "%", "よくある・" + m[1] + "%", "常见·" + m[1] + "%"); }],
+    [/^희소 · (\d+)%$/, function (m) { return L("Rare · " + m[1] + "%", "希少・" + m[1] + "%", "稀有·" + m[1] + "%"); }]
+  ];
+  function trSub(s) {
+    var d = D[s]; if (d) return pick(d);
+    return s;
+  }
+  function trPhrase(s) {
+    // 패턴/사전을 한 문자열에 적용 (예: 천간합 丁壬 · 木化 / 육합 未午 (土) / 두드러진 관계 없음)
+    var t = s.trim();
+    var r = lookup(t, null);
+    if (r != null) return r;
+    return t;
+  }
+
+  /* =====================================================================
+     4) HTML 블록(통문장) 번역 — 문장 조각 번역 대신 자연스러운 현지화 문단
+     ===================================================================== */
+  var BL_BODY_EN =
+    '<p>Hello, this is <b>Dongwol Saju Jeongrihak</b>.</p>' +
+    '<p>For the past <b>eight years</b> we have researched and taught alongside many practicing myeongri masters, meeting countless charts in real consultations. The one regret we heard most often was always the same: <i>“Online saju readings all end up sounding the same.”</i></p>' +
+    '<p>So Dongwol began differently. We gathered field know-how and eight years of accumulated material, and refined it endlessly so that an online reading can carry the same depth as sitting across from a professional counselor. At the same time, we designed it so that <b>anyone can read their own chart easily and comfortably</b>, without getting stuck on difficult hanja or technical jargon.</p>' +
+    '<div class="dw-greet-quote">We believe real myeongri is different. A chart is not a tool to frighten someone or to dictate their future — it should be <b>a life map that reads your innate temperament and the timing now flowing through your life, and helps you make better choices</b>. That is why we show transparently why something is favorable and why something deserves care.</div>' +
+    '<p>Instead of flashy exaggeration we keep <b>honesty</b>; instead of plausible-sounding words we keep <b>trust</b>. We aim to be <b>Dongwol Saju Jeongrihak that you return to at every important crossroads of life</b>, not a reading you see once and forget. We are confident you will find answers clearly different from any saju reading you have experienced before.</p>' +
+    '<div class="dw-greet-sign">— Dongwol Saju Jeongrihak</div>';
+  var BL_BODY_JA =
+    '<p>こんにちは。<b>東月 四柱整理学</b>です。</p>' +
+    '<p>私たちは過去<b>8年間</b>、多くの現役命理専門家とともに研究と講義を続け、実際の相談現場でたくさんの方の四柱と向き合ってきました。その時間で最も多く聞いた残念な声は、ただ一つでした。<i>「オンラインの四柱鑑定は、結局だれにでも同じ月並みな言葉ばかりだ。」</i></p>' +
+    '<p>だから東月は違う形で始めました。現場のノウハウと8年間蓄積した膨大な資料を一つに整理し、実際の専門カウンセラーと向かい合って聞くのと比べても見劣りしない深さをオンラインにそのまま載せようと磨き続けました。同時に、難しい漢字や専門用語に詰まらないよう、<b>誰もが簡単で心地よく自分の四柱を読めるように</b>設計しました。</p>' +
+    '<div class="dw-greet-quote">私たちが考える本当の命理学は違います。四柱はだれかを怖がらせたり将来を断定したりする道具ではなく、<b>生まれ持った気質と今流れている時を正確に読み、よりよい選択をする手助けをする人生の地図</b>であるべきです。良いことがなぜ良いのか、気をつけるべきことがなぜ必要なのかまで、根拠をもって透明にお見せする理由はそこにあります。</div>' +
+    '<p>派手な誇張の代わりに<b>正直</b>を、もっともらしい言葉の代わりに<b>信頼</b>を守ります。一度見て忘れる鑑定ではなく、人生の大切な岐路ごとに<b>また訪れたくなる東月 四柱整理学</b>を目指します。これまで経験してきた四柱鑑定とは明らかに違う答えに出会えると確信しています。</p>' +
+    '<div class="dw-greet-sign">— 東月 四柱整理学</div>';
+  var BL_BODY_ZH =
+    '<p>您好，这里是<b>东月 四柱整理学</b>。</p>' +
+    '<p>过去<b>八年</b>，我们与众多在职命理专家一同研究、授课，在真实现场面对过无数人的命盘。那些年里我们听到最多的遗憾始终只有一个：<i>“网上的八字解读，到头来对谁都是千篇一律的话。”</i></p>' +
+    '<p>于是东月选择了不同的起点。我们把现场经验与八年积累的庞大资料整理到一处，不断打磨，让线上解读也能拥有不逊于面对面请教专业咨询师的深度。同时，为了不被生僻汉字与专业术语挡住，我们设计成<b>任何人都能轻松自在地读懂自己的命盘</b>。</p>' +
+    '<div class="dw-greet-quote">我们心中的真正命理学并不相同。命盘不是吓唬谁、断定未来的工具，而应是<b>读准天生性情与当下流时、帮助你做出更好选择的人生地图</b>。好在哪里、该谨慎什么，我们都以依据透明地呈现，原因正在于此。</div>' +
+    '<p>用<b>诚实</b>代替华丽的夸张，用<b>信任</b>代替似是非是的言辞。我们愿成为不是看过一次就忘、而是在人生重要路口<b>总会再次回来找的东月 四柱整理学</b>。相信您会遇见与以往八字解读截然不同的答案。</p>' +
+    '<div class="dw-greet-sign">— 东月 四柱整理学</div>';
+
+  var HTML_BLOCKS = [
+    { sel: ".dw-greet-body, .dw-ag-body", html: { en: BL_BODY_EN, ja: BL_BODY_JA, zh: BL_BODY_ZH } },
+    {
+      sel: "#play .play-head", html: {
+        en: '<p class="play-eyebrow">✨ What to explore today?</p><h2 id="playTitle">Tap a card and we\'ll take you straight there</h2><p>Pick any card below. From the <b>free birth chart</b> to tarot, auspicious dates and dream interpretation, the matching portal tab opens right away.</p>',
+        ja: '<p class="play-eyebrow">✨ 今日は何を見る？</p><h2 id="playTitle">気になるカードを押すと、その画面へすぐ移動します</h2><p>下のカードから一つ選んでください。<b>無料四柱推命</b>からタロット・吉日選定・夢占いまで、ポータルの該当タブがすぐ開きます。</p>',
+        zh: '<p class="play-eyebrow">✨ 今天看点什么？</p><h2 id="playTitle">点选感兴趣的卡片，马上带您前往对应页面</h2><p>从下面挑一张卡片吧。从<b>免费排盘</b>到塔罗·择日·解梦，门户的对应页面会立即打开。</p>'
+      }
+    },
+    {
+      sel: ".app-dl-guide", html: {
+        en: '<div><b>Samsung Internet</b> · bottom <b>≡</b> menu → <b>Add current page</b> → <b>Home screen</b></div><div><b>Chrome (Android)</b> · top-right <b>⋮</b> → <b>Add to Home screen / Install app</b></div><div><b>iPhone (Safari)</b> · bottom Share <b>↑</b> button → <b>Add to Home Screen</b></div>',
+        ja: '<div><b>Samsung Internet</b> · 下部 <b>≡</b> メニュー → <b>現在のページを追加</b> → <b>ホーム画面</b></div><div><b>Chrome (Android)</b> · 右上 <b>⋮</b> → <b>ホーム画面に追加 / アプリをインストール</b></div><div><b>iPhone (Safari)</b> · 下部 共有 <b>↑</b> ボタン → <b>ホーム画面に追加</b></div>',
+        zh: '<div><b>三星浏览器</b> · 底部 <b>≡</b> 菜单 → <b>添加当前页面</b> → <b>主屏幕</b></div><div><b>Chrome (Android)</b> · 右上角 <b>⋮</b> → <b>添加到主屏幕 / 安装应用</b></div><div><b>iPhone (Safari)</b> · 底部 分享 <b>↑</b> 按钮 → <b>添加到主屏幕</b></div>'
+      }
+    },
+    {
+      sel: "#segKor + .jasi-tip", html: {
+        en: 'Standard time (135°E) − 30 min = true solar time (about 127.5°E)',
+        ja: '標準時(135°E) − 30分 = 実際の太陽時(約127.5°E)',
+        zh: '标准时(135°E) − 30分钟 = 真太阳时(约127.5°E)'
+      }
+    },
+    {
+      sel: "#segJasi + .jasi-tip", html: {
+        en: 'Traditional standard: <b>Jo-ja-si recommended</b> — once the Zi hour (23:00–01:00) passes, the day pillar also moves to the next day. Ya-ja-si keeps the day pillar on that day and counts only the hour pillar as the next day\'s Zi hour.',
+        ja: '伝統基準：<b>朝子時を推奨</b> — 子時（23:00〜01:00）を過ぎると日柱も翌日へ。夜子時は日柱をその日のままにし、時柱だけ翌日の子時として計算します。',
+        zh: '传统基准：<b>推荐早子时</b> — 子时（23:00~01:00）一过，日柱也随之进入次日。夜子时则把日柱留在当天，仅时柱按次日子的子时计算。'
+      }
+    },
+    {
+      sel: ".report-intro", html: {
+        en: 'Take a warm cup of tea and settle in. <b>Dongwol Saju Jeongrihak</b> reads the same chart from four angles as if four veteran counselors were seated with you — <b>01 Structure & Logic</b> · <b>02 Classical Ten-God Synergy</b> · <b>03 Humanist Practical Management</b> · <b>04 Practical Hour-Pillar & Luck Flow</b>.',
+        ja: '温かいお茶を一杯どうぞ。<b>東月 四柱整理学</b>が、四人のベテランカウンセラーを迎えたように同じ命式を四つの角度からずばり読み解きます — <b>01 構造・論理分析</b>・<b>02 正統・十神相性</b>・<b>03 人文・実践マネジメント</b>・<b>04 実戦・時柱/大運の流れ</b>。',
+        zh: '请端起一杯热茶，慢慢听。<b>东月 四柱整理学</b>如同请来四位资深咨询师，从四个角度为您逐条解读同一张命盘 — <b>01 结构·逻辑分析</b>·<b>02 正统·十神合参</b>·<b>03 人文·实践经营</b>·<b>04 实战·时柱/大运走势</b>。'
+      }
+    },
+    {
+      sel: "#explainCard > p.hint", html: {
+        en: '🎁 <b>Limited-time open notice</b> — the detailed readings for <b>Ten Gods · Special Stars · 12 Life Stages · Punishments, Clashes & Combinations</b>, plus <b>Compatibility · Luck Cycles · Name Study · Imagery</b>, are all open free right now. (They may return to premium-only later.)',
+        ja: '🎁 <b>有料会員限定 期間限定公開のお知らせ</b> — 現在、<b>十神・神煞・十二運・刑沖会合破害</b>の詳細解説と、<b>相性・大運歳運・姓名学・物象</b>まで無料でご覧いただけます。（今後、有料会員限定に戻る場合があります。）',
+        zh: '🎁 <b>付费会员专享限时开放通知</b> — 目前<b>十神·神煞·十二长生·刑冲会合破害</b>详细解读，以及<b>合婚·大运流年·姓名学·物象</b>全部免费开放。（日后可能恢复为付费会员专享。）'
+      }
+    },
+    {
+      sel: ".dwcp-intro", html: {
+        en: '<div class="dwcp-intro-hd"><span class="dwcp-intro-ico" aria-hidden="true">👑</span><b>Welcome — I\'m the Dongwol lead counselor.</b></div><p>I\'ve laid out your linked chart <b class="dwcp-intro-chart"></b> and will go through it one point at a time, as if we were sitting face to face.</p><p>Type your question in one line below — something like “Should I change jobs this year?” or “Is my chart good at keeping money?” — and I\'ll answer from the actual characters of your chart.</p>',
+        ja: '<div class="dwcp-intro-hd"><span class="dwcp-intro-ico" aria-hidden="true">👑</span><b>ようこそ、東月 代表カウンセラーです。</b></div><p>いま連携中の命式 <b class="dwcp-intro-chart"></b> を広げて、向かい合って話すように一つずつ見ていきます。</p><p>気になることを下の入力欄に一行でどうぞ。「今年転職してもいい？」「お金が貯まる構造？」のように聞けば、この命式の実際の文字でお答えします。</p>',
+        zh: '<div class="dwcp-intro-hd"><span class="dwcp-intro-ico" aria-hidden="true">👑</span><b>欢迎，我是东月首席咨询师。</b></div><p>我已把您当前关联的命盘 <b class="dwcp-intro-chart"></b> 铺开在面前，像面对面交谈一样逐条为您解读。</p><p>把想问的写进下方输入框，一行即可。比如“今年适合换工作吗？”“我的命盘能聚财吗？”我会用这张命盘的真实干支来回答。</p>'
+      }
+    }
+  ];
+
+  /* 상담 인트로의 명식 한 줄(동적) 채우기 */
+  function fillCounselIntroChart(el) {
+    if (lang === "ko") return;
+    var b = el.querySelector(".dwcp-intro-chart");
+    if (!b) return;
+    var st = window.DWApp && window.DWApp.extra && window.DWApp.extra.getRes ? window.DWApp.extra.getRes() : null;
+    if (!st || !st.dayPillar) { b.textContent = L("your chart", "あなたの命式", "您的命盘"); return; }
+    var nm = (st.input && st.input.name) ? st.input.name : L("You", "あなた", "你");
+    var p = st.pillars.map(function (x) { return x ? (x.gan + x.zhiChar) : ""; }).join(" ");
+    var e = st.dayPillar.stemElem;
+    var eTxt = lang === "en" ? EL_EN[e] : lang === "ja" ? EL_JA[e] : EL_ZH[e];
+    b.textContent = nm + " · " + (lang === "en" ? romStemStr(st.dayPillar.gan) : st.dayPillar.gan) + "(" + eTxt + ") " + L("Day Master", "日干", "日干") + " · " + p;
+  }
+
+  /* =====================================================================
+     5) DOM 번역 엔진
+     ===================================================================== */
+  var originals = new WeakMap();   // text node -> original raw value
+  var attrOriginals = new WeakMap(); // element -> {attr: original}
+  var trackedNodes = [];           // for restore to ko
+  var trackedAttrs = [];
+  var origTitle = null;
+
+  function isOwn(el) {
+    return !!(el && el.closest && el.closest("[data-i18n-own],[data-i18n-html]"));
+  }
+  function shouldSkip(el) {
+    if (!el || !el.tagName) return true;
+    var tag = el.tagName;
+    if (tag === "SCRIPT" || tag === "STYLE" || tag === "NOSCRIPT" || tag === "TEXTAREA" || tag === "CODE" || tag === "PRE" || tag === "OPTION" && false) return true;
+    if (el.closest && el.closest("svg") && !el.closest("svg.donut")) return true;
+    if (el.closest && el.closest("[data-i18n-skip]")) return true;
+    if (isOwn(el)) return true;
+    if (el.closest && el.closest(".rcard-body, .dw-acc-body, .dwcp-body, .dwcp-evidence")) {
+      if (!el.closest(".rtag")) return true;
+    }
+    return false;
+  }
+
+  function ctxLookup(text, el) {
+    if (!el) return null;
+    // 미니앱 전용 운영자 버튼(공개 웹에는 이 문자열이 들어가지 않도록 이스케이프로 대조)
+    if (text === "\ud83d\udc51 \uc6b4\uc601\uc790") return L("\ud83d\udc51 Admin", "\ud83d\udc51 \u7ba1\u7406\u8005", "\ud83d\udc51 \u7ba1\u7406\u5458");
+    if (text === "중화") {
+      var gl = el.closest(".gauge-labels");
+      if (gl && gl.previousElementSibling && gl.previousElementSibling.classList && gl.previousElementSibling.classList.contains("calm"))
+        return L("Balanced", "中和", "中和");
+      return L("Neutral", "中和", "中和");
+    }
+    if (el.closest(".p-pos")) {
+      var m = { "시": ["Hour", "時", "时"], "일": ["Day", "日", "日"], "월": ["Month", "月", "月"], "년": ["Year", "年", "年"] }[text];
+      if (m) return pickArr(m);
+    }
+    if (el.closest(".p-empty")) {
+      if (text === "시간") return L("Time", "時刻", "时间");
+      if (text === "미상") return L("unknown", "不明", "不详");
+    }
+    if (text === "명" && el.closest(".visitor-bar, .foot-vc")) return L("visits", "人", "人");
+    return null;
+  }
+
+  function lookup(text, el) {
+    if (!text) return null;
+    var c = ctxLookup(text, el);
+    if (c != null) return c;
+    var d = D[text];
+    if (d) return pick(d);
+    for (var k = 0; k < PAT.length; k++) {
+      var m = PAT[k][0].exec(text);
+      if (m) { var v = PAT[k][1](m, el); if (v != null) return v; }
+    }
+    return null;
+  }
+
+  function translateNode(node) {
+    var el = node.parentElement;
+    if (!el || shouldSkip(el)) return;
+    var raw = node.nodeValue;
+    var trimmed = raw.replace(/^\s+|\s+$/g, "");
+    if (!trimmed) return;
+    var key = trimmed.replace(/\s+/g, " ");
+    var res = lookup(key, el);
+    if (res == null) return;
+    if (!originals.has(node)) {
+      originals.set(node, raw);
+      trackedNodes.push(node);
+    }
+    var orig = originals.get(node);
+    var lead = orig.match(/^\s*/)[0], trail = orig.match(/\s*$/)[0];
+    var next = lead + res + trail;
+    if (node.nodeValue !== next) node.nodeValue = next;
+  }
+
+  function translateTree(root) {
+    if (!root) return;
+    if (root.nodeType === 3) { translateNode(root); return; }
+    if (root.nodeType !== 1 && root.nodeType !== 9) return;
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+    var n, list = [];
+    while ((n = w.nextNode())) list.push(n);
+    for (var k = 0; k < list.length; k++) translateNode(list[k]);
+  }
+
+  var ATTRS = ["placeholder", "title", "aria-label", "alt"];
+  function shouldSkipAttr(el) {
+    if (!el || el.nodeType !== 1) return true;
+    var tag = el.tagName;
+    if (tag === "SCRIPT" || tag === "STYLE" || tag === "NOSCRIPT") return true;
+    if (el.closest && el.closest("svg") && !el.closest("svg.donut")) return true;
+    if (el.closest && el.closest("[data-i18n-skip]")) return true;
+    if (isOwn(el)) return true;
+    return false;
+  }
+  function translateAttrsEl(el) {
+    if (!el || el.nodeType !== 1) return;
+    if (shouldSkipAttr(el)) return;
+    for (var a = 0; a < ATTRS.length; a++) {
+      var an = ATTRS[a];
+      if (!el.hasAttribute || !el.hasAttribute(an)) continue;
+      var raw = el.getAttribute(an);
+      var trimmed = raw.replace(/^\s+|\s+$/g, "");
+      if (!trimmed) continue;
+      var res = lookup(trimmed.replace(/\s+/g, " "), el);
+      if (res == null) continue;
+      var store = attrOriginals.get(el);
+      if (!store) { store = {}; attrOriginals.set(el, store); trackedAttrs.push(el); }
+      if (!(an in store)) store[an] = raw;
+      el.setAttribute(an, res);
+    }
+  }
+  function translateAttrsTree(root) {
+    if (!root || root.nodeType !== 1) return;
+    translateAttrsEl(root);
+    var els = root.querySelectorAll("[placeholder],[title],[aria-label],[alt]");
+    for (var k = 0; k < els.length; k++) translateAttrsEl(els[k]);
+  }
+
+  /* ----- HTML 블록 적용/복원 ----- */
+  var htmlOrig = new Map(); // element -> original innerHTML
+  function applyHtmlBlocks(root) {
+    for (var b = 0; b < HTML_BLOCKS.length; b++) {
+      var def = HTML_BLOCKS[b];
+      var els = root.querySelectorAll ? root.querySelectorAll(def.sel) : [];
+      for (var k = 0; k < els.length; k++) {
+        var el = els[k];
+        if (isOwn(el)) continue;
+        if (!htmlOrig.has(el)) htmlOrig.set(el, el.innerHTML);
+        el.setAttribute("data-i18n-html", "1");
+        el.innerHTML = pick(def.html);
+        if (def.sel === ".dwcp-intro") fillCounselIntroChart(el);
+      }
+    }
+  }
+  function restoreHtmlBlocks() {
+    htmlOrig.forEach(function (html, el) {
+      if (el && el.isConnected) {
+        el.innerHTML = html;
+        el.removeAttribute("data-i18n-html");
+      }
+    });
+    htmlOrig = new Map();
+    var rest = document.querySelectorAll("[data-i18n-html]");
+    for (var k = 0; k < rest.length; k++) rest[k].removeAttribute("data-i18n-html");
+  }
+
+  /* =====================================================================
+     6) 특수 UI 보강 — 3줄 요약 카드 / 천간·지지 병기 / 2단계 안내
+     ===================================================================== */
+  var STEM_TEMPER = {
+    "甲": ["pioneering, upright, grows steadily like a tall tree", "まっすぐ伸びる大木のように開拓心と芯の強さ", "如参天大树般开拓正直、稳健成长"],
+    "乙": ["flexible, adaptive, quietly persistent like a vine", "つるのようにしなやかで粘り強い", "如藤蔓般柔韧灵活、默默坚持"],
+    "丙": ["radiant, open-hearted, inspires others like the sun", "太陽のように明るく開放的で人を照らす", "如太阳般热情开朗、照亮他人"],
+    "丁": ["warm, perceptive, shines with a steady inner light", "灯火のように温かく繊細で内に灯をともす", "如灯火般温暖敏锐、内心有光"],
+    "戊": ["steady, dependable, shelters others like a mountain", "山のように悠然として頼りがいがある", "如山岳般稳重可靠、庇护他人"],
+    "己": ["nurturing, practical, quietly fertile ground", "大地のように包容力があり実直的", "如田园般包容务实、默默滋养"],
+    "庚": ["decisive, bold, cuts through problems cleanly", "鋼のように決断力があり困難を断ち切る", "如钢铁般果断凌厉、披荆斩棘"],
+    "辛": ["refined, discerning, precise like a jewel", "宝石のように繊細で美意識が高い", "如珠玉般精致敏锐、追求品质"],
+    "壬": ["expansive, strategic, flows like a great river", "大河のようにスケールが大きく流れに逆らわない", "如大江般格局开阔、顺势而流"],
+    "癸": ["subtle, intuitive, gentle rain that nourishes", "雨露のように静かで直感に優れ滋養する", "如雨露般细腻直觉、润物无声"]
+  };
+  var STRENGTH_ADVICE = {
+    "신강": ["strong self-energy — natural drive to lead; pace yourself and leave room for others", "自己エネルギーが強く主導力がある — ブレーキと余白を意識するとさらに良い", "自身能量强、有主导力 — 记得适时刹车、留有余地"],
+    "중화": ["balanced energy — steady and adaptable in most situations", "エネルギーが均衡 — 安定して状況に合わせやすい", "能量均衡 — 稳重且适应力强"],
+    "신약": ["gentle energy — best results come with good allies, systems and environment", "エネルギーは穏やか — 良き仲間・仕組み・環境の力を借りると大きく伸びる", "能量偏柔和 — 借助良师益友、体系与环境更能发挥"]
+  };
+  var JOHOO_ADVICE = {
+    "한랭": ["the chart runs cold — warmth, activity and Fire energy restore balance", "寒冷な命式 — 温かさと活動、火の気がバランスを助ける", "命盘偏寒 — 温暖、活动与火气有助平衡"],
+    "냉습": ["the chart runs cool and damp — warmth, movement and Fire energy restore balance", "冷湿な命式 — 温かさと活動、火の気がバランスを助ける", "命盘偏湿冷 — 温暖、活动与火气有助平衡"],
+    "온조": ["a warm chart — water, rest and calm routines keep it balanced", "温燥寄り — 水と休息、落ち着いた習慣で均衡を", "命盘偏温燥 — 以水、休息与平静习惯调和"],
+    "조열": ["the chart runs hot and dry — water, rest and cooling habits restore balance", "燥熱な命式 — 水と休息、冷ます習慣がバランスを助ける", "命盘偏燥热 — 以水、休息与降温习惯调和"],
+    "중화": ["thermally balanced — no strong correction needed", "調候は均衡 — 大きな補正は不要", "寒暖均衡 — 无需明显调候"]
+  };
+
+  function buildSummaryHTML(res) {
+    if (!res || !res.dayPillar) return "";
+    var dp = res.dayPillar;
+    var st = stemByChar(dp.gan);
+    var t = STEM_TEMPER[dp.gan] || ["", "", ""];
+    var e = dp.stemElem;
+    var eName = lang === "en" ? EL_EN[e] : lang === "ja" ? EL_JA[e] : EL_ZH[e];
+    var yy = st ? (st.yang ? L("Yang", "陽", "阳") : L("Yin", "陰", "阴")) : "";
+    var line1 = (lang === "en" ? (st ? st.rom : dp.gan) + " (" + yy + " " + eName + ")" : dp.gan + "（" + yy + eName + "）") + " — " + t[lang === "en" ? 0 : lang === "ja" ? 1 : 2];
+    var names = { en: EL_EN, ja: EL_JA, zh: EL_ZH }[lang === "en" ? "en" : lang === "ja" ? "ja" : "zh"];
+    var arr = res.count8 || [0, 0, 0, 0, 0];
+    var wp = res.weightedPct || [0, 0, 0, 0, 0];
+    var maxI = 0, minI = 0;
+    for (var k = 1; k < 5; k++) { if (wp[k] > wp[maxI]) maxI = k; if (wp[k] < wp[minI]) minI = k; }
+    var dist = [];
+    for (var k2 = 0; k2 < 5; k2++) dist.push(names[k2] + " " + arr[k2]);
+    var line2 = L("Five Elements", "五行", "五行") + ": " + dist.join(" · ") + " — " + L("strongest " + names[maxI] + " (" + wp[maxI] + "%), weakest " + names[minI] + " (" + wp[minI] + "%)", "最も強い " + names[maxI] + "(" + wp[maxI] + "%)・最も弱い " + names[minI] + "(" + wp[minI] + "%)", "最强 " + names[maxI] + "(" + wp[maxI] + "%) · 最弱 " + names[minI] + "(" + wp[minI] + "%)");
+    var sl = res.strength ? res.strength.label : "중화";
+    var sa = STRENGTH_ADVICE[sl] || STRENGTH_ADVICE["중화"];
+    var jl = res.johoo ? res.johoo.label : "중화";
+    var ja = JOHOO_ADVICE[jl] || JOHOO_ADVICE["중화"];
+    var slT = D[sl] ? pick(D[sl]) : sl;
+    var line3 = L("Chart Strength", "身強弱", "身强弱") + ": " + slT + " (" + (res.strength ? res.strength.score : "") + "%) · " + sa[lang === "en" ? 0 : lang === "ja" ? 1 : 2] + "; " + ja[lang === "en" ? 0 : lang === "ja" ? 1 : 2];
+    var head = L("✦ Quick 3-line summary", "✦ 3行クイック要約", "✦ 三行速览");
+    var sub = L("Plain-language takeaway from your chart data", "命式データからやさしく要約", "根据命盘数据为您提炼");
+    var labels = [L("Day Master", "日干の気質", "日干气质"), L("Element balance", "五行バランス", "五行平衡"), L("Strength & care", "強弱と注意点", "强弱与提示")];
+    var lines = [line1, line2, line3];
+    var h = '<div class="card dw-i18n-sum" data-i18n-own="1">' +
+      '<div class="dwis-head"><b>' + head + '</b><span>' + sub + '</span></div><ol>';
+    for (var q = 0; q < 3; q++) h += '<li><b>' + labels[q] + '</b> ' + lines[q] + '</li>';
+    h += '</ol>';
+    h += '<div class="dwis-gloss">' + L(
+      "Glossary — Day Master (Core Self) · Five Elements · Strong / Balanced / Gentle: chart energy · Yongsin · Huisin: elements that help you · Gisin: elements to watch",
+      "用語 — 日干（本元）：あなたの核 · 五行 · 身強/中和/身弱：命式のエネルギー · 用神・喜神：助けになる五行 · 忌神：注意する五行",
+      "术语 — 日干（本元）：核心自我 · 五行 · 身强/中和/身弱：命盘能量 · 用神·喜神：助益五行 · 忌神：需留意的五行") + '</div>';
+    h += '</div>';
+    return h;
+  }
+
+  function ensureSummary() {
+    if (lang === "ko") return;
+    var ra = document.getElementById("resArea");
+    if (!ra) return;
+    var old = ra.querySelector(".dw-i18n-sum");
+    var heads = ra.querySelector(".res-head");
+    if (!heads) { if (old) old.remove(); return; }
+    var res = window.DWApp && window.DWApp.extra && window.DWApp.extra.getRes ? window.DWApp.extra.getRes() : null;
+    if (!res) { if (old) old.remove(); return; }
+    var html = buildSummaryHTML(res);
+    if (old) { if (old.getAttribute("data-sig") !== html.length + ":" + res.dayPillar.gan + res.dayPillar.zhiChar + slOf(res)) old.outerHTML = html; return; }
+    heads.insertAdjacentHTML("beforebegin", html);
+  }
+  function slOf(res) { return (res.strength ? res.strength.score : 0) + "-" + (res.johoo ? res.johoo.score : 0); }
+
+  function pillarSubText(ch) {
+    var st = stemByChar(ch), br = branchByChar(ch);
+    var o = st || br;
+    if (!o) return "";
+    var en = o.rom + " · " + EL_EN[o.el];
+    var ja = (lang === "ja" ? EL_JA[o.el] : EL_ZH[o.el]) + "の" + (o.yang ? "陽" : "陰");
+    var zh = (o.yang ? "阳" : "阴") + EL_ZH[o.el];
+    return lang === "en" ? en : lang === "ja" ? ja : zh;
+  }
+  function ensurePillarSubs(root) {
+    var tiles = root.querySelectorAll ? root.querySelectorAll(".pillar .p-tile") : [];
+    for (var k = 0; k < tiles.length; k++) {
+      var el = tiles[k];
+      var ch = (el.textContent || "").replace(/[^甲乙丙丁戊己庚辛壬癸子丑寅卯辰巳午未申酉戌亥]/g, "").charAt(0);
+      if (!ch) continue;
+      var sub = el.querySelector(".dw-i18n-tile-sub");
+      var txt = pillarSubText(ch);
+      if (!sub) {
+        sub = document.createElement("small");
+        sub.className = "dw-i18n-tile-sub";
+        sub.setAttribute("data-i18n-own", "1");
+        sub.setAttribute("aria-hidden", "true");
+        el.appendChild(sub);
+      }
+      if (sub.textContent !== txt) sub.textContent = txt;
+    }
+  }
+
+  /* ----- 2단계 안내(정직함 원칙) ----- */
+  var P2 = {
+    en: "Phase 1: Core chart & UI localized · Deep Korean narratives expanding in Phase 2",
+    ja: "第1段階：命式とUIの主要部分を多言語化 · 詳しい韓国語の解説は第2段階で拡張予定",
+    zh: "第一阶段：命盘与界面核心已本地化 · 深度韩文解读将在第二阶段扩展"
+  };
+  function p2El(cls) {
+    var p = document.createElement("p");
+    p.className = "dw-i18n-p2" + (cls ? " " + cls : "");
+    p.setAttribute("data-i18n-own", "1");
+    p.setAttribute("role", "note");
+    p.textContent = P2[lang === "en" ? "en" : lang === "ja" ? "ja" : "zh"];
+    return p;
+  }
+  function ensureGlobalNotice() {
+    if (lang === "ko") return;
+    var txt = P2[lang === "en" ? "en" : lang === "ja" ? "ja" : "zh"];
+    var host = document.querySelector("#dwApp .dw-hero");
+    if (host) {
+      var el = document.getElementById("dwI18nNotice");
+      if (!el) {
+        el = p2El("dw-i18n-p2-global");
+        el.id = "dwI18nNotice";
+        host.insertAdjacentElement("afterend", el);
+      } else if (el.textContent !== txt) {
+        el.textContent = txt;
+      }
+    }
+    // 홈페이지의 접기 상세 섹션(4대 통변 프레임·명리학 개념)에도 같은 안내
+    var wrap = document.querySelector(".compact-parts .wrap");
+    if (wrap) {
+      var n2 = wrap.querySelector(":scope > .dw-i18n-p2");
+      if (!n2) wrap.insertAdjacentElement("afterbegin", p2El("dw-i18n-p2-global"));
+      else if (n2.textContent !== txt) n2.textContent = txt;
+    }
+  }
+  var P2_PANELS = ["iljin", "daeun", "learn", "saved", "name", "mulsang", "theme", "member", "policy", "partner"];
+  function ensurePanelNotices() {
+    if (lang === "ko") return;
+    for (var k = 0; k < P2_PANELS.length; k++) {
+      var panel = document.getElementById("panel-" + P2_PANELS[k]);
+      if (!panel) continue;
+      var note = panel.querySelector(":scope > .dw-i18n-p2");
+      if (!note) panel.insertAdjacentElement("afterbegin", p2El());
+      else if (note.textContent !== P2[lang === "en" ? "en" : lang === "ja" ? "ja" : "zh"]) note.textContent = P2[lang === "en" ? "en" : lang === "ja" ? "ja" : "zh"];
+    }
+    // 상담실
+    var cp = document.getElementById("panel-counsel");
+    if (cp) {
+      var n2 = cp.querySelector(":scope > .dw-i18n-p2");
+      if (!n2) cp.insertAdjacentElement("afterbegin", p2El());
+    }
+    // 궁합 결과 영역
+    var ca = document.getElementById("compatArea");
+    if (ca && ca.firstElementChild) {
+      var n3 = ca.querySelector(":scope > .dw-i18n-p2");
+      if (!n3) ca.insertAdjacentElement("afterbegin", p2El());
+    }
+    // 만세력 심층 리포트 앞
+    var ra = document.getElementById("resArea");
+    if (ra) {
+      var rh = ra.querySelector(".report-head");
+      var n4 = ra.querySelector(".dw-i18n-p2");
+      if (rh) { if (!n4) rh.insertAdjacentElement("beforebegin", p2El()); }
+      else if (n4) n4.remove();
+    }
+  }
+
+  function enhanceScope(root) {
+    if (!root || root.nodeType !== 1 || lang === "ko") return;
+    if (!isOwn(root)) applyHtmlBlocks(root);
+    ensurePillarSubs(root);
+  }
+
+  function retranslateTracked() {
+    for (var k = 0; k < trackedNodes.length; k++) {
+      var n = trackedNodes[k];
+      if (!n || !n.isConnected) continue;
+      var orig = originals.get(n);
+      if (orig == null) continue;
+      var el = n.parentElement;
+      if (!el || isOwn(el)) continue;
+      var trimmed = orig.replace(/^\s+|\s+$/g, "");
+      if (!trimmed) continue;
+      var res = lookup(trimmed.replace(/\s+/g, " "), el);
+      if (res == null) { n.nodeValue = orig; continue; }
+      var lead = orig.match(/^\s*/)[0], trail = orig.match(/\s*$/)[0];
+      var next = lead + res + trail;
+      if (n.nodeValue !== next) n.nodeValue = next;
+    }
+    for (var j = 0; j < trackedAttrs.length; j++) {
+      var e2 = trackedAttrs[j];
+      if (!e2 || !e2.isConnected || !attrOriginals.has(e2)) continue;
+      var store = attrOriginals.get(e2);
+      for (var a in store) {
+        if (!Object.prototype.hasOwnProperty.call(store, a)) continue;
+        var raw = store[a];
+        var tr = raw.replace(/^\s+|\s+$/g, "");
+        var r2 = tr ? lookup(tr.replace(/\s+/g, " "), e2) : null;
+        e2.setAttribute(a, r2 != null ? r2 : raw);
+      }
+    }
+  }
+
+  function applyAll() {
+    if (lang === "ko") return;
+    disconnectObserver();
+    applying = true;
+    try {
+      applyHtmlBlocks(document);
+      retranslateTracked();
+      translateTree(document.body);
+      translateAttrsTree(document.body);
+      ensurePillarSubs(document);
+      ensureGlobalNotice();
+      ensurePanelNotices();
+      ensureSummary();
+    } finally {
+      applying = false;
+      reconnectObserver();
+    }
+  }
+
+  function restoreKo() {
+    disconnectObserver();
+    applying = true;
+    try {
+      // HTML 블록 먼저 원복(내부 노드가 통째로 바뀜)
+      restoreHtmlBlocks();
+      for (var k = 0; k < trackedNodes.length; k++) {
+        var n = trackedNodes[k];
+        if (n && n.isConnected && originals.has(n)) n.nodeValue = originals.get(n);
+      }
+      trackedNodes = [];
+      for (var j = 0; j < trackedAttrs.length; j++) {
+        var el = trackedAttrs[j];
+        if (el && el.isConnected && attrOriginals.has(el)) {
+          var st = attrOriginals.get(el);
+          for (var a in st) if (Object.prototype.hasOwnProperty.call(st, a)) el.setAttribute(a, st[a]);
+        }
+      }
+      trackedAttrs = [];
+      // 보강 요소 제거
+      var rm = document.querySelectorAll(".dw-i18n-sum, .dw-i18n-p2, .dw-i18n-tile-sub");
+      for (var r = 0; r < rm.length; r++) rm[r].remove();
+      if (origTitle != null) document.title = origTitle;
+    } finally {
+      applying = false;
+    }
+  }
+
+  /* =====================================================================
+     7) MutationObserver — 새로 렌더된 DOM만 다시 번역
+     ===================================================================== */
+  var observer = null;
+  var pendingNodes = [];
+  var flushTimer = null;
+
+  function onMutations(muts) {
+    if (lang === "ko" || applying) return;
+    for (var i = 0; i < muts.length; i++) {
+      var m = muts[i];
+      if (m.type === "childList") {
+        for (var j = 0; j < m.addedNodes.length; j++) {
+          var n = m.addedNodes[j];
+          if (n.nodeType === 3) { if (n.parentElement && !isOwn(n.parentElement)) pendingNodes.push(n); }
+          else if (n.nodeType === 1 && !isOwn(n)) pendingNodes.push(n);
+        }
+      } else if (m.type === "characterData") {
+        var t = m.target;
+        if (t && t.parentElement && !isOwn(t.parentElement)) pendingNodes.push(t);
+      }
+    }
+    if (!pendingNodes.length) return;
+    if (flushTimer) return;
+    flushTimer = setTimeout(flushPending, 30);
+  }
+  function flushPending() {
+    flushTimer = null;
+    var nodes = pendingNodes; pendingNodes = [];
+    if (lang === "ko") return;
+    disconnectObserver();
+    applying = true;
+    try {
+      for (var i = 0; i < nodes.length; i++) {
+        var n = nodes[i];
+        if (!n || !n.isConnected) continue;
+        if (n.nodeType === 3) {
+          if (n.parentElement && !isOwn(n.parentElement)) { translateNode(n); ensurePillarSubs(n.parentElement); }
+        } else if (n.nodeType === 1) {
+          if (isOwn(n)) continue;
+          enhanceScope(n);
+          translateTree(n);
+          translateAttrsTree(n);
+        }
+      }
+      ensureGlobalNotice();
+      ensurePanelNotices();
+      ensureSummary();
+    } finally {
+      applying = false;
+      reconnectObserver();
+    }
+  }
+  function reconnectObserver() {
+    if (lang === "ko" || !observer) return;
+    observer.observe(document.body, { childList: true, subtree: true, characterData: true });
+  }
+  function disconnectObserver() {
+    if (observer) observer.disconnect();
+  }
+
+  /* =====================================================================
+     8) 언어 선택 버튼 + 드롭다운
+     ===================================================================== */
+  var CSS = '' +
+    '.dw-lang-btn{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;font-weight:800;cursor:pointer;-webkit-tap-highlight-color:transparent}' +
+    '.dw-lang-btn .dw-lang-caret{font-size:9px;opacity:.75;margin-left:1px}' +
+    '.gnb-btn.dw-lang-btn{min-height:36px;padding:0 10px;font-size:12px}' +
+    '.hbtn.dw-lang-btn{padding:0 8px;font-size:11.5px;line-height:1;min-width:0;gap:3px;flex:none}' +
+    '.dw-lang-menu{position:fixed;z-index:2147483000;min-width:172px;padding:6px;border-radius:14px;background:#ffffff;color:#111827;border:1px solid rgba(17,24,39,.12);box-shadow:0 18px 44px rgba(15,23,42,.22),0 4px 12px rgba(15,23,42,.10);display:flex;flex-direction:column;gap:2px;font-family:Pretendard,system-ui,-apple-system,"Segoe UI",sans-serif}' +
+    '.dw-lang-menu[hidden]{display:none!important}' +
+    '.dw-lang-menu button{display:flex;align-items:center;gap:8px;width:100%;min-height:42px;padding:0 12px;border:0;border-radius:10px;background:transparent;color:#111827;font-size:14px;font-weight:700;text-align:left;cursor:pointer;font-family:inherit}' +
+    '.dw-lang-menu button:hover{background:#eef5ff}' +
+    '.dw-lang-menu button[aria-checked="true"]{background:linear-gradient(135deg,#2563eb,#6d28d9);color:#ffffff}' +
+    '.dw-lang-menu button .dwl-check{margin-left:auto;font-size:12px;font-weight:900;opacity:.9}' +
+    'html[data-theme="dark"] .dw-lang-menu{background:#131c2e;color:#f4edd9;border-color:rgba(52,211,153,.32);box-shadow:0 18px 44px rgba(0,0,0,.55)}' +
+    'html[data-theme="dark"] .dw-lang-menu button{color:#f4edd9}' +
+    'html[data-theme="dark"] .dw-lang-menu button:hover{background:rgba(52,211,153,.14)}' +
+    'html[data-theme="dark"] .dw-lang-menu button[aria-checked="true"]{background:linear-gradient(135deg,#34d399,#10b981);color:#052e16}' +
+    '.dw-i18n-sum{border:1.5px solid rgba(37,99,235,.26);background:linear-gradient(135deg,#ffffff 40%,#eef5ff 100%);border-radius:16px;padding:14px 16px;margin-bottom:12px;box-shadow:0 10px 24px rgba(37,99,235,.08)}' +
+    'html[data-theme="dark"] .dw-i18n-sum{background:linear-gradient(135deg,#131c2e 40%,#10233a 100%);border-color:rgba(52,211,153,.34);box-shadow:0 10px 24px rgba(0,0,0,.35)}' +
+    '.dw-i18n-sum .dwis-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin-bottom:8px}' +
+    '.dw-i18n-sum .dwis-head b{font-family:Hahmlet,serif;font-size:15.5px;color:var(--ink)}' +
+    '.dw-i18n-sum .dwis-head span{font-size:11.5px;color:var(--muted);font-weight:600}' +
+    '.dw-i18n-sum ol{margin:0;padding-left:20px;display:grid;gap:6px;font-size:13px;line-height:1.55;color:var(--ink-2)}' +
+    '.dw-i18n-sum li{word-break:keep-all}' +
+    '.dw-i18n-sum li b{color:var(--ink);margin-right:3px}' +
+    '.dw-i18n-sum .dwis-gloss{margin-top:8px;padding-top:7px;border-top:1px dashed var(--line,rgba(100,116,139,.35));font-size:10.8px;line-height:1.5;color:var(--muted);word-break:keep-all}' +
+    '.dw-i18n-p2{margin:8px auto 10px;max-width:900px;padding:6px 12px;border-radius:999px;border:1px dashed var(--line,rgba(100,116,139,.4));background:var(--surface-2,rgba(148,163,184,.08));font-size:11.5px;font-weight:600;line-height:1.45;color:var(--muted,#54607a);text-align:center;word-break:keep-all}' +
+    '.dw-i18n-p2-global{margin:10px auto 0;max-width:760px}' +
+    '.panel > .dw-i18n-p2{margin:4px 0 10px;border-radius:12px}' +
+    '.dw-i18n-tile-sub{display:block;margin-top:1px;font-size:8.5px;font-weight:700;line-height:1.1;letter-spacing:-.02em;opacity:.82;font-family:Pretendard,system-ui,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}' +
+    '.pillar .p-tile{overflow:hidden}' +
+    'html[lang="en"] .dcp-title::after{content:" · Dongwol Lead Counselor"}' +
+    'html[lang="ja"] .dcp-title::after{content:" · 東月 代表カウンセラー"}' +
+    'html[lang="zh-CN"] .dcp-title::after{content:" · 东月首席咨询师"}' +
+    'html[lang="en"] .sec-fold[open]>summary .sf-pill::after{content:"Close ▴"}' +
+    'html[lang="en"] .sec-fold:not([open])>summary .sf-pill::after{content:"Open ▾"}' +
+    'html[lang="ja"] .sec-fold[open]>summary .sf-pill::after{content:"閉じる ▴"}' +
+    'html[lang="ja"] .sec-fold:not([open])>summary .sf-pill::after{content:"開く ▾"}' +
+    'html[lang="zh-CN"] .sec-fold[open]>summary .sf-pill::after{content:"收起 ▴"}' +
+    'html[lang="zh-CN"] .sec-fold:not([open])>summary .sf-pill::after{content:"展开 ▾"}' +
+    /* 모바일(≤720px) 홈페이지 GNB: 2줄 정리 — 1줄: 브랜드·언어·테마 / 2줄: 로그인·결제·공유 등 */
+    '@media(max-width:720px){' +
+      '.site-gnb .in{padding:8px 10px;gap:6px}' +
+      '.site-gnb .lg b{font-size:14.5px}' +
+      '.site-gnb .vm-toggle{display:none}' +
+      '.site-gnb .gnb-theme{order:2;width:30px;height:30px}' +
+      '.site-gnb .gnb-btn.dw-lang-btn{order:2;flex:0 0 auto;min-height:30px;padding:0 7px;font-size:11px}' +
+      '.site-gnb .gnb-btn{order:3;flex:1 1 calc(25% - 5px);min-width:0;min-height:30px;padding:0 4px;font-size:11px;justify-content:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
+      '.site-gnb #gnbLoginBtn,.site-gnb #gnbLogoutBtn{flex-grow:1.35}' +
+    '}' +
+    '@media(max-width:380px){' +
+      '.site-gnb .gnb-btn{padding:0 4px;font-size:10.5px}' +
+      '.site-gnb .gnb-btn.dw-lang-btn{font-size:10.5px;padding:0 6px}' +
+    '}';
+
+  function injectCSS() {
+    if (document.getElementById("dwI18nStyle")) return;
+    var st = document.createElement("style");
+    st.id = "dwI18nStyle";
+    st.textContent = CSS;
+    (document.head || document.documentElement).appendChild(st);
+  }
+
+  var btnEl = null, menuEl = null;
+  function btnLabel() {
+    return '🌐 ' + LANG_LABEL[lang] + ' <span class="dw-lang-caret" aria-hidden="true">▾</span>';
+  }
+  function updateButton() {
+    if (btnEl) {
+      btnEl.innerHTML = btnLabel();
+      btnEl.setAttribute("aria-label", L("Language: " + LANG_LABEL[lang], "言語：" + LANG_LABEL[lang], "语言：" + LANG_LABEL[lang]));
+      btnEl.title = L("Choose language", "言語を選択", "选择语言");
+    }
+    if (menuEl) {
+      var opts = menuEl.querySelectorAll("button[data-lang]");
+      for (var k = 0; k < opts.length; k++) opts[k].setAttribute("aria-checked", opts[k].getAttribute("data-lang") === lang ? "true" : "false");
+    }
+  }
+  function closeMenu() {
+    if (menuEl) menuEl.hidden = true;
+    if (btnEl) btnEl.setAttribute("aria-expanded", "false");
+  }
+  function openMenu() {
+    if (!menuEl || !btnEl) return;
+    var r = btnEl.getBoundingClientRect();
+    menuEl.hidden = false;
+    var mw = menuEl.offsetWidth || 180, mh = menuEl.offsetHeight || 190;
+    var left = Math.min(Math.max(8, r.right - mw), (window.innerWidth || document.documentElement.clientWidth) - mw - 8);
+    var top = r.bottom + 6;
+    if (top + mh > (window.innerHeight || 800) - 8) top = Math.max(8, r.top - mh - 6);
+    menuEl.style.left = left + "px";
+    menuEl.style.top = top + "px";
+    btnEl.setAttribute("aria-expanded", "true");
+  }
+  function toggleMenu() { if (menuEl && !menuEl.hidden) closeMenu(); else openMenu(); }
+
+  function buildButtonUI() {
+    if (document.getElementById("dwLangBtn")) { btnEl = document.getElementById("dwLangBtn"); return; }
+    var isMini = IS_MINI;
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.id = "dwLangBtn";
+    btn.className = isMini ? "hbtn dw-lang-btn" : "gnb-btn dw-lang-btn";
+    btn.setAttribute("aria-haspopup", "menu");
+    btn.setAttribute("aria-expanded", "false");
+    btn.setAttribute("aria-controls", "dwLangMenu");
+    btnEl = btn;
+    var placed = false;
+    if (!isMini) {
+      var acts = document.querySelector("#gnb .gnb-actions");
+      if (acts) {
+        var themeBtn = acts.querySelector("#gnbTheme");
+        acts.insertBefore(btn, themeBtn || acts.firstChild);
+        placed = true;
+      }
+    }
+    if (!placed) {
+      var hb = document.querySelector("#dwApp .hero-btns");
+      if (hb) {
+        var tb = hb.querySelector("#btnTheme");
+        hb.insertBefore(btn, tb || hb.firstChild);
+        placed = true;
+      }
+    }
+    if (!placed) {
+      var topbar = document.querySelector(".dw-mini-topbar");
+      if (topbar) { topbar.appendChild(btn); placed = true; }
+    }
+    if (!placed) return false;
+
+    var menu = document.createElement("div");
+    menu.id = "dwLangMenu";
+    menu.className = "dw-lang-menu";
+    menu.setAttribute("role", "menu");
+    menu.hidden = true;
+    var order = ["ko", "en", "ja", "zh"];
+    for (var k = 0; k < order.length; k++) {
+      var code = order[k];
+      var b = document.createElement("button");
+      b.type = "button";
+      b.setAttribute("role", "menuitemradio");
+      b.setAttribute("data-lang", code);
+      b.setAttribute("aria-checked", code === lang ? "true" : "false");
+      b.innerHTML = '<span aria-hidden="true">' + LANG_FLAG[code] + '</span><span>' + LANG_OPT_LABEL[code] + '</span><span class="dwl-check" aria-hidden="true"></span>';
+      menu.appendChild(b);
+    }
+    document.body.appendChild(menu);
+    menuEl = menu;
+
+    btn.addEventListener("click", function (ev) { ev.stopPropagation(); toggleMenu(); });
+    menu.addEventListener("click", function (ev) {
+      var t = ev.target;
+      while (t && t !== menu && !(t.getAttribute && t.getAttribute("data-lang"))) t = t.parentElement;
+      if (t && t !== menu) { setLang(t.getAttribute("data-lang")); closeMenu(); }
+    });
+    document.addEventListener("click", function (ev) {
+      if (!menuEl || menuEl.hidden) return;
+      if (ev.target === btnEl || (btnEl && btnEl.contains(ev.target))) return;
+      if (menuEl.contains(ev.target)) return;
+      closeMenu();
+    }, true);
+    document.addEventListener("keydown", function (ev) { if (ev.key === "Escape") closeMenu(); });
+    window.addEventListener("resize", function () { closeMenu(); });
+    window.addEventListener("scroll", function () { if (menuEl && !menuEl.hidden) closeMenu(); }, true);
+    updateButton();
+    return true;
+  }
+
+  /* =====================================================================
+     9) 언어 설정/초기화
+     ===================================================================== */
+  var TITLES = {
+    "동월 사주정리학 | 무료 만세력 · 사주 명식 · 궁합 · 오늘의 일진 · 4대 통변": {
+      en: "Dongwol Saju Jeongrihak | Free Birth Chart · Compatibility · Today's Fortune · 4-Lens Reading",
+      ja: "東月 四柱整理学 | 無料四柱推命・命式・相性・今日の運気・4大リーディング",
+      zh: "东月 四柱整理学 | 免费排盘 · 命盘 · 合婚 · 今日运势 · 四大解读"
+    },
+    "동월 사주정리학": {
+      en: "Dongwol Saju Jeongrihak",
+      ja: "東月 四柱整理学",
+      zh: "东月 四柱整理学"
+    }
+  };
+  function applyTitle() {
+    if (origTitle == null) origTitle = document.title;
+    if (lang === "ko") { document.title = origTitle; return; }
+    var t = TITLES[origTitle];
+    document.title = t ? (t[lang] || origTitle) : origTitle;
+  }
+
+  function readLang() {
+    try {
+      var v = IS_MINI ? window.sessionStorage.getItem(LS_KEY) : window.localStorage.getItem(LS_KEY);
+      if (LANGS.indexOf(v) >= 0) return v;
+    } catch (e) {}
+    // URL ?lang=en 지원(공유·테스트용)
+    try {
+      var mm = /[?&]lang=(ko|en|ja|zh)(?:&|$)/.exec(window.location.search || "");
+      if (mm) return mm[1];
+    } catch (e2) {}
+    return "ko";
+  }
+  function writeLang(l) {
+    try { (IS_MINI ? window.sessionStorage : window.localStorage).setItem(LS_KEY, l); } catch (e) {}
+  }
+
+  function setLang(next) {
+    if (LANGS.indexOf(next) < 0) next = "ko";
+    var prev = lang;
+    lang = next;
+    writeLang(lang);
+    document.documentElement.setAttribute("lang", HTML_LANG[lang]);
+    try { document.documentElement.setAttribute("data-dw-lang", lang); } catch (e0) {}
+    updateButton();
+    applyTitle();
+    if (lang === "ko") {
+      restoreKo();
+      return;
+    }
+    if (prev === "ko") {
+      if (!observer) observer = new MutationObserver(onMutations);
+    }
+    applyAll();
+  }
+
+  function init() {
+    injectCSS();
+    lang = readLang();
+    document.documentElement.setAttribute("lang", HTML_LANG[lang]);
+    try { document.documentElement.setAttribute("data-dw-lang", lang); } catch (e0) {}
+    origTitle = document.title;
+    var ok = buildButtonUI();
+    if (!ok) { setTimeout(function () { buildButtonUI(); updateButton(); }, 300); }
+    if (lang !== "ko") {
+      if (!observer) observer = new MutationObserver(onMutations);
+      applyAll();
+    }
+  }
+
+  /* 공개 API (테스트·디버깅용) */
+  window.DWI18n = {
+    langs: LANGS.slice(),
+    dict: D,
+    dictSize: RAW.length,
+    patterns: PAT.length,
+    getLang: function () { return lang; },
+    setLang: setLang,
+    t: function (ko) { var d = D[ko]; return d ? pick(d) : (lang === "ko" ? ko : null); },
+    refresh: function () { if (lang !== "ko") applyAll(); }
+  };
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
+
+</script>
+<script>
 (function () {
   // 4대 통변 카드 렌더 (앱과 같은 FRAMES 데이터)
   var fg = document.getElementById("frameGrid");
