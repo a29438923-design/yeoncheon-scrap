@@ -1491,9 +1491,18 @@ html.view-mobile .hs-grid{grid-template-columns:repeat(auto-fill,minmax(140px,1f
 .dw-ppt-btn .dw-pdf-lb{min-width:0;overflow:hidden;text-overflow:ellipsis}
 .dw-pdf-subbar .dw-ppt-btn{background:linear-gradient(135deg,#1d2a45,#101a2e);color:#f6efd9}
 @media(max-width:380px){.dw-ppt-btn{min-height:34px;padding:0 10px;font-size:11.5px}}
-@media(max-width:340px){.dw-pdf-bar{gap:4px}.dw-pdf-bar .dw-pdf-btn,.dw-pdf-bar .dw-ppt-btn{padding:0 9px;font-size:11px}}
+.dw-sum-btn{display:inline-flex;align-items:center;gap:5px;min-height:36px;max-width:100%;padding:0 13px;border-radius:999px;border:1px solid var(--gold-2);background:linear-gradient(135deg,#f8efd8,#e7d3a0);color:#1a2338;font-family:inherit;font-weight:800;font-size:12.5px;letter-spacing:-.01em;line-height:1.1;cursor:pointer;white-space:nowrap;box-shadow:var(--shadow-sm);transition:transform .1s ease,filter .15s ease;-webkit-tap-highlight-color:transparent}
+.dw-sum-btn:hover{filter:brightness(1.04)}
+.dw-sum-btn:active{transform:scale(.96)}
+.dw-sum-btn:focus-visible{outline:2px solid var(--gold-2);outline-offset:2px}
+.dw-sum-btn .dw-pdf-ico{font-size:14px;line-height:1;flex:none}
+.dw-sum-btn .dw-pdf-lb{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.dw-pdf-subbar .dw-sum-btn{background:linear-gradient(135deg,#f8efd8,#e7d3a0);color:#1a2338}
+@media(max-width:380px){.dw-sum-btn{min-height:34px;padding:0 10px;font-size:11.5px}}
+@media(max-width:340px){.dw-pdf-bar{gap:4px}.dw-pdf-bar .dw-pdf-btn,.dw-pdf-bar .dw-ppt-btn,.dw-pdf-bar .dw-sum-btn{padding:0 9px;font-size:11px}}
 @media print{.dw-pdf-bar,.dw-pdf-subbar{display:none!important}}
 @media print{.dw-ppt-btn{display:none!important}}
+@media print{.dw-sum-btn{display:none!important}}
 
 /* ============================================================
    명식 상세 해설 4종 — 초심층 개인맞춤 상담 엔진 (.exd-*)
@@ -15837,7 +15846,7 @@ window.DW_HANJA_CURATED_N=450;
      ============================================================ */
   function chrome(s, info, o) {
     o = o || {};
-    var tag = o.tag || ("동월 명리사주풀이  ·  " + info.tabTitle + " 리포트");
+    var tag = o.tag || ("동월 명리사주풀이  ·  " + info.tabTitle + (info.summary ? " 요약 리포트" : " 리포트"));
     var title = clean(o.title || info.tabTitle);
     label(s, tag, M, 0.24, 7.6, 0.20, { size: 8.2, bold: true, color: COL.teal, name: "HdrTag" });
     var titleText = title.length > 46 ? title.slice(0, 45) + "…" : title;
@@ -15849,7 +15858,7 @@ window.DW_HANJA_CURATED_N=450;
     rectLine(s, M + 0.9, HDR_RULE_Y + 0.011, CW - 0.9, 0.008, COL.line, "HdrRule");
     /* 푸터 */
     rectLine(s, M, FTR_RULE_Y, CW, 0.008, COL.line, "FtrRule");
-    label(s, "동월 명리사주풀이  ·  " + info.tabTitle + " 공식 결과 보고서", M, FTR_TXT_Y, 3.0, 0.26, { size: 8, color: COL.muted, name: "FtrLeft" });
+    label(s, "동월 명리사주풀이  ·  " + info.tabTitle + (info.summary ? " 공식 요약 보고서" : " 공식 결과 보고서"), M, FTR_TXT_Y, 3.0, 0.26, { size: 8, color: COL.muted, name: "FtrLeft" });
     label(s, "전통 명리 규칙에 기반한 참고·학습용 보고서", M + 3.15, FTR_TXT_Y, 5.5, 0.26, { size: 8, color: COL.muted, align: "c", name: "FtrMid" });
     label(s, o.pageTag || "", W_IN - M - 2.0, FTR_TXT_Y, 2.0, 0.26, { size: 8.4, bold: true, color: COL.ink2, align: "r", name: "FtrPage" });
   }
@@ -15875,9 +15884,9 @@ window.DW_HANJA_CURATED_N=450;
     label(s, "東月", 9.95, 2.65, 1.75, 1.75, { size: 26, bold: true, color: "D6CFC0", align: "c", name: "CoverOrbT" });
 
     /* 타이틀 */
-    label(s, "OFFICIAL REPORT  ·  결과 보고서", M, 2.12, 8.2, 0.24, { size: 9.6, bold: true, color: COL.teal, name: "CoverEyebrow" });
+    label(s, info.summary ? "SUMMARY REPORT  ·  핵심 요약 보고서" : "OFFICIAL REPORT  ·  결과 보고서", M, 2.12, 8.2, 0.24, { size: 9.6, bold: true, color: COL.teal, name: "CoverEyebrow" });
     placeText(s, { x: M, y: 2.42, w: 8.4, h: 1.05, anchor: "t", name: "CoverTitle", minSize: 24,
-      paras: [P(info.tabTitle + " 결과 보고서", 38, { bold: true, color: COL.ink, lh: 1.14 })] });
+      paras: [P(info.tabTitle + (info.summary ? " 요약 보고서" : " 결과 보고서"), 38, { bold: true, color: COL.ink, lh: 1.14 })] });
     placeText(s, { x: M, y: 3.50, w: 8.3, h: 0.58, anchor: "t", name: "CoverSub", minSize: 9,
       paras: [P(info.sub || "", 12.5, { color: COL.muted, lh: 1.32 })] });
     rectLine(s, M, 4.22, 1.5, 0.035, COL.goldL, "CoverRule");
@@ -15888,7 +15897,7 @@ window.DW_HANJA_CURATED_N=450;
     var rows = [
       ["의뢰인", who],
       ["기준일", "출력 일시 " + info.now.label + " (KST)"],
-      ["리포트", info.tabTitle + "  ·  " + (info.sub || "결과 보고서")]
+      ["리포트", info.tabTitle + "  ·  " + (info.summary ? "핵심 요약 (3~5장)" : (info.sub || "결과 보고서"))]
     ];
     var my = 4.50, rh = 0.46;
     for (var i = 0; i < rows.length; i++) {
@@ -15901,7 +15910,7 @@ window.DW_HANJA_CURATED_N=450;
 
     /* 하단 */
     rectLine(s, M, 6.72, CW, 0.008, COL.line, "CoverFootLine");
-    label(s, "동월 명리사주풀이 공식 결과 보고서", M, 6.82, 5.4, 0.26, { size: 8.8, bold: true, color: COL.ink2, name: "CoverFoot" });
+    label(s, "동월 명리사주풀이 공식 " + (info.summary ? "요약 보고서" : "결과 보고서"), M, 6.82, 5.4, 0.26, { size: 8.8, bold: true, color: COL.ink2, name: "CoverFoot" });
     label(s, SITE, W_IN - M - 6.0, 6.82, 6.0, 0.26, { size: 8.2, color: COL.muted, align: "r", name: "CoverUrl" });
     label(s, pageTag || "", W_IN - M - 0.8, 0.24, 0.8, 0.22, { size: 8.2, color: COL.muted, align: "r", name: "CoverPage" });
     return s;
@@ -17749,6 +17758,1187 @@ window.DW_HANJA_CURATED_N=450;
     return issues;
   }
 
+
+  /* ============================================================
+     12-b) 📑 요약 PPT (SUMMARY · 3~5장) — 핵심만 선별한 압축 보고서
+     · 전체 보고서(v2.0)와 같은 밝은 보고서 디자인·레이아웃 엔진을 100% 재사용한다.
+     · 표지 1 + (히어로 1 + 핵심 요약 카드 1~2) + 엔딩 1 → 3~5장, 절대 6장을 넘기지 않는다.
+     · 게이트 우회 없음(auth-gate는 호출 전에 차단).
+     ============================================================ */
+  var TOAST_SUM = "요약 PPT(.pptx) 파일을 만들었어요! 핵심만 3~5장으로 정리했어요.";
+  var SUM_TONE = { teal: COL.teal, gold: COL.goldL, red: COL.red, navy: COL.navy, slate: COL.slate };
+
+  /* 문장 단위 자르기 — 소수점(30.8%)·날짜(2023.2월)의 마침표는 문장 끝으로 보지 않는다 */
+  function firstSentence(s, maxLen) {
+    s = clean(s || "");
+    if (!s) return "";
+    var m = s.match(/^[\s\S]{2,260}?(?:다\.|요\.|니다\.|!|\?|\.)(?=\s|$)/);
+    var out = m ? m[0] : s;
+    if (maxLen && out.length > maxLen) {
+      out = out.slice(0, maxLen - 1);
+      var sp = out.lastIndexOf(" ");
+      if (sp > maxLen * 0.6) out = out.slice(0, sp);
+      out = clean(out) + "…";
+    }
+    return clean(out);
+  }
+
+  /* ---------- 공용 요약 카드 스택 슬라이드 ---------- */
+  function sumStackSlide(info, pageTag, cfg) {
+    cfg = cfg || {};
+    var s = new Slide(COL.bg);
+    chrome(s, info, { title: cfg.title || (info.tabTitle + " 핵심 요약"), pageTag: pageTag });
+    var y = 1.15, bot = 6.80;
+    if (cfg.lead) {
+      var lp = [P(cfg.lead, 9.8, { color: COL.ink2, lh: 1.4 })];
+      var lh = measureParas(lp, CW) + 0.02;
+      placeText(s, { x: M, y: y, w: CW, h: lh, anchor: "t", name: "SumLead", minSize: 7.6, paras: lp });
+      y += lh + 0.10;
+    }
+    var rows = (cfg.rows || []).filter(function (r) { return r && (r.text || r.lead || r.sub); }).slice(0, cfg.maxRows || 6);
+    if (!rows.length) return s;
+    var avail = bot - y;
+    var gap = cfg.gap == null ? 0.09 : cfg.gap;
+    var padX = 0.20, padY = 0.06, ind = 0.30;
+    var textX = M + ind, textW = CW - ind - padX;
+    var minS = cfg.minSize || 8.0, maxS = cfg.maxSize || 11.8;
+    function build(sz) {
+      var out = [], tot2 = 0;
+      for (var i = 0; i < rows.length; i++) {
+        var r = rows[i];
+        var runs = [];
+        if (r.lead) runs.push(RUN(r.lead + (r.text ? "  " : ""), sz, { bold: true, color: r.leadColor || COL.teal }));
+        if (r.text) runs.push(RUN(r.text, sz, { color: COL.ink }));
+        var paras = [P(runs, sz, { lh: 1.42 })];
+        if (r.sub) paras.push(P(r.sub, Math.max(7.8, Math.round((sz - 1.4) * 10) / 10), { color: COL.muted, lh: 1.36, spB: 2.5 }));
+        var need = measureParas(paras, textW);
+        var h = Math.max(0.44, need + padY * 2);
+        out.push({ r: r, paras: paras, h: h });
+        tot2 += h + (i ? gap : 0);
+      }
+      return { built: out, tot: tot2 };
+    }
+    var size = cfg.size || 10.2;
+    var cur = build(size), guard = 0;
+    while (cur.tot > avail && size > minS && guard++ < 40) {
+      size = Math.max(minS, Math.round((size - 0.3) * 10) / 10);
+      cur = build(size);
+    }
+    /* 내용이 짧아 여백이 크면 글자를 키워 가독성과 채움을 살린다 */
+    guard = 0;
+    while (cur.tot < avail * 0.80 && size < maxS && guard++ < 20) {
+      var nxt = Math.round((size + 0.4) * 10) / 10;
+      var trial = build(nxt);
+      if (trial.tot > avail * 0.92) break;
+      size = nxt; cur = trial;
+    }
+    var built = cur.built, tot = cur.tot;
+    while (built.length > 1 && tot > avail + 0.001) {
+      built.pop(); tot = 0;
+      for (var b0 = 0; b0 < built.length; b0++) tot += built[b0].h + (b0 ? gap : 0);
+    }
+    var n = built.length;
+    var extra = Math.max(0, avail - tot);
+    var add = Math.min(0.72, extra / n);
+    if (add < 0.04) add = 0;
+    var yy = y;
+    for (var k = 0; k < n; k++) {
+      var b = built[k];
+      var hh = b.h + add;
+      if (yy + hh > bot - 0.001) hh = Math.max(0.3, bot - yy);
+      var tone = SUM_TONE[b.r.tone || "teal"] || COL.teal;
+      card(s, M, yy, CW, hh, { name: "SumRow" });
+      rect(s, { x: M + 0.10, y: yy + 0.09, w: 0.055, h: Math.max(0.1, hh - 0.18), fill: tone, name: "SumRowBar" });
+      placeText(s, { x: textX, y: yy + padY, w: textW, h: hh - padY * 2, anchor: "ctr", name: "SumRowText", minSize: 7.0, paras: b.paras });
+      yy += hh + gap;
+    }
+    return s;
+  }
+
+  /* ---------- 공용 요약 셀(그리드) 슬라이드 ---------- */
+  function sumCellsSlide(info, pageTag, cfg) {
+    cfg = cfg || {};
+    var s = new Slide(COL.bg);
+    chrome(s, info, { title: cfg.title || (info.tabTitle + " 핵심 요약"), pageTag: pageTag });
+    var y = 1.15, bot = 6.80;
+    if (cfg.lead) {
+      var lp = [P(cfg.lead, 9.8, { color: COL.ink2, lh: 1.4 })];
+      var lh = measureParas(lp, CW) + 0.02;
+      placeText(s, { x: M, y: y, w: CW, h: lh, anchor: "t", name: "SumLead", minSize: 7.6, paras: lp });
+      y += lh + 0.10;
+    }
+    var cells = (cfg.cells || []).slice(0, 12);
+    if (!cells.length) return s;
+    var cols = Math.max(1, Math.min(cfg.cols || cells.length, cells.length));
+    var gap = cfg.gap == null ? 0.14 : cfg.gap;
+    var cw = (CW - (cols - 1) * gap) / cols;
+    var nrows = Math.ceil(cells.length / cols);
+    var footH = cfg.foot ? 0.36 : 0;
+    var avail = bot - y - footH;
+    var size = cfg.size || 9.2, minS = cfg.minSize || 7.4;
+    var padX = 0.14, padY = 0.10, headH = 0.42;
+    var maxS = cfg.maxSize || 11.4;
+    function build(sz) {
+      var bd = [], rh2 = [], tt3 = 0;
+      for (var r0 = 0; r0 < nrows; r0++) rh2.push(headH + padY * 2 + 0.2);
+      for (var i = 0; i < cells.length; i++) {
+        var c = cells[i];
+        var w = cw - padX * 2;
+        var tp = [];
+        if (c.sub) tp.push(P(c.sub, Math.max(7.6, Math.round((sz - 0.4) * 10) / 10), { bold: true, color: COL.teal, lh: 1.32 }));
+        if (c.text) tp.push(P(c.text, sz, { color: COL.ink, lh: 1.4, spB: c.sub ? 2 : 0 }));
+        var need = measureParas(tp, w);
+        var hh = padY + headH + need + padY;
+        bd.push({ c: c, tp: tp, h: hh });
+        var r2 = Math.floor(i / cols);
+        if (hh > rh2[r2]) rh2[r2] = hh;
+      }
+      for (var r3 = 0; r3 < nrows; r3++) tt3 += rh2[r3] + (r3 ? gap : 0);
+      return { built: bd, rowH: rh2, tot: tt3 };
+    }
+    var cur = build(size), guard = 0;
+    while (cur.tot > avail && size > minS && guard++ < 40) {
+      size = Math.max(minS, Math.round((size - 0.3) * 10) / 10);
+      cur = build(size);
+    }
+    guard = 0;
+    while (cur.tot < avail * 0.80 && size < maxS && guard++ < 20) {
+      var nxt = Math.round((size + 0.4) * 10) / 10;
+      var trial = build(nxt);
+      if (trial.tot > avail * 0.93) break;
+      size = nxt; cur = trial;
+    }
+    var built = cur.built, rowH = cur.rowH, tot = cur.tot;
+    while (nrows > 1 && tot > avail + 0.001) {
+      nrows--; rowH.pop(); tot = 0;
+      for (var r4 = 0; r4 < nrows; r4++) tot += rowH[r4] + (r4 ? gap : 0);
+    }
+    var ry = y;
+    for (var r = 0; r < nrows; r++) {
+      var rh = Math.min(rowH[r] + Math.max(0, Math.min(0.42, (avail - tot) / nrows)), bot - ry);
+      for (var c2 = r * cols; c2 < cells.length && c2 < (r + 1) * cols; c2++) {
+        var b = built[c2], cc = b.c;
+        var x = M + (c2 % cols) * (cw + gap);
+        card(s, x, ry, cw, rh, { name: "SumCell" });
+        placeText(s, { x: x + padX, y: ry + 0.05, w: cw - padX * 2, h: headH - 0.02, anchor: "ctr", name: "SumCellH", minSize: 10,
+          paras: [P(cc.h, cc.hSize || 17, { bold: true, color: cc.color || COL.ink, lh: 1.12 })] });
+        placeText(s, { x: x + padX, y: ry + padY + headH, w: cw - padX * 2, h: Math.max(0.2, rh - padY * 2 - headH), anchor: "t", name: "SumCellT", minSize: 6.8, paras: b.tp });
+      }
+      ry += rh + gap;
+    }
+    if (cfg.foot) placeText(s, { x: M, y: bot - 0.30, w: CW, h: 0.28, anchor: "ctr", name: "SumFoot", minSize: 7, paras: [P(cfg.foot, 8.6, { color: COL.muted, lh: 1.3 })] });
+    return s;
+  }
+
+  function sumEmptySlide(info, tag, title) {
+    var s = new Slide(COL.bg);
+    chrome(s, info, { title: title || (info.tabTitle + " 핵심 요약"), pageTag: tag });
+    placeText(s, { x: M, y: 1.6, w: CW, h: 0.5, anchor: "t", name: "SumEmpty", minSize: 9,
+      paras: [P("요약할 내용이 아직 없습니다. 먼저 해당 탭에서 조회·입력을 마쳐 주세요.", 12, { color: COL.muted, lh: 1.4 })] });
+    return s;
+  }
+
+  /* ============================================================
+     12-c) 탭별 요약 데이터 추출
+     ============================================================ */
+  /* ---- 만세력 ---- */
+  function sumChartData(root) {
+    var d = chartData(root);
+    if (!d) return null;
+    var jc = findCard(root, "조후");
+    d.gdesc = jc ? qa(jc, ".gdesc").map(function (x) { return tt(x); }) : [];
+    d.rcs = {};
+    qa(root, ".rcard[data-rkey]").forEach(function (rc) {
+      var key = rc.getAttribute("data-rkey");
+      if (!key) return;
+      var items = qa(rc, ".ritem").map(function (it) {
+        var rt = q1(it, ".rt");
+        var lab = rt ? stripEmoji(clean(rt.textContent)).replace(/^(해석|참고)\s*/, "") : "";
+        return { t: lab, p: tt(it, "p") };
+      });
+      d.rcs[key] = { style: tt(rc, ".rstyle"), items: items };
+    });
+    /* 기둥 순서 정리: DOM은 時·日·月·年 순서 → 년·월·일·시 로 재배열 */
+    var by = {};
+    d.pillars.forEach(function (p) {
+      var pos = String(p.pos || "");
+      var k = /年/.test(pos) ? "년" : /月/.test(pos) ? "월" : /日/.test(pos) || p.isDay ? "일" : "시";
+      if (!by[k]) by[k] = p;
+    });
+    d.pb = by;
+    d.porder = ["년", "월", "일", "시"].filter(function (k) { return !!by[k]; });
+    return d;
+  }
+  function sumFrameItems(d, key) {
+    var rc = d.rcs && d.rcs[key];
+    return (rc && rc.items) || [];
+  }
+  function sumPickPic(d) {
+    /* 지지 본기 십신·천간 구조를 한 줄로: 천간 戊(정재)·丁(식신)·戊(정재) / 지지 午(식신)·巳(상관)·酉(편관)·寅(겁재) */
+    var up = [], dn = [], st = [];
+    d.porder.forEach(function (k) {
+      var p = d.pb[k];
+      if (k !== "일") up.push(p.up + "(" + p.tgUp + ")");
+      dn.push(p.dn + "(" + p.tgDn + ")");
+      st.push(p.stage);
+    });
+    return { chun: up.join("·"), ji: dn.join("·"), stage: st.join("·") };
+  }
+  function sumChartFrameRows(d) {
+    var pk = sumPickPic(d);
+    var day = d.pb["일"] || {};
+    var jch = (d.jo && d.jo.chips) || [];
+    var gk = jch.filter(function (x) { return /^격국/.test(x); })[0] || "";
+    var sc = jch.filter(function (x) { return /^사령/.test(x); })[0] || "";
+    gk = clean(gk.replace(/^격국\s*[·:]\s*/, ""));
+    sc = clean(sc.replace(/^사령\s+/, ""));
+    var kwList = ["식상생재", "식신제살", "상관견관", "관인상생", "재관쌍미", "양인합살", "관살혼잡", "식상과다", "재다신약", "무인"];
+    var cl = sumFrameItems(d, "classic");
+    var clTxt = cl.map(function (x) { return x.p; }).join(" ");
+    var sheng = kwList.filter(function (k) { return clTxt.indexOf(k) >= 0; });
+    var row1 = "일간 " + (day.up || "-") + " — 천간 " + (pk.chun || "-") + " / 지지 " + (pk.ji || "-") + " · 12운성 " + (pk.stage || "-");
+    var row2 = "격국 " + (gk || "-") + (sc ? " · 사령 " + sc : "") + (sheng.length ? " · 십성 흐름 " + sheng.join("·") : "") + (cl[2] ? " · " + firstSentence(cl[2].p, 70) : "");
+    var hp = sumFrameItems(d, "human");
+    var row3 = hp[0] ? firstSentence(hp[0].p, 120) : "";
+    var fp = sumFrameItems(d, "flow");
+    var shi = d.pb["시"] || {};
+    var hab = (d.rels || []).filter(function (x) { return /합/.test(x); }).join(" · ");
+    var row4 = "시주 " + (shi.up || "") + (shi.dn || "") + "(" + (shi.tgUp || "") + "·" + (shi.stage || "") + ")" + (hab ? " · " + hab : "") + (fp[2] ? " · " + firstSentence(fp[2].p, 80) : "");
+    return [
+      { lead: "01 구조·논리", text: row1, tone: "teal" },
+      { lead: "02 정통·십성궁합", text: row2, tone: "teal" },
+      { lead: "03 인문·실천 경영", text: row3, tone: "gold" },
+      { lead: "04 실전·시주·대운", text: row4, tone: "teal" }
+    ];
+  }
+  function sumChartFrameSlide(info, tag, d) {
+    return sumStackSlide(info, tag, {
+      title: "동월 4대 통변 — 핵심 요약 4줄",
+      lead: "같은 명식을 네 각도에서 읽은 동월 4대 통변의 핵심만 한 줄씩 추렸습니다.",
+      rows: sumChartFrameRows(d), size: 10.0
+    });
+  }
+  function sumChartGaugeRows(d) {
+    var hp = sumFrameItems(d, "human");
+    var weak = "";
+    var prac = "";
+    if (hp[1]) {
+      var m = hp[1].p.match(/오행은\s*([^예]{1,5})예요/);
+      weak = m ? clean(m[1]) : "";
+      var idx = hp[1].p.indexOf("채워 주시면 됩니다:");
+      if (idx >= 0) prac = firstSentence(hp[1].p.slice(idx + "채워 주시면 됩니다:".length), 110);
+    }
+    var jch = (d.jo && d.jo.chips) || [];
+    var gk = jch.filter(function (x) { return /^격국/.test(x); })[0] || "";
+    var sc = jch.filter(function (x) { return /^사령/.test(x); })[0] || "";
+    var extra = jch.filter(function (x) { return /입하|절입/.test(x); })[0] || "";
+    var gkLine = [clean(gk.replace(/^격국\s*[·:]\s*/, "")), clean(sc.replace(/^사령\s+/, "")), extra].filter(Boolean).join(" · ");
+    var joLine = "";
+    if (d.jo && d.jo[0]) joLine += d.jo[0].main + " (" + d.jo[0].sub + ")";
+    if (d.jo && d.jo[1]) joLine += (joLine ? " / " : "") + d.jo[1].main + " (" + d.jo[1].sub + ")";
+    if (d.gdesc && d.gdesc[0]) joLine += " — " + firstSentence(d.gdesc[0], 80);
+    var weakCnt = (d.oh || []).filter(function (o) { return clean(o.cnt) === "0"; }).map(function (o) { return o.el; }).join("·");
+    var row4 = (weak ? "부족 오행 " + weak : "부족 오행") + (weakCnt ? " (" + weakCnt + " 0개)" : "") + (prac ? " — " + prac : "");
+    return [
+      { lead: "일간 · 일지", text: d.dayline || "-", tone: "teal" },
+      { lead: "격국 · 사령", text: gkLine || "-", tone: "gold" },
+      { lead: "조후 · 신강약", text: joLine || "-", tone: "teal" },
+      { lead: "부족 오행 보완", text: row4, tone: "gold" }
+    ];
+  }
+  function sumChartGaugeSlide(info, tag, d) {
+    return sumStackSlide(info, tag, {
+      title: "일간 · 격국 · 조후 · 부족 오행 — 한눈에",
+      lead: "명식을 읽는 네 가지 기준과, 오늘부터 실천할 보완 습관입니다.",
+      rows: sumChartGaugeRows(d), size: 10.0
+    });
+  }
+
+  /* ---- 궁합 ---- */
+  function sumCompatData(root) {
+    var sc = q1(root, ".cp-score");
+    if (!sc) return null;
+    var persons = qa(root, ".cp-vs .cp-person").map(function (p) {
+      return { role: tt(p, ".cp-role"), name: tt(p, "b"), meta: tt(p, ".cp-meta"), four: tt(p, ".cp-four"),
+        gz: qa(p, ".cp-gz span").map(function (x) { return stripEmoji(clean(x.textContent)); }).join("") };
+    });
+    if (!persons.length) return null;
+    var rawEl = q1(sc, ".dw-raw-score");
+    var raw = rawEl ? stripEmoji(clean(rawEl.textContent)) : "";
+    var bEl = q1(sc, ".cps-body b");
+    var grade = bEl ? stripEmoji(clean(bEl.textContent)) : "";
+    if (raw) grade = clean(grade.replace(raw, ""));
+    var d = {
+      num: stripEmoji(tt(sc, ".cps-num")).replace(/점$/, ""), grade: grade, raw: raw, sub: tt(sc, ".cps-sub"), persons: persons,
+      gauges: qa(root, ".cpd-gauges .cpd-gauge").map(function (g) {
+        var bar = q1(g, ".cpd-g-track span");
+        var st = bar ? (bar.getAttribute("style") || "") : "";
+        var m = st.match(/width\s*:\s*([\d.]+)%/);
+        return { label: stripEmoji(tt(g, ".cpd-g-hd span")), val: tt(g, ".cpd-g-hd b"), pct: m ? parseFloat(m[1]) : 0 };
+      }),
+      panels: [], hero: null, rels: [], script: null, donts: []
+    };
+    qa(root, ".cp-panel").slice(0, 3).forEach(function (p) {
+      var no = tt(p, ".cpt-no");
+      var h3 = q1(p, "h3");
+      var title = h3 ? stripEmoji(clean(h3.textContent)) : "";
+      if (no) title = clean(title.replace(no, ""));
+      d.panels.push({ no: no, title: title, big: tt(p, ".cp-big"), label: tt(p, ".cp-big-label") || tt(p, ".cp-rel b"), note: tt(p, ".cp-note") || tt(p, ".cp-rel span") });
+    });
+    var ht = q1(root, ".cpd-hero-top");
+    if (ht) d.hero = { title: tt(ht, ".cpd-hero-title"), sub: tt(ht, ".cpd-hero-sub"), chips: qa(ht, ".cpd-chip").map(function (c) { return stripEmoji(clean(c.textContent)); }) };
+    var relKw = { love: "끌림", marry: "배우자궁", biz: "시너지", friend: "오래 가는" };
+    qa(root, "details.cpd-rel").forEach(function (dt) {
+      var cls = String(dt.getAttribute("class") || "");
+      var key = /cpd-rel-love/.test(cls) ? "love" : /cpd-rel-marry/.test(cls) ? "marry" : /cpd-rel-biz/.test(cls) ? "biz" : /cpd-rel-friend/.test(cls) ? "friend" : "";
+      var title = tt(dt, ".cpd-rel-tt b"), deg = tt(dt, ".cpd-rel-key");
+      var line = "", kw = relKw[key] || "";
+      var subs = qa(dt, ".cpd-sub");
+      for (var i = 0; i < subs.length; i++) {
+        var h = tt(subs[i], ".cpd-sub-h");
+        if (kw && h.indexOf(kw) >= 0) {
+          var pp = q1(subs[i], ".cpd-p");
+          if (pp) { line = firstSentence(tt(subs[i], ".cpd-p"), 120); break; }
+        }
+      }
+      if (!line && subs.length) { var p0 = q1(subs[0], ".cpd-p"); if (p0) line = firstSentence(tt(subs[0], ".cpd-p"), 120); }
+      if (title) d.rels.push({ key: key, title: title, deg: deg, line: line });
+    });
+    var scr = q1(root, ".cpd-script");
+    if (scr) d.script = { hd: tt(scr, ".cpd-sc-hd"), bg: tt(scr, ".cpd-sc-bg"), bad: tt(scr, ".cpd-sc-row.bad q"), good: tt(scr, ".cpd-sc-row.good q"), why: tt(scr, ".cpd-sc-why") };
+    qa(root, ".cpd-dont li").slice(0, 3).forEach(function (li) {
+      var b = tt(li, "b");
+      var sp = q1(li, "span");
+      var st = sp ? stripEmoji(clean(sp.textContent)) : "";
+      if (b) d.donts.push({ b: b, s: st });
+    });
+    return d;
+  }
+  function sumCompatHero(d, info, tag) {
+    var s = new Slide(COL.bg);
+    chrome(s, info, { title: "궁합 · 두 사람 케미 핵심", pageTag: tag });
+
+    /* ① 점수 박스 (rawScore · 곡선 보정 병기) */
+    var sx = M, sy = 1.15, sw = 2.78, sh = 2.25;
+    rect(s, { x: sx, y: sy, w: sw, h: sh, prst: "roundRect", adj: 0.055, fill: COL.teal, name: "ScoreBox" });
+    label(s, d.num || "-", sx + 0.1, sy + 0.12, sw - 0.2, 0.74, { size: 46, bold: true, color: COL.white, align: "c", lh: 1.02 });
+    label(s, "점 / 100", sx + 0.1, sy + 0.88, sw - 0.2, 0.24, { size: 9.6, color: "D5F0EA", align: "c" });
+    placeText(s, { x: sx + 0.1, y: sy + 1.14, w: sw - 0.2, h: 0.30, anchor: "ctr", name: "ScoreGrade", minSize: 7.6,
+      paras: [P(d.grade, 11.6, { bold: true, color: COL.white, align: "c", lh: 1.18 })] });
+    placeText(s, { x: sx + 0.1, y: sy + 1.46, w: sw - 0.2, h: 0.24, anchor: "ctr", name: "ScoreRaw", minSize: 6.8,
+      paras: [P(d.raw, 8.8, { color: "CFF0EA", align: "c", lh: 1.2 })] });
+    placeText(s, { x: sx + 0.14, y: sy + 1.74, w: sw - 0.28, h: 0.44, anchor: "t", name: "ScoreSub", minSize: 6.4,
+      paras: [P(d.sub, 7.6, { color: "D5F0EA", align: "c", lh: 1.26 })] });
+
+    /* ② 네 가지 온도 게이지 */
+    var gx = M + sw + 0.13, gw = W_IN - M - gx, gy = 1.15, gh = 2.25;
+    card(s, gx, gy, gw, gh, { name: "GaugeCard" });
+    var n = Math.min(4, d.gauges.length);
+    var padG = 0.14, gg = 0.10;
+    var tw = n ? (gw - padG * 2 - (n - 1) * gg) / n : 0, th = gh - padG * 2;
+    for (var i = 0; i < n; i++) {
+      var g = d.gauges[i], tx = gx + padG + i * (tw + gg), ty = gy + padG;
+      card(s, tx, ty, tw, th, { fill: COL.soft2, line: COL.line, name: "GaugeTile" });
+      label(s, g.label, tx + 0.12, ty + 0.12, tw - 0.24, 0.24, { size: 9, bold: true, color: COL.teal });
+      label(s, g.val, tx + 0.12, ty + 0.44, tw - 0.24, 0.56, { size: 26, bold: true, color: COL.goldD, lh: 1.05 });
+      var pct = Math.max(0, Math.min(100, g.pct || 0));
+      rect(s, { x: tx + 0.12, y: ty + th - 0.44, w: tw - 0.24, h: 0.12, prst: "roundRect", adj: 0.5, fill: COL.soft, name: "GaugeTrack" });
+      rect(s, { x: tx + 0.12, y: ty + th - 0.44, w: Math.max(0.04, (tw - 0.24) * pct / 100), h: 0.12, prst: "roundRect", adj: 0.5, fill: COL.teal, name: "GaugeFill" });
+      label(s, pct + " / 100", tx + 0.12, ty + th - 0.28, tw - 0.24, 0.20, { size: 7.4, color: COL.muted });
+    }
+
+    /* ③ 일간 · 일지 관계 핵심 2카드 */
+    var by = 3.52, bh = 1.50;
+    var bw = (CW - 0.13) / 2;
+    for (var p = 0; p < 2 && p < d.panels.length; p++) {
+      var pn = d.panels[p], bx = M + p * (bw + 0.13);
+      card(s, bx, by, bw, bh, { name: "RelPanel" });
+      label(s, (pn.no ? pn.no + " " : "") + pn.title, bx + 0.16, by + 0.07, bw - 0.32, 0.22, { size: 8.4, bold: true, color: COL.teal });
+      placeText(s, { x: bx + 0.16, y: by + 0.30, w: bw - 0.32, h: 0.34, anchor: "t", name: "RelBig", minSize: 9,
+        paras: [P(pn.big, 15.5, { bold: true, color: COL.ink, lh: 1.16 })] });
+      placeText(s, { x: bx + 0.16, y: by + 0.66, w: bw - 0.32, h: 0.24, anchor: "ctr", name: "RelLabel", minSize: 7.6,
+        paras: [P(pn.label, 10.2, { bold: true, color: COL.goldD, lh: 1.2 })] });
+      placeText(s, { x: bx + 0.16, y: by + 0.94, w: bw - 0.32, h: 0.48, anchor: "t", name: "RelNote", minSize: 7,
+        paras: [P(pn.note, 8.8, { color: COL.ink2, lh: 1.34 })] });
+    }
+
+    /* ④ 케미 한 줄 총평 */
+    var cy = 5.12, ch2 = 6.80 - cy;
+    card(s, M, cy, CW, ch2, { line: COL.tealL, lw: 1.0, name: "ChemiCard" });
+    var pa = d.persons[0] || { role: "", name: "", meta: "" }, pb = d.persons[1] || { role: "", name: "", meta: "" };
+    var who = (pa.role ? pa.role + " " : "") + pa.name + " · " + pa.meta + "    ×    " + (pb.role ? pb.role + " " : "") + pb.name + " · " + pb.meta;
+    placeText(s, { x: M + 0.20, y: cy + 0.06, w: CW - 0.4, h: 0.24, anchor: "ctr", name: "ChemiWho", minSize: 6.8,
+      paras: [P(who, 8.8, { bold: true, color: COL.ink2, lh: 1.2 })] });
+    if (d.hero) {
+      placeText(s, { x: M + 0.20, y: cy + 0.32, w: CW - 0.4, h: 0.36, anchor: "ctr", name: "ChemiTitle", minSize: 10,
+        paras: [P(d.hero.title, 14.5, { bold: true, color: COL.ink, lh: 1.18 })] });
+      placeText(s, { x: M + 0.20, y: cy + 0.70, w: CW - 0.4, h: 0.34, anchor: "ctr", name: "ChemiSub", minSize: 7.2,
+        paras: [P(d.hero.sub, 9.2, { color: COL.ink2, lh: 1.28 })] });
+      placeText(s, { x: M + 0.20, y: cy + 1.06, w: CW - 0.4, h: 0.26, anchor: "ctr", name: "ChemiChips", minSize: 7,
+        paras: [P(d.hero.chips.join("   ·   "), 8.8, { bold: true, color: COL.goldD, lh: 1.2 })] });
+    }
+    return s;
+  }
+  function sumCompatRelSlide(info, tag, d) {
+    var rows = d.rels.slice(0, 4).map(function (r, i) {
+      return { lead: r.title + (r.deg ? " · " + r.deg : ""), text: r.line, tone: i === 0 ? "gold" : "teal" };
+    });
+    return sumStackSlide(info, tag, {
+      title: "4대 관계 한 줄 핵심 — 연인 · 부부 · 동업 · 친구",
+      lead: "관계마다 가장 먼저 챙길 핵심 한 줄만 골랐습니다. 자세한 풀이는 전체 PPT에 담겨 있어요.",
+      rows: rows, size: 10.4
+    });
+  }
+  function sumCompatScriptSlide(info, tag, d) {
+    var rows = [];
+    if (d.script) {
+      rows.push({ lead: "대표 상황", text: d.script.hd, sub: firstSentence(d.script.bg, 96), leadColor: COL.goldD, tone: "gold" });
+      rows.push({ lead: "이렇게 말하면 전쟁", leadColor: COL.red, text: "“" + d.script.bad + "”", tone: "red" });
+      rows.push({ lead: "이렇게 말하면 100% 먹혀요", leadColor: COL.teal, text: "“" + d.script.good + "”", sub: firstSentence(d.script.why, 110), tone: "teal" });
+    }
+    d.donts.slice(0, 3).forEach(function (x, i) {
+      rows.push({ lead: "피할 것 " + (i + 1), leadColor: COL.red, text: x.b + (x.s ? " — " + x.s : ""), tone: "red" });
+    });
+    return sumStackSlide(info, tag, {
+      title: "대표 대화 스크립트 — 전쟁 vs 100% 먹혀요 · 주의 3",
+      lead: "가장 자주 부딪히는 상황 하나를 골라 말의 순서만 바꿔 봤고, 피해야 할 말 3가지를 함께 실었습니다.",
+      rows: rows, size: 9.6
+    });
+  }
+
+  /* ---- 일진 ---- */
+  function sumIljinData(root) {
+    var hero = q1(root, ".ij-hero");
+    if (!hero) return null;
+    var gzb = qa(hero, ".ij-gz b").map(function (x) { return clean(x.textContent); }).join("");
+    var mainT = tt(hero, ".ij-main-t b");
+    var spanT = tt(hero, ".ij-main-t span");
+    var tg = "", dg = "";
+    var m1 = spanT.match(/일간\s*기준\s*([^\s·]+)/); if (m1) tg = clean(m1[1]);
+    var m2 = spanT.match(/지지\s*([^\s·]+)/); if (m2) dg = clean(m2[1]);
+    var d = {
+      date: tt(hero, ".ij-date small"), gz: gzb, mainT: mainT, tg: tg, dg: dg, tip: tt(hero, ".ij-tip"),
+      score: tt(root, ".ij-score-badge"), grade: tt(root, ".ij-grade"), overview: tt(root, ".ij-overview"),
+      sums: qa(root, ".ij-sum-box").map(function (b) { return { b: tt(b, "b"), p: tt(b, "p") }; }),
+      tiles: qa(root, ".ij-tile").map(function (t) { return { lab: tt(t, ".ijt-lab"), gz: tt(t, ".ijt-gz"), el: tt(t, ".ijt-el") }; }),
+      rels: qa(root, ".ijr").map(function (r) {
+        var sp = qa(r, "span").filter(function (x) { return !/ijr-l/.test(x.getAttribute("class") || ""); })[0];
+        return { l: tt(r, ".ijr-l"), b: tt(r, "b"), s: sp ? stripEmoji(clean(sp.textContent)) : "" };
+      }),
+      week: qa(root, ".ij-day").map(function (x) {
+        var topT = tt(x, ".ijd-top b"); var topS = q1(x, ".ijd-top span");
+        return { top: clean(topT + (topS ? " " + clean(topS.textContent) : "")), gz: tt(x, ".ijd-gz"), tg: tt(x, ".ijd-tg"), score: tt(x, ".ijd-score"), rel: tt(x, ".ijd-rel"), tag: tt(x, ".ijd-tag") };
+      }),
+      factors: qa(root, ".ij-factors span").map(function (x) { return clean(x.textContent); }).join(" · ")
+    };
+    if (!d.overview && !d.score) return null;
+    return d;
+  }
+  function sumIljinHero(d, info, tag) {
+    var s = new Slide(COL.bg);
+    chrome(s, info, { title: "일진 · 오늘의 하루 총운 핵심", pageTag: tag });
+    var y = 1.15;
+    placeText(s, { x: M, y: y, w: CW, h: 0.24, anchor: "ctr", name: "IjDate", minSize: 7.6,
+      paras: [P(d.date, 9.4, { bold: true, color: COL.teal, lh: 1.2 })] });
+    y += 0.28;
+    var bh = 0.68;
+    rect(s, { x: M, y: y, w: CW, h: bh, prst: "roundRect", adj: 0.12, fill: COL.teal, name: "IjBand" });
+    placeText(s, { x: M + 0.20, y: y, w: 8.0, h: bh, anchor: "ctr", name: "IjBandL", minSize: 8,
+      paras: [P([RUN(d.gz, 18, { bold: true, color: COL.white }), RUN("   " + d.mainT + " 일진 · 내 일간 기준 " + d.tg + " · 지지 " + d.dg, 9.8, { color: "CFEDE7" })], 18, { lh: 1.18 })] });
+    placeText(s, { x: M + CW - 3.45, y: y, w: 3.25, h: bh, anchor: "ctr", name: "IjBandR", minSize: 8,
+      paras: [P([RUN(d.score, 18, { bold: true, color: COL.white }), RUN("   " + d.grade, 9.6, { bold: true, color: "FDE9BE" })], 18, { align: "r", lh: 1.18 })] });
+    y += bh + 0.12;
+    if (d.overview) {
+      var ovp = [P(d.overview, 10.2, { color: COL.ink, lh: 1.44 })];
+      var ovh = Math.max(0.46, measureParas(ovp, CW - 0.44) + 0.18);
+      card(s, M, y, CW, ovh, { name: "IjOverview" });
+      placeText(s, { x: M + 0.22, y: y + 0.09, w: CW - 0.44, h: ovh - 0.18, anchor: "ctr", name: "IjOverviewT", minSize: 7.6, paras: ovp });
+      y += ovh + 0.12;
+    }
+    var n = Math.min(3, d.sums.length);
+    var th = 1.12, tw = 1.72, tg = 0.10;
+    if (n) {
+      var gap = 0.12, aw = (CW - (n - 1) * gap) / n;
+      var ah = Math.max(1.34, Math.min(2.05, 6.80 - y - th - 0.10 - (d.factors ? 0.30 : 0)));
+      for (var i = 0; i < n; i++) {
+        var sm = d.sums[i], ax = M + i * (aw + gap);
+        card(s, ax, y, aw, ah, { line: i === n - 1 ? COL.goldLine : COL.line, fill: i === n - 1 ? COL.goldS : COL.white, name: "IjAct" });
+        label(s, sm.b, ax + 0.16, y + 0.10, aw - 0.32, 0.24, { size: 9.8, bold: true, color: COL.teal });
+        placeText(s, { x: ax + 0.16, y: y + 0.40, w: aw - 0.32, h: ah - 0.50, anchor: "ctr", name: "IjActT", minSize: 7.2,
+          paras: [P(sm.p, 10.2, { color: COL.ink, lh: 1.42 })] });
+      }
+      y += ah + 0.12;
+    }
+    var nt = Math.min(3, d.tiles.length);
+    for (var t = 0; t < nt; t++) {
+      var tl = d.tiles[t], tx = M + t * (tw + tg);
+      card(s, tx, y, tw, th, { fill: COL.soft2, name: "IjTile" });
+      label(s, tl.lab, tx + 0.12, y + 0.08, tw - 0.24, 0.20, { size: 7.8, color: COL.muted });
+      placeText(s, { x: tx + 0.12, y: y + 0.30, w: tw - 0.24, h: 0.40, anchor: "ctr", name: "IjTileGz", minSize: 9,
+        paras: [P(tl.gz, 17, { bold: true, color: COL.ink, lh: 1.14 })] });
+      label(s, tl.el, tx + 0.12, y + 0.76, tw - 0.24, 0.24, { size: 8.6, bold: true, color: COL.teal });
+    }
+    var rx = M + nt * (tw + tg) + 0.08, rw = W_IN - M - rx, rh = th;
+    if (rw > 2 && d.rels.length) {
+      card(s, rx, y, rw, rh, { name: "IjRelCard" });
+      label(s, "오늘 일진 × 내 명식", rx + 0.16, y + 0.07, rw - 0.32, 0.20, { size: 8.6, bold: true, color: COL.teal });
+      var rp = d.rels.slice(0, 3).map(function (r) {
+        return P([RUN((r.l ? r.l + "  " : "") + (r.b || ""), 8.8, { bold: true, color: COL.ink }), RUN(r.s ? "  — " + r.s : "", 8.4, { color: COL.ink2 })], 8.8, { lh: 1.32, spB: 1.5 });
+      });
+      placeText(s, { x: rx + 0.16, y: y + 0.30, w: rw - 0.32, h: rh - 0.36, anchor: "t", name: "IjRelT", minSize: 6.8, paras: rp });
+    }
+    y += th + 0.10;
+    if (d.factors && 6.80 - y >= 0.24) {
+      placeText(s, { x: M, y: y, w: CW, h: 0.26, anchor: "ctr", name: "IjFactors", minSize: 6.8,
+        paras: [P([RUN("산출 근거   ", 8.4, { bold: true, color: COL.teal }), RUN(d.factors, 8.4, { color: COL.muted })], 8.4, { lh: 1.24 })] });
+    }
+    return s;
+  }
+  function sumIljinWeekSlide(info, tag, d) {
+    var rows = d.week.slice(0, 7).map(function (w, i) {
+      var bits = [w.gz, w.tg, w.score];
+      var text = bits.filter(Boolean).join(" · ");
+      if (w.rel && w.rel !== "—") text += " · " + w.rel;
+      if (w.tag) text += " · " + w.tag;
+      return { lead: w.top, text: text, tone: w.tag === "좋음" ? "gold" : "teal", leadColor: i === 0 ? COL.goldD : COL.teal };
+    });
+    return sumStackSlide(info, tag, {
+      title: "향후 7일 간지 캘린더 — 한눈에",
+      lead: "오늘부터 7일 흐름입니다. 합이 드는 날은 약속·계약에, 충·형이 드는 날은 이동·변화에 참고하세요.",
+      rows: rows, maxRows: 7, size: 10.4
+    });
+  }
+
+  /* ---- 대운·세운 ---- */
+  function sumTgRowVals(el) {
+    return qa(el, ".tg-row").map(function (r) {
+      var lbl = q1(r, ".tg-lbl");
+      var t = clean(r.textContent);
+      if (lbl) t = clean(t.replace(clean(lbl.textContent), ""));
+      return t;
+    });
+  }
+  function sumDaeunData(root) {
+    var cards = qa(root, ".dw-card").map(function (c) {
+      var tg = sumTgRowVals(q1(c, ".dw-tg") || c);
+      return { age: tt(c, ".dw-age"), gz: tt(c, ".dw-gz"), tgUp: tg[0] || "", tgDn: tg[1] || "", st: tt(c, ".dw-st"), now: !!q1(c, ".dw-now") };
+    });
+    if (!cards.length) return null;
+    var exp = q1(root, ".dw-exp") || root;
+    var items = qa(exp, ".ritem").map(function (it) { return { t: tt(it, ".rt"), p: tt(it, "p") }; });
+    var sw = qa(root, ".sw-item").map(function (x) {
+      return { y: tt(x, ".sy").replace(/🔒|●/g, "").replace(/\s*올해\s*$/, "").trim(), gz: tt(x, ".sgz"),
+        tgUp: clean(tt(x, ".stg").replace("천간 십신", "")), tgDn: clean(tt(x, ".sst").replace("지지 십성", "")), st: clean(tt(x, ".ssg").replace("12운성", "")),
+        now: /(^|\s)now(\s|$)/.test(String(x.getAttribute("class") || "")) };
+    });
+    var sexp = q1(root, ".sw-exp") || root;
+    var boxes = qa(sexp, ".ij-sum-box").map(function (b) { return { b: tt(b, "b"), p: tt(b, "p") }; });
+    var sinsal = qa(sexp, ".sw-sinsal-item").map(function (x) {
+      return { h: clean(tt(x, ".sws-head")).replace(/\s*년지\s*기준\s*$/, ""), tip: tt(x, ".sws-tip") };
+    });
+    return {
+      cards: cards, expTitle: tt(q1(root, ".dw-exp h3") || root, ""), overview: tt(exp, ".ij-overview"), items: items,
+      seun: sw, seunBoxes: boxes, sinsal: sinsal
+    };
+  }
+  function sumDaeunHero(d, info, tag) {
+    var s = new Slide(COL.bg);
+    chrome(s, info, { title: "대운·세운 · 10개 대운과 현재 흐름", pageTag: tag });
+    var y = 1.15;
+    var curI = -1;
+    d.cards.forEach(function (c, i) { if (c.now) curI = i; });
+    if (curI < 0) curI = 0;
+    var cur = d.cards[curI] || {}, nx = d.cards[curI + 1] || null;
+    var bh = 0.68;
+    rect(s, { x: M, y: y, w: CW, h: bh, prst: "roundRect", adj: 0.12, fill: COL.teal, name: "DwBand" });
+    placeText(s, { x: M + 0.20, y: y, w: 8.2, h: bh, anchor: "ctr", name: "DwBandL", minSize: 8,
+      paras: [P([RUN("현재 대운  ", 9.6, { bold: true, color: "CFEDE7" }), RUN(cur.gz || "-", 18, { bold: true, color: COL.white }),
+        RUN("   " + (cur.age || "") + " · 천간 " + (cur.tgUp || "-") + " · 지지 " + (cur.tgDn || "-") + " · 12운성 " + (cur.st || "-"), 9.6, { color: "CFEDE7" })], 18, { lh: 1.18 })] });
+    if (nx) placeText(s, { x: M + CW - 3.55, y: y, w: 3.35, h: bh, anchor: "ctr", name: "DwBandR", minSize: 8,
+      paras: [P([RUN("다음 대운  ", 9.2, { color: "CFEDE7" }), RUN(nx.gz + "  " + nx.age, 10.6, { bold: true, color: "FDE9BE" })], 10.6, { align: "r", lh: 1.2 })] });
+    y += bh + 0.12;
+    if (d.overview) {
+      var ovp = [P(d.overview, 10.0, { color: COL.ink, lh: 1.44 })];
+      var ovh = Math.max(0.46, measureParas(ovp, CW - 0.44) + 0.18);
+      card(s, M, y, CW, ovh, { name: "DwOverview" });
+      placeText(s, { x: M + 0.22, y: y + 0.09, w: CW - 0.44, h: ovh - 0.18, anchor: "ctr", name: "DwOverviewT", minSize: 7.6, paras: ovp });
+      y += ovh + 0.12;
+    }
+    /* 10개 대운 타일 5×2 */
+    var cols = 5, tg2 = 0.10, tw = (CW - (cols - 1) * tg2) / cols, th = 1.02;
+    var nc = Math.min(d.cards.length, 10);
+    for (var i = 0; i < nc; i++) {
+      var c = d.cards[i], r = Math.floor(i / cols), c2 = i % cols;
+      var tx = M + c2 * (tw + tg2), ty = y + r * (th + tg2);
+      card(s, tx, ty, tw, th, { fill: c.now ? COL.teal : COL.white, line: c.now ? COL.teal : COL.line, name: "DwTile" });
+      label(s, c.age, tx + 0.10, ty + 0.06, tw - 0.20, 0.20, { size: 7.8, color: c.now ? "D5F0EA" : COL.muted });
+      placeText(s, { x: tx + 0.10, y: ty + 0.26, w: tw - 0.20, h: 0.32, anchor: "ctr", name: "DwGz", minSize: 8,
+        paras: [P(c.gz, 15, { bold: true, color: c.now ? COL.white : COL.ink, lh: 1.14 })] });
+      placeText(s, { x: tx + 0.10, y: ty + 0.58, w: tw - 0.20, h: 0.20, anchor: "ctr", name: "DwTg", minSize: 6.4,
+        paras: [P(c.tgUp + " · " + c.tgDn + " · " + c.st, 8.2, { bold: true, color: c.now ? "FDE9BE" : COL.teal, lh: 1.2 })] });
+      if (c.now) label(s, "● 현재 대운", tx + 0.10, ty + 0.79, tw - 0.20, 0.18, { size: 7.6, bold: true, color: "FDE9BE" });
+    }
+    var rowsN = Math.ceil(nc / cols);
+    y += rowsN * th + (rowsN - 1) * tg2 + 0.12;
+    /* 올해 세운 */
+    var sn = d.seun.filter(function (x) { return x.now; })[0] || null;
+    if (sn) {
+      var head = "올해 세운 " + sn.gz + " (" + sn.y + ") — 천간 " + sn.tgUp + " · 지지 " + sn.tgDn + " · 12운성 " + sn.st;
+      label(s, head, M, y, CW, 0.28, { size: 11.2, bold: true, color: COL.ink });
+      y += 0.32;
+      var cards3 = [];
+      d.seunBoxes.forEach(function (b) { if (/상반기|하반기/.test(b.b)) cards3.push({ h: b.b, t: b.p }); });
+      cards3 = cards3.slice(0, 2);
+      if (d.sinsal.length) cards3.push({ h: "올해 들어오는 신살", t: d.sinsal.map(function (x) { return x.h + " — " + x.tip; }).join("  /  ") });
+      if (!cards3.length) d.seunBoxes.slice(0, 3).forEach(function (b) { cards3.push({ h: b.b, t: b.p }); });
+      var n3 = Math.min(3, cards3.length);
+      if (n3) {
+        var cg = 0.12, cw3 = (CW - (n3 - 1) * cg) / n3, ch3 = Math.max(0.8, 6.80 - y);
+        for (var k = 0; k < n3; k++) {
+          var cc = cards3[k], cx = M + k * (cw3 + cg);
+          card(s, cx, y, cw3, ch3, { name: "DwSeunCard" });
+          label(s, cc.h, cx + 0.14, y + 0.08, cw3 - 0.28, 0.22, { size: 8.6, bold: true, color: COL.teal });
+          placeText(s, { x: cx + 0.14, y: y + 0.34, w: cw3 - 0.28, h: ch3 - 0.42, anchor: "t", name: "DwSeunT", minSize: 7.2,
+            paras: [P(cc.t, 9.0, { color: COL.ink, lh: 1.38 })] });
+        }
+      }
+    }
+    return s;
+  }
+  function sumDaeunExpSlide(info, tag, d) {
+    var picks = [0, 1, 2, 3, 5];
+    var rows = [];
+    picks.forEach(function (idx) {
+      var it = d.items[idx];
+      if (!it) return;
+      rows.push({ lead: it.t, text: firstSentence(it.p, 150), tone: idx === 0 ? "gold" : "teal" });
+    });
+    if (!rows.length) return sumEmptySlide(info, tag, "현재 대운 — 10년 핵심");
+    return sumStackSlide(info, tag, {
+      title: "현재 대운 — 10년 핵심 요약",
+      lead: d.expTitle || "대운 10년 상담 리포트의 핵심만 추렸습니다.",
+      rows: rows.slice(0, 5), size: 9.4
+    });
+  }
+  function sumSeunExpSlide(info, tag, d) {
+    var keys = ["집중", "피해야", "직업", "재물", "대인", "건강"];
+    var rows = [];
+    keys.forEach(function (kw) {
+      var b = d.seunBoxes.filter(function (x) { return x.b.indexOf(kw) >= 0; })[0];
+      if (b) rows.push({ lead: b.b, text: b.p, tone: kw === "집중" ? "gold" : kw === "피해야" ? "red" : "teal" });
+    });
+    d.seunBoxes.forEach(function (b) { if (rows.length < 6 && !rows.some(function (r) { return r.lead === b.b; })) rows.push({ lead: b.b, text: b.p }); });
+    if (!rows.length) return sumEmptySlide(info, tag, "올해 세운 — 핵심 요약");
+    return sumStackSlide(info, tag, {
+      title: "올해 세운 — 집중 · 주의 · 영역별 핵심",
+      lead: "올해 세운의 실전 포인트만 한 줄씩 정리했습니다.",
+      rows: rows.slice(0, 6), size: 9.4
+    });
+  }
+
+  /* ---- 아카데미 ---- */
+  function sumLearnData(root) {
+    var frames = qa(root, ".frame-card").map(function (f) {
+      var body = q1(f, ".fc-body") || f;
+      var bEl = q1(body, "b");
+      return { no: tt(f, ".fc-no"), title: bEl ? stripEmoji(clean(bEl.textContent)) : "", sub: tt(f, ".fc-sub"),
+        lis: qa(f, "li").map(function (x) { return stripEmoji(clean(x.textContent)); }).filter(Boolean) };
+    });
+    var els = qa(root, ".el-card").map(function (c, i) {
+      return { h: tt(c, "b"), sub: tt(c, "span"), text: tt(c, "p"), color: OH_FG[i >= 0 && i < 5 ? i : 0] };
+    });
+    var sip = [];
+    qa(root, "table.tbl").forEach(function (t) {
+      var trs = qa(t, "tr");
+      if (!trs.length || clean(trs[0].textContent).indexOf("십신") < 0) return;
+      trs.slice(1).forEach(function (tr) {
+        var tds = qa(tr, "td");
+        if (tds.length >= 3) sip.push({ h: tt(tds[0]), sub: tt(tds[1]), text: tt(tds[2]) });
+      });
+    });
+    if (!frames.length && !els.length) return null;
+    return { frames: frames, els: els, sip: sip };
+  }
+  function sumLearnHero(d, info, tag) {
+    var s = new Slide(COL.bg);
+    chrome(s, info, { title: "아카데미 · 동월 4대 통변 프레임", pageTag: tag });
+    var y = 1.15;
+    var lead = "명식 풀이 결과의 동월 4대 통변 리포트는 아래 네 가지 시선으로 상담하듯 풀어냅니다.";
+    var lp = [P(lead, 9.8, { color: COL.ink2, lh: 1.4 })];
+    var lh = measureParas(lp, CW) + 0.02;
+    placeText(s, { x: M, y: y, w: CW, h: lh, anchor: "t", name: "SumLead", minSize: 7.6, paras: lp });
+    y += lh + 0.10;
+    var fr = d.frames.slice(0, 4);
+    var n = fr.length;
+    if (!n) return s;
+    var gap = 0.12, cw = (CW - (n - 1) * gap) / n, ch = 6.80 - y;
+    var avail = ch - 0.98;
+    var size = 9.4, minS = 7.4, maxS = 13.8;
+    function build(sz) {
+      var out = [], mx = 0;
+      for (var i = 0; i < n; i++) {
+        var lis = fr[i].lis.map(function (t, k) { return P(t, sz, { color: COL.ink, lh: 1.38, marL: 0.15, bullet: "•", buCol: COL.teal, spB: k ? 2.5 : 0 }); });
+        var need = measureParas(lis, cw - 0.30);
+        out.push({ lis: lis, need: need });
+        if (need > mx) mx = need;
+      }
+      return { built: out, need: mx };
+    }
+    var cur = build(size), guard = 0;
+    while (cur.need > avail && size > minS && guard++ < 40) {
+      size = Math.max(minS, Math.round((size - 0.3) * 10) / 10);
+      cur = build(size);
+    }
+    guard = 0;
+    while (cur.need < avail * 0.80 && size < maxS && guard++ < 20) {
+      var nxt = Math.round((size + 0.4) * 10) / 10;
+      var trial = build(nxt);
+      if (trial.need > avail * 0.95) break;
+      size = nxt; cur = trial;
+    }
+    var built = cur.built;
+    for (var k = 0; k < n; k++) {
+      var f = fr[k], x = M + k * (cw + gap);
+      card(s, x, y, cw, ch, { name: "LearnFrame" });
+      label(s, f.no, x + 0.16, y + 0.10, 0.52, 0.30, { size: 17, bold: true, color: COL.teal, lh: 1.05 });
+      placeText(s, { x: x + 0.74, y: y + 0.11, w: cw - 0.88, h: 0.30, anchor: "ctr", name: "LearnTitle", minSize: 8.6,
+        paras: [P(f.title, 12.2, { bold: true, color: COL.ink, lh: 1.16 })] });
+      placeText(s, { x: x + 0.16, y: y + 0.44, w: cw - 0.30, h: 0.40, anchor: "t", name: "LearnSub", minSize: 7.2,
+        paras: [P(f.sub, 8.8, { bold: true, color: COL.teal, lh: 1.3 })] });
+      placeText(s, { x: x + 0.16, y: y + 0.90, w: cw - 0.30, h: ch - 0.98, anchor: "ctr", name: "LearnLis", minSize: 6.8, paras: built[k].lis });
+    }
+    return s;
+  }
+  function sumLearnCellsSlide(info, tag, d) {
+    if (!d.els.length) return sumEmptySlide(info, tag, "명리 기초 · 오행 한눈에");
+    var cells = d.els.slice(0, 5).map(function (e, i) {
+      return { h: e.h, sub: e.sub, text: e.text, color: OH_FG[i >= 0 && i < 5 ? i : 0] };
+    });
+    (d.sip || []).slice(0, 5).forEach(function (x) {
+      cells.push({ h: x.h, sub: x.sub, text: x.text, color: COL.navy, hSize: 12.6 });
+    });
+    return sumCellsSlide(info, tag, {
+      title: "명리 기초 · 오행 5와 십신 5쌍 한눈에",
+      lead: "오행은 계절·색·천간·지지와 함께 읽고, 십신은 나와 다른 글자의 관계를 다섯 쌍으로 묶습니다.",
+      cells: cells, cols: 5, size: 9.2,
+      foot: "천간 10 · 지지 12 · 지장간 · 12운성 · 합충형파해 — 아카데미 탭 기초 편에서 표로 정리해 두었습니다."
+    });
+  }
+
+  /* ---- 내 명식(저장) ---- */
+  function sumSavedData(root) {
+    var items = qa(root, ".saved-item").map(function (s) {
+      return { name: tt(s, ".si-name"), meta: tt(s, ".si-meta"), gz: tt(s, ".si-gz") };
+    }).filter(function (x) { return x.name || x.gz; });
+    if (!items.length) return null;
+    return { items: items, head: tt(root, "h3") };
+  }
+  function sumSavedHero(d, info, tag) {
+    var s = new Slide(COL.bg);
+    chrome(s, info, { title: "내 명식 · 저장한 명식 한눈에", pageTag: tag });
+    var y = 1.15, n = Math.min(d.items.length, 4);
+    var bh = 0.60;
+    rect(s, { x: M, y: y, w: CW, h: bh, prst: "roundRect", adj: 0.14, fill: COL.teal, name: "SavedBand" });
+    placeText(s, { x: M + 0.20, y: y, w: 7.1, h: bh, anchor: "ctr", name: "SavedBandL", minSize: 8,
+      paras: [P([RUN("저장한 명식  ", 9.6, { bold: true, color: "CFEDE7" }), RUN(n + "건", 17, { bold: true, color: COL.white })], 17, { lh: 1.18 })] });
+    placeText(s, { x: M + CW - 4.25, y: y, w: 4.05, h: bh, anchor: "ctr", name: "SavedBandR", minSize: 7.4,
+      paras: [P("이 기기에 보관 · 불러오기는 내 명식 탭에서", 8.8, { color: "FDE9BE", align: "r", lh: 1.2 })] });
+    y += bh + 0.14;
+    var cols = n === 1 ? 1 : 2, rowsN = Math.ceil(n / cols), gap = 0.14;
+    var infoH = 0.80, avail = 6.80 - y - infoH - 0.12;
+    var cw = (CW - (cols - 1) * gap) / cols, chh = (avail - (rowsN - 1) * gap) / rowsN;
+    for (var i = 0; i < n; i++) {
+      var it = d.items[i], r = Math.floor(i / cols), c = i % cols;
+      var x = M + c * (cw + gap), yy = y + r * (chh + gap);
+      card(s, x, yy, cw, chh, { name: "SavedCard" });
+      label(s, (i + 1 < 10 ? "0" : "") + (i + 1), x + 0.18, yy + 0.10, 0.5, 0.22, { size: 8.6, bold: true, color: COL.teal });
+      placeText(s, { x: x + 0.18, y: yy + 0.33, w: cw - 0.36, h: 0.34, anchor: "ctr", name: "SavedName", minSize: 10,
+        paras: [P(it.name || "이름 없음", 15, { bold: true, color: COL.ink, lh: 1.18 })] });
+      label(s, it.meta || "", x + 0.18, yy + 0.72, cw - 0.36, 0.22, { size: 9, color: COL.muted });
+      var pcs = String(it.gz || "").split(/\s+/).filter(Boolean);
+      var tY = yy + 1.02, tH = chh - 1.02 - 0.14;
+      if (pcs.length >= 2 && tH >= 0.7) {
+        var pw = (cw - 0.36 - 3 * 0.08) / 4, lab4 = ["년", "월", "일", "시"];
+        for (var k = 0; k < pcs.length && k < 4; k++) {
+          var px = x + 0.18 + k * (pw + 0.08);
+          rect(s, { x: px, y: tY, w: pw, h: tH, prst: "roundRect", adj: 0.08, fill: COL.soft2, line: COL.line, lw: 0.6, name: "SavedPillar" });
+          label(s, lab4[k], px, tY + 0.04, pw, 0.20, { size: 7.8, bold: true, color: COL.teal, align: "c" });
+          placeText(s, { x: px + 0.06, y: tY + 0.24, w: pw - 0.12, h: tH - 0.30, anchor: "ctr", name: "SavedGz", minSize: 10,
+            paras: [P(pcs[k], 22, { bold: true, color: COL.ink, align: "c", lh: 1.12 })] });
+        }
+      } else {
+        placeText(s, { x: x + 0.18, y: tY, w: cw - 0.36, h: Math.max(0.3, tH), anchor: "t", name: "SavedGzT", minSize: 9,
+          paras: [P(it.gz || "-", 17, { bold: true, color: COL.ink, lh: 1.2 })] });
+      }
+    }
+    var iy = 6.80 - infoH;
+    card(s, M, iy, CW, infoH, { fill: COL.goldS, line: COL.goldLine, name: "SavedInfo" });
+    placeText(s, { x: M + 0.22, y: iy + 0.08, w: CW - 0.44, h: infoH - 0.16, anchor: "ctr", name: "SavedInfoT", minSize: 7.4,
+      paras: [
+        P("저장한 명식은 이 기기에만 보관됩니다 — 다른 사람에게 보내지 않고, 로그아웃해도 지워지지 않아요.", 9.2, { bold: true, color: COL.ink2, lh: 1.36 }),
+        P("불러오기 · 삭제 · 궁합 A/B로 보내기는 내 명식 탭에서 바로 할 수 있습니다. 자세한 해설은 만세력 탭의 전체 PPT에 담겨 있어요.", 8.8, { color: COL.ink2, lh: 1.36, spB: 2 })
+      ] });
+    return s;
+  }
+
+  /* ---- 성명학 ---- */
+  function sumNameData(root) {
+    var d = nameData(root);
+    if (!d) return null;
+    d.guide = qa(root, ".nm-guide > *").map(function (x) { return stripEmoji(clean(x.textContent)); }).filter(Boolean);
+    return d;
+  }
+  function sumNameTipsSlide(info, tag, d) {
+    var rows = [{ lead: "종합 점수", text: d.num + "점 / 100 · " + d.grade + (d.gsub ? " · " + d.gsub : ""), leadColor: COL.goldD, tone: "gold" }];
+    d.guide.slice(0, 5).forEach(function (g, i) { rows.push({ lead: "개선 " + (i + 1), text: g, tone: "teal" }); });
+    return sumStackSlide(info, tag, {
+      title: "성명학 · 이름 보완 핵심",
+      lead: "점수가 낮은 항목부터 하나씩 바꾸면 이름의 균형이 잡힙니다.",
+      rows: rows.slice(0, 6), size: 9.8
+    });
+  }
+
+  /* ---- 물상 ---- */
+  function sumMulsangData(root) {
+    var d = mulsangData(root);
+    if (!d) return null;
+    d.matches = qa(root, ".ms-match").map(function (m) {
+      var bEl = q1(m, ".ms-match-hd b");
+      var hd = bEl ? stripEmoji(clean(bEl.textContent)) : "";
+      var sm = q1(m, ".ms-match-hd small");
+      var rs = qa(m, ".ms-match-rs em").map(function (e) { return clean(e.textContent); });
+      return { gz: hd, name: sm ? clean(sm.textContent) : "", why: rs.join(" · "), p: stripEmoji(tt(m, "p")), good: /(^|\s)good(\s|$)/.test(String(m.getAttribute("class") || "")) };
+    });
+    d.sum = stripEmoji(tt(root, ".ms-sum"));
+    return d;
+  }
+  function sumMulsangTipsSlide(info, tag, d) {
+    function sec(kw) { for (var i = 0; i < d.secs.length; i++) if (d.secs[i].h.indexOf(kw) >= 0) return d.secs[i]; return null; }
+    var rows = [];
+    var s1 = sec("인간관계"), s2 = sec("주의");
+    if (s1) rows.push({ lead: s1.h, text: s1.p, tone: "teal" });
+    if (s2) rows.push({ lead: s2.h, text: s2.p, tone: "red" });
+    var good = d.matches.filter(function (m) { return m.good; }).slice(0, 2);
+    var tune = d.matches.filter(function (m) { return !m.good; }).slice(0, 1);
+    if (good.length) rows.push({ lead: "잘 맞는 물상", tone: "gold", text: good.map(function (m) { return m.gz + (m.name && m.gz.indexOf(m.name) < 0 ? " " + m.name : "") + " — " + m.p + (m.why ? " (" + m.why + ")" : ""); }).join("   /   ") });
+    if (tune.length) rows.push({ lead: "조율이 필요한 물상", tone: "red", text: tune.map(function (m) { return m.gz + (m.name && m.gz.indexOf(m.name) < 0 ? " " + m.name : "") + " — " + m.p + (m.why ? " (" + m.why + ")" : ""); }).join("   /   ") });
+    if (d.pillars && d.pillars.length) rows.push({ lead: "내 사주 한 폭의 풍경", tone: "teal", text: d.pillars.map(function (p) { return p.pos + " " + p.gz + " — " + p.desc; }).join("   ·   ") });
+    return sumStackSlide(info, tag, {
+      title: "물상 · 관계 · 주의 · 잘 맞는 물상",
+      lead: "일주 물상에서 뽑은 관계 한 줄과 주의점, 잘 맞는 물상입니다.",
+      rows: rows.slice(0, 6), size: 9.8
+    });
+  }
+
+  /* ---- 테마운세 · 개운법·럭키 ---- */
+  function sumLuckData(root) {
+    var d = luckData(root);
+    if (!d) return null;
+    var mini = q1(root, ".lk-mini");
+    d.mini = mini ? qa(mini, ".lk-mini-col").map(function (c) {
+      var lab = tt(c, "span");
+      var bEl = q1(c, "b");
+      var txt = bEl ? stripEmoji(clean(bEl.textContent)) : qa(c, ".lk-color").map(function (x) { return stripEmoji(clean(x.textContent)); }).join(" · ");
+      return { k: lab, v: txt };
+    }) : [];
+    d.disc = stripEmoji(tt(root, ".disclaimer"));
+    return d;
+  }
+  function sumLuckAuxSlide(info, tag, d) {
+    var rows = [];
+    if (d.mirror) rows.push({ lead: "오늘의 한 줄", text: d.mirror, leadColor: COL.goldD, tone: "gold" });
+    d.mini.forEach(function (m) { rows.push({ lead: "보조 개운 " + m.k, text: m.v, tone: "teal" }); });
+    if (d.disc) rows.push({ lead: "참고", text: d.disc, tone: "slate" });
+    return sumStackSlide(info, tag, {
+      title: "개운법 · 보조 개운과 실천 한 줄",
+      lead: "주 오행과 함께 보조로 채우면 좋은 기운과 오늘의 한 줄입니다.",
+      rows: rows.slice(0, 6), size: 9.8
+    });
+  }
+
+  /* ---- 테마운세 · 타로 1장 ---- */
+  function sumTarotData(root) {
+    var d = tarotData(root);
+    if (!d || !d.tiles || !d.tiles.length) return null;
+    return d;
+  }
+  function sumTarotTipsSlide(info, tag, d) {
+    var ori = clean(String(d.ori || "").replace(/^[▲▼]\s*/, ""));
+    var rows = [];
+    rows.push({ lead: "카드", text: d.cn + (d.en ? " (" + d.en + ")" : "") + (ori ? " · " + ori : "") + (d.arc ? " · " + d.arc : ""), tone: "gold" });
+    if (d.chips && d.chips.length) rows.push({ lead: "키워드", text: d.chips.join(" · "), tone: "teal" });
+    if (d.desc) rows.push({ lead: "카드 뜻", text: d.desc, tone: "teal" });
+    if (d.link) rows.push({ lead: "내 일간과의 관계", text: stripEmoji(d.link), tone: "gold" });
+    if (d.oppTiles && d.oppTiles.length) {
+      var oc = (d.oppChips || []).join(" · ");
+      rows.push({ lead: "반대 방향 관점", text: (oc ? oc + " — " : "") + d.oppTiles[0].p, tone: "slate" });
+    }
+    if (d.hint) rows.push({ lead: "참고", text: d.hint, tone: "slate" });
+    return sumStackSlide(info, tag, {
+      title: "타로 1장 · " + d.cn + " 핵심",
+      lead: "카드 한 장의 뜻과 오늘의 실천만 압축했습니다.",
+      rows: rows.slice(0, 6), size: 9.8
+    });
+  }
+
+  /* ---- 테마운세 · 꿈해몽 ---- */
+  function sumDreamData(root, live) {
+    var els = qa(root, ".dr-item");
+    if (!els.length) return null;
+    var list = els.map(function (el) {
+      var hd = q1(el, ".dr-hd");
+      return {
+        badge: hd ? tt(hd, ".dr-badge") : "", title: hd ? tt(hd, "b") : "", cat: hd ? tt(hd, "em") : "",
+        kws: qa(el, ".dr-kw span").map(function (x) { return clean(x.textContent).replace(/^#/, ""); }),
+        p: tt(el, "p"), tip: stripEmoji(tt(el, ".dr-tip"))
+      };
+    }).filter(function (x) { return x.title; });
+    if (!list.length) return null;
+    var cnt = { "길몽": 0, "주의": 0, "흉몽": 0, "심리": 0 };
+    list.forEach(function (it) { if (cnt[it.badge] != null) cnt[it.badge]++; });
+    var cEl = q1(root, ".dr-count");
+    var cTxt = cEl ? clean(cEl.textContent) : "";
+    var mTot = cTxt.match(/([\d,]+)\s*선/);
+    var sub = cTxt.indexOf("·") >= 0 ? clean(cTxt.slice(cTxt.indexOf("·") + 1)) : "";
+    var cats = qa(live || root, ".dr-chips button").map(function (b) { return clean(b.textContent); }).filter(function (x) { return x && x !== "전체"; });
+    if (!cats.length) cats = qa(root, ".dr-chips button").map(function (b) { return clean(b.textContent); }).filter(function (x) { return x && x !== "전체"; });
+    var more = q1(root, ".dr-more") ? stripEmoji(clean(q1(root, ".dr-more").textContent)) : "";
+    var lack = list.filter(function (x) { return x.badge === "길몽" && /부족한 오행/.test(x.tip); }).slice(0, 3);
+    var warn = list.filter(function (x) { return x.badge !== "길몽" && x.badge !== "심리"; }).slice(0, 3);
+    return { list: list, cnt: cnt, nTop: mTot ? mTot[1] : String(list.length), sub: sub, cats: cats, more: more, lack: lack, warn: warn };
+  }
+  function sumDreamHero(d, info, tag) {
+    var s = new Slide(COL.bg);
+    chrome(s, info, { title: "꿈해몽 · 정통 해몽 " + d.nTop + "선 핵심 가이드", pageTag: tag });
+    var y = 1.15, bh = 0.66;
+    rect(s, { x: M, y: y, w: CW, h: bh, prst: "roundRect", adj: 0.12, fill: COL.teal, name: "DrBand" });
+    placeText(s, { x: M + 0.20, y: y, w: 8.3, h: bh, anchor: "ctr", name: "DrBandL", minSize: 8,
+      paras: [P([RUN(d.nTop + "선 정통 해몽", 17, { bold: true, color: COL.white }), RUN("   " + (d.sub || "정통 해몽 + 키워드 조합 엔진"), 9.2, { color: "CFEDE7" })], 17, { lh: 1.18 })] });
+    placeText(s, { x: M + CW - 3.05, y: y, w: 2.85, h: bh, anchor: "ctr", name: "DrBandR", minSize: 8,
+      paras: [P([RUN("분류 " + d.cats.length, 12, { bold: true, color: "FDE9BE" }), RUN("  ·  상위 " + d.list.length + "선", 9.2, { color: "FDE9BE", bold: true })], 12, { align: "r", lh: 1.18 })] });
+    y += bh + 0.12;
+    /* 길몽 · 주의 · 흉몽 · 심리 분포 타일 */
+    var order = [["길몽", COL.teal, COL.tealS], ["주의", COL.goldD, COL.goldS], ["흉몽", COL.red, COL.redS], ["심리", COL.navy, COL.soft2]];
+    var tg = 0.12, tw = (CW - 3 * tg) / 4, th = 1.0;
+    for (var i = 0; i < 4; i++) {
+      var tx = M + i * (tw + tg);
+      card(s, tx, y, tw, th, { fill: order[i][2], line: COL.line, name: "DrStat" });
+      label(s, d.cnt[order[i][0]] + "선", tx + 0.16, y + 0.12, tw - 0.32, 0.46, { size: 24, bold: true, color: order[i][1], lh: 1.05 });
+      label(s, order[i][0] + " · 상위 " + d.list.length + "선 기준", tx + 0.16, y + 0.62, tw - 0.32, 0.24, { size: 8.6, bold: true, color: COL.ink2 });
+    }
+    y += th + 0.12;
+    if (d.cats.length) {
+      var cp = [P([RUN("분류 " + d.cats.length + "   ", 8.8, { bold: true, color: COL.teal }), RUN(d.cats.join(" · "), 8.8, { color: COL.ink2 })], 8.8, { lh: 1.34 })];
+      var chh = measureParas(cp, CW) + 0.02;
+      placeText(s, { x: M, y: y, w: CW, h: chh, anchor: "t", name: "DrCats", minSize: 7.2, paras: cp });
+      y += chh + 0.10;
+    }
+    /* 두 줄 카드: 부족 오행을 채워 주는 꿈 / 주의가 필요한 꿈 */
+    function cardRow(head, items, tone, y0, hh) {
+      if (!items.length) return 0;
+      label(s, head, M, y0, CW, 0.24, { size: 10.2, bold: true, color: tone });
+      var cy0 = y0 + 0.28, n = Math.min(3, items.length);
+      var g = 0.12, w = (CW - (n - 1) * g) / 3;
+      for (var k = 0; k < n; k++) {
+        var it = items[k], x = M + k * (w + g);
+        card(s, x, cy0, w, hh, { name: "DrCard" });
+        placeText(s, { x: x + 0.14, y: cy0 + 0.06, w: w - 0.28, h: 0.24, anchor: "ctr", name: "DrCardT", minSize: 8,
+          paras: [P(it.title, 10.2, { bold: true, color: COL.ink, lh: 1.18 })] });
+        placeText(s, { x: x + 0.14, y: cy0 + 0.32, w: w - 0.28, h: hh - 0.32 - 0.42, anchor: "t", name: "DrCardP", minSize: 6.8,
+          paras: [P(it.p, 8.8, { color: COL.ink2, lh: 1.34 })] });
+        placeText(s, { x: x + 0.14, y: cy0 + hh - 0.40, w: w - 0.28, h: 0.34, anchor: "ctr", name: "DrCardTip", minSize: 6.6,
+          paras: [P(it.tip, 7.8, { bold: true, color: tone, lh: 1.26 })] });
+      }
+      return 0.28 + hh;
+    }
+    var rem = 6.80 - y;
+    var hA = 1.28, hB = 1.28;
+    if (d.lack.length && d.warn.length && rem >= 0.24 + hA + 0.10 + 0.24 + hB) {
+      cardRow("내 사주가 부족한 오행을 채워 주는 꿈", d.lack, COL.teal, y, hA);
+      y += 0.24 + hA + 0.10;
+      cardRow("주의가 필요한 꿈 — 미리 알고 대비하세요", d.warn, COL.red, y, hB);
+    } else if (d.lack.length || d.warn.length) {
+      var items = (d.lack.length ? d.lack : d.warn);
+      var hh = Math.max(0.9, rem - 0.28);
+      cardRow(d.lack.length ? "내 사주가 부족한 오행을 채워 주는 꿈" : "주의가 필요한 꿈", items, d.lack.length ? COL.teal : COL.red, y, Math.min(hh, 2.4));
+    }
+    return s;
+  }
+  function sumDreamTipsSlide(info, tag, d) {
+    var rows = d.list.slice(0, 5).map(function (it, i) {
+      return { lead: it.title, text: firstSentence(it.p, 95), sub: it.tip, tone: it.badge === "길몽" ? "gold" : "teal", leadColor: it.badge === "길몽" ? COL.goldD : COL.teal };
+    });
+    return sumStackSlide(info, tag, {
+      title: "많이 찾는 꿈 Top " + rows.length + " — 정통 해석 한 줄",
+      lead: d.more || "정통 해석의 핵심 문장과, 내 사주 오행과 이어지는 신호만 추렸습니다.",
+      rows: rows, size: 9.8
+    });
+  }
+
+  /* ============================================================
+     12-d) 요약 덱 조립 · 내보내기
+     ============================================================ */
+  function sumPlan(key, clone, info, live) {
+    var plan = [];
+    var sub = info.subKey;
+    function add(fn) { plan.push(fn); }
+    if (key === "chart") {
+      var cd = sumChartData(clone);
+      if (cd) {
+        add(function (i, tag) { i.pageTag = tag; return heroChart(cd, i); });
+        add(function (i, tag) { return sumChartFrameSlide(i, tag, cd); });
+        add(function (i, tag) { return sumChartGaugeSlide(i, tag, cd); });
+      }
+    } else if (key === "compat") {
+      var kd = sumCompatData(clone);
+      if (kd) {
+        add(function (i, tag) { return sumCompatHero(kd, i, tag); });
+        add(function (i, tag) { return sumCompatRelSlide(i, tag, kd); });
+        add(function (i, tag) { return sumCompatScriptSlide(i, tag, kd); });
+      }
+    } else if (key === "iljin") {
+      var jd = sumIljinData(clone);
+      if (jd) {
+        add(function (i, tag) { return sumIljinHero(jd, i, tag); });
+        if (jd.week.length) add(function (i, tag) { return sumIljinWeekSlide(i, tag, jd); });
+      }
+    } else if (key === "daeun") {
+      var ud = sumDaeunData(clone);
+      if (ud) {
+        add(function (i, tag) { return sumDaeunHero(ud, i, tag); });
+        add(function (i, tag) { return sumDaeunExpSlide(i, tag, ud); });
+        add(function (i, tag) { return sumSeunExpSlide(i, tag, ud); });
+      }
+    } else if (key === "learn") {
+      var ld = sumLearnData(clone);
+      if (ld) {
+        add(function (i, tag) { return sumLearnHero(ld, i, tag); });
+        add(function (i, tag) { return sumLearnCellsSlide(i, tag, ld); });
+      }
+    } else if (key === "saved") {
+      var sd = sumSavedData(clone);
+      if (sd) add(function (i, tag) { return sumSavedHero(sd, i, tag); });
+    } else if (key === "name") {
+      var nd = sumNameData(clone);
+      if (nd) {
+        add(function (i, tag) { i.pageTag = tag; return heroName(nd, i); });
+        add(function (i, tag) { return sumNameTipsSlide(i, tag, nd); });
+      }
+    } else if (key === "mulsang") {
+      var md = sumMulsangData(clone);
+      if (md) {
+        add(function (i, tag) { i.pageTag = tag; return heroMulsang(md, i); });
+        add(function (i, tag) { return sumMulsangTipsSlide(i, tag, md); });
+      }
+    } else if (key === "theme") {
+      if (sub === "luck") {
+        var lk = sumLuckData(clone);
+        if (lk) {
+          add(function (i, tag) { i.pageTag = tag; return heroLuck(lk, i); });
+          add(function (i, tag) { return sumLuckAuxSlide(i, tag, lk); });
+        }
+      } else if (sub === "tarot") {
+        var td = sumTarotData(clone);
+        if (td) {
+          add(function (i, tag) { i.pageTag = tag; return heroTarot(td, i); });
+          add(function (i, tag) { return sumTarotTipsSlide(i, tag, td); });
+        }
+      } else if (sub === "iljin") {
+        var tkd = taekilData(clone);
+        if (tkd) {
+          add(function (i, tag) { i.pageTag = tag; return heroTaekil(tkd, i); });
+          add(function (i, tag) { i.pageTag = tag; return heroTaekil2(tkd, i); });
+        }
+      } else if (sub === "dream") {
+        var dd = sumDreamData(clone, live);
+        if (dd) {
+          add(function (i, tag) { return sumDreamHero(dd, i, tag); });
+          add(function (i, tag) { return sumDreamTipsSlide(i, tag, dd); });
+        }
+      }
+    }
+    return plan;
+  }
+
+  function renderSummary(key, panel, opts) {
+    var info = resolveInfo(key, panel, opts);
+    info.summary = true;
+    var clone = panel.cloneNode(true);
+    if (window.DWPDF && window.DWPDF.sanitize) window.DWPDF.sanitize(clone, key);
+    var plain = clean(clone.textContent || "");
+    var isEmpty = !!(clone.querySelector && clone.querySelector(".empty")) || plain.length < 20;
+    if (isEmpty) return { empty: true, info: info };
+    var plan = [];
+    try { plan = sumPlan(key, clone, info, panel) || []; } catch (e) { plan = []; }
+    if (!plan.length) return { empty: true, info: info };
+    if (plan.length > 3) plan = plan.slice(0, 3);          /* 최대 5장 (표지+3+엔딩) */
+    var total = plan.length + 2;
+    var slides = [];
+    slides.push(coverSlide(info, "1 / " + total));
+    for (var i = 0; i < plan.length; i++) {
+      var tag = (i + 2) + " / " + total;
+      var sl = null;
+      try { sl = plan[i](info, tag); } catch (e) { sl = null; }
+      if (!sl) sl = sumEmptySlide(info, tag, info.tabTitle + " 핵심 요약");
+      slides.push(sl);
+    }
+    slides.push(closingSlide(info, total + " / " + total));
+    var meta = {
+      title: "동월 명리사주풀이 · " + info.tabTitle + " 핵심 요약",
+      subject: info.tabTitle + " — " + info.sub + " (요약)",
+      desc: "동월 명리사주풀이에서 생성한 " + info.tabTitle + " 핵심 요약 보고서 (3~5장 · 편집 가능한 PowerPoint)",
+      iso: info.iso
+    };
+    var xmls = slides.map(function (x) { return x.xml(); });
+    return { empty: false, info: info, xmls: xmls, meta: meta, slides: slides, slideCount: slides.length, summary: true };
+  }
+
+  function sumFileName(info) {
+    var now = info.now || { ymd: "20260101" };
+    return "동월명리_" + cleanBase(info.fileBase || "리포트") + "_요약_" + now.ymd + ".pptx";
+  }
+
+  function sumBtnHTML(key, opts) {
+    opts = opts || {};
+    var k = String(key == null ? "" : key).replace(/^panel-/, "");
+    var meta = TAB_META[k];
+    if (!meta) return "";
+    var sub = opts.sub ? ' data-sum-sub="' + escAttr(opts.sub) + '"' : "";
+    var lb = (k === "theme" && opts.sub && THEME_META[opts.sub]) ? THEME_META[opts.sub].label : meta.title;
+    var aria = lb + " 핵심 요약을 PowerPoint(.pptx)로 저장 (3~5장)";
+    return '<button type="button" class="dw-sum-btn" data-sum-target="panel-' + escAttr(k) + '"' + sub + ' aria-label="' + escAttr(aria) + '" title="' + escAttr(aria) + '">' +
+      '<span class="dw-pdf-ico" aria-hidden="true">📑</span><span class="dw-pdf-lb">요약 PPT</span></button>';
+  }
+
+  function exportSummary(panelId, opts) {
+    opts = opts || {};
+    var key = String(panelId == null ? "" : panelId).replace(/^panel-/, "");
+    var meta = TAB_META[key];
+    if (!meta) { toast("내보낼 수 있는 탭이 아닙니다."); return false; }
+    var panel = document.getElementById("panel-" + key);
+    if (!panel) { toast("내보낼 내용을 찾지 못했어요."); return false; }
+    var gate = (window.DWPDF && window.DWPDF.topGate) ? window.DWPDF.topGate(panel) : null;
+    if (gate) {
+      var extra = (window.DWApp && window.DWApp.extra) || null;
+      var logged = !!(extra && extra.isLogged && extra.isLogged());
+      var paid = !!(extra && extra.isPaid && extra.isPaid());
+      toast(logged && !paid ? TOAST_PAID : TOAST_LOGIN);
+      return false;
+    }
+    var deck;
+    try { deck = renderSummary(key, panel, key === "theme" ? { sub: opts.sub } : null); }
+    catch (e) { toast(TOAST_FAIL); return false; }
+    if (deck.empty) {
+      toast(key === "saved" ? "저장한 명식이 없어 내보낼 내용이 없어요." : key === "name" ? "먼저 풀이할 이름을 입력해 주세요." : "먼저 만세력 탭에서 생년월일시를 조회해 주세요.");
+      return false;
+    }
+    var bytes = buildPackage(deck.xmls, deck.meta);
+    var fname = sumFileName(deck.info);
+    var ok = saveBytes(bytes, fname);
+    toast(ok ? TOAST_SUM : TOAST_FAIL);
+    return ok;
+  }
+
   /* ============================================================
      13) 파일 이름 · 다운로드 · 내보내기
      ============================================================ */
@@ -17814,7 +19004,7 @@ window.DW_HANJA_CURATED_N=450;
     var lb = (k === "theme" && opts.sub && THEME_META[opts.sub]) ? THEME_META[opts.sub].label : meta.title;
     var aria = lb + " 내용을 PowerPoint(.pptx)로 저장";
     return '<button type="button" class="dw-ppt-btn" data-ppt-target="panel-' + escAttr(k) + '"' + sub + ' aria-label="' + escAttr(aria) + '" title="' + escAttr(aria) + '">' +
-      '<span class="dw-pdf-ico" aria-hidden="true">📊</span><span class="dw-pdf-lb">PPT 저장</span></button>';
+      '<span class="dw-pdf-ico" aria-hidden="true">📊</span><span class="dw-pdf-lb">PPT 저장</span></button>' + sumBtnHTML(k, opts);
   }
 
   function exportPPT(panelId, opts) {
@@ -17848,11 +19038,19 @@ window.DW_HANJA_CURATED_N=450;
 
   function onDocClick(e) {
     var t = e && e.target && e.target.closest ? e.target.closest(".dw-ppt-btn") : null;
-    if (!t) return;
+    if (t) {
+      if (e.preventDefault) e.preventDefault();
+      var target = t.getAttribute("data-ppt-target");
+      var sub = t.getAttribute("data-ppt-sub") || "";
+      exportPPT(target, sub ? { sub: sub } : null);
+      return;
+    }
+    var b = e && e.target && e.target.closest ? e.target.closest(".dw-sum-btn") : null;
+    if (!b) return;
     if (e.preventDefault) e.preventDefault();
-    var target = t.getAttribute("data-ppt-target");
-    var sub = t.getAttribute("data-ppt-sub") || "";
-    exportPPT(target, sub ? { sub: sub } : null);
+    var st = b.getAttribute("data-sum-target");
+    var ss = b.getAttribute("data-sum-sub") || "";
+    exportSummary(st, ss ? { sub: ss } : null);
   }
   function enhance() {
     if (typeof document === "undefined") return;
@@ -17865,10 +19063,12 @@ window.DW_HANJA_CURATED_N=450;
   window.DWPPTX = {
     VERSION: VER,
     SLIDE_W: SLIDE_W, SLIDE_H: SLIDE_H,
-    TOAST: { ok: TOAST_OK, fail: TOAST_FAIL, login: TOAST_LOGIN, paid: TOAST_PAID },
+    TOAST: { ok: TOAST_OK, fail: TOAST_FAIL, sum: TOAST_SUM, login: TOAST_LOGIN, paid: TOAST_PAID },
     TAB_META: TAB_META, THEME_META: THEME_META,
     btnHTML: btnHTML,
+    sumBtnHTML: sumBtnHTML,
     exportPPT: exportPPT,
+    exportSummary: exportSummary,
     enhance: enhance,
     _crc32: crc32,
     _zip: zipStore,
@@ -17911,6 +19111,25 @@ window.DW_HANJA_CURATED_N=450;
       var key = String(panelId).replace(/^panel-/, "");
       var d = renderDeck(key, document.getElementById("panel-" + key), opts || null);
       return d.empty ? "" : fileName(d.info);
+    },
+    /* ---- 📑 요약 PPT(3~5장) ---- */
+    _sumRender: function (panelId, opts) { var key = String(panelId).replace(/^panel-/, ""); return renderSummary(key, document.getElementById("panel-" + key), opts || null); },
+    _sumAudit: function (panelId, opts) {
+      var key = String(panelId).replace(/^panel-/, "");
+      var d = renderSummary(key, document.getElementById("panel-" + key), opts || null);
+      if (d.empty) return { empty: true, issues: [], slides: 0 };
+      return { empty: false, slides: d.slideCount, issues: auditSlides(d.slides) };
+    },
+    _sumBytes: function (panelId, opts) {
+      var key = String(panelId).replace(/^panel-/, "");
+      var d = renderSummary(key, document.getElementById("panel-" + key), opts || null);
+      if (d.empty) return null;
+      return buildPackage(d.xmls, d.meta);
+    },
+    _sumFile: function (panelId, opts) {
+      var key = String(panelId).replace(/^panel-/, "");
+      var d = renderSummary(key, document.getElementById("panel-" + key), opts || null);
+      return d.empty ? "" : sumFileName(d.info);
     }
   };
 
