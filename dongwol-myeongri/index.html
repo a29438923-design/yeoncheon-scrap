@@ -114,14 +114,14 @@ a{color:var(--info)}
 .brand-txt{min-width:0;flex:1 1 auto}
 .brand-name{font-family:var(--serif);font-weight:700;font-size:19.5px;letter-spacing:.05em;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .brand-sub{font-size:11.5px;color:#c9bb96;letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.hero-btns{display:flex;gap:6px;flex:0 1 auto;max-width:100%;margin-left:auto;align-items:center;justify-content:flex-end;flex-wrap:wrap}
-.hbtn{min-width:44px;max-width:100%;height:44px;padding:0 12px;border-radius:12px;border:1px solid rgba(230,199,119,.45);background:rgba(255,255,255,.06);color:#f6efd9;font-weight:700;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hero-btns{display:flex;gap:7px 7px;flex:0 1 auto;max-width:100%;margin-left:auto;align-items:center;justify-content:flex-end;flex-wrap:wrap}
+.hbtn{min-width:34px;max-width:100%;height:34px;padding:0 9px;border-radius:9px;border:1px solid rgba(230,199,119,.45);background:rgba(255,255,255,.06);color:#f6efd9;font-weight:700;font-size:11px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media(max-width:560px){
   .hero-top{align-items:flex-start;gap:8px}
   .brand{flex:1 1 100%}
   .brand-name{font-size:17.5px}
-  .hero-btns{width:100%;justify-content:flex-end}
-  .hbtn{height:38px;min-width:38px;padding:0 10px;font-size:12px}
+  .hero-btns{width:100%;justify-content:flex-end;gap:6px 6px}
+  .hbtn{height:31px;min-width:31px;padding:0 8px;font-size:10.5px;border-radius:9px}
 }
 .hbtn:active{transform:scale(.96)}
 .hero-chips{display:none;gap:4px;flex-wrap:wrap;margin-top:7px;position:relative}
@@ -506,16 +506,16 @@ html[data-theme="dark"] .rm .rmn{background:var(--gold-soft);color:var(--gold)}
 .sim-badge{margin:0 -14px;padding:5px 12px;text-align:center;font-size:11.5px;font-weight:700;letter-spacing:-.01em;color:var(--muted);background:var(--surface-2);border-bottom:1px solid var(--line-2);line-height:1.45}
 .dw-app.wide .sim-badge{margin:0;border-radius:0 0 12px 12px}
 .sim-badge b{color:var(--gold);font-weight:900}
-.hbtn.member{max-width:122px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;padding:0 10px}
+.hbtn.member{max-width:118px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10.5px;padding:0 8px}
 .hbtn:focus{outline:none}
 .hbtn:focus-visible{outline:2px solid rgba(230,199,119,.85);outline-offset:1px}
 @media(max-width:420px){
   .brand-mark{width:36px;height:36px;font-size:19px}
   .brand{gap:8px}
   .brand-name{font-size:16.5px}
-  .hero-btns{gap:4px}
-  .hbtn{padding:0 8px;min-width:40px}
-  .hbtn.member{max-width:104px;padding:0 8px}
+  .hero-btns{gap:6px 6px}
+  .hbtn{height:30px;min-width:30px;padding:0 7px;font-size:10px;border-radius:8px}
+  .hbtn.member{max-width:102px;padding:0 7px}
 }
 
 .form-grid .chk.wide{grid-column:1 / -1}
@@ -2785,7 +2785,6 @@ html[data-theme="dark"] .dw-greet-sign{color:#fcd34d}
     <div class="hero-copy">
       <p class="eyebrow">✨ 東月命理學 · DONGWOL MYEONGRIGAK</p>
       <h1>동월 명리사주풀이<span class="han">東 月 命 理 學</span></h1>
-      <p class="lead">정확한 절기·음력 만세력으로 사주 명식을 풀고, <b>동월 4대 통변</b>과 두 사람 궁합·오늘의 일진·대운까지 한 화면에서. 배우고 기록하고, 내 명식으로 바로 복습하는 명리 포털입니다.</p>
       <div class="btns">
         <a class="btn golden" href="#portal">🔮 무료 만세력 바로 풀기</a>
         <a class="btn ghost-w" href="#play">오늘 뭐 볼까요? ✨</a>
