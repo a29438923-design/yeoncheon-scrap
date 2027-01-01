@@ -2320,19 +2320,34 @@ html[data-theme="light"] .dw-app.wide .brand-mark{
 }
 html[data-theme="light"] .dw-app.wide .brand-name{color:#0b1210}
 html[data-theme="light"] .dw-app.wide .brand-sub{color:#059669}
+/* 11개 주요 탭 크기 · 시안성 강화 (PC·모바일 공통) */
+.dw-app .tabbar{gap:7px;padding:9px;border-radius:16px}
+.dw-app .tabbar button{min-height:46px;font-size:14.5px;font-weight:800;letter-spacing:-.015em;border-radius:12px;padding:0 6px;transition:transform .12s,box-shadow .15s,background .15s}
+.dw-app .tabbar button:active{transform:scale(.97)}
+@media (max-width:640px){
+  .dw-app .tabbar{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:8px}
+  .dw-app .tabbar button{min-height:44px;font-size:13.5px;padding:0 4px}
+}
 html[data-theme="light"] .dw-app .tabbar{
-  background:rgba(255,255,255,.96);
-  border:1px solid rgba(11,18,16,.09);
-  box-shadow:0 8px 22px rgba(11,18,16,.05);
+  background:rgba(255,255,255,.98);
+  border:1.5px solid rgba(5,150,105,.22);
+  box-shadow:0 12px 28px rgba(15,23,42,.08);
+}
+html[data-theme="light"] .dw-app .tabbar button:not(.on){
+  background:#f1f5f9;
+  color:#0f172a;
+  border:1px solid rgba(15,23,42,.08);
 }
 html[data-theme="light"] .dw-app .tabbar button.on{
-  background:#0b1210;
+  background:linear-gradient(135deg,#047857 0%,#0f766e 100%);
   color:#ffffff;
-  box-shadow:0 6px 14px rgba(11,18,16,.18);
+  border:1px solid #047857;
+  box-shadow:0 8px 18px rgba(4,120,87,.30);
 }
 html[data-theme="light"] .dw-app .tabbar button:hover:not(.on){
   background:#ecfdf5;
   color:#047857;
+  border-color:rgba(5,150,105,.38);
 }
 html[data-theme="light"] .btn.gold{
   background:#059669;
@@ -2509,8 +2524,10 @@ html[data-theme="dark"] .dw-app.wide .dw-hero:after{height:2px;background:linear
 html[data-theme="dark"] .dw-app.wide .brand-mark{background:linear-gradient(135deg,#10b981,#059669);color:#052e16}
 html[data-theme="dark"] .dw-app.wide .brand-name{color:#f8fafc}
 html[data-theme="dark"] .dw-app.wide .brand-sub{color:#34d399}
-html[data-theme="dark"] .dw-app .tabbar{background:rgba(15,23,42,.92);border:1px solid rgba(148,163,184,.16)}
-html[data-theme="dark"] .dw-app .tabbar button.on{background:linear-gradient(135deg,#10b981,#059669);color:#052e16;font-weight:800}
+html[data-theme="dark"] .dw-app .tabbar{background:rgba(15,23,42,.96);border:1.5px solid rgba(52,211,153,.24);box-shadow:0 12px 28px rgba(0,0,0,.38)}
+html[data-theme="dark"] .dw-app .tabbar button:not(.on){background:#1e293b;color:#e2e8f0;border:1px solid rgba(148,163,184,.16)}
+html[data-theme="dark"] .dw-app .tabbar button.on{background:linear-gradient(135deg,#34d399 0%,#10b981 100%);color:#052e16;font-weight:800;border:1px solid #34d399;box-shadow:0 8px 18px rgba(52,211,153,.28)}
+html[data-theme="dark"] .dw-app .tabbar button:hover:not(.on){background:#273549;color:#6ee7b7;border-color:rgba(52,211,153,.4)}
 html[data-theme="dark"] .btn.gold{background:#fbbf24;color:#0a0f1a;border-color:#fbbf24}
 html[data-theme="dark"] .seg button.on{background:#34d399;color:#052e16}
 html[data-theme="dark"] .wframe{background:#131c2e !important;border-top:3px solid #34d399 !important}
