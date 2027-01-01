@@ -1,4 +1,59 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# robots.txt · 연천자원 · (주)금오환경·(주)주원산업 · (주)동월 · 동월 사주정리학 · 정리학연구소 LJDT운용사
+# 호스트: https://a29438923-design.github.io/yeoncheon-scrap/
+#
+# 안내: robots.txt는 크롤러에게 보내는 "요청"이며 강제 차단 수단이 아닙니다.
+#       robots.txt를 무시하는 수집기는 이 파일만으로 막히지 않습니다.
+#       (실제 차단은 유료화·도메인 전환 후 Cloudflare WAF·Rate Limiting으로 보완 — 보안 플레이북 3단계 참고)
+# ─────────────────────────────────────────────────────────────────────────────
+
+# [허용] 일반 검색엔진 — 검색 노출 유지
+User-agent: Googlebot
+User-agent: Googlebot-Image
+User-agent: Googlebot-News
+User-agent: Yeti
+User-agent: Daumoa
+Allow: /
+
+# [허용] 그 밖의 일반 검색엔진·링크 미리보기 크롤러 (Bingbot, DuckDuckBot, PetalBot, KakaoTalk 등)
 User-agent: *
 Allow: /
+
+# [차단] AI 학습·대량 수집 크롤러 — 학습·수집 목적 접근 거부
+User-agent: GPTBot
+User-agent: ChatGPT-User
+User-agent: OAI-SearchBot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: CCBot
+User-agent: anthropic-ai
+User-agent: ClaudeBot
+User-agent: Claude-User
+User-agent: Claude-SearchBot
+User-agent: Bytespider
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Amazonbot
+User-agent: cohere-ai
+User-agent: cohere-training-data-crawler
+User-agent: meta-externalagent
+User-agent: FacebookBot
+User-agent: ImagesiftBot
+User-agent: Diffbot
+User-agent: omgili
+User-agent: omgilibot
+User-agent: Timpibot
+User-agent: PanguBot
+Disallow: /
+
+# [차단] SEO·대량 스크래핑 봇 — 무단 대량 수집 거부
+User-agent: Scrapy
+User-agent: DataForSeoBot
+User-agent: AhrefsBot
+User-agent: SemrushBot
+User-agent: MJ12bot
+User-agent: DotBot
+User-agent: BLEXBot
+Disallow: /
 
 Sitemap: https://a29438923-design.github.io/yeoncheon-scrap/sitemap.xml
