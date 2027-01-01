@@ -4550,7 +4550,6 @@ var DWMyeongri = (function () {
           '<button type="button" data-ls="basic">② 기초</button>' +
           '<button type="button" data-ls="sipsin">③ 십신·격국·용신</button>' +
           '<button type="button" data-ls="hapchung">④ 합충형파해</button>' +
-          '<button type="button" data-ls="roadmap">⑤ 학습 로드맵</button>' +
         '</div>' +
         '<div class="card learn-panel on" id="ls-frame">' +
           '<h3>동월 4대 통변 프레임 <small>같은 명식을 네 각도에서 읽는 자체 규칙</small></h3>' +
@@ -4560,7 +4559,6 @@ var DWMyeongri = (function () {
         '<div class="card learn-panel" id="ls-basic">' + learnBasicHTML() + '</div>' +
         '<div class="card learn-panel" id="ls-sipsin">' + learnSipsinHTML() + '</div>' +
         '<div class="card learn-panel" id="ls-hapchung">' + learnHapchungHTML() + '</div>' +
-        '<div class="card learn-panel" id="ls-roadmap">' + learnRoadmapHTML() + '</div>' +
       '</section>' +
 
       '<section class="panel" id="panel-saved">' +
@@ -6205,7 +6203,7 @@ var DWMyeongri = (function () {
   function switchLearn(name) {
     state.learnSub = name;
     Array.prototype.forEach.call($("learnSub").querySelectorAll("button"), function (b) { b.classList.toggle("on", b.getAttribute("data-ls") === name); });
-    ["frame", "basic", "sipsin", "hapchung", "roadmap"].forEach(function (n) { var el = $("ls-" + n); if (el) el.classList.toggle("on", n === name); });
+    ["frame", "basic", "sipsin", "hapchung"].forEach(function (n) { var el = $("ls-" + n); if (el) el.classList.toggle("on", n === name); });
   }
 
   /* ---------- 공유 ---------- */
