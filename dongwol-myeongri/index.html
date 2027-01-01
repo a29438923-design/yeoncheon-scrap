@@ -15269,17 +15269,24 @@ window.DW_HANJA_CURATED_N=450;
 /* ============================================================
    동월 명리사주풀이 · PowerPoint(.pptx) 저장 모듈  (순수 JS · 외부 CDN 0 · 오프라인 미니앱 OK)
    ------------------------------------------------------------
+   v2.0 · 밝고 고급스러운 "정통 보고서(Report)" 스타일 전면 리디자인
    · ZIP(STORE) + OOXML(presentationml) 를 브라우저 안에서 직접 만들어
      진짜 편집 가능한 16:9 .pptx 파일을 내려준다.
-   · 표지(딥네이비 럭셔리) → 핵심 요약(탭별 히어로 슬라이드) → 본문(자동 페이지 분할)
-     → 엔딩(브랜드 시그니처) 슬라이드.
+   · 표지(밝은 아이보리) → 핵심 요약(탭별 히어로) → 본문(자동 페이지 분할) → 엔딩
+   · 겹침 원천 차단:
+       - 한글 전각(1.04em 안전계수) + 영문/숫자 반각 정밀 줄바꿈 계산기
+       - 행간은 spcPts(포인트 고정)로 기록해 렌더러 차이를 없앰
+       - 모든 텍스트 박스는 placeText() 로 필요 높이를 계산해 자동 축소·말줄임
+       - 사용 가능 높이(5.55in)를 넘기면 다음 슬라이드 "(계속)" 로 자동 분할
+       - 섹션 제목만 페이지 끝에 남지 않도록 keep-with-next
+       - 카드/텍스트/구분선 바운딩 박스가 서로 겹치지 않게 배치
    · Microsoft PowerPoint · LibreOffice Impress · Google Slides · Keynote · python-pptx 호환.
-   · 로그인/유료 게이트(auth-gate)는 PDF 저장과 똑같이 절대 우회하지 않고 안내 토스트만 띄운다.
+   · 로그인/유료 게이트(auth-gate)는 절대 우회하지 않고 안내 토스트만 띄운다.
    ============================================================ */
 (function () {
   "use strict";
 
-  var VER = "1.0.0";
+  var VER = "2.0.0";
   var EMU = 914400;
   var W_IN = 13.333333, H_IN = 7.5;
   var SLIDE_W = 12192000, SLIDE_H = 6858000;
@@ -15287,16 +15294,29 @@ window.DW_HANJA_CURATED_N=450;
   var URL_HOME = "https://a29438923-design.github.io/yeoncheon-scrap/dongwol-myeongri/";
   var SITE = "a29438923-design.github.io/yeoncheon-scrap/dongwol-myeongri";
 
-  /* ---------- 팔레트 (동월 브랜드 + 오행 색) ---------- */
+  /* ---------- 보고서 그리드 ---------- */
+  var M = 0.65;                          /* 좌우 안전 여백 */
+  var CW = W_IN - M * 2;                 /* 본문 폭 12.0333in */
+  var BODY_TOP = 1.15, BODY_BOT = 6.80;  /* 본문 영역 */
+  var BODY_H = BODY_BOT - BODY_TOP;      /* 5.65in */
+  var FLOW_MAX = 5.55;                   /* 자동 분할 기준 높이 */
+  var HDR_RULE_Y = 1.00;
+  var FTR_RULE_Y = 7.02, FTR_TXT_Y = 7.09;
+
+  /* ---------- 팔레트 (밝은 컨설팅 보고서풍) ---------- */
   var COL = {
-    navy: "161E30", navy2: "243049", navy3: "2C3B5A",
-    gold: "C69F4B", goldL: "E2C077", goldD: "8A6A25", goldSoft: "F4E7C5",
-    cream: "F6EFD9", ivory: "FAF6EE", card: "FFFFFF", ink: "22242A", ink2: "3A4358",
-    muted: "6B7280", line: "E4D9BF", lineSoft: "EFE7D4", track: "EDE4CE"
+    bg: "FFFFFF", ivory: "FAF9F6", ink: "1E293B", ink2: "334155", muted: "64748B",
+    line: "E2E8F0", line2: "EEF2F6", soft: "F1F5F9", soft2: "F8FAFC",
+    teal: "0F766E", tealD: "0B5A54", tealS: "E6F4F1", tealL: "99D5CE",
+    navy: "1E3A5F", navyD: "172554", slate: "475569",
+    gold: "B45309", goldD: "92400E", goldL: "D97706", goldS: "FEF6E7", goldLine: "F3DCBA",
+    red: "B91C1C", redS: "FDECEC", redLine: "F3C4C4",
+    green: "15803D", greenS: "E9F7EE",
+    white: "FFFFFF", pale: "CBD5E1"
   };
-  /* 오행 0=목 1=화 2=토 3=금 4=수 — 앱 CSS(.e0~.e4)와 같은 색 */
-  var OH_COL = ["0A6A62", "AD241C", "855606", "44546B", "1C49C4"];
-  var OH_BG = ["DCF2EE", "FBE2DF", "F8ECD0", "E7EBF2", "DFE8FD"];
+  /* 오행 0=목 1=화 2=토 3=금 4=수 — 부드러운 파스텔 배경 + 선명한 글자 */
+  var OH_FG = ["0F766E", "C2410C", "A16207", "475569", "1D4ED8"];
+  var OH_BG = ["E3F4EF", "FDECE2", "FBF2D9", "E9EEF5", "E4ECFD"];
   var OH_HAN = ["木", "火", "土", "金", "水"];
   var OH_KO = ["목", "화", "토", "금", "수"];
 
@@ -15332,18 +15352,29 @@ window.DW_HANJA_CURATED_N=450;
   function trunc(s, n) { s = clean(s); return s.length > n ? s.slice(0, n - 1) + "…" : s; }
   function qa(root, sel) { try { return Array.prototype.slice.call(root.querySelectorAll(sel)); } catch (e) { return []; } }
   function q1(root, sel) { try { return root.querySelector(sel); } catch (e) { return null; } }
-  function tt(el, sel) { var n = sel ? q1(el, sel) : el; return n ? clean(n.textContent) : ""; }
+  function tt(el, sel) { var n = sel ? q1(el, sel) : el; return n ? stripEmoji(clean(n.textContent)) : ""; }
   function escAttr(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
     });
   }
-  /* XML 1.0 안전 이스케이프 (제어문자 제거) */
   function xesc(s) {
     return String(s == null ? "" : s)
       .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, "")
       .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
       .replace(/"/g, "&quot;").replace(/'/g, "&apos;");
+  }
+  /* 이모지 제거 — 보고서 본문은 Malgun Gothic 에서 확실히 렌더되는 문자만 남긴다 */
+  var EMOJI_RE = null;
+  try { EMOJI_RE = /[\p{Extended_Pictographic}\u{FE0F}\u{200D}\u{20E3}]/gu; }
+  catch (e) { EMOJI_RE = /[\u2600-\u27BF\uFE0F\u200D]/g; }
+  function stripEmoji(s) {
+    s = String(s == null ? "" : s);
+    try { s = s.replace(EMOJI_RE, " "); } catch (e) {}
+    s = s.replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]/g, " ");
+    s = s.replace(/[▾▸▼▶◀\u2713\u2714\u2717\u2718]/g, " ");
+    s = s.replace(/^[\s·•\-–—]+/, "").replace(/[\s·•\-–—]+$/, "");
+    return clean(s);
   }
   function emit(s) {
     var out = [], i, c;
@@ -15362,7 +15393,7 @@ window.DW_HANJA_CURATED_N=450;
   }
 
   /* ============================================================
-     2) ZIP (STORE · CRC-32 · 로컬헤더 · 중앙디렉터리 · EOCD)
+     2) ZIP (STORE · CRC-32) — 브라우저 내장만 사용
      ============================================================ */
   var _crcT = null;
   function crc32(u8) {
@@ -15426,58 +15457,45 @@ window.DW_HANJA_CURATED_N=450;
   var XMLHEAD = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n';
 
   var THEME_XML = XMLHEAD +
-    '<a:theme xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" name="Dongwol Myeongri">' +
+    '<a:theme xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" name="Dongwol Report">' +
     '<a:themeElements>' +
-      '<a:clrScheme name="Dongwol">' +
-        '<a:dk1><a:srgbClr val="22242A"/></a:dk1><a:lt1><a:srgbClr val="FFFFFF"/></a:lt1>' +
-        '<a:dk2><a:srgbClr val="161E30"/></a:dk2><a:lt2><a:srgbClr val="FAF6EE"/></a:lt2>' +
-        '<a:accent1><a:srgbClr val="C69F4B"/></a:accent1><a:accent2><a:srgbClr val="161E30"/></a:accent2>' +
-        '<a:accent3><a:srgbClr val="0A6A62"/></a:accent3><a:accent4><a:srgbClr val="AD241C"/></a:accent4>' +
-        '<a:accent5><a:srgbClr val="855606"/></a:accent5><a:accent6><a:srgbClr val="1C49C4"/></a:accent6>' +
-        '<a:hlink><a:srgbClr val="1C49C4"/></a:hlink><a:folHlink><a:srgbClr val="44546B"/></a:folHlink>' +
+      '<a:clrScheme name="Dongwol Report">' +
+        '<a:dk1><a:srgbClr val="1E293B"/></a:dk1><a:lt1><a:srgbClr val="FFFFFF"/></a:lt1>' +
+        '<a:dk2><a:srgbClr val="0F766E"/></a:dk2><a:lt2><a:srgbClr val="FAF9F6"/></a:lt2>' +
+        '<a:accent1><a:srgbClr val="0F766E"/></a:accent1><a:accent2><a:srgbClr val="B45309"/></a:accent2>' +
+        '<a:accent3><a:srgbClr val="1E3A5F"/></a:accent3><a:accent4><a:srgbClr val="64748B"/></a:accent4>' +
+        '<a:accent5><a:srgbClr val="D97706"/></a:accent5><a:accent6><a:srgbClr val="1D4ED8"/></a:accent6>' +
+        '<a:hlink><a:srgbClr val="1D4ED8"/></a:hlink><a:folHlink><a:srgbClr val="64748B"/></a:folHlink>' +
       '</a:clrScheme>' +
-      '<a:fontScheme name="Dongwol">' +
+      '<a:fontScheme name="Dongwol Report">' +
         '<a:majorFont><a:latin typeface="' + FONT + '"/><a:ea typeface="' + FONT + '"/><a:cs typeface="' + FONT + '"/></a:majorFont>' +
         '<a:minorFont><a:latin typeface="' + FONT + '"/><a:ea typeface="' + FONT + '"/><a:cs typeface="' + FONT + '"/></a:minorFont>' +
       '</a:fontScheme>' +
-      '<a:fmtScheme name="Dongwol">' +
-        '<a:fillStyleLst>' +
-          '<a:solidFill><a:schemeClr val="phClr"/></a:solidFill>' +
-          '<a:solidFill><a:schemeClr val="phClr"/></a:solidFill>' +
-          '<a:solidFill><a:schemeClr val="phClr"/></a:solidFill>' +
-        '</a:fillStyleLst>' +
+      '<a:fmtScheme name="Dongwol Report">' +
+        '<a:fillStyleLst><a:solidFill><a:schemeClr val="phClr"/></a:solidFill><a:solidFill><a:schemeClr val="phClr"/></a:solidFill><a:solidFill><a:schemeClr val="phClr"/></a:solidFill></a:fillStyleLst>' +
         '<a:lnStyleLst>' +
           '<a:ln w="6350" cap="flat" cmpd="sng" algn="ctr"><a:solidFill><a:schemeClr val="phClr"/></a:solidFill><a:prstDash val="solid"/></a:ln>' +
           '<a:ln w="12700" cap="flat" cmpd="sng" algn="ctr"><a:solidFill><a:schemeClr val="phClr"/></a:solidFill><a:prstDash val="solid"/></a:ln>' +
           '<a:ln w="19050" cap="flat" cmpd="sng" algn="ctr"><a:solidFill><a:schemeClr val="phClr"/></a:solidFill><a:prstDash val="solid"/></a:ln>' +
         '</a:lnStyleLst>' +
-        '<a:effectStyleLst>' +
-          '<a:effectStyle><a:effectLst/></a:effectStyle>' +
-          '<a:effectStyle><a:effectLst/></a:effectStyle>' +
-          '<a:effectStyle><a:effectLst/></a:effectStyle>' +
-        '</a:effectStyleLst>' +
-        '<a:bgFillStyleLst>' +
-          '<a:solidFill><a:schemeClr val="phClr"/></a:solidFill>' +
-          '<a:solidFill><a:schemeClr val="phClr"/></a:solidFill>' +
-          '<a:solidFill><a:schemeClr val="phClr"/></a:solidFill>' +
-        '</a:bgFillStyleLst>' +
+        '<a:effectStyleLst><a:effectStyle><a:effectLst/></a:effectStyle><a:effectStyle><a:effectLst/></a:effectStyle><a:effectStyle><a:effectLst/></a:effectStyle></a:effectStyleLst>' +
+        '<a:bgFillStyleLst><a:solidFill><a:schemeClr val="phClr"/></a:solidFill><a:solidFill><a:schemeClr val="phClr"/></a:solidFill><a:solidFill><a:schemeClr val="phClr"/></a:solidFill></a:bgFillStyleLst>' +
       '</a:fmtScheme>' +
     '</a:themeElements><a:objectDefaults/><a:extraClrSchemeLst/></a:theme>';
 
   var GRP = '<p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr>' +
     '<p:grpSpPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="0" cy="0"/><a:chOff x="0" y="0"/><a:chExt cx="0" cy="0"/></a:xfrm></p:grpSpPr>';
-
   var EMPTY_TREE = '<p:spTree>' + GRP + '</p:spTree>';
 
   function slideMasterXML() {
     return XMLHEAD + '<p:sldMaster ' + NS + '>' +
-      '<p:cSld><p:bg><p:bgPr><a:solidFill><a:srgbClr val="FAF6EE"/></a:solidFill><a:effectLst/></p:bgPr></p:bg>' + EMPTY_TREE + '</p:cSld>' +
+      '<p:cSld><p:bg><p:bgPr><a:solidFill><a:srgbClr val="FFFFFF"/></a:solidFill><a:effectLst/></p:bgPr></p:bg>' + EMPTY_TREE + '</p:cSld>' +
       '<p:clrMap bg1="lt1" tx1="dk1" bg2="lt2" tx2="dk2" accent1="accent1" accent2="accent2" accent3="accent3" accent4="accent4" accent5="accent5" accent6="accent6" hlink="hlink" folHlink="folHlink"/>' +
       '<p:sldLayoutIdLst><p:sldLayoutId id="2147483649" r:id="rId1"/></p:sldLayoutIdLst>' +
       '<p:txStyles>' +
-        '<p:titleStyle><a:lvl1pPr algn="l"><a:defRPr sz="2800" kern="1200"><a:solidFill><a:schemeClr val="tx1"/></a:solidFill><a:latin typeface="+' + FONT + '"/><a:ea typeface="+' + FONT + '"/><a:cs typeface="+' + FONT + '"/></a:defRPr></a:lvl1pPr></p:titleStyle>' +
-        '<p:bodyStyle><a:lvl1pPr marL="0" indent="0"><a:defRPr sz="1600" kern="1200"><a:solidFill><a:schemeClr val="tx1"/></a:solidFill><a:latin typeface="+' + FONT + '"/><a:ea typeface="+' + FONT + '"/><a:cs typeface="+' + FONT + '"/></a:defRPr></a:lvl1pPr></p:bodyStyle>' +
-        '<p:otherStyle><a:defPPr><a:defRPr lang="ko-KR"/></a:defPPr><a:lvl1pPr marL="0" indent="0"><a:defRPr sz="1400" kern="1200"><a:solidFill><a:schemeClr val="tx1"/></a:solidFill><a:latin typeface="+' + FONT + '"/><a:ea typeface="+' + FONT + '"/><a:cs typeface="+' + FONT + '"/></a:defRPr></a:lvl1pPr></p:otherStyle>' +
+        '<p:titleStyle><a:lvl1pPr algn="l"><a:defRPr sz="2800" kern="1200"><a:solidFill><a:schemeClr val="tx1"/></a:solidFill><a:latin typeface="' + FONT + '"/><a:ea typeface="' + FONT + '"/><a:cs typeface="' + FONT + '"/></a:defRPr></a:lvl1pPr></p:titleStyle>' +
+        '<p:bodyStyle><a:lvl1pPr marL="0" indent="0"><a:defRPr sz="1600" kern="1200"><a:solidFill><a:schemeClr val="tx1"/></a:solidFill><a:latin typeface="' + FONT + '"/><a:ea typeface="' + FONT + '"/><a:cs typeface="' + FONT + '"/></a:defRPr></a:lvl1pPr></p:bodyStyle>' +
+        '<p:otherStyle><a:defPPr><a:defRPr lang="ko-KR"/></a:defPPr><a:lvl1pPr marL="0" indent="0"><a:defRPr sz="1400" kern="1200"><a:solidFill><a:schemeClr val="tx1"/></a:solidFill><a:latin typeface="' + FONT + '"/><a:ea typeface="' + FONT + '"/><a:cs typeface="' + FONT + '"/></a:defRPr></a:lvl1pPr></p:otherStyle>' +
       '</p:txStyles>' +
       '</p:sldMaster>';
   }
@@ -15536,7 +15554,7 @@ window.DW_HANJA_CURATED_N=450;
       '<dc:creator>동월 명리사주풀이</dc:creator>' +
       '<cp:lastModifiedBy>동월 명리사주풀이</cp:lastModifiedBy>' +
       '<cp:keywords>명리, 사주, 만세력, 동월 명리사주풀이</cp:keywords>' +
-      '<dc:description>' + xesc(meta.desc || "동월 명리사주풀이 공식 결과 리포트") + '</dc:description>' +
+      '<dc:description>' + xesc(meta.desc || "동월 명리사주풀이 공식 결과 보고서") + '</dc:description>' +
       '<dcterms:created xsi:type="dcterms:W3CDTF">' + iso + '</dcterms:created>' +
       '<dcterms:modified xsi:type="dcterms:W3CDTF">' + iso + '</dcterms:modified>' +
       '</cp:coreProperties>';
@@ -15570,7 +15588,143 @@ window.DW_HANJA_CURATED_N=450;
   }
 
   /* ============================================================
-     4) 슬라이드 · 도형 기본기
+     4) 텍스트 계량기 — 보수적 줄바꿈 + 포인트 고정 행간
+     ============================================================ */
+  var LINE_F = 1.36;          /* 행간 배수(폰트 크기 대비) — spcPts 로 고정 기록 */
+  var BOLD_K = 1.03;
+
+  function chW(ch) {
+    var c = ch.charCodeAt(0);
+    if (c === 32 || c === 9 || c === 0xA0) return 0.30;
+    if (c >= 48 && c <= 57) return 0.58;
+    if (c >= 65 && c <= 90) return 0.68;
+    if (c >= 97 && c <= 122) return 0.55;
+    if (".,:;'|!()[]{}".indexOf(ch) >= 0) return 0.32;
+    if (ch === "·") return 0.52;
+    if (c >= 0x1100) return 1.04;     /* 한글·한자·전각 문장부호 — 안전계수 1.04 */
+    if (c >= 0x2000) return 1.0;      /* 대시·따옴표·화살표 등 */
+    return 0.58;
+  }
+  function isCJK(ch) { return ch.charCodeAt(0) >= 0x1100; }
+
+  function normParas(paras) {
+    var out = [];
+    (paras || []).forEach(function (p) {
+      if (!p) return;
+      var q = {
+        align: p.align || "l", lh: p.lh || LINE_F, spB: p.spB || 0, spA: p.spA || 0,
+        marL: p.marL || 0, bullet: p.bullet || null, buCol: p.buCol || COL.teal, runs: []
+      };
+      (p.runs || []).forEach(function (r) {
+        if (!r || r.t == null) return;
+        var t = String(r.t);
+        if (!t.length) return;
+        q.runs.push({ t: t, size: r.size || p.size || 12, bold: !!r.bold, italic: !!r.italic, color: r.color || p.color || COL.ink });
+      });
+      if (q.runs.length) out.push(q);
+    });
+    return out;
+  }
+  function paraSize(p) {
+    var m = 0;
+    (p.runs || []).forEach(function (r) { if (r.size > m) m = r.size; });
+    return m || 12;
+  }
+  function lineHOf(p) { return Math.round(paraSize(p) * (p.lh || LINE_F) * 100) / 100; }
+
+  function paraTokens(p) {
+    var toks = [];
+    (p.runs || []).forEach(function (r) {
+      var sz = r.size || p.size || 12;
+      var bk = r.bold ? BOLD_K : 1.0;
+      var s = String(r.t), word = "";
+      function flushWord() {
+        if (!word) return;
+        var w = 0;
+        for (var k = 0; k < word.length; k++) w += chW(word.charAt(k)) * sz * bk;
+        toks.push({ w: w, sp: false });
+        word = "";
+      }
+      for (var i = 0; i < s.length; i++) {
+        var ch = s.charAt(i);
+        if (ch === " " || ch === "\u00A0" || ch === "\t") { flushWord(); toks.push({ w: 0.30 * sz * bk, sp: true }); }
+        else if (isCJK(ch)) { flushWord(); toks.push({ w: chW(ch) * sz * bk, sp: false }); }
+        else { word += ch; }
+      }
+      flushWord();
+    });
+    return toks;
+  }
+  function countLines(toks, maxW) {
+    var lines = 1, cur = 0, pend = 0;
+    for (var i = 0; i < toks.length; i++) {
+      var t = toks[i];
+      if (t.sp) { if (cur > 0) pend = t.w; continue; }
+      if (cur > 0 && cur + pend + t.w > maxW) { lines++; cur = 0; pend = 0; }
+      if (t.w > maxW) {
+        if (cur > 0 && cur + t.w > maxW) { lines++; cur = 0; }
+        var parts = Math.ceil(t.w / maxW);
+        lines += parts - 1;
+        cur = t.w - (parts - 1) * maxW;
+      } else {
+        cur += pend + t.w;
+      }
+      pend = 0;
+    }
+    return lines;
+  }
+  function measureParas(paras, wIn) {
+    var total = 0;
+    for (var i = 0; i < paras.length; i++) {
+      var p = paras[i];
+      var avail = (wIn - (p.marL || 0)) * 72;
+      if (avail < 18) avail = 18;
+      var lines = countLines(paraTokens(p), avail);
+      total += lines * lineHOf(p) / 72 + ((p.spB || 0) + (p.spA || 0)) / 72;
+    }
+    return total;
+  }
+  function clonePara(p) {
+    return { align: p.align, lh: p.lh, spB: p.spB, spA: p.spA, marL: p.marL, bullet: p.bullet, buCol: p.buCol,
+      runs: p.runs.map(function (r) { return { t: r.t, size: r.size, bold: r.bold, italic: r.italic, color: r.color }; }) };
+  }
+  function cloneParas(paras) { return paras.map(clonePara); }
+  function scaleParas(paras, f, minSize) {
+    var out = cloneParas(paras);
+    out.forEach(function (p) {
+      p.spB = Math.round((p.spB || 0) * f * 10) / 10;
+      p.spA = Math.round((p.spA || 0) * f * 10) / 10;
+      p.runs.forEach(function (r) {
+        var ns = Math.max(minSize, Math.round(r.size * f * 10) / 10);
+        r.size = ns;
+      });
+    });
+    return out;
+  }
+  function truncateParas(paras, w, avail) {
+    paras = cloneParas(paras);
+    while (paras.length > 1 && measureParas(paras, w) > avail + 0.001) paras.pop();
+    if (!paras.length || measureParas(paras, w) <= avail + 0.001) return paras;
+    var p = paras[0];
+    if (p.runs.length > 1) {
+      var tot = "";
+      p.runs.forEach(function (r) { tot += r.t; });
+      p.runs = [{ t: tot, size: p.runs[0].size, bold: p.runs[0].bold, italic: p.runs[0].italic, color: p.runs[0].color }];
+    }
+    var r0 = p.runs[0], full = r0.t, lo = 1, hi = full.length;
+    r0.t = "…";
+    while (lo < hi) {
+      var mid = Math.ceil((lo + hi) / 2);
+      r0.t = full.slice(0, mid) + (mid < full.length ? "…" : "");
+      if (measureParas(paras, w) <= avail + 0.001) lo = mid; else hi = mid - 1;
+    }
+    r0.t = full.slice(0, lo) + (lo < full.length ? "…" : "");
+    if (lo <= 1) r0.t = "…";
+    return paras;
+  }
+
+  /* ============================================================
+     5) 슬라이드 · 도형 기본기
      ============================================================ */
   function IN(v) { return Math.round((v || 0) * EMU); }
   function solid(hex, alpha) {
@@ -15578,7 +15732,7 @@ window.DW_HANJA_CURATED_N=450;
     return '<a:solidFill><a:srgbClr val="' + hex + '"/></a:solidFill>';
   }
 
-  function Slide(bg) { this.bg = bg || COL.ivory; this.shapes = []; this.nid = 2; }
+  function Slide(bg) { this.bg = bg || COL.bg; this.shapes = []; this.marks = []; this.nid = 2; }
   Slide.prototype.xml = function () {
     return XMLHEAD + '<p:sld ' + NS + '><p:cSld>' +
       '<p:bg><p:bgPr>' + solid(this.bg) + '<a:effectLst/></p:bgPr></p:bg>' +
@@ -15586,252 +15740,204 @@ window.DW_HANJA_CURATED_N=450;
       '<p:clrMapOvr><a:masterClrMapping/></p:clrMapOvr></p:sld>';
   };
 
-  /* 사각형/둥근사각형/원 */
   function rect(s, o) {
     var id = s.nid++;
     var prst = o.prst || "rect";
     var av = "";
-    if (prst === "roundRect") av = '<a:gd name="adj" fmla="val ' + Math.round((o.adj == null ? 0.08 : o.adj) * 100000) + '"/>';
+    if (prst === "roundRect") av = '<a:gd name="adj" fmla="val ' + Math.round((o.adj == null ? 0.06 : o.adj) * 100000) + '"/>';
     var fill = o.fill ? solid(o.fill, o.alpha) : '<a:noFill/>';
     var ln = o.line ? '<a:ln w="' + Math.round((o.lw || 0.75) * 12700) + '" cap="flat" cmpd="sng" algn="ctr">' + solid(o.line, o.lineAlpha) + '<a:prstDash val="solid"/></a:ln>' : '<a:ln><a:noFill/></a:ln>';
     s.shapes.push('<p:sp><p:nvSpPr><p:cNvPr id="' + id + '" name="' + escAttr(o.name || "Box") + ' ' + id + '"/><p:cNvSpPr/><p:nvPr/></p:nvSpPr>' +
       '<p:spPr><a:xfrm><a:off x="' + IN(o.x) + '" y="' + IN(o.y) + '"/><a:ext cx="' + IN(o.w) + '" cy="' + IN(o.h) + '"/></a:xfrm>' +
       '<a:prstGeom prst="' + prst + '"><a:avLst>' + av + '</a:avLst></a:prstGeom>' + fill + ln + '</p:spPr></p:sp>');
+    s.marks.push({ type: "rect", x: o.x, y: o.y, w: o.w, h: o.h, name: o.name || "Box" });
+  }
+  function rectLine(s, x, y, w, h, fill, name) {
+    rect(s, { x: x, y: y, w: w, h: h, fill: fill, name: name || "Rule" });
+  }
+  function card(s, x, y, w, h, o) {
+    o = o || {};
+    rect(s, { x: x, y: y, w: w, h: h, prst: "roundRect", adj: o.adj == null ? 0.045 : o.adj, fill: o.fill || COL.white, line: o.line || COL.line, lw: o.lw || 0.75, name: o.name || "Card" });
   }
 
-  function runXML(r, def) {
-    var sz = Math.round((r.size || def.size || 12) * 100);
-    return '<a:r><a:rPr lang="ko-KR" altLang="en-US" sz="' + sz + '" b="' + (r.bold ? 1 : 0) + '" i="' + (r.italic ? 1 : 0) + '" dirty="0">' +
-      solid(r.color || def.color || COL.ink) +
-      '<a:latin typeface="' + FONT + '"/><a:ea typeface="' + FONT + '"/><a:cs typeface="' + FONT + '"/></a:rPr>' +
-      '<a:t>' + xesc(r.t) + '</a:t></a:r>';
-  }
-  var NO_BULLET = '<a:buNone/>';
   function paraXML(p) {
-    var algn = p.align || "l";
-    var marL = p.marL || 0, ind = p.indent || 0;
+    var sz = paraSize(p);
+    var marL = p.marL || 0, ind = p.bullet ? -marL : 0;
+    var algn = p.align === "c" || p.align === "center" ? "ctr" : (p.align || "l");
     var x = '<a:p><a:pPr algn="' + algn + '" marL="' + IN(marL) + '" indent="' + IN(ind) + '">';
-    x += '<a:lnSpc><a:spcPct val="' + Math.round((p.lh || 120) * 1000) + '"/></a:lnSpc>';
+    x += '<a:lnSpc><a:spcPts val="' + Math.round(lineHOf(p) * 100) + '"/></a:lnSpc>';
     x += '<a:spcBef><a:spcPts val="' + Math.round((p.spB || 0) * 100) + '"/></a:spcBef>';
     x += '<a:spcAft><a:spcPts val="' + Math.round((p.spA || 0) * 100) + '"/></a:spcAft>';
-    if (p.bullet) x += (p.buCol ? '<a:buClr><a:srgbClr val="' + p.buCol + '"/></a:buClr>' : '') + '<a:buFont typeface="Arial"/><a:buChar char="' + (p.bullet === true ? "•" : p.bullet) + '"/>';
-    else x += NO_BULLET;
+    if (p.bullet) x += '<a:buClr><a:srgbClr val="' + (p.buCol || COL.teal) + '"/></a:buClr><a:buSzPct val="92000"/><a:buFont typeface="Arial"/><a:buChar char="' + xesc(p.bullet) + '"/>';
+    else x += '<a:buNone/>';
     x += '</a:pPr>';
-    var runs = "", lastSz = 1200;
-    (p.runs || []).forEach(function (r) { if (r.t === "" || r.t == null) return; runs += runXML(r, p); lastSz = Math.round((r.size || p.size || 12) * 100); });
-    return x + runs + '<a:endParaRPr lang="ko-KR" altLang="en-US" sz="' + lastSz + '" dirty="0"/></a:p>';
+    var runs = "";
+    p.runs.forEach(function (r) {
+      runs += '<a:r><a:rPr lang="ko-KR" altLang="en-US" sz="' + Math.round(r.size * 100) + '" b="' + (r.bold ? 1 : 0) + '" i="' + (r.italic ? 1 : 0) + '" dirty="0">' +
+        solid(r.color || COL.ink) + '<a:latin typeface="' + FONT + '"/><a:ea typeface="' + FONT + '"/><a:cs typeface="' + FONT + '"/></a:rPr>' +
+        '<a:t>' + xesc(r.t) + '</a:t></a:r>';
+    });
+    return x + runs + '<a:endParaRPr lang="ko-KR" altLang="en-US" sz="' + Math.round(sz * 100) + '" dirty="0"/></a:p>';
   }
 
-  function textBox(s, o) {
+  /* 텍스트 박스 — 필요 높이를 계산해 자동 축소·말줄임 후 XML 생성 (겹침/넘침 원천 차단) */
+  function placeText(s, o) {
+    var padL = o.padL || 0, padR = o.padR || 0, padT = o.padT || 0, padB = o.padB || 0;
+    var availW = o.w - padL - padR, availH = o.h - padT - padB;
+    if (availW <= 0.06 || availH <= 0.03) return 0;
+    var paras = normParas(o.paras);
+    if (!paras.length) return 0;
+    var total = measureParas(paras, availW);
+    var minSize = o.minSize || 7.2;
+    var guard = 0;
+    while (total > availH - 0.004 && guard++ < 40) {
+      var maxSz = 0;
+      paras.forEach(function (p) { p.runs.forEach(function (r) { if (r.size > maxSz) maxSz = r.size; }); });
+      if (maxSz <= minSize + 0.05) break;
+      var ratio = Math.sqrt(Math.max(0.3, (availH - 0.004) / total)) * 0.97;
+      var f = Math.min(0.94, Math.max(0.5, ratio));
+      paras = scaleParas(paras, f, minSize);
+      total = measureParas(paras, availW);
+    }
+    if (total > availH - 0.004) {
+      paras = truncateParas(paras, availW, availH - 0.004);
+      total = measureParas(paras, availW);
+    }
+    if (!paras.length) return 0;
     var id = s.nid++;
-    var ins = o.ins == null ? 0 : o.ins;
-    var body = '<a:bodyPr wrap="square" lIns="' + IN(o.padL != null ? o.padL : ins) + '" tIns="' + IN(o.padT != null ? o.padT : ins) + '" rIns="' + IN(o.padR != null ? o.padR : ins) + '" bIns="' + IN(o.padB != null ? o.padB : ins) + '" anchor="' + (o.anchor || "t") + '" rtlCol="0"><a:normAutofit/></a:bodyPr>';
+    var body = '<a:bodyPr wrap="square" lIns="' + IN(padL) + '" tIns="' + IN(padT) + '" rIns="' + IN(padR) + '" bIns="' + IN(padB) + '" anchor="' + (o.anchor || "t") + '" rtlCol="0"><a:noAutofit/></a:bodyPr>';
     s.shapes.push('<p:sp><p:nvSpPr><p:cNvPr id="' + id + '" name="' + escAttr(o.name || "Text") + ' ' + id + '"/><p:cNvSpPr txBox="1"/><p:nvPr/></p:nvSpPr>' +
       '<p:spPr><a:xfrm><a:off x="' + IN(o.x) + '" y="' + IN(o.y) + '"/><a:ext cx="' + IN(o.w) + '" cy="' + IN(o.h) + '"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom><a:noFill/></p:spPr>' +
-      '<p:txBody>' + body + '<a:lstStyle/>' + (o.paras || []).map(paraXML).join("") + '</p:txBody></p:sp>');
+      '<p:txBody>' + body + '<a:lstStyle/>' + paras.map(paraXML).join("") + '</p:txBody></p:sp>');
+    s.marks.push({ type: "text", x: o.x, y: o.y, w: o.w, h: o.h, name: o.name || "Text", paras: paras, availW: availW, availH: availH, need: total });
+    return total;
   }
 
-  /* 한 줄짜리 텍스트 도형 헬퍼 (대부분의 라벨) */
-  function label(s, x, y, w, h, text, o) {
+  /* 단순 텍스트 문단 헬퍼 */
+  function P(text, size, o) {
     o = o || {};
-    textBox(s, {
+    return {
+      align: o.align || "l", lh: o.lh || LINE_F, spB: o.spB || 0, spA: o.spA || 0,
+      marL: o.marL || 0, bullet: o.bullet || null, buCol: o.buCol || COL.teal,
+      runs: (Array.isArray(text) ? text : [{ t: text, size: size, bold: !!o.bold, italic: !!o.italic, color: o.color || COL.ink }])
+    };
+  }
+  function RUN(t, size, o) { o = o || {}; return { t: t, size: size, bold: !!o.bold, italic: !!o.italic, color: o.color || COL.ink }; }
+  function label(s, text, x, y, w, h, o) {
+    o = o || {};
+    return placeText(s, {
       x: x, y: y, w: w, h: h, anchor: o.anchor || "ctr", name: o.name || "Label",
-      padL: o.padL || 0, padR: o.padR || 0, padT: 0, padB: 0,
-      paras: [{ align: o.align || "l", runs: [{ t: text, size: o.size || 12, bold: !!o.bold, color: o.color || COL.ink, italic: !!o.italic }], lh: o.lh || 110, spA: 0, spB: 0 }]
+      padL: o.padL || 0, padR: o.padR || 0, padT: 0, padB: 0, minSize: o.minSize || 7.2,
+      paras: [P(text, o.size || 11, { align: o.align || "l", bold: !!o.bold, color: o.color || COL.ink, italic: !!o.italic, lh: o.lh || 1.16 })]
     });
   }
 
   /* ============================================================
-     5) 텍스트 계량 · 페이지 분할
+     6) 공통 크롬 — 상단 슬림 헤더 · 하단 슬림 푸터
      ============================================================ */
-  function chW(ch) {
-    var c = ch.charCodeAt(0);
-    if (c === 32) return 0.30;
-    if (c >= 0x1100) return 1.0;
-    if (c >= 48 && c <= 57) return 0.56;
-    if (c >= 65 && c <= 90) return 0.66;
-    if (c >= 97 && c <= 122) return 0.53;
-    if (".,:;'|![]()".indexOf(ch) >= 0) return 0.30;
-    return 0.56;
-  }
-  function runW(text, size) {
-    var w = 0, s = String(text == null ? "" : text);
-    for (var i = 0; i < s.length; i++) w += chW(s.charAt(i)) * size;
-    return w;
-  }
-  function paraW(p) {
-    var w = 0, sz = p.size || 12;
-    (p.runs || []).forEach(function (r) { w += runW(r.t, r.size || sz); });
-    return w;
-  }
-  function availPt(p, boxWIn) {
-    return Math.max(40, (boxWIn - (p.marL || 0)) * 72 * 0.93);
-  }
-  function paraLines(p, boxWIn) {
-    return Math.max(1, Math.ceil(paraW(p) / availPt(p, boxWIn)));
-  }
-  function paraH(p, boxWIn) {
-    var lines = paraLines(p, boxWIn);
-    return lines * ((p.size || 12) * ((p.lh || 120) / 100) / 72) + ((p.spB || 0) + (p.spA || 0)) / 72;
+  function chrome(s, info, o) {
+    o = o || {};
+    var tag = o.tag || ("동월 명리사주풀이  ·  " + info.tabTitle + " 리포트");
+    var title = clean(o.title || info.tabTitle);
+    label(s, tag, M, 0.24, 7.6, 0.20, { size: 8.2, bold: true, color: COL.teal, name: "HdrTag" });
+    var titleText = title.length > 46 ? title.slice(0, 45) + "…" : title;
+    placeText(s, { x: M, y: 0.46, w: 9.4, h: 0.44, anchor: "ctr", name: "HdrTitle", minSize: 11,
+      paras: [P(titleText, 16.5, { bold: true, color: COL.ink, lh: 1.18 })] });
+    label(s, "동월 명리사주풀이  ·  東月命理學", W_IN - M - 4.0, 0.24, 4.0, 0.20, { size: 8, color: COL.muted, align: "r", name: "HdrBrand" });
+    /* 헤더 구분선: 좌측 틸 강조 바 + 나머지 얇은 라인 (겹치지 않게 이어 붙임) */
+    rectLine(s, M, HDR_RULE_Y, 0.9, 0.03, COL.teal, "HdrAccent");
+    rectLine(s, M + 0.9, HDR_RULE_Y + 0.011, CW - 0.9, 0.008, COL.line, "HdrRule");
+    /* 푸터 */
+    rectLine(s, M, FTR_RULE_Y, CW, 0.008, COL.line, "FtrRule");
+    label(s, "동월 명리사주풀이  ·  " + info.tabTitle + " 공식 결과 보고서", M, FTR_TXT_Y, 3.0, 0.26, { size: 8, color: COL.muted, name: "FtrLeft" });
+    label(s, "전통 명리 규칙에 기반한 참고·학습용 보고서", M + 3.15, FTR_TXT_Y, 5.5, 0.26, { size: 8, color: COL.muted, align: "c", name: "FtrMid" });
+    label(s, o.pageTag || "", W_IN - M - 2.0, FTR_TXT_Y, 2.0, 0.26, { size: 8.4, bold: true, color: COL.ink2, align: "r", name: "FtrPage" });
   }
 
-  var BODY = { x: 0.55, y: 0.92, w: 12.233, h: 5.92 };
-  var BOX_PAD = 0.30;
-  var TEXT_W = BODY.w - BOX_PAD * 2;
+  /* ---------- 표지 (밝은 고급 보고서) ---------- */
+  function coverSlide(info, pageTag) {
+    var s = new Slide(COL.ivory);
+    /* 좌측 세로 컬러 바 */
+    rect(s, { x: 0, y: 0, w: 0.22, h: H_IN, fill: COL.teal, name: "CoverBar" });
+    rect(s, { x: 0.22, y: 0, w: 0.05, h: H_IN, fill: COL.tealS, name: "CoverBarSub" });
+    /* 상단 얇은 골드 라인 */
+    rect(s, { x: M, y: 0.62, w: CW, h: 0.014, fill: COL.goldLine, name: "CoverTopLine" });
 
-  /* 블록 → 문단 */
-  function blkPara(b) {
-    switch (b.k) {
-      case "h":   return { size: 17.5, lh: 114, spB: 13, spA: 4, runs: [{ t: "■  ", color: COL.gold, size: 12.5, bold: true }, { t: b.text, color: COL.navy, bold: true, size: 17.5 }] };
-      case "sub": return { size: 13, lh: 116, spB: 8, spA: 2.5, runs: [{ t: b.text, color: COL.goldD, bold: true, size: 13 }] };
-      case "p":   return { size: 12, lh: 124, spB: 0, spA: 5, runs: [{ t: b.text, color: COL.ink, size: 12 }] };
-      case "li":  return { size: 11.5, lh: 122, spB: 0, spA: 3.2, bullet: true, buCol: COL.gold, marL: 0.20, indent: -0.20, runs: [{ t: b.text, color: COL.ink, size: 11.5 }] };
-      case "kv":  return { size: 11.5, lh: 122, spB: 0, spA: 3.2, runs: [{ t: (b.key ? b.key + "   " : ""), color: COL.navy2, bold: true, size: 11.5 }, { t: b.val || "", color: COL.ink, size: 11.5 }] };
-      case "chips": return { size: 10, lh: 118, spB: 0, spA: 4, runs: [{ t: (b.items || []).join("   ·   "), color: COL.goldD, bold: true, size: 10 }] };
-      case "quote": return { size: 12.5, lh: 120, spB: 4, spA: 4, runs: [{ t: b.text, color: COL.goldD, bold: true, italic: true, size: 12.5 }], align: "ctr" };
-      default:    return { size: 9.5, lh: 120, spB: 0, spA: 4, runs: [{ t: b.text || "", color: COL.muted, size: 9.5 }] };
-    }
-  }
-  function splitLong(text, max) {
-    if (text.length <= max) return [text];
-    var out = [], rest = text;
-    while (rest.length > max) {
-      var cut = -1, pat = /[.。!?!\?]\s|[·—]\s|[)\]」』]\s/g, m;
-      while ((m = pat.exec(rest)) !== null) { if (m.index > max * 0.55 && m.index <= max) cut = m.index + 1; }
-      if (cut < 0) { cut = rest.lastIndexOf(" ", max); if (cut < max * 0.6) cut = max; } else cut = rest.indexOf(" ", max) + 1;
-      if (cut <= 0 || cut > max) cut = max;
-      out.push(clean(rest.slice(0, cut)));
-      rest = rest.slice(cut);
-    }
-    if (clean(rest)) out.push(clean(rest));
-    return out;
-  }
+    /* 브랜드 블록 */
+    rect(s, { x: M, y: 0.95, w: 0.62, h: 0.62, prst: "ellipse", fill: COL.teal, name: "CoverMark" });
+    label(s, "東", M, 0.95, 0.62, 0.62, { size: 19, bold: true, color: COL.white, align: "c", name: "CoverMarkT" });
+    label(s, "동월 명리사주풀이", M + 0.78, 0.95, 4.8, 0.32, { size: 15, bold: true, color: COL.ink, name: "CoverBrand" });
+    label(s, "東月命理學  ·  DONGWOL MYEONGRI SAJUPURI", M + 0.78, 1.27, 5.6, 0.22, { size: 8.2, color: COL.muted, name: "CoverBrandEn" });
 
-  function layoutContent(blocks, info) {
-    var pages = [], cur = null, lastHead = trunc(info.tabTitle, 30);
-    var BUDGET = BODY.h - 0.22;   /* 렌더러(파워포인트·LibreOffice) 폰트 계량 차이를 흡수하는 안전 여유 */
-    function newPage(title) { cur = { title: title || lastHead, paras: [], used: 0 }; pages.push(cur); return cur; }
-    for (var i = 0; i < blocks.length; i++) {
-      var b = blocks[i];
-      if (!b || !b.k) continue;
-      var parts = (b.k === "p" && b.text && b.text.length > 520) ? splitLong(b.text, 520).map(function (x) { return { k: "p", text: x }; }) : [b];
-      for (var j = 0; j < parts.length; j++) {
-        var part = parts[j];
-        var p = blkPara(part);
-        var h = paraH(p, TEXT_W);
-        if (h > BUDGET) h = BUDGET;
-        var isHead = part.k === "h";
-        if (!cur) newPage(isHead ? trunc(part.text, 30) : lastHead);
-        else if (cur.used + h > BUDGET) {
-          if (isHead) newPage(trunc(part.text, 30));
-          else if (cur.used > BUDGET * 0.55 && h < BUDGET * 0.5) newPage(lastHead);
-        }
-        if (isHead) {
-          lastHead = trunc(part.text, 30);
-          if (cur.used > BUDGET - 0.9) newPage(lastHead);       // 제목만 페이지 끝에 남지 않게
-          if (!cur.paras.length) cur.title = lastHead;
-        }
-        cur.paras.push(p);
-        cur.used += h;
-      }
-    }
-    return pages;
-  }
-
-  /* ============================================================
-     6) 공통 크롬(상단 바 · 푸터) / 표지 / 엔딩
-     ============================================================ */
-  function chrome(s, title, right, info) {
-    rect(s, { x: 0, y: 0, w: W_IN, h: 0.62, fill: COL.navy, name: "TopBar" });
-    rect(s, { x: 0, y: 0.62, w: W_IN, h: 0.035, fill: COL.gold, name: "TopGold" });
-    textBox(s, { x: 0.55, y: 0.05, w: 8.7, h: 0.52, anchor: "ctr", name: "SlideTitle",
-      paras: [{ runs: [{ t: trunc(title, 34), color: COL.cream, bold: true, size: 18 }], lh: 100 }] });
-    textBox(s, { x: 9.15, y: 0.05, w: 3.63, h: 0.52, anchor: "ctr", name: "BrandTag",
-      paras: [{ align: "r", runs: [{ t: "동월 명리사주풀이 · 東月命理學", color: COL.goldL, bold: true, size: 10 }], lh: 100 }] });
-    rect(s, { x: 0.55, y: 6.93, w: 12.233, h: 0.012, fill: COL.line, name: "FootLine" });
-    textBox(s, { x: 0.55, y: 6.99, w: 8.2, h: 0.3, anchor: "ctr", name: "Foot",
-      paras: [{ runs: [{ t: "동월 명리사주풀이 · 東月命理學 — 전통 명리 규칙에 기반한 참고·학습용 리포트", color: COL.muted, size: 8.5 }], lh: 100 }] });
-    textBox(s, { x: 8.78, y: 6.99, w: 4.0, h: 0.3, anchor: "ctr", name: "PageNo",
-      paras: [{ align: "r", runs: [{ t: right || "", color: COL.muted, size: 8.5 }], lh: 100 }] });
-  }
-
-  function coverSlide(info) {
-    var s = new Slide(COL.navy);
-    /* 좌측 골드 세로 라인 + 상하 가로 라인 */
-    rect(s, { x: 0, y: 0, w: W_IN, h: 0.06, fill: COL.gold, name: "CoverTopGold" });
-    rect(s, { x: 0, y: H_IN - 0.06, w: W_IN, h: 0.06, fill: COL.gold, name: "CoverBottomGold" });
-    rect(s, { x: 0.9, y: 1.15, w: 0.05, h: 3.9, fill: COL.gold, name: "CoverSideGold" });
-
-    /* 엠블럼 */
-    rect(s, { x: 1.30, y: 1.15, w: 0.86, h: 0.86, prst: "ellipse", fill: COL.gold, name: "CoverEmblem" });
-    label(s, 1.30, 1.15, 0.86, 0.86, "☯", { size: 30, bold: true, color: COL.navy, align: "ctr" });
-
-    label(s, 2.32, 1.22, 8.5, 0.34, "東月命理學 · DONGWOL MYEONGRI SAJUPURI", { size: 11, bold: true, color: COL.goldL });
-    label(s, 2.30, 1.54, 9.0, 0.5, "동월 명리사주풀이", { size: 26, bold: true, color: COL.cream });
+    /* 우측 워터마크 원 */
+    rect(s, { x: 9.35, y: 2.05, w: 2.95, h: 2.95, prst: "ellipse", fill: "F2EFE7", name: "CoverOrb" });
+    rect(s, { x: 9.95, y: 2.65, w: 1.75, h: 1.75, prst: "ellipse", line: COL.goldLine, lw: 1.0, name: "CoverOrbRing" });
+    label(s, "東月", 9.95, 2.65, 1.75, 1.75, { size: 26, bold: true, color: "D6CFC0", align: "c", name: "CoverOrbT" });
 
     /* 타이틀 */
-    textBox(s, { x: 1.30, y: 2.72, w: 11.2, h: 1.5, anchor: "b", name: "CoverTitle",
-      paras: [{ runs: [{ t: info.tabTitle + " 결과 리포트", color: COL.cream, bold: true, size: 44 }], lh: 108, spA: 0, spB: 0 }] });
-    textBox(s, { x: 1.30, y: 4.28, w: 11.2, h: 0.45, anchor: "t", name: "CoverSubtitle",
-      paras: [{ runs: [{ t: info.sub, color: COL.goldL, bold: true, size: 15 }], lh: 110 }] });
+    label(s, "OFFICIAL REPORT  ·  결과 보고서", M, 2.12, 8.2, 0.24, { size: 9.6, bold: true, color: COL.teal, name: "CoverEyebrow" });
+    placeText(s, { x: M, y: 2.42, w: 8.4, h: 1.05, anchor: "t", name: "CoverTitle", minSize: 24,
+      paras: [P(info.tabTitle + " 결과 보고서", 38, { bold: true, color: COL.ink, lh: 1.14 })] });
+    placeText(s, { x: M, y: 3.50, w: 8.3, h: 0.58, anchor: "t", name: "CoverSub", minSize: 9,
+      paras: [P(info.sub || "", 12.5, { color: COL.muted, lh: 1.32 })] });
+    rectLine(s, M, 4.22, 1.5, 0.035, COL.goldL, "CoverRule");
 
-    rect(s, { x: 1.30, y: 4.95, w: 2.2, h: 0.022, fill: COL.gold, name: "CoverRule" });
-
-    /* 고객 정보 pill */
-    if (info.customer) {
-      var c = info.customer;
-      var bits = [];
-      if (c.gender) bits.push(c.gender);
-      if (c.birth) bits.push(c.birth);
-      rect(s, { x: 1.30, y: 5.22, w: 8.9, h: 0.66, prst: "roundRect", adj: 0.5, fill: COL.navy2, line: COL.gold, lw: 0.9, name: "CoverCustPill" });
-      textBox(s, { x: 1.30, y: 5.22, w: 8.9, h: 0.66, anchor: "ctr", name: "CoverCust",
-        paras: [{ align: "l", runs: [
-          { t: "  의뢰인   ", color: COL.gold, bold: true, size: 10 },
-          { t: c.name + "   ", color: COL.cream, bold: true, size: 14 },
-          { t: bits.join("  ·  "), color: "D9D2BE", size: 11.5 }
-        ], lh: 100 }] });
-    } else {
-      rect(s, { x: 1.30, y: 5.22, w: 8.9, h: 0.66, prst: "roundRect", adj: 0.5, fill: COL.navy2, line: COL.gold, lw: 0.9, name: "CoverCustPill" });
-      textBox(s, { x: 1.30, y: 5.22, w: 8.9, h: 0.66, anchor: "ctr", name: "CoverCust",
-        paras: [{ align: "l", runs: [{ t: "   동월 명리사주풀이 공식 결과 리포트", color: COL.cream, bold: true, size: 13 }], lh: 100 }] });
+    /* 메타 표 */
+    var c = info.customer;
+    var who = c ? (c.name + (c.gender ? "  ·  " + c.gender : "") + (c.birth ? "  ·  " + c.birth : "")) : "동월 명리사주풀이 공식 결과 보고서";
+    var rows = [
+      ["의뢰인", who],
+      ["기준일", "출력 일시 " + info.now.label + " (KST)"],
+      ["리포트", info.tabTitle + "  ·  " + (info.sub || "결과 보고서")]
+    ];
+    var my = 4.50, rh = 0.46;
+    for (var i = 0; i < rows.length; i++) {
+      var ry = my + i * rh;
+      label(s, rows[i][0], M, ry, 1.25, rh, { size: 9.4, bold: true, color: COL.teal, name: "CoverMetaK" + i });
+      placeText(s, { x: M + 1.32, y: ry, w: 6.9, h: rh, anchor: "ctr", name: "CoverMetaV" + i, minSize: 8,
+        paras: [P(rows[i][1], 10.6, { color: i === 0 ? COL.ink : COL.ink2, bold: i === 0, lh: 1.2 })] });
+      rectLine(s, M, ry + rh - 0.012, 8.22, 0.007, COL.line, "CoverMetaLine" + i);
     }
 
-    label(s, 1.30, 6.28, 5.0, 0.34, "출력 일시 " + info.now.label + " (KST)", { size: 11, color: "B9AE90" });
-    label(s, 6.0, 6.28, 6.4, 0.34, SITE, { size: 9.5, color: "8C8468", align: "r" });
+    /* 하단 */
+    rectLine(s, M, 6.72, CW, 0.008, COL.line, "CoverFootLine");
+    label(s, "동월 명리사주풀이 공식 결과 보고서", M, 6.82, 5.4, 0.26, { size: 8.8, bold: true, color: COL.ink2, name: "CoverFoot" });
+    label(s, SITE, W_IN - M - 6.0, 6.82, 6.0, 0.26, { size: 8.2, color: COL.muted, align: "r", name: "CoverUrl" });
+    label(s, pageTag || "", W_IN - M - 0.8, 0.24, 0.8, 0.22, { size: 8.2, color: COL.muted, align: "r", name: "CoverPage" });
     return s;
   }
 
-  function closingSlide(info) {
-    var s = new Slide(COL.navy);
-    rect(s, { x: 0, y: 0, w: W_IN, h: 0.06, fill: COL.gold, name: "EndTopGold" });
-    rect(s, { x: 0, y: H_IN - 0.06, w: W_IN, h: 0.06, fill: COL.gold, name: "EndBottomGold" });
-    rect(s, { x: 6.17, y: 1.35, w: 1.0, h: 1.0, prst: "ellipse", fill: COL.gold, name: "EndEmblem" });
-    label(s, 6.17, 1.35, 1.0, 1.0, "☯", { size: 34, bold: true, color: COL.navy, align: "ctr" });
-    label(s, 3.0, 2.55, 7.33, 0.5, "동월 명리사주풀이", { size: 26, bold: true, color: COL.cream, align: "ctr" });
-    label(s, 3.0, 3.05, 7.33, 0.36, "東月命理學 · DONGWOL MYEONGRIGAK", { size: 11, bold: true, color: COL.goldL, align: "ctr" });
-    rect(s, { x: 5.67, y: 3.62, w: 2.0, h: 0.02, fill: COL.gold, name: "EndRule" });
-    label(s, 2.2, 3.82, 8.93, 0.4, "본 리포트는 동월 명리사주풀이에서 생성되었습니다.", { size: 14, color: COL.cream, align: "ctr", bold: true });
-    label(s, 2.2, 4.22, 8.93, 0.34, info.tabTitle + " · " + info.sub, { size: 11, color: "B9AE90", align: "ctr" });
+  /* ---------- 엔딩 ---------- */
+  function closingSlide(info, pageTag) {
+    var s = new Slide(COL.ivory);
+    rect(s, { x: M, y: 0.62, w: CW, h: 0.014, fill: COL.goldLine, name: "EndTopLine" });
+    rect(s, { x: 6.36, y: 1.85, w: 0.62, h: 0.62, prst: "ellipse", fill: COL.teal, name: "EndMark" });
+    label(s, "東", 6.36, 1.85, 0.62, 0.62, { size: 19, bold: true, color: COL.white, align: "c", name: "EndMarkT" });
+    label(s, "동월 명리사주풀이", 3.0, 2.66, 7.33, 0.46, { size: 24, bold: true, color: COL.ink, align: "c", name: "EndBrand" });
+    label(s, "東月命理學  ·  DONGWOL MYEONGRI SAJUPURI", 3.0, 3.14, 7.33, 0.24, { size: 8.8, color: COL.muted, align: "c", name: "EndBrandEn" });
+    rectLine(s, 6.17, 3.60, 1.0, 0.03, COL.goldL, "EndRule");
+    placeText(s, { x: 1.9, y: 3.80, w: 9.53, h: 0.36, anchor: "ctr", name: "EndMsg", minSize: 10,
+      paras: [P("본 리포트는 동월 명리사주풀이에서 생성되었습니다.", 13, { bold: true, color: COL.ink, align: "c", lh: 1.2 })] });
+    placeText(s, { x: 1.9, y: 4.18, w: 9.53, h: 0.28, anchor: "ctr", name: "EndSub", minSize: 8,
+      paras: [P(info.tabTitle + "  ·  " + (info.sub || ""), 9.4, { color: COL.muted, align: "c", lh: 1.2 })] });
 
-    textBox(s, { x: 3.0, y: 4.82, w: 7.33, h: 1.1, name: "EndNotice",
+    card(s, 2.35, 4.72, 8.63, 1.02, { fill: COL.white, line: COL.line, name: "EndNoticeCard", adj: 0.08 });
+    placeText(s, { x: 2.58, y: 4.80, w: 8.17, h: 0.86, anchor: "ctr", name: "EndNotice", minSize: 7.6,
       paras: [
-        { align: "ctr", runs: [{ t: "전통 명리 규칙에 기반한 참고·학습용 리포트입니다. 의학·법률·투자 판단의 근거로 사용하지 마세요.", color: "9C9478", size: 9.5 }], lh: 130, spA: 3 },
-        { align: "ctr", runs: [{ t: "이 파일은 편집 가능한 PowerPoint(.pptx)입니다 — 상담사·매장 연락처와 로고를 자유롭게 넣어 브랜드 리포트로 완성하세요.", color: "9C9478", size: 9.5 }], lh: 130, spA: 3 }
+        P("전통 명리 규칙에 기반한 참고·학습용 리포트입니다. 의학·법률·투자 판단의 근거로 사용하지 마세요.", 8.8, { color: COL.muted, align: "c", lh: 1.3 }),
+        P("이 파일은 편집 가능한 PowerPoint(.pptx)입니다 — 상담사·매장 연락처와 로고를 자유롭게 넣어 브랜드 리포트로 완성하세요.", 8.8, { color: COL.muted, align: "c", lh: 1.3, spB: 2 })
       ] });
-    label(s, 0.9, 6.55, 5.5, 0.32, "© 2026 동월 명리사주풀이", { size: 9.5, color: "8C8468" });
-    label(s, 6.0, 6.55, 6.43, 0.32, URL_HOME, { size: 9, color: "8C8468", align: "r" });
-    label(s, 0.9, 6.86, 11.5, 0.3, "출력 일시 " + info.now.label + " (KST)", { size: 8.5, color: "6F6A57" });
-    return s;
-  }
 
-  /* 공통: 카드형 컨테이너 */
-  function card(s, x, y, w, h, o) {
-    o = o || {};
-    rect(s, { x: x, y: y, w: w, h: h, prst: "roundRect", adj: o.adj == null ? 0.05 : o.adj, fill: o.fill || COL.card, line: o.line || COL.line, lw: o.lw || 0.75, name: o.name || "Card" });
+    rectLine(s, M, 6.72, CW, 0.008, COL.line, "EndFootLine");
+    label(s, "© 2026 동월 명리사주풀이", M, 6.82, 3.0, 0.26, { size: 8.4, color: COL.muted, name: "EndCopy" });
+    label(s, "출력 일시 " + info.now.label + " (KST)", 3.95, 6.82, 5.05, 0.26, { size: 8.4, color: COL.muted, align: "c", name: "EndTime" });
+    label(s, URL_HOME, 9.1, 6.82, 3.583, 0.26, { size: 7.6, color: COL.muted, align: "r", name: "EndUrl" });
+    if (pageTag) label(s, pageTag, W_IN - M - 0.8, 0.24, 0.8, 0.22, { size: 8.2, color: COL.muted, align: "r", name: "EndPage" });
+    return s;
   }
 
   /* ============================================================
-     7) 탭별 데이터 추출 (원본 화면 DOM 그대로에서)
+     7) 탭별 데이터 추출 (화면 DOM 그대로에서)
      ============================================================ */
   function findCard(root, needle) {
     var cards = qa(root, ".card, .lk-card, .ms-card, .nm-scorecard");
@@ -15840,14 +15946,6 @@ window.DW_HANJA_CURATED_N=450;
       if (h && clean(h.textContent).indexOf(needle) >= 0) return cards[i];
     }
     return null;
-  }
-  function txtNo(root, sel, dropSel) {
-    var n = sel ? q1(root, sel) : root;
-    if (!n) return "";
-    if (!dropSel) return clean(n.textContent);
-    var c = n.cloneNode(true);
-    qa(c, dropSel).forEach(function (x) { if (x.parentNode) x.parentNode.removeChild(x); });
-    return clean(c.textContent);
   }
   function mainOf(el) {
     if (!el) return "";
@@ -15865,13 +15963,12 @@ window.DW_HANJA_CURATED_N=450;
   function chartData(root) {
     var head = q1(root, ".res-head");
     var dateLine = head ? tt(head, ".res-date") : "";
-    var chips = head ? qa(head, ".chip").map(function (c) { return clean(c.textContent); }) : [];
+    var chips = head ? qa(head, ".chip").map(function (c) { return stripEmoji(clean(c.textContent)); }) : [];
     var pillars = qa(root, ".pillars .pillar").map(function (p) {
       var tgs = qa(p, ".p-tg").map(function (x) { return clean(x.textContent); });
       var chars = qa(p, ".p-char").map(function (x) { return clean(x.textContent); });
       return {
-        pos: tt(p, ".p-pos"),
-        isDay: !!q1(p, ".p-day"),
+        pos: tt(p, ".p-pos"), isDay: !!q1(p, ".p-day"),
         tgUp: tgs[0] || "", tgDn: tgs[1] || "",
         up: chars[0] || "", dn: chars[1] || "",
         eUp: elemIdx(qa(p, ".p-char")[0] || p),
@@ -15888,9 +15985,10 @@ window.DW_HANJA_CURATED_N=450;
         var bv = tt(r, ".bv");
         var mm = bv.match(/([\d.]+)\s*%/);
         var cnt = bv.match(/(\d+)\s*개/);
-        oh.push({ el: tt(r, ".bl"), idx: elemIdx(r), pct: mm ? parseFloat(mm[1]) : 0, bv: bv, cnt: cnt ? cnt[1] : "" });
+        oh.push({ el: stripEmoji(tt(r, ".bl")), idx: elemIdx(r), pct: mm ? parseFloat(mm[1]) : 0, bv: stripEmoji(bv), cnt: cnt ? cnt[1] : "" });
       });
     }
+    var ohNote = oc ? tt(oc, ".hint") : "";
     var jo = [];
     var jc = findCard(root, "조후");
     if (jc) {
@@ -15900,157 +15998,34 @@ window.DW_HANJA_CURATED_N=450;
         for (var i = 0; i < g.childNodes.length; i++) if (g.childNodes[i].nodeType === 3) main += g.childNodes[i].nodeValue;
         jo.push({ main: clean(main), sub: sm ? clean(sm.textContent) : "" });
       });
-      var jsim = qa(jc, ".chips .chip").map(function (c) { return clean(c.textContent); });
-      jo.chips = jsim;
+      jo.chips = qa(jc, ".chips .chip").map(function (c) { return stripEmoji(clean(c.textContent)); });
     }
-    var reps = qa(root, ".rcard .rname").map(function (x) { return clean(x.textContent); });
-    var rels = qa(root, ".rel-list .rel").map(function (x) { return clean(x.textContent); });
+    var reps = qa(root, ".rcard .rname").map(function (x) { return stripEmoji(clean(x.textContent)); });
+    var rels = qa(root, ".rel-list .rel").map(function (x) { return stripEmoji(clean(x.textContent)); });
     return {
-      dateLine: dateLine, chips: chips, pillars: pillars, oh: oh, jo: jo,
+      dateLine: dateLine, chips: chips, pillars: pillars, oh: oh, ohNote: ohNote, jo: jo,
       dayline: tt(root, ".dayline"), reps: reps, rels: rels
     };
-  }
-  function heroChart(d, info) {
-    var s = new Slide(COL.ivory);
-    chrome(s, "만세력 · 사주 명식표", info.pageTag, info);
-
-    /* 상단 정보 */
-    textBox(s, { x: 0.55, y: 0.86, w: 7.6, h: 0.4, anchor: "ctr", name: "ChartWho",
-      paras: [{ runs: [{ t: d.dateLine, color: COL.navy, bold: true, size: 14 }], lh: 100 }] });
-    if (d.chips.length) label(s, 7.6, 0.86, 5.18, 0.4, d.chips.join("  ｜  "), { size: 10.5, color: COL.goldD, bold: true, align: "r" });
-
-    /* 4기둥 카드 */
-    var px = 0.55, pw = 2.26, gap = 0.10, py = 1.36, ph = 3.42;
-    for (var i = 0; i < d.pillars.length && i < 4; i++) {
-      var p = d.pillars[i];
-      var eu = p.eUp >= 0 ? p.eUp : 0, ed = p.eDn >= 0 ? p.eDn : 0;
-      var cx = px + i * (pw + gap);
-      rect(s, { x: cx, y: py, w: pw, h: ph, prst: "roundRect", adj: 0.07, fill: OH_BG[eu], line: OH_COL[eu], lw: 1.5, name: "Pillar " + p.pos });
-      rect(s, { x: cx + pw - 0.19, y: py, w: 0.19, h: ph, fill: OH_COL[ed], alpha: 55, name: "PillarEdge" });
-      label(s, cx, py + 0.06, pw, 0.3, p.pos, { size: 11, bold: true, color: OH_COL[eu], align: "ctr" });
-      label(s, cx, py + 0.38, pw, 0.28, p.tgUp, { size: 11.5, bold: true, color: OH_COL[eu], align: "ctr" });
-      label(s, cx, py + 0.66, pw, 0.82, p.up, { size: 44, bold: true, color: OH_COL[eu], align: "ctr" });
-      rect(s, { x: cx + pw / 2 - 0.26, y: py + 1.54, w: 0.52, h: 0.022, fill: OH_COL[eu], alpha: 55, name: "PillarDiv" });
-      label(s, cx, py + 1.62, pw, 0.82, p.dn, { size: 44, bold: true, color: OH_COL[ed], align: "ctr" });
-      label(s, cx, py + 2.46, pw, 0.28, p.tgDn, { size: 11.5, bold: true, color: OH_COL[ed], align: "ctr" });
-      label(s, cx, py + 2.76, pw, 0.26, p.hidden, { size: 10, bold: true, color: OH_COL[ed], align: "ctr" });
-      rect(s, { x: cx + pw / 2 - 0.44, y: py + 3.02, w: 0.88, h: 0.3, prst: "roundRect", adj: 0.5, fill: COL.card, line: OH_COL[ed], lw: 0.75, name: "StageBg" });
-      label(s, cx, py + 3.02, pw, 0.3, p.stage, { size: 10, bold: true, color: OH_COL[ed], align: "ctr" });
-    }
-
-    /* 오행 분포 (우측 컬럼) */
-    var ox = 0.55 + 4 * pw + 3 * gap + 0.16, ow = 12.783 - ox;
-    label(s, ox, 1.36, ow, 0.3, "오행 분포", { size: 12.5, bold: true, color: COL.navy });
-    label(s, ox, 1.64, ow, 0.24, "8글자 기준 · 가중치 반영", { size: 8.5, color: COL.muted });
-    var oy = 1.98;
-    for (var k = 0; k < d.oh.length; k++) {
-      var r = d.oh[k], ei = r.idx >= 0 ? r.idx : k;
-      label(s, ox, oy, 0.36, 0.34, r.el, { size: 15, bold: true, color: OH_COL[ei], align: "l" });
-      rect(s, { x: ox + 0.42, y: oy + 0.10, w: ow - 1.24, h: 0.15, prst: "roundRect", adj: 0.5, fill: COL.track, name: "OhTrack" });
-      var bw = Math.max(r.pct > 0 ? 0.06 : 0, (ow - 1.24) * Math.min(100, r.pct) / 100);
-      if (bw > 0) rect(s, { x: ox + 0.42, y: oy + 0.10, w: bw, h: 0.15, prst: "roundRect", adj: 0.5, fill: OH_COL[ei], name: "OhFill" });
-      label(s, ox + ow - 0.80, oy, 0.80, 0.34, r.bv, { size: 9, color: COL.ink2, bold: true, align: "r" });
-      oy += 0.52;
-    }
-
-    /* 하단 카드 2개 */
-    var by = 4.92, bh = 1.86;
-    card(s, 0.55, by, 6.25, bh, { name: "DaylineCard" });
-    label(s, 0.75, by + 0.10, 3.0, 0.26, "일간 · 일지 · 공망 · 사령", { size: 9.5, bold: true, color: COL.goldD });
-    textBox(s, { x: 0.75, y: by + 0.36, w: 5.9, h: 0.5, name: "Dayline",
-      paras: [{ runs: [{ t: d.dayline || "-", color: COL.navy, bold: true, size: 12 }], lh: 116 }] });
-    if (d.reps.length) {
-      textBox(s, { x: 0.75, y: by + 0.86, w: 5.9, h: 0.5, name: "Frames",
-        paras: [{ runs: [{ t: "동월 4대 통변 — ", color: COL.goldD, bold: true, size: 9 }, { t: d.reps.join("   ·   "), color: COL.ink2, size: 9 }], lh: 118 }] });
-    }
-    if (d.rels && d.rels.length) {
-      textBox(s, { x: 0.75, y: by + 1.40, w: 5.9, h: 0.34, name: "Rels",
-        paras: [{ runs: [{ t: "형·충·회·합 — ", color: COL.goldD, bold: true, size: 9 }, { t: d.rels.join("   ·   "), color: COL.ink2, size: 9 }], lh: 118 }] });
-    }
-    card(s, 6.95, by, 5.83, bh, { name: "GaugeCard" });
-    label(s, 7.15, by + 0.10, 3.0, 0.26, "조후 · 신강약 · 격국", { size: 9.5, bold: true, color: COL.goldD });
-    var gy = by + 0.40, gparas = [];
-    for (var g = 0; g < d.jo.length; g++) {
-      gparas.push({ size: 11, lh: 118, spB: 0, spA: 3,
-        runs: [{ t: d.jo[g].main + "   ", color: COL.navy, bold: true, size: 12 }, { t: d.jo[g].sub, color: COL.muted, size: 9.5 }] });
-    }
-    if (d.jo.chips && d.jo.chips.length) gparas.push({ size: 9.5, lh: 116, spB: 2, spA: 0, runs: [{ t: d.jo.chips.join("  ·  "), color: COL.goldD, bold: true, size: 9.5 }] });
-    textBox(s, { x: 7.15, y: gy, w: 5.45, h: 1.3, name: "Gauges", paras: gparas });
-    return s;
   }
 
   /* ---- 성명학 ---- */
   function nameData(root) {
     var sc = q1(root, ".nm-scorecard");
     if (!sc) return null;
-    var num = tt(sc, ".nm-sc-num b"), grade = tt(sc, ".nm-sc-grade b"), gsub = tt(sc, ".nm-sc-grade span");
+    var num = tt(sc, ".nm-sc-num b"), grade = stripEmoji(tt(sc, ".nm-sc-grade b")), gsub = tt(sc, ".nm-sc-grade span");
     var rows = qa(sc, ".nm-bd-row").map(function (r) {
       var bar = q1(r, ".nm-bd-bar i"), st = bar ? (bar.getAttribute("style") || "") : "";
       var m = st.match(/width\s*:\s*([\d.]+)%/);
-      return { label: tt(r, "span"), score: tt(r, "b"), pct: m ? parseFloat(m[1]) : 0 };
+      return { label: clean(stripEmoji(tt(r, "span"))), score: tt(r, "b"), pct: m ? parseFloat(m[1]) : 0 };
     });
     var story = q1(root, ".nm-story");
     var st = story ? {
-      title: tt(story, ".nst-title"), name: tt(story, ".nst-name"), lead: tt(story, ".nst-lead"),
-      sub: tt(story, ".nst-sec h5"), subp: tt(story, ".nst-sec p"), tail: tt(story, ".nst-tail"),
+      title: stripEmoji(tt(story, ".nst-title")), name: stripEmoji(tt(story, ".nst-name")), lead: stripEmoji(tt(story, ".nst-lead")),
+      sub: stripEmoji(tt(story, ".nst-sec h5")), subp: tt(story, ".nst-sec p"), tail: tt(story, ".nst-tail"),
       arcs: qa(story, ".nst-arc").map(function (a) { return { hd: tt(a, ".nst-arc-hd b"), em: tt(a, ".nst-arc-hd em"), p: tt(a, "p") }; }),
       tags: qa(story, ".nst-tag-row").map(function (r) { return { k: tt(r, "span"), v: qa(r, "em").map(function (e) { return clean(e.textContent); }).join("  ·  ") }; })
     } : null;
     return { num: num, grade: grade, gsub: gsub, rows: rows, story: st };
-  }
-  function heroName(d, info) {
-    var s = new Slide(COL.ivory);
-    chrome(s, "성명학 · 이름 풀이 성적표", info.pageTag, info);
-
-    /* 점수 박스 */
-    rect(s, { x: 0.55, y: 0.92, w: 2.9, h: 2.16, prst: "roundRect", adj: 0.07, fill: COL.navy, name: "ScoreBox" });
-    textBox(s, { x: 0.65, y: 0.98, w: 2.7, h: 1.05, anchor: "ctr", name: "ScoreNum",
-      paras: [{ align: "ctr", runs: [{ t: d.num || "-", color: COL.cream, bold: true, size: 56 }], lh: 96 }] });
-    label(s, 0.65, 1.98, 2.7, 0.28, "점 / 100", { size: 11, color: COL.goldL, align: "ctr" });
-    rect(s, { x: 1.4, y: 2.34, w: 1.2, h: 0.018, fill: COL.gold, name: "ScoreRule" });
-    label(s, 0.65, 2.44, 2.7, 0.34, d.grade, { size: 13, bold: true, color: COL.goldL, align: "ctr" });
-    label(s, 0.65, 2.76, 2.7, 0.26, trunc(d.gsub, 30), { size: 8, color: "9C9478", align: "ctr" });
-
-    /* 6가지 조건 바 */
-    card(s, 3.6, 0.92, 9.18, 2.16, { name: "BreakdownCard" });
-    var ry = 1.04;
-    for (var i = 0; i < d.rows.length && i < 5; i++) {
-      var r = d.rows[i];
-      label(s, 3.82, ry, 3.05, 0.36, r.label, { size: 10.5, bold: true, color: COL.ink2 });
-      rect(s, { x: 6.9, y: ry + 0.10, w: 3.4, h: 0.16, prst: "roundRect", adj: 0.5, fill: COL.track, name: "BdTrack" });
-      if (r.pct > 0) rect(s, { x: 6.9, y: ry + 0.10, w: Math.max(0.08, 3.4 * r.pct / 100), h: 0.16, prst: "roundRect", adj: 0.5, fill: r.pct >= 70 ? "2F7D5B" : r.pct >= 40 ? COL.gold : "B4532A", name: "BdFill" });
-      label(s, 10.4, ry, 1.1, 0.36, r.score, { size: 11.5, bold: true, color: COL.navy, align: "r" });
-      ry += 0.40;
-    }
-
-    /* 이름 총평 스토리 */
-    card(s, 0.55, 3.2, 12.23, 3.56, { name: "StoryCard" });
-    var y = 3.34;
-    if (d.story) {
-      label(s, 0.82, y, 5.0, 0.26, "✨ 이름 스토리", { size: 9.5, bold: true, color: COL.goldD });
-      textBox(s, { x: 0.82, y: y + 0.26, w: 6.3, h: 0.42, name: "StoryTitle",
-        paras: [{ runs: [{ t: d.story.title, color: COL.navy, bold: true, size: 16 }], lh: 108 }] });
-      textBox(s, { x: 0.82, y: y + 0.68, w: 6.3, h: 0.44, name: "StoryName",
-        paras: [{ runs: [{ t: d.story.name, color: COL.gold, bold: true, size: 22 }], lh: 100 }] });
-      textBox(s, { x: 0.82, y: y + 1.14, w: 6.3, h: 1.05, name: "StoryLead",
-        paras: [{ runs: [{ t: d.story.lead, color: COL.ink, size: 11 }], lh: 126 }] });
-      if (d.story.subp) textBox(s, { x: 0.82, y: y + 2.22, w: 6.3, h: 1.05, name: "StorySec",
-        paras: [{ runs: [{ t: d.story.sub + "  ", color: COL.goldD, bold: true, size: 10 }], lh: 118, spA: 2 },
-                { runs: [{ t: d.story.subp, color: COL.ink2, size: 10 }], lh: 122 }] });
-      /* 오른쪽: 4대 운 흐름 */
-      var ax = 7.4, aw = 5.2, ay = 3.42;
-      label(s, ax, ay, aw, 0.26, "초년 · 청년 · 중년 · 말년 운 흐름", { size: 9.5, bold: true, color: COL.goldD });
-      ay += 0.30;
-      for (var a = 0; a < d.story.arcs.length && a < 4; a++) {
-        var ar = d.story.arcs[a];
-        var gilt = ar.em.indexOf("길") >= 0;
-        rect(s, { x: ax, y: ay, w: aw, h: 0.64, prst: "roundRect", adj: 0.12, fill: gilt ? "F1F7F1" : "FBF1EC", line: gilt ? "A9C9B0" : "E0BFA9", lw: 0.6, name: "ArcBg" });
-        textBox(s, { x: ax + 0.12, y: ay + 0.03, w: aw - 0.24, h: 0.58, anchor: "ctr", name: "Arc",
-          paras: [{ runs: [{ t: ar.hd + "  ", color: COL.navy, bold: true, size: 10.5 }, { t: ar.em, color: gilt ? "2F7D5B" : "B4532A", bold: true, size: 9 }, { t: "   " + trunc(ar.p, 46), color: COL.ink2, size: 9 }], lh: 112 }] });
-        ay += 0.70;
-      }
-    }
-    return s;
   }
 
   /* ---- 물상 ---- */
@@ -16058,86 +16033,19 @@ window.DW_HANJA_CURATED_N=450;
     var mc = q1(root, ".ms-card");
     if (!mc) return null;
     var gz = qa(mc, ".ms-gz b").map(function (x) { return clean(x.textContent); });
-    var secs = qa(mc, ".ms-sec").map(function (x) { return { h: tt(x, "h4"), p: tt(x, "p") }; });
+    var secs = qa(mc, ".ms-sec").map(function (x) { return { h: stripEmoji(tt(x, "h4")), p: tt(x, "p") }; });
     var scene = q1(mc, ".ms-scene");
     return {
-      badge: tt(mc, ".ms-badge"), season: tt(mc, ".ms-season"), emoji: tt(mc, ".ms-emoji"),
+      badge: stripEmoji(tt(mc, ".ms-badge")), season: tt(mc, ".ms-season"), emoji: tt(mc, ".ms-emoji"),
       up: gz[0] || "", dn: gz[1] || "", sub: tt(mc, ".ms-gz span"),
-      image: tt(mc, ".ms-image"), kws: qa(mc, ".ms-kws span").map(function (x) { return clean(x.textContent); }),
-      sceneCap: scene ? { t: tt(scene, ".ms-scene-cap span"), e: tt(scene, ".ms-scene-cap em") } : null,
-      sceneP: scene ? tt(scene, "p") : "", symbols: qa(mc, ".ms-sym").map(function (x) { return clean(x.textContent); }),
+      image: stripEmoji(tt(mc, ".ms-image")), kws: qa(mc, ".ms-kws span").map(function (x) { return stripEmoji(clean(x.textContent)); }),
+      sceneCap: scene ? { t: stripEmoji(tt(scene, ".ms-scene-cap span")), e: tt(scene, ".ms-scene-cap em") } : null,
+      sceneP: scene ? stripEmoji(tt(scene, "p")) : "", symbols: qa(mc, ".ms-sym").map(function (x) { return stripEmoji(clean(x.textContent)); }),
       secs: secs, quote: tt(mc, ".ms-quote"),
-      matches: qa(mc, ".ms-match").map(function (m) {
-        return { gz: tt(m, ".ms-match-hd b"), emo: tt(m, ".ms-match-hd span"), rs: qa(m, ".ms-match-rs em").map(function (x) { return clean(x.textContent); }).join(" · "), p: tt(m, "p") };
-      }),
       pillars: qa(root, ".ms-pillars .ms-pillar").map(function (p) {
-        return { pos: tt(p, ".mp-pos"), gz: tt(p, "b"), emo: tt(p, ".mp-emo"), desc: tt(p, "small"), scene: tt(p, ".mp-scene") };
+        return { pos: tt(p, ".mp-pos"), gz: tt(p, "b"), emo: tt(p, ".mp-emo"), desc: stripEmoji(tt(p, "small")), scene: stripEmoji(tt(p, ".mp-scene")) };
       })
     };
-  }
-  function heroMulsang(d, info) {
-    var s = new Slide(COL.ivory);
-    chrome(s, "물상 · " + (d.gz || "") + " " + (d.up + d.dn) + " 일주 물상", info.pageTag, info);
-    var sec = function (kw) { for (var i = 0; i < d.secs.length; i++) if (d.secs[i].h.indexOf(kw) >= 0) return d.secs[i]; return null; };
-
-    /* 좌: 히어로 카드 */
-    rect(s, { x: 0.55, y: 0.92, w: 4.05, h: 2.86, prst: "roundRect", adj: 0.06, fill: COL.card, line: COL.gold, lw: 1.25, name: "MulsangHero" });
-    label(s, 0.72, 1.0, 2.4, 0.28, d.badge, { size: 9.5, bold: true, color: COL.goldD });
-    label(s, 2.9, 1.0, 1.55, 0.28, d.season, { size: 9, color: COL.muted, align: "r" });
-    label(s, 0.72, 1.30, 1.0, 0.8, d.emoji, { size: 34, align: "l" });
-    label(s, 1.66, 1.28, 2.8, 0.9, d.up + " " + d.dn, { size: 44, bold: true, color: COL.navy });
-    label(s, 0.72, 2.22, 3.7, 0.28, d.sub, { size: 10, bold: true, color: COL.ink2 });
-    textBox(s, { x: 0.72, y: 2.52, w: 3.72, h: 0.52, name: "MsImage",
-      paras: [{ runs: [{ t: d.image, color: COL.navy, bold: true, size: 13 }], lh: 116 }] });
-    if (d.kws.length) {
-      var kx = 0.72;
-      for (var i = 0; i < d.kws.length; i++) {
-        var kw = d.kws[i], kwl = Math.max(0.62, kw.length * 0.17 + 0.28);
-        rect(s, { x: kx, y: 3.18, w: kwl, h: 0.32, prst: "roundRect", adj: 0.5, fill: COL.goldSoft, line: COL.gold, lw: 0.6, name: "KwBg" });
-        label(s, kx, 3.18, kwl, 0.32, kw, { size: 10, bold: true, color: COL.goldD, align: "ctr" });
-        kx += kwl + 0.08;
-      }
-    }
-
-    /* 중: 한 폭의 풍경 */
-    card(s, 4.72, 0.92, 3.95, 2.86, { name: "SceneCard" });
-    label(s, 4.92, 1.0, 3.6, 0.28, d.sceneCap ? d.sceneCap.t : "🎨 한 폭의 풍경", { size: 11, bold: true, color: COL.goldD });
-    label(s, 4.92, 1.28, 3.6, 0.24, d.sceneCap ? d.sceneCap.e : "", { size: 8.5, color: COL.muted });
-    textBox(s, { x: 4.92, y: 1.56, w: 3.56, h: 1.62, name: "SceneText", paras: [{ runs: [{ t: d.sceneP, color: COL.ink, size: 10.5 }], lh: 126 }] });
-    if (d.symbols.length) label(s, 4.92, 3.28, 3.6, 0.3, "대표 상징  " + d.symbols.join(" · "), { size: 9.5, bold: true, color: COL.goldD });
-
-    /* 우: 반전 매력 + 기질 */
-    card(s, 8.79, 0.92, 3.99, 2.86, { name: "TwistCard" });
-    var tw = sec("반전"), gi = sec("기질");
-    label(s, 8.99, 1.0, 3.6, 0.28, tw ? tw.h : "🎭 숨은 반전 매력", { size: 11, bold: true, color: COL.goldD });
-    textBox(s, { x: 8.99, y: 1.30, w: 3.6, h: 1.0, name: "TwistText", paras: [{ runs: [{ t: tw ? tw.p : "", color: COL.ink, size: 10.5 }], lh: 126 }] });
-    label(s, 8.99, 2.34, 3.6, 0.28, gi ? gi.h : "🌱 핵심 기질 · 강점", { size: 11, bold: true, color: COL.goldD });
-    textBox(s, { x: 8.99, y: 2.64, w: 3.6, h: 0.95, name: "CoreText", paras: [{ runs: [{ t: gi ? gi.p : "", color: COL.ink, size: 10.5 }], lh: 126 }] });
-
-    /* 4미니 카드 */
-    var four = ["일 · 재물", "연애", "충전", "스트레스"];
-    var mx = 0.55, mw = (12.233 - 3 * 0.12) / 4, my = 3.90, mh = 0.92;
-    for (var f = 0; f < 4; f++) {
-      var sc = sec(four[f]);
-      var x = mx + f * (mw + 0.12);
-      card(s, x, my, mw, mh, { name: "MiniCard" });
-      label(s, x + 0.14, my + 0.05, mw - 0.28, 0.24, sc ? sc.h : four[f], { size: 9, bold: true, color: COL.goldD });
-      textBox(s, { x: x + 0.14, y: my + 0.28, w: mw - 0.28, h: mh - 0.32, name: "MiniText", paras: [{ runs: [{ t: sc ? sc.p : "", color: COL.ink, size: 9 }], lh: 120 }] });
-    }
-
-    /* 원국 4기둥 */
-    var py = 4.92, ph = 1.30, pwid = (12.233 - 3 * 0.10) / 4;
-    for (var p = 0; p < d.pillars.length && p < 4; p++) {
-      var pl = d.pillars[p], xx = 0.55 + p * (pwid + 0.10);
-      card(s, xx, py, pwid, ph, { name: "MulsangPillar" });
-      label(s, xx + 0.14, py + 0.06, 0.4, 0.28, pl.pos, { size: 10, bold: true, color: COL.goldD });
-      label(s, xx + 0.52, py + 0.04, 1.3, 0.32, pl.gz, { size: 14, bold: true, color: COL.navy });
-      label(s, xx + pwid - 0.5, py + 0.04, 0.4, 0.3, pl.emo, { size: 13, align: "r" });
-      textBox(s, { x: xx + 0.14, y: py + 0.36, w: pwid - 0.28, h: 0.9, name: "MulsangPillarText",
-        paras: [{ runs: [{ t: pl.desc, color: COL.ink, size: 9.5, bold: true }], lh: 118, spA: 1 }, { runs: [{ t: pl.scene, color: COL.muted, size: 8.5 }], lh: 118 }] });
-    }
-    if (d.quote) label(s, 0.55, 6.32, 12.233, 0.4, d.quote, { size: 13, bold: true, color: COL.goldD, align: "ctr", italic: true });
-    return s;
   }
 
   /* ---- 타로 1장 ---- */
@@ -16145,79 +16053,21 @@ window.DW_HANJA_CURATED_N=450;
     var rd = q1(root, ".tt-read");
     if (!rd) return null;
     var info = q1(root, ".tt-info");
-    var tiles = qa(root, ".tt-grid").map(function (grid) { return qa(grid, ".tt-tile").map(function (x) { return { h: tt(x, ".tt-tile-h"), p: tt(x, "p") }; }); });
+    var tiles = qa(root, ".tt-grid").map(function (grid) { return qa(grid, ".tt-tile").map(function (x) { return { h: stripEmoji(tt(x, ".tt-tile-h")), p: stripEmoji(tt(x, "p")) }; }); });
     if (!tiles.length) return null;
     var opp = q1(root, "details.tt-opp");
     return {
-      cn: tt(rd, ".tt-nm"), en: tt(rd, ".tt-en"), ori: tt(rd, ".tt-ori"), emblem: tt(rd, ".tt-emblem"),
-      cnNum: tt(rd, ".tt-cn"), arc: tt(rd, ".tt-arc"), title: mainOf(q1(info, ".tt-title")), chips: info ? qa(info, ".chip").map(function (c) { return clean(c.textContent); }) : [],
-      desc: tt(info, ".tt-desc"), num: tt(info, ".tt-num"),
-      tiles: tiles[0], oppTiles: opp ? qa(opp, ".tt-tile").map(function (x) { return { h: tt(x, ".tt-tile-h"), p: tt(x, "p") }; }) : [],
-      oppChips: opp ? qa(opp, ".chip").map(function (c) { return clean(c.textContent); }) : [],
-      link: tt(root, ".tt-link"), hint: tt(root, ".tt-stage > p.hint") || tt(root, ".hint")
+      cn: stripEmoji(tt(rd, ".tt-nm")), en: stripEmoji(tt(rd, ".tt-en")), ori: stripEmoji(tt(rd, ".tt-ori")), emblem: tt(rd, ".tt-emblem"),
+      cnNum: stripEmoji(tt(rd, ".tt-cn")), arc: stripEmoji(tt(rd, ".tt-arc")), title: stripEmoji(mainOf(q1(info, ".tt-title"))),
+      chips: info ? qa(info, ".chip").map(function (c) { return stripEmoji(clean(c.textContent)); }) : [],
+      desc: stripEmoji(tt(info, ".tt-desc")), num: tt(info, ".tt-num"),
+      tiles: tiles[0], oppTiles: opp ? qa(opp, ".tt-tile").map(function (x) { return { h: stripEmoji(tt(x, ".tt-tile-h")), p: stripEmoji(tt(x, "p")) }; }) : [],
+      oppChips: opp ? qa(opp, ".chip").map(function (c) { return stripEmoji(clean(c.textContent)); }) : [],
+      link: stripEmoji(tt(root, ".tt-link")), hint: stripEmoji(tt(root, ".tt-stage > p.hint") || tt(root, ".hint"))
     };
-  }
-  function heroTarot(d, info) {
-    var s = new Slide(COL.ivory);
-    chrome(s, "타로 1장 · " + d.cn + " (정방향)", info.pageTag, info);
-    var up = d.ori.indexOf("역") >= 0 ? false : true;
-    /* 카드 */
-    rect(s, { x: 0.55, y: 0.92, w: 3.25, h: 4.35, prst: "roundRect", adj: 0.05, fill: COL.navy, line: COL.gold, lw: 1.5, name: "TarotCard" });
-    rect(s, { x: 0.75, y: 1.12, w: 2.85, h: 3.95, prst: "roundRect", adj: 0.04, fill: "1E2942", line: COL.gold, lw: 0.75, name: "TarotInner" });
-    label(s, 0.9, 1.22, 1.4, 0.3, (d.cnNum || "·") + " · " + (up ? "정방향" : "역방향"), { size: 9.5, bold: true, color: COL.goldL });
-    label(s, 0.75, 1.95, 2.85, 1.0, d.emblem || "🔮", { size: 54, align: "ctr" });
-    label(s, 0.75, 3.05, 2.85, 0.44, d.cn, { size: 22, bold: true, color: COL.cream, align: "ctr" });
-    label(s, 0.75, 3.50, 2.85, 0.3, d.en, { size: 10, color: "B9AE90", align: "ctr" });
-    label(s, 0.75, 3.84, 2.85, 0.3, d.arc, { size: 9.5, color: COL.goldL, align: "ctr" });
-    label(s, 0.75, 4.50, 2.85, 0.34, d.ori, { size: 12, bold: true, color: COL.goldL, align: "ctr" });
-
-    /* 우측 정보 */
-    var rx = 4.05, rw = 8.73;
-    textBox(s, { x: rx, y: 0.92, w: rw, h: 0.44, name: "TarotTitle",
-      paras: [{ runs: [{ t: d.title, color: COL.navy, bold: true, size: 22 }], lh: 108 }] });
-    label(s, rx, 1.38, rw, 0.3, (d.chips || []).join("   ·   "), { size: 11, bold: true, color: COL.goldD });
-    textBox(s, { x: rx, y: 1.72, w: rw, h: 0.62, name: "TarotDesc", paras: [{ runs: [{ t: d.desc, color: COL.ink, size: 11 }], lh: 124 }] });
-    label(s, rx, 2.36, rw, 0.26, d.num, { size: 9.5, color: COL.muted });
-
-    /* 4 타일 2x2 */
-    var tw = (rw - 0.14) / 2, th = 1.06, ty = 2.68;
-    for (var i = 0; i < d.tiles.length && i < 4; i++) {
-      var t = d.tiles[i], cx = rx + (i % 2) * (tw + 0.14), cy = ty + Math.floor(i / 2) * (th + 0.12);
-      card(s, cx, cy, tw, th, { name: "TarotTile" });
-      rect(s, { x: cx, y: cy + 0.12, w: 0.06, h: th - 0.24, fill: COL.gold, name: "TileBar" });
-      label(s, cx + 0.18, cy + 0.06, tw - 0.3, 0.26, t.h, { size: 10, bold: true, color: COL.goldD });
-      textBox(s, { x: cx + 0.18, y: cy + 0.32, w: tw - 0.32, h: th - 0.38, name: "TileText", paras: [{ runs: [{ t: t.p, color: COL.ink, size: 10 }], lh: 122 }] });
-    }
-    var ly = ty + 2 * th + 0.24 + 0.08;
-    if (d.link) textBox(s, { x: rx, y: ly, w: rw, h: 0.44, name: "TarotLink", paras: [{ runs: [{ t: d.link, color: COL.navy2, bold: true, size: 10 }], lh: 120 }] });
-    if (d.oppTiles.length) {
-      var oy = ly + 0.44;
-      rect(s, { x: rx, y: oy, w: rw, h: 0.68, prst: "roundRect", adj: 0.12, fill: "F4EFE1", line: COL.line, lw: 0.6, name: "OppBox" });
-      textBox(s, { x: rx + 0.14, y: oy + 0.03, w: rw - 0.28, h: 0.62, anchor: "ctr", name: "OppText",
-        paras: [{ runs: [{ t: "▼ 역방향 (" + (d.oppChips || []).join(" · ") + ")  ", color: COL.goldD, bold: true, size: 9 }, { t: d.oppTiles.map(function (x) { return x.h.replace(/[^\w가-힣· ]/g, "").trim() + " " + x.p; }).join("  /  "), color: COL.ink2, size: 8.5 }], lh: 116 }] });
-    }
-    return s;
   }
 
   /* ---- 길일·택일 ---- */
-  function taekilData(root) {
-    var det = q1(root, ".cal-detail");
-    if (!det) return null;
-    var hd = q1(det, ".cal-dt-hd");
-    return {
-      date: hd ? tt(hd, "b") : "", lunar: tt(det, ".cal-dt-lu"), gz: qa(det, ".cal-dt-gz i").map(function (x) { return clean(x.textContent); }),
-      tag: tt(det, ".cal-tag2"), score: tt(det, ".cal-dt-sc"),
-      tiles: qa(det, ".cal-tk-tile").map(function (x) { return { lb: tt(x, "span"), b: tt(x, "b"), small: tt(x, "small") }; }),
-      sub: tt(det, ".cal-dt-sub"),
-      grid: qa(det, ".cal-dt-grid > div").map(function (x) { return { lb: tt(x, "span"), b: tt(x, "b"), small: tt(x, "small") }; }),
-      rel: qa(det, ".cal-dt-rel em").map(function (x) { return clean(x.textContent); }),
-      why: qa(det, ".cal-dt-why em").map(function (x) { return clean(x.textContent); }),
-      top: qa(root, ".tk-list:not(.warn) .tk-item").map(tkItem),
-      warn: qa(root, ".tk-list.warn .tk-item").map(tkItem),
-      hint: tt(root, ".card > p.hint"),
-      disc: tt(root, ".disclaimer")
-    };
-  }
   function tkItem(el) {
     return {
       rank: tt(el, ".tk-rank"), date: tt(el, ".tk-date b"), when: tt(el, ".tk-date span"), gz: tt(el, ".tk-date em"),
@@ -16226,98 +16076,23 @@ window.DW_HANJA_CURATED_N=450;
       score: tt(el, ".tk-score b")
     };
   }
-  function heroTaekil(d, info) {
-    var out = [];
-    var s = new Slide(COL.ivory);
-    chrome(s, "길일·택일 · 선택일 핵심 5지표", info.pageTag, info);
-
-    /* 선택일 헤더 */
-    rect(s, { x: 0.55, y: 0.90, w: 12.233, h: 0.56, prst: "roundRect", adj: 0.16, fill: COL.navy, name: "TkHead" });
-    textBox(s, { x: 0.72, y: 0.90, w: 8.4, h: 0.56, anchor: "ctr", name: "TkDate",
-      paras: [{ runs: [{ t: d.date + "   ", color: COL.cream, bold: true, size: 15 }, { t: d.lunar + "   ", color: "C9C0A4", size: 10 }, { t: d.gz.join("  "), color: COL.goldL, bold: true, size: 11 }], lh: 100 }] });
-    textBox(s, { x: 9.0, y: 0.90, w: 3.62, h: 0.56, anchor: "ctr", name: "TkScore",
-      paras: [{ align: "r", runs: [{ t: (d.tag || "") + "   ", color: COL.goldL, bold: true, size: 12 }, { t: d.score, color: COL.cream, bold: true, size: 17 }], lh: 100 }] });
-
-    /* 5지표 타일 */
-    var n = d.tiles.length, gap = 0.12, tw = (12.233 - (n - 1) * gap) / n, ty = 1.56, th = 1.62;
-    for (var i = 0; i < n && i < 5; i++) {
-      var t = d.tiles[i], x = 0.55 + i * (tw + gap);
-      var good = /황도일|길|옥당|천뢰|명당/.test(t.b) && !/흑도/.test(t.b);
-      card(s, x, ty, tw, th, { name: "TkTile", line: good ? COL.gold : COL.line });
-      rect(s, { x: x, y: ty, w: tw, h: 0.05, fill: good ? COL.gold : COL.navy3, name: "TkTileTop" });
-      label(s, x + 0.16, ty + 0.12, tw - 0.3, 0.26, t.lb, { size: 9, bold: true, color: COL.goldD });
-      textBox(s, { x: x + 0.16, y: ty + 0.40, w: tw - 0.30, h: 0.5, name: "TkTileB", paras: [{ runs: [{ t: t.b, color: COL.navy, bold: true, size: 11 }], lh: 114 }] });
-      textBox(s, { x: x + 0.16, y: ty + 0.92, w: tw - 0.30, h: 0.66, name: "TkTileS", paras: [{ runs: [{ t: t.small, color: COL.muted, size: 8.5 }], lh: 118 }] });
-    }
-
-    /* 내 사주 대조 */
-    var dy = 3.32;
-    card(s, 0.55, dy, 12.233, 1.38, { name: "TkMatch" });
-    label(s, 0.78, dy + 0.06, 6.0, 0.26, d.sub, { size: 10, bold: true, color: COL.goldD });
-    var gw = 2.3;
-    for (var g = 0; g < d.grid.length && g < 3; g++) {
-      var gg = d.grid[g], gx = 0.78 + g * (gw + 0.14);
-      rect(s, { x: gx, y: dy + 0.36, w: gw, h: 0.9, prst: "roundRect", adj: 0.1, fill: "F7F2E4", line: COL.line, lw: 0.6, name: "TkGridCell" });
-      label(s, gx + 0.12, dy + 0.40, gw - 0.2, 0.22, gg.lb, { size: 8.5, color: COL.muted });
-      label(s, gx + 0.12, dy + 0.60, gw - 0.2, 0.32, gg.b, { size: 13.5, bold: true, color: COL.navy });
-      label(s, gx + 0.12, dy + 0.94, gw - 0.2, 0.24, gg.small, { size: 8.5, color: COL.ink2 });
-    }
-    var rx0 = 0.78 + 3 * (gw + 0.14) + 0.1;
-    textBox(s, { x: rx0, y: dy + 0.34, w: 12.783 - rx0 - 0.12, h: 0.98, name: "TkRelWhy",
-      paras: [
-        { runs: [{ t: "원국·일지 합·충·형  ", color: COL.goldD, bold: true, size: 9 }, { t: d.rel.join("  ·  "), color: COL.ink, size: 9 }, { t: "   |   주의 이유  ", color: COL.goldD, bold: true, size: 9 }, { t: d.why.join("  ·  "), color: COL.ink, size: 9 }], lh: 122 }
-      ] });
-
-    /* Top 5 시작 */
-    label(s, 0.55, 4.78, 6.0, 0.3, "🏆 추천 길일 Top " + d.top.length, { size: 12, bold: true, color: COL.navy });
-    var cols = d.top.length, cg = 0.10, cw = (12.233 - (cols - 1) * cg) / cols, cy = 5.10, chh = 1.40;
-    for (var k = 0; k < cols && k < 5; k++) {
-      var it = d.top[k], cx0 = 0.55 + k * (cw + cg);
-      card(s, cx0, cy, cw, chh, { name: "TkTop", line: k === 0 ? COL.gold : COL.line });
-      label(s, cx0 + 0.10, cy + 0.04, 0.46, 0.28, it.rank, { size: 11 });
-      label(s, cx0 + 0.52, cy + 0.04, cw - 0.6, 0.26, it.date, { size: 9.5, bold: true, color: COL.navy });
-      label(s, cx0 + 0.10, cy + 0.30, cw - 0.2, 0.24, it.gz + " · " + it.when, { size: 8.5, color: COL.muted });
-      label(s, cx0 + cw - 0.66, cy + 0.30, 0.56, 0.28, it.score + "점", { size: 12, bold: true, color: COL.goldD, align: "r" });
-      textBox(s, { x: cx0 + 0.10, y: cy + 0.56, w: cw - 0.2, h: 0.82, name: "TkTopReasons",
-        paras: [{ runs: [{ t: it.reasons.slice(0, 3).join("  ·  "), color: COL.ink2, size: 8 }], lh: 118 }] });
-    }
-    out.push(s);
-    return out;
-  }
-  function heroTaekil2(d, info) {
-    var s = new Slide(COL.ivory);
-    chrome(s, "길일·택일 · 추천 이유와 피하면 좋은 날", info.pageTag, info);
-    var y = 0.95;
-    if (d.hint) { textBox(s, { x: 0.55, y: y, w: 12.233, h: 0.4, name: "TkHint", paras: [{ runs: [{ t: d.hint, color: COL.ink2, size: 9.5 }], lh: 118 }] }); y += 0.46; }
-    label(s, 0.55, y, 6.0, 0.3, "🏆 추천 길일 Top " + d.top.length + " — 상세 근거", { size: 12, bold: true, color: COL.navy });
-    y += 0.36;
-    for (var k = 0; k < d.top.length && k < 5; k++) {
-      var it = d.top[k];
-      card(s, 0.55, y, 8.6, 0.86, { name: "TkRow" });
-      label(s, 0.70, y + 0.05, 0.42, 0.3, it.rank, { size: 11 });
-      textBox(s, { x: 1.12, y: y + 0.04, w: 7.95, h: 0.8, name: "TkRowText",
-        paras: [
-          { runs: [{ t: it.date + " (" + it.when + ") ", color: COL.navy, bold: true, size: 11 }, { t: it.gz + "   ", color: COL.goldD, bold: true, size: 10 }, { t: it.chips.join(" · ") + "   ", color: COL.muted, size: 8.5 }, { t: "— " + it.score + "점", color: COL.goldD, bold: true, size: 11 }], lh: 112, spA: 2 },
-          { runs: [{ t: it.reasons.join("  ·  "), color: COL.ink2, size: 8.5 }], lh: 112 }
-        ] });
-      y += 0.92;
-    }
-    if (d.warn && d.warn.length) {
-      label(s, 9.35, 1.41, 3.43, 0.3, "⚠️ 피하면 좋은 날", { size: 11, bold: true, color: "B4532A" });
-      var wy = 1.75;
-      for (var w = 0; w < d.warn.length && w < 4; w++) {
-        var wi = d.warn[w];
-        card(s, 9.35, wy, 3.43, 0.9, { name: "TkWarn", line: "E3C3AE" });
-        textBox(s, { x: 9.48, y: wy + 0.05, w: 3.2, h: 0.82, name: "TkWarnText",
-          paras: [
-            { runs: [{ t: wi.date + " ", color: "B4532A", bold: true, size: 10 }, { t: wi.gz, color: COL.navy, bold: true, size: 9.5 }, { t: "  " + wi.score + "점", color: "B4532A", bold: true, size: 10 }], lh: 112, spA: 1 },
-            { runs: [{ t: wi.reasons.join("  ·  "), color: COL.ink2, size: 8 }], lh: 112 }
-          ] });
-        wy += 0.96;
-      }
-    }
-    if (d.disc) textBox(s, { x: 0.55, y: 6.42, w: 8.6, h: 0.46, name: "TkDisc", paras: [{ runs: [{ t: d.disc, color: COL.muted, size: 8 }], lh: 118 }] });
-    return s;
+  function taekilData(root) {
+    var det = q1(root, ".cal-detail");
+    if (!det) return null;
+    var hd = q1(det, ".cal-dt-hd");
+    return {
+      date: hd ? tt(hd, "b") : "", lunar: tt(det, ".cal-dt-lu"), gz: qa(det, ".cal-dt-gz i").map(function (x) { return clean(x.textContent); }),
+      tag: stripEmoji(tt(det, ".cal-tag2")), score: tt(det, ".cal-dt-sc"),
+      tiles: qa(det, ".cal-tk-tile").map(function (x) { return { lb: tt(x, "span"), b: tt(x, "b"), small: tt(x, "small") }; }),
+      sub: tt(det, ".cal-dt-sub"),
+      grid: qa(det, ".cal-dt-grid > div").map(function (x) { return { lb: tt(x, "span"), b: tt(x, "b"), small: tt(x, "small") }; }),
+      rel: qa(det, ".cal-dt-rel em").map(function (x) { return clean(x.textContent); }),
+      why: qa(det, ".cal-dt-why em").map(function (x) { return clean(x.textContent); }),
+      top: qa(root, ".tk-list:not(.warn) .tk-item").map(tkItem),
+      warn: qa(root, ".tk-list.warn .tk-item").map(tkItem),
+      hint: stripEmoji(tt(root, ".card > p.hint")),
+      disc: stripEmoji(tt(root, ".disclaimer"))
+    };
   }
 
   /* ---- 개운법·럭키 ---- */
@@ -16325,63 +16100,529 @@ window.DW_HANJA_CURATED_N=450;
     var lc = q1(root, ".lk-card");
     if (!lc) return null;
     return {
-      badge: tt(lc, ".lk-badge"), el: tt(lc, ".lk-el"), h: tt(lc, "h3"), sub: tt(lc, ".lk-sub"),
+      badge: stripEmoji(tt(lc, ".lk-badge")), el: stripEmoji(tt(lc, ".lk-el")), h: stripEmoji(tt(lc, "h3")), sub: stripEmoji(tt(lc, ".lk-sub")),
       colors: qa(lc, ".lk-colors .lk-color").map(function (x) {
         var sw = q1(x, ".lk-swatch"), st = sw ? (sw.getAttribute("style") || "") : "";
         var hex = "";
         var m = st.match(/#([0-9a-fA-F]{6}|[0-9a-fA-F]{3})/);
         if (m) hex = m[1].length === 3 ? m[1].replace(/(.)/g, "$1$1") : m[1];
         else { var r = st.match(/rgb\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/); if (r) hex = [r[1], r[2], r[3]].map(function (v) { var h = parseInt(v, 10).toString(16); return h.length < 2 ? "0" + h : h; }).join(""); }
-        return { name: clean(x.textContent), hex: hex.toUpperCase() };
+        return { name: clean(stripEmoji(x.textContent)), hex: hex.toUpperCase() };
       }),
-      rows: qa(lc, ".lk-row").map(function (x) { return { k: tt(x, "span"), v: tt(x, "b") }; }),
-      mirror: tt(lc, ".lk-mirror")
+      rows: qa(lc, ".lk-row").map(function (x) { return { k: stripEmoji(tt(x, "span")), v: stripEmoji(tt(x, "b")) }; }),
+      mirror: stripEmoji(tt(lc, ".lk-mirror"))
     };
   }
-  function heroLuck(d, info) {
-    var s = new Slide(COL.ivory);
-    chrome(s, "개운법·럭키 · 오늘의 개운 카드", info.pageTag, info);
-    rect(s, { x: 0.55, y: 0.92, w: 12.233, h: 0.72, prst: "roundRect", adj: 0.12, fill: COL.navy, name: "LuckHead" });
-    textBox(s, { x: 0.75, y: 0.92, w: 8.0, h: 0.72, anchor: "ctr", name: "LuckHeadT",
-      paras: [{ runs: [{ t: d.badge + "   ", color: COL.goldL, bold: true, size: 11 }, { t: d.h, color: COL.cream, bold: true, size: 18 }], lh: 100 }] });
-    label(s, 8.6, 0.92, 4.0, 0.72, d.el, { size: 16, bold: true, color: COL.goldL, align: "r" });
-    textBox(s, { x: 0.55, y: 1.72, w: 12.233, h: 0.62, name: "LuckSub", paras: [{ runs: [{ t: d.sub, color: COL.ink2, size: 11 }], lh: 124 }] });
-    label(s, 0.55, 2.40, 6.0, 0.28, "행운색  " + d.colors.map(function (c) { return c.name; }).join(" · "), { size: 10.5, bold: true, color: COL.goldD });
-    var y = 2.78, cols = 2, cw = (12.233 - 0.14) / 2, rows = Math.ceil(d.rows.length / cols);
-    for (var i = 0; i < d.rows.length; i++) {
-      var r = d.rows[i], cx = 0.55 + (i % cols) * (cw + 0.14), cy = y + Math.floor(i / cols) * 0.62;
-      card(s, cx, cy, cw, 0.54, { name: "LuckRow" });
-      label(s, cx + 0.16, cy, cw * 0.34, 0.54, r.k, { size: 10, bold: true, color: COL.goldD });
-      textBox(s, { x: cx + cw * 0.34 + 0.1, y: cy, w: cw * 0.66 - 0.2, h: 0.54, anchor: "ctr", name: "LuckRowV", paras: [{ runs: [{ t: r.v, color: COL.ink, size: 10.5 }], lh: 112 }] });
+
+  /* ============================================================
+     8) 히어로(핵심 요약) 슬라이드 — 보고서형 재설계
+     ============================================================ */
+  /* ---- 만세력 명식표 ---- */
+  function heroChart(d, info) {
+    var s = new Slide(COL.bg);
+    chrome(s, info, { title: "만세력 · 사주 명식표", pageTag: info.pageTag });
+
+    /* 상단: 대상자 + 칩 */
+    placeText(s, { x: M, y: 1.15, w: 6.82, h: 0.36, anchor: "ctr", name: "ChartWho", minSize: 9,
+      paras: [P(d.dateLine, 13, { bold: true, color: COL.ink, lh: 1.18 })] });
+    if (d.chips.length) placeText(s, { x: M + 6.95, y: 1.15, w: CW - 6.95, h: 0.36, anchor: "ctr", name: "ChartChips", minSize: 7.5,
+      paras: [P(d.chips.join("  ｜  "), 9.4, { bold: true, color: COL.goldD, align: "r", lh: 1.18 })] });
+
+    /* 4기둥 카드 */
+    var py = 1.60, ph = 3.08, pw = 1.72, gap = 0.085;
+    for (var i = 0; i < d.pillars.length && i < 4; i++) {
+      var p = d.pillars[i];
+      var eu = p.eUp >= 0 ? p.eUp : 0, ed = p.eDn >= 0 ? p.eDn : 0;
+      var cx = M + i * (pw + gap);
+      rect(s, { x: cx, y: py, w: pw, h: ph, prst: "roundRect", adj: 0.06, fill: OH_BG[eu], line: OH_FG[eu], lw: 1.0, name: "Pillar" });
+      rect(s, { x: cx + 0.10, y: py, w: pw - 0.20, h: 0.055, fill: OH_FG[eu], name: "PillarTop" });
+      label(s, p.pos, cx, py + 0.10, pw, 0.22, { size: 9.6, bold: true, color: OH_FG[eu], align: "c" });
+      label(s, p.tgUp, cx, py + 0.32, pw, 0.24, { size: 10, bold: true, color: OH_FG[eu], align: "c" });
+      label(s, p.up, cx, py + 0.58, pw, 0.66, { size: 38, bold: true, color: OH_FG[eu], align: "c", lh: 1.05 });
+      rectLine(s, cx + pw / 2 - 0.25, py + 1.27, 0.5, 0.014, OH_FG[eu], "PillarDiv");
+      label(s, p.dn, cx, py + 1.31, pw, 0.66, { size: 38, bold: true, color: OH_FG[ed], align: "c", lh: 1.05 });
+      label(s, p.tgDn, cx, py + 1.99, pw, 0.24, { size: 10, bold: true, color: OH_FG[ed], align: "c" });
+      placeText(s, { x: cx + 0.06, y: py + 2.25, w: pw - 0.12, h: 0.42, anchor: "ctr", name: "PillarHidden", minSize: 6.6,
+        paras: [P(p.hidden || " ", 8.2, { bold: true, color: OH_FG[ed], align: "c", lh: 1.25 })] });
+      rect(s, { x: cx + pw / 2 - 0.42, y: py + 2.70, w: 0.84, h: 0.28, prst: "roundRect", adj: 0.5, fill: COL.white, line: OH_FG[ed], lw: 0.75, name: "StageBg" });
+      label(s, p.stage, cx + pw / 2 - 0.42, py + 2.70, 0.84, 0.28, { size: 8.6, bold: true, color: OH_FG[ed], align: "c" });
     }
-    var my = y + rows * 0.62 + 0.06;
-    if (d.mirror) textBox(s, { x: 0.55, y: my, w: 12.233, h: 0.4, name: "LuckMirror", paras: [{ align: "ctr", runs: [{ t: d.mirror, color: COL.goldD, bold: true, italic: true, size: 12.5 }], lh: 112 }] });
-    /* 행운색 스와치 */
-    var sy0 = my + 0.56, sn = d.colors.length;
+
+    /* 오행 분포 패널 */
+    var ox = M + 4 * pw + 3 * gap + 0.22, ow = W_IN - M - ox;
+    card(s, ox, py, ow, ph, { name: "OhCard" });
+    label(s, "오행 분포", ox + 0.18, py + 0.10, ow - 0.36, 0.26, { size: 11.5, bold: true, color: COL.ink });
+    label(s, "8글자 기준 · 가중치 반영", ox + 0.18, py + 0.36, ow - 0.36, 0.20, { size: 8, color: COL.muted });
+    var oy = py + 0.66;
+    for (var k = 0; k < d.oh.length; k++) {
+      var r = d.oh[k], ei = r.idx >= 0 ? r.idx : k;
+      label(s, r.el, ox + 0.18, oy, 0.34, 0.32, { size: 13.5, bold: true, color: OH_FG[ei] });
+      var trkX = ox + 0.56, trkW = ow - 0.56 - 0.98 - 0.16, trkH = 0.13;
+      rect(s, { x: trkX, y: oy + 0.095, w: trkW, h: trkH, prst: "roundRect", adj: 0.5, fill: COL.soft, name: "OhTrack" });
+      var bw = trkW * Math.min(100, r.pct) / 100;
+      if (bw > 0.02) rect(s, { x: trkX, y: oy + 0.095, w: Math.max(0.04, bw), h: trkH, prst: "roundRect", adj: 0.5, fill: OH_FG[ei], name: "OhFill" });
+      label(s, r.bv, ox + ow - 0.18 - 0.86, oy, 0.86, 0.32, { size: 8.8, bold: true, color: COL.ink2, align: "r" });
+      oy += 0.40;
+    }
+    if (d.ohNote) placeText(s, { x: ox + 0.18, y: py + 2.66, w: ow - 0.36, h: 0.34, anchor: "ctr", name: "OhNote", minSize: 6.5,
+      paras: [P(d.ohNote, 7.4, { color: COL.muted, lh: 1.26 })] });
+
+    /* 하단 카드 2개 */
+    var by = 4.84, bh = 1.96;
+    card(s, M, by, 5.93, bh, { name: "DaylineCard" });
+    label(s, "일간 · 일지 · 공망 · 사령", M + 0.18, by + 0.09, 3.4, 0.22, { size: 8.8, bold: true, color: COL.teal });
+    placeText(s, { x: M + 0.18, y: by + 0.34, w: 5.57, h: 0.42, anchor: "t", name: "Dayline", minSize: 8,
+      paras: [P(d.dayline || "-", 11.2, { bold: true, color: COL.ink, lh: 1.25 })] });
+    var fy = by + 0.82;
+    if (d.reps.length) {
+      placeText(s, { x: M + 0.18, y: fy, w: 5.57, h: 0.50, anchor: "t", name: "Frames", minSize: 6.8,
+        paras: [P([RUN("동월 4대 통변  ", 8.6, { bold: true, color: COL.teal }), RUN(d.reps.join("  ·  "), 8.6, { color: COL.ink2 })], 8.6, { lh: 1.34 })] });
+      fy += 0.54;
+    }
+    if (d.rels && d.rels.length) {
+      placeText(s, { x: M + 0.18, y: fy, w: 5.57, h: Math.max(0.28, by + bh - 0.08 - fy), anchor: "t", name: "Rels", minSize: 6.8,
+        paras: [P([RUN("형·충·회·합  ", 8.6, { bold: true, color: COL.teal }), RUN(d.rels.join("  ·  "), 8.6, { color: COL.ink2 })], 8.6, { lh: 1.34 })] });
+    }
+
+    var gx = M + 5.93 + 0.13, gw = W_IN - M - gx;
+    card(s, gx, by, gw, bh, { name: "GaugeCard" });
+    label(s, "조후 · 신강약 · 격국", gx + 0.18, by + 0.09, 3.4, 0.22, { size: 8.8, bold: true, color: COL.teal });
+    var gparas = [];
+    for (var g = 0; g < d.jo.length; g++) {
+      gparas.push(P([RUN(d.jo[g].main + "  ", 10.4, { bold: true, color: COL.ink }), RUN(d.jo[g].sub, 8.6, { color: COL.muted })], 10.4, { lh: 1.32, spB: g === 0 ? 0 : 2 }));
+    }
+    if (d.jo.chips && d.jo.chips.length) gparas.push(P(d.jo.chips.join("  ·  "), 8.6, { bold: true, color: COL.goldD, lh: 1.32, spB: 2.5 }));
+    placeText(s, { x: gx + 0.18, y: by + 0.34, w: gw - 0.36, h: bh - 0.44, anchor: "t", name: "Gauges", minSize: 7,
+      paras: gparas });
+    return s;
+  }
+
+  /* ---- 성명학 성적표 ---- */
+  function heroName(d, info) {
+    var s = new Slide(COL.bg);
+    chrome(s, info, { title: "성명학 · 이름 풀이 성적표", pageTag: info.pageTag });
+
+    /* 점수 카드 */
+    var sx = M, sy = 1.15, sw = 2.55, sh = 2.25;
+    rect(s, { x: sx, y: sy, w: sw, h: sh, prst: "roundRect", adj: 0.055, fill: COL.teal, name: "ScoreBox" });
+    label(s, d.num || "-", sx + 0.1, sy + 0.16, sw - 0.2, 0.74, { size: 46, bold: true, color: COL.white, align: "c", lh: 1.02 });
+    label(s, "점 / 100", sx + 0.1, sy + 0.92, sw - 0.2, 0.24, { size: 9.6, color: "D5F0EA", align: "c" });
+    rectLine(s, sx + sw / 2 - 0.45, sy + 1.24, 0.9, 0.02, "7DD3C8", "ScoreRule");
+    label(s, d.grade, sx + 0.1, sy + 1.36, sw - 0.2, 0.30, { size: 12, bold: true, color: COL.white, align: "c" });
+    placeText(s, { x: sx + 0.12, y: sy + 1.70, w: sw - 0.24, h: 0.46, anchor: "t", name: "ScoreSub", minSize: 6.4,
+      paras: [P(d.gsub, 7.4, { color: "CFF0EA", align: "c", lh: 1.26 })] });
+
+    /* 6가지 조건 바 */
+    var bx = sx + sw + 0.13, bw = W_IN - M - bx;
+    card(s, bx, sy, bw, sh, { name: "BreakCard" });
+    var ry = sy + 0.14;
+    for (var i = 0; i < d.rows.length && i < 5; i++) {
+      var r = d.rows[i];
+      label(s, r.label, bx + 0.20, ry, 3.25, 0.34, { size: 9.6, bold: true, color: COL.ink2 });
+      var tx = bx + 3.60, tw = bw - 3.60 - 1.35 - 0.2;
+      rect(s, { x: tx, y: ry + 0.095, w: tw, h: 0.15, prst: "roundRect", adj: 0.5, fill: COL.soft, name: "BdTrack" });
+      var fillW = Math.max(0.05, tw * Math.min(100, r.pct) / 100);
+      rect(s, { x: tx, y: ry + 0.095, w: fillW, h: 0.15, prst: "roundRect", adj: 0.5, fill: r.pct >= 70 ? COL.green : r.pct >= 40 ? COL.goldL : "C2410C", name: "BdFill" });
+      label(s, r.score, W_IN - M - 1.28, ry, 1.10, 0.34, { size: 10.6, bold: true, color: COL.ink, align: "r" });
+      ry += 0.40;
+    }
+
+    /* 이름 스토리 */
+    var cx = M, cy = 3.55, chh = 3.25;
+    card(s, cx, cy, CW, chh, { name: "StoryCard" });
+    if (d.story) {
+      var lx = cx + 0.22, lw = 5.95;
+      label(s, "이름 스토리", lx, cy + 0.10, 3.0, 0.22, { size: 8.8, bold: true, color: COL.teal });
+      placeText(s, { x: lx, y: cy + 0.34, w: lw, h: 0.36, anchor: "t", name: "StoryTitle", minSize: 9,
+        paras: [P(d.story.title, 15, { bold: true, color: COL.ink, lh: 1.2 })] });
+      placeText(s, { x: lx, y: cy + 0.72, w: lw, h: 0.42, anchor: "t", name: "StoryName", minSize: 11,
+        paras: [P(d.story.name, 21, { bold: true, color: COL.teal, lh: 1.14 })] });
+      var leadParas = [P(d.story.lead, 9.6, { color: COL.ink, lh: 1.42 })];
+      var leadNeed = measureParas(leadParas, lw);
+      var leadBox = Math.min(0.92, Math.max(0.2, leadNeed + 0.03));
+      placeText(s, { x: lx, y: cy + 1.20, w: lw, h: leadBox, anchor: "t", name: "StoryLead", minSize: 7.2,
+        paras: leadParas });
+      var secY = cy + 1.20 + leadBox + 0.12;
+      if (d.story.subp && secY < cy + chh - 0.5) {
+        placeText(s, { x: lx, y: secY, w: lw, h: cy + chh - 0.10 - secY, anchor: "t", name: "StorySec", minSize: 6.8,
+          paras: [
+            P(d.story.sub || "사주 보완", 9.2, { bold: true, color: COL.tealD, lh: 1.3 }),
+            P(d.story.subp, 9.2, { color: COL.ink2, lh: 1.42, spB: 2 })
+          ] });
+      }
+      /* 오른쪽: 4대 운 흐름 */
+      var ax = cx + 0.22 + lw + 0.28, aw = cx + CW - 0.22 - ax;
+      label(s, "초년 · 청년 · 중년 · 말년 운 흐름", ax, cy + 0.10, aw, 0.22, { size: 8.8, bold: true, color: COL.teal });
+      var arcs = d.story.arcs || [];
+      var availArc = chh - 0.42 - 0.12;
+      var baseSize = 9.0, scale = 1, arcH = [], gapA = 0.06;
+      function arcParas(ar, sz) {
+        var gilt = ar.em.indexOf("길") >= 0;
+        return [P([RUN(ar.hd + "  ", sz, { bold: true, color: COL.ink }), RUN(ar.em, sz - 0.8, { bold: true, color: gilt ? COL.green : "C2410C" }), RUN("   " + ar.p, sz - 0.4, { color: COL.ink2 })], sz, { lh: 1.34 })];
+      }
+      function measureArcs(sz) {
+        var hs = [], tot = 0;
+        for (var a = 0; a < arcs.length && a < 4; a++) {
+          var hh = measureParas(arcParas(arcs[a], sz), aw - 0.26) + 0.14;
+          hs.push(hh); tot += hh;
+        }
+        return { hs: hs, tot: tot + gapA * Math.max(0, hs.length - 1) };
+      }
+      var m = measureArcs(baseSize);
+      while (m.tot > availArc && baseSize > 7.0) { baseSize = Math.round((baseSize - 0.3) * 10) / 10; m = measureArcs(baseSize); }
+      var ay = cy + 0.40;
+      for (var a2 = 0; a2 < arcs.length && a2 < 4; a2++) {
+        var ar = arcs[a2], arcH2 = m.hs[a2];
+        if (ay + arcH2 > cy + chh - 0.08) arcH2 = Math.max(0.3, cy + chh - 0.08 - ay);
+        var gilt2 = ar.em.indexOf("길") >= 0;
+        rect(s, { x: ax, y: ay, w: aw, h: arcH2, prst: "roundRect", adj: 0.10, fill: gilt2 ? COL.greenS : "FDF1E8", line: gilt2 ? "B7DCC3" : "EFCDB6", lw: 0.6, name: "ArcBg" });
+        placeText(s, { x: ax + 0.12, y: ay + 0.04, w: aw - 0.24, h: arcH2 - 0.08, anchor: "ctr", name: "Arc", minSize: 6.4,
+          paras: arcParas(ar, baseSize) });
+        ay += arcH2 + gapA;
+      }
+    }
+    return s;
+  }
+
+  /* ---- 물상 ---- */
+  function heroMulsang(d, info) {
+    var s = new Slide(COL.bg);
+    chrome(s, info, { title: "물상 · " + (d.up + d.dn) + " 일주 물상", pageTag: info.pageTag });
+    function sec(kw) { for (var i = 0; i < d.secs.length; i++) if (d.secs[i].h.indexOf(kw) >= 0) return d.secs[i]; return null; }
+
+    /* 상단 3카드 */
+    var ty = 1.15, th = 2.95;
+    var lw = 3.46, mw = 3.86, rw = CW - lw - mw - 0.24;
+    /* 좌: 히어로 카드 */
+    card(s, M, ty, lw, th, { line: COL.tealL, lw: 1.1, name: "MsHero" });
+    label(s, d.badge || "내 일주 물상", M + 0.18, ty + 0.10, 1.42, 0.24, { size: 8.8, bold: true, color: COL.teal });
+    label(s, d.season, M + lw - 1.68, ty + 0.10, 1.50, 0.24, { size: 8.2, color: COL.muted, align: "r" });
+    label(s, d.up + " " + d.dn, M + 0.18, ty + 0.42, lw - 0.36, 0.72, { size: 38, bold: true, color: COL.ink, lh: 1.04 });
+    label(s, d.sub, M + 0.18, ty + 1.18, lw - 0.36, 0.24, { size: 9.2, bold: true, color: COL.ink2 });
+    placeText(s, { x: M + 0.18, y: ty + 1.46, w: lw - 0.36, h: 0.62, anchor: "t", name: "MsImage", minSize: 8,
+      paras: [P(d.image, 11.4, { bold: true, color: COL.ink, lh: 1.32 })] });
+    if (d.kws.length) {
+      var kx = M + 0.18, ky = ty + 2.22, kwH = 0.32;
+      for (var i = 0; i < d.kws.length && i < 5; i++) {
+        var kw = d.kws[i], kwl = Math.min(lw - 0.36, Math.max(0.62, kw.length * 0.155 + 0.30));
+        if (kx + kwl > M + lw - 0.12) break;
+        rect(s, { x: kx, y: ky, w: kwl, h: kwH, prst: "roundRect", adj: 0.5, fill: COL.tealS, line: COL.tealL, lw: 0.6, name: "KwBg" });
+        label(s, kw, kx, ky, kwl, kwH, { size: 9.2, bold: true, color: COL.tealD, align: "c" });
+        kx += kwl + 0.08;
+      }
+    }
+    label(s, "동월 명리사주풀이 · 60일주 물상", M + 0.18, ty + th - 0.34, lw - 0.36, 0.22, { size: 7.8, color: COL.muted });
+
+    /* 중: 한 폭의 풍경 */
+    var mx = M + lw + 0.12;
+    card(s, mx, ty, mw, th, { name: "MsScene" });
+    label(s, d.sceneCap ? d.sceneCap.t : "한 폭의 풍경", mx + 0.18, ty + 0.10, mw - 0.36, 0.24, { size: 9.6, bold: true, color: COL.teal });
+    label(s, d.sceneCap ? d.sceneCap.e : "", mx + 0.18, ty + 0.34, mw - 0.36, 0.22, { size: 7.8, color: COL.muted });
+    placeText(s, { x: mx + 0.18, y: ty + 0.60, w: mw - 0.36, h: 1.78, anchor: "t", name: "MsSceneText", minSize: 7.2,
+      paras: [P(d.sceneP, 9.8, { color: COL.ink, lh: 1.46 })] });
+    if (d.symbols.length) placeText(s, { x: mx + 0.18, y: ty + th - 0.46, w: mw - 0.36, h: 0.36, anchor: "ctr", name: "MsSymbols", minSize: 6.8,
+      paras: [P([RUN("대표 상징  ", 8.4, { bold: true, color: COL.teal }), RUN(d.symbols.join(" · "), 8.4, { bold: true, color: COL.ink2 })], 8.4, { lh: 1.28 })] });
+
+    /* 우: 반전 매력 + 기질 */
+    var rx = mx + mw + 0.12;
+    card(s, rx, ty, rw, th, { name: "MsTwist" });
+    var tw = sec("반전"), gi = sec("기질");
+    label(s, tw ? tw.h : "숨은 반전 매력", rx + 0.18, ty + 0.10, rw - 0.36, 0.24, { size: 9.6, bold: true, color: COL.teal });
+    placeText(s, { x: rx + 0.18, y: ty + 0.36, w: rw - 0.36, h: 0.96, anchor: "t", name: "MsTwistText", minSize: 7.2,
+      paras: [P(tw ? tw.p : "", 9.4, { color: COL.ink, lh: 1.42 })] });
+    label(s, gi ? gi.h : "핵심 기질 · 강점", rx + 0.18, ty + 1.44, rw - 0.36, 0.24, { size: 9.6, bold: true, color: COL.teal });
+    placeText(s, { x: rx + 0.18, y: ty + 1.70, w: rw - 0.36, h: th - 1.82, anchor: "t", name: "MsCoreText", minSize: 7.2,
+      paras: [P(gi ? gi.p : "", 9.4, { color: COL.ink, lh: 1.42 })] });
+
+    /* 4미니 카드 */
+    var four = ["일 · 재물", "연애", "충전", "스트레스"];
+    var my2 = ty + th + 0.12, mh = 1.0, fw = (CW - 3 * 0.12) / 4;
+    for (var f = 0; f < 4; f++) {
+      var sc = sec(four[f]);
+      var fx = M + f * (fw + 0.12);
+      card(s, fx, my2, fw, mh, { name: "MsMini" });
+      label(s, sc ? sc.h : four[f], fx + 0.14, my2 + 0.06, fw - 0.28, 0.22, { size: 8.4, bold: true, color: COL.teal });
+      placeText(s, { x: fx + 0.14, y: my2 + 0.29, w: fw - 0.28, h: mh - 0.35, anchor: "t", name: "MsMiniText", minSize: 6.8,
+        paras: [P(sc ? sc.p : "", 8.6, { color: COL.ink, lh: 1.36 })] });
+    }
+
+    /* 원국 4기둥 */
+    var py2 = my2 + mh + 0.10, ph2 = 1.14, pw2 = (CW - 3 * 0.10) / 4;
+    for (var p2 = 0; p2 < d.pillars.length && p2 < 4; p2++) {
+      var pl = d.pillars[p2], xx = M + p2 * (pw2 + 0.10);
+      card(s, xx, py2, pw2, ph2, { name: "MsPillar" });
+      label(s, pl.pos, xx + 0.12, py2 + 0.06, 0.30, 0.24, { size: 8.8, bold: true, color: COL.teal });
+      label(s, pl.gz, xx + 0.42, py2 + 0.04, 1.4, 0.28, { size: 12.5, bold: true, color: COL.ink });
+      placeText(s, { x: xx + 0.12, y: py2 + 0.34, w: pw2 - 0.24, h: 0.40, anchor: "t", name: "MsPillarDesc", minSize: 6.6,
+        paras: [P(pl.desc, 8.4, { bold: true, color: COL.ink, lh: 1.3 })] });
+      placeText(s, { x: xx + 0.12, y: py2 + 0.74, w: pw2 - 0.24, h: ph2 - 0.78, anchor: "t", name: "MsPillarScene", minSize: 6.4,
+        paras: [P(pl.scene, 7.8, { color: COL.muted, lh: 1.3 })] });
+    }
+    if (d.quote) placeText(s, { x: M, y: 6.52, w: CW, h: 0.26, anchor: "ctr", name: "MsQuote", minSize: 7.5,
+      paras: [P(d.quote, 10.4, { bold: true, color: COL.goldD, align: "c", italic: true, lh: 1.2 })] });
+    return s;
+  }
+
+  /* ---- 타로 1장 ---- */
+  function heroTarot(d, info) {
+    var s = new Slide(COL.bg);
+    var up = d.ori.indexOf("역") >= 0 ? false : true;
+    chrome(s, info, { title: "타로 1장 · " + d.cn + (up ? " (정방향)" : " (역방향)"), pageTag: info.pageTag });
+
+    /* 카드 */
+    var cxx = M, cyy = 1.15, cw = 3.0, ch = 4.62;
+    rect(s, { x: cxx, y: cyy, w: cw, h: ch, prst: "roundRect", adj: 0.05, fill: COL.navy, line: COL.goldL, lw: 1.25, name: "TarotCard" });
+    rect(s, { x: cxx + 0.13, y: cyy + 0.13, w: cw - 0.26, h: ch - 0.26, prst: "roundRect", adj: 0.04, line: "6B7FA3", lw: 0.6, name: "TarotInner" });
+    label(s, (d.cnNum || "·") + "  ·  " + (up ? "정방향" : "역방향"), cxx + 0.22, cyy + 0.24, cw - 0.44, 0.24, { size: 8.6, bold: true, color: "E8D5A8", align: "c" });
+    label(s, d.cnNum || "·", cxx + 0.22, cyy + 0.62, cw - 0.44, 0.86, { size: 40, bold: true, color: "E8D5A8", align: "c", lh: 1.05 });
+    label(s, d.cn, cxx + 0.22, cyy + 1.56, cw - 0.44, 0.46, { size: 20, bold: true, color: COL.white, align: "c" });
+    placeText(s, { x: cxx + 0.26, y: cyy + 2.06, w: cw - 0.52, h: 0.28, anchor: "ctr", name: "TarotEn", minSize: 7,
+      paras: [P(d.en, 9, { color: "B9C6DB", align: "c", lh: 1.2 })] });
+    placeText(s, { x: cxx + 0.26, y: cyy + 2.38, w: cw - 0.52, h: 0.28, anchor: "ctr", name: "TarotArc", minSize: 6.8,
+      paras: [P(d.arc, 8.4, { color: "E8D5A8", align: "c", lh: 1.2 })] });
+    rectLine(s, cxx + cw / 2 - 0.5, cyy + 2.86, 1.0, 0.018, "8FA3C2", "TarotRule");
+    label(s, "TAROT  1  CARD", cxx + 0.22, cyy + 3.00, cw - 0.44, 0.22, { size: 7.6, bold: true, color: "8FA3C2", align: "c" });
+    placeText(s, { x: cxx + 0.22, y: cyy + 3.36, w: cw - 0.44, h: 0.34, anchor: "ctr", name: "TarotOri", minSize: 8,
+      paras: [P(d.ori, 11.4, { bold: true, color: "E8D5A8", align: "c", lh: 1.2 })] });
+    placeText(s, { x: cxx + 0.22, y: cyy + 3.78, w: cw - 0.44, h: 0.62, anchor: "ctr", name: "TarotMotto", minSize: 7,
+      paras: [P("동월 명리사주풀이 · 오늘의 운명 카드", 8, { color: "9FB0C9", align: "c", lh: 1.28 })] });
+
+    /* 우측 정보 */
+    var rx = M + cw + 0.32, rw = W_IN - M - rx;
+    placeText(s, { x: rx, y: 1.15, w: rw, h: 0.44, anchor: "ctr", name: "TarotTitle", minSize: 12,
+      paras: [P(d.title, 20, { bold: true, color: COL.ink, lh: 1.16 })] });
+    if (d.chips && d.chips.length) label(s, d.chips.join("   ·   "), rx, 1.61, rw, 0.24, { size: 9.6, bold: true, color: COL.teal, name: "TarotChips" });
+    placeText(s, { x: rx, y: 1.88, w: rw, h: 0.82, anchor: "t", name: "TarotDesc", minSize: 7.4,
+      paras: [P(d.desc, 9.8, { color: COL.ink2, lh: 1.42 })] });
+    label(s, d.num, rx, 2.72, rw, 0.22, { size: 8.4, color: COL.muted, name: "TarotNum" });
+
+    /* 4 타일 2x2 */
+    var tw = (rw - 0.14) / 2, th = 1.02, ty = 3.02;
+    for (var i = 0; i < d.tiles.length && i < 4; i++) {
+      var t = d.tiles[i], tx = rx + (i % 2) * (tw + 0.14), tcy = ty + Math.floor(i / 2) * (th + 0.11);
+      card(s, tx, tcy, tw, th, { name: "TarotTile" });
+      rect(s, { x: tx, y: tcy + 0.12, w: 0.05, h: th - 0.24, fill: COL.teal, name: "TarotTileBar" });
+      label(s, t.h, tx + 0.18, tcy + 0.06, tw - 0.30, 0.22, { size: 9.2, bold: true, color: COL.teal });
+      placeText(s, { x: tx + 0.18, y: tcy + 0.30, w: tw - 0.32, h: th - 0.36, anchor: "t", name: "TarotTileText", minSize: 6.6,
+        paras: [P(t.p, 9.2, { color: COL.ink, lh: 1.36 })] });
+    }
+    var ly = ty + 2 * th + 0.11 + 0.12;
+    if (d.link) placeText(s, { x: rx, y: ly, w: rw, h: 0.40, anchor: "t", name: "TarotLink", minSize: 6.8,
+      paras: [P(d.link, 9.2, { color: COL.ink2, lh: 1.34 })] });
+    if (d.oppTiles.length) {
+      var oy = ly + 0.44;
+      var oh = Math.max(0.55, 6.80 - oy);
+      if (oh > 0.5) {
+        rect(s, { x: rx, y: oy, w: rw, h: Math.min(oh, 0.92), prst: "roundRect", adj: 0.08, fill: COL.soft2, line: COL.line, lw: 0.7, name: "TarotOpp" });
+        placeText(s, { x: rx + 0.16, y: oy + 0.05, w: rw - 0.32, h: Math.min(oh, 0.92) - 0.10, anchor: "ctr", name: "TarotOppT", minSize: 6.6,
+          paras: [P([RUN("역방향 (" + (d.oppChips || []).join(" · ") + ")  ", 8.4, { bold: true, color: COL.goldD }), RUN(d.oppTiles.map(function (x) { return x.h + " — " + x.p; }).join("   /   "), 8.2, { color: COL.ink2 })], 8.4, { lh: 1.32 })] });
+      }
+    }
+    return s;
+  }
+
+  /* ---- 길일·택일 (1/2) ---- */
+  function heroTaekil(d, info) {
+    var s = new Slide(COL.bg);
+    chrome(s, info, { title: "길일·택일 · 선택일 핵심 5지표", pageTag: info.pageTag });
+
+    /* 선택일 헤더 바 */
+    var hy = 1.15, hh = 0.60;
+    rect(s, { x: M, y: hy, w: CW, h: hh, prst: "roundRect", adj: 0.14, fill: COL.teal, name: "TkHead" });
+    placeText(s, { x: M + 0.2, y: hy, w: 7.95, h: hh, anchor: "ctr", name: "TkDate", minSize: 8,
+      paras: [P([RUN(d.date + "   ", 14.5, { bold: true, color: COL.white }), RUN(d.lunar + "   ", 9.2, { color: "CFEDE7" }), RUN(d.gz.join("  "), 10.4, { bold: true, color: "FDE9BE" })], 14.5, { lh: 1.2 })] });
+    placeText(s, { x: M + CW - 3.65, y: hy, w: 3.45, h: hh, anchor: "ctr", name: "TkScore", minSize: 8,
+      paras: [P([RUN((d.tag || "") + "   ", 10.4, { bold: true, color: "FDE9BE" }), RUN(d.score, 15.5, { bold: true, color: COL.white })], 15.5, { align: "r", lh: 1.2 })] });
+
+    /* 5지표 타일 */
+    var n = Math.min(5, d.tiles.length), gap = 0.11, tw = (CW - (n - 1) * gap) / n, ty = 1.88, th = 1.66;
+    for (var i = 0; i < n; i++) {
+      var t = d.tiles[i], x = M + i * (tw + gap);
+      var good = /황도일|길|옥당|천뢰|명당/.test(t.b) && !/흑도/.test(t.b);
+      card(s, x, ty, tw, th, { line: good ? COL.goldLine : COL.line, name: "TkTile" });
+      rect(s, { x: x + 0.02, y: ty, w: tw - 0.04, h: 0.05, fill: good ? COL.goldL : COL.slate, name: "TkTileTop" });
+      label(s, t.lb, x + 0.16, ty + 0.12, tw - 0.30, 0.22, { size: 8.4, bold: true, color: COL.teal });
+      placeText(s, { x: x + 0.16, y: ty + 0.36, w: tw - 0.30, h: 0.50, anchor: "t", name: "TkTileB", minSize: 7.4,
+        paras: [P(t.b, 10.6, { bold: true, color: COL.ink, lh: 1.24 })] });
+      placeText(s, { x: x + 0.16, y: ty + 0.88, w: tw - 0.30, h: th - 0.94, anchor: "t", name: "TkTileS", minSize: 6.4,
+        paras: [P(t.small, 8.0, { color: COL.muted, lh: 1.32 })] });
+    }
+
+    /* 내 사주 대조 */
+    var dy = 3.66, dh = 1.36;
+    card(s, M, dy, CW, dh, { name: "TkMatch" });
+    label(s, d.sub, M + 0.20, dy + 0.07, 8.0, 0.22, { size: 9.2, bold: true, color: COL.teal });
+    var gw = 2.10;
+    for (var g = 0; g < d.grid.length && g < 3; g++) {
+      var gg = d.grid[g], gx = M + 0.20 + g * (gw + 0.12);
+      rect(s, { x: gx, y: dy + 0.36, w: gw, h: 0.90, prst: "roundRect", adj: 0.10, fill: COL.soft2, line: COL.line, lw: 0.6, name: "TkGridCell" });
+      label(s, gg.lb, gx + 0.12, dy + 0.40, gw - 0.22, 0.20, { size: 7.8, color: COL.muted });
+      label(s, gg.b, gx + 0.12, dy + 0.60, gw - 0.22, 0.30, { size: 12.6, bold: true, color: COL.ink });
+      placeText(s, { x: gx + 0.12, y: dy + 0.92, w: gw - 0.22, h: 0.30, anchor: "t", name: "TkGridSmall", minSize: 6.2,
+        paras: [P(gg.small, 7.8, { color: COL.ink2, lh: 1.24 })] });
+    }
+    var rx0 = M + 0.20 + 3 * (gw + 0.12) + 0.08, rw0 = W_IN - M - 0.16 - rx0;
+    placeText(s, { x: rx0, y: dy + 0.34, w: rw0, h: dh - 0.42, anchor: "t", name: "TkRelWhy", minSize: 6.8,
+      paras: [P([RUN("원국·일지 합·충·형  ", 8.4, { bold: true, color: COL.teal }), RUN(d.rel.join("  ·  "), 8.4, { color: COL.ink }), RUN("    |    주의 이유  ", 8.4, { bold: true, color: COL.goldD }), RUN(d.why.join("  ·  "), 8.4, { color: COL.ink })], 8.4, { lh: 1.36 })] });
+
+    /* Top 5 카드 */
+    label(s, "추천 길일 Top " + d.top.length, M, 5.12, 6.0, 0.28, { size: 11.5, bold: true, color: COL.ink });
+    var cols = Math.min(5, d.top.length), cg = 0.10, cw = (CW - (cols - 1) * cg) / cols, cy = 5.44, chh = 1.34;
+    for (var k = 0; k < cols; k++) {
+      var it = d.top[k], cx0 = M + k * (cw + cg);
+      card(s, cx0, cy, cw, chh, { line: k === 0 ? COL.goldLine : COL.line, name: "TkTop" });
+      label(s, it.rank, cx0 + 0.10, cy + 0.05, 0.33, 0.24, { size: 10, bold: true, color: COL.teal });
+      placeText(s, { x: cx0 + 0.46, y: cy + 0.04, w: cw - 0.46 - 0.70, h: 0.26, anchor: "ctr", name: "TkTopDate", minSize: 6.6,
+        paras: [P(it.date, 9.2, { bold: true, color: COL.ink, lh: 1.2 })] });
+      label(s, it.score + "점", cx0 + cw - 0.70, cy + 0.05, 0.60, 0.24, { size: 10.4, bold: true, color: COL.goldD, align: "r" });
+      placeText(s, { x: cx0 + 0.10, y: cy + 0.31, w: cw - 0.20, h: 0.24, anchor: "t", name: "TkTopGz", minSize: 6.4,
+        paras: [P(it.gz + " · " + it.when, 8.0, { color: COL.muted, lh: 1.24 })] });
+      placeText(s, { x: cx0 + 0.10, y: cy + 0.57, w: cw - 0.20, h: chh - 0.62, anchor: "t", name: "TkTopWhy", minSize: 6.2,
+        paras: [P(it.reasons.slice(0, 3).join("  ·  "), 7.8, { color: COL.ink2, lh: 1.32 })] });
+    }
+    return s;
+  }
+
+  /* ---- 길일·택일 (2/2) ---- */
+  function heroTaekil2(d, info) {
+    var s = new Slide(COL.bg);
+    chrome(s, info, { title: "길일·택일 · 추천 이유와 피하면 좋은 날", pageTag: info.pageTag });
+    var y = 1.15;
+    if (d.hint) {
+      var hh = Math.min(0.5, measureParas([P(d.hint, 9, { lh: 1.34 })], CW) + 0.04);
+      placeText(s, { x: M, y: y, w: CW, h: hh, anchor: "t", name: "TkHint", minSize: 7,
+        paras: [P(d.hint, 9, { color: COL.ink2, lh: 1.34 })] });
+      y += hh + 0.08;
+    }
+    label(s, "추천 길일 Top " + d.top.length + " — 상세 근거", M, y, 6.0, 0.28, { size: 11.5, bold: true, color: COL.ink });
+    var listY = y + 0.34, listW = 7.86;
+    var step = 0.90, rh = 0.84;
+    var availRows = 6.80 - listY;
+    if (d.top.length * step > availRows) { step = availRows / Math.max(1, d.top.length); rh = Math.max(0.5, step - 0.06); }
+    for (var k = 0; k < d.top.length && k < 5; k++) {
+      var it = d.top[k], ry = listY + k * step;
+      card(s, M, ry, listW, rh, { name: "TkRow" });
+      label(s, it.rank, M + 0.14, ry + 0.05, 0.40, 0.26, { size: 10, bold: true, color: COL.teal });
+      placeText(s, { x: M + 0.56, y: ry + 0.03, w: listW - 0.68, h: rh - 0.06, anchor: "t", name: "TkRowText", minSize: 6.4,
+        paras: [
+          P([RUN(it.date + " (" + it.when + ")  ", 10.4, { bold: true, color: COL.ink }), RUN(it.gz + "   ", 9.4, { bold: true, color: COL.goldD }), RUN(it.chips.join(" · ") + "   ", 8.2, { color: COL.muted }), RUN("— " + it.score + "점", 10.2, { bold: true, color: COL.goldD })], 10.4, { lh: 1.28 }),
+          P(it.reasons.join("  ·  "), 8.4, { color: COL.ink2, lh: 1.3, spB: 2 })
+        ] });
+    }
+    if (d.warn && d.warn.length) {
+      var wx = M + listW + 0.22, ww = W_IN - M - wx;
+      label(s, "피하면 좋은 날", wx, y, ww, 0.28, { size: 10.6, bold: true, color: COL.red });
+      var wy = y + 0.34, wstep = 0.92, wh = 0.86;
+      var availW = 6.80 - wy;
+      if (d.warn.length * wstep > availW) { wstep = availW / Math.max(1, d.warn.length); wh = Math.max(0.45, wstep - 0.06); }
+      for (var w = 0; w < d.warn.length && w < 4; w++) {
+        var wi = d.warn[w], yy = wy + w * wstep;
+        card(s, wx, yy, ww, wh, { line: COL.redLine, fill: "FFF9F9", name: "TkWarn" });
+        placeText(s, { x: wx + 0.14, y: yy + 0.03, w: ww - 0.26, h: wh - 0.06, anchor: "t", name: "TkWarnText", minSize: 6.3,
+          paras: [
+            P([RUN(wi.date + "  ", 9.6, { bold: true, color: COL.red }), RUN(wi.gz, 9, { bold: true, color: COL.ink }), RUN("  " + wi.score + "점", 9.6, { bold: true, color: COL.red })], 9.6, { lh: 1.26 }),
+            P(wi.reasons.join("  ·  "), 7.8, { color: COL.ink2, lh: 1.28, spB: 1.5 })
+          ] });
+      }
+    }
+    if (d.disc) placeText(s, { x: M, y: 6.46, w: 7.86, h: 0.32, anchor: "ctr", name: "TkDisc", minSize: 6.2,
+      paras: [P(d.disc, 7.6, { color: COL.muted, lh: 1.24 })] });
+    return s;
+  }
+
+  /* ---- 개운법·럭키 ---- */
+  function heroLuck(d, info) {
+    var s = new Slide(COL.bg);
+    chrome(s, info, { title: "개운법·럭키 · 오늘의 개운 카드", pageTag: info.pageTag });
+    var hy = 1.15, hh = 0.66;
+    rect(s, { x: M, y: hy, w: CW, h: hh, prst: "roundRect", adj: 0.12, fill: COL.teal, name: "LuckHead" });
+    placeText(s, { x: M + 0.2, y: hy, w: 7.55, h: hh, anchor: "ctr", name: "LuckHeadT", minSize: 8,
+      paras: [P([RUN(d.badge + "   ", 9.6, { bold: true, color: "CFEDE7" }), RUN(d.h, 16, { bold: true, color: COL.white })], 16, { lh: 1.18 })] });
+    placeText(s, { x: M + CW - 3.75, y: hy, w: 3.55, h: hh, anchor: "ctr", name: "LuckHeadEl", minSize: 8,
+      paras: [P(d.el, 13, { bold: true, color: "FDE9BE", align: "r", lh: 1.18 })] });
+
+    placeText(s, { x: M, y: 1.90, w: CW, h: 0.50, anchor: "t", name: "LuckSub", minSize: 7.2,
+      paras: [P(d.sub, 9.8, { color: COL.ink2, lh: 1.4 })] });
+
+    var names = d.colors.map(function (c) { return c.name; }).join("  ·  ");
+    label(s, "행운색  " + names, M, 2.46, CW, 0.24, { size: 9.2, bold: true, color: COL.teal });
+
+    /* 항목 그리드 (2열) — 문단 높이를 재어 동적으로 배치 */
+    var cols = 2, colGap = 0.14, cw = (CW - colGap) / 2, labelW = 1.75;
+    var rows = d.rows || [];
+    var pairs = [[]];
+    for (var i = 0; i < rows.length; i++) {
+      if (i % 2 === 0 && i > 0) pairs.push([]);
+      pairs[pairs.length - 1].push(i);
+    }
+    var rowY = [], yCur = 2.78;
+    var sizes = 9.4, minS = 7.4, guard = 0;
+    var layoutRows;
+    while (guard++ < 30) {
+      layoutRows = [];
+      var tot = 0;
+      for (var pi = 0; pi < pairs.length; pi++) {
+        var hPair = 0.40;
+        for (var k = 0; k < pairs[pi].length; k++) {
+          var rr = rows[pairs[pi][k]];
+          var ph = Math.max(measureParas([P(rr.k, sizes, { bold: true, lh: 1.28 })], labelW - 0.14),
+                             measureParas([P(rr.v, sizes, { lh: 1.42 })], cw - labelW - 0.16)) + 0.14;
+          if (ph > hPair) hPair = ph;
+        }
+        layoutRows.push({ idx: pairs[pi], h: hPair });
+        tot += hPair + 0.075;
+      }
+      var mirrorH = d.mirror ? 0.36 : 0;
+      var swH = d.colors.length ? 1.00 : 0;
+      var totalNeeded = tot + mirrorH + swH + 0.12;
+      var avail = 6.80 - yCur;
+      if (totalNeeded <= avail || sizes <= minS) break;
+      sizes = Math.max(minS, Math.round((sizes - 0.25) * 10) / 10);
+    }
+    var yy = yCur;
+    for (var li = 0; li < layoutRows.length; li++) {
+      var lr = layoutRows[li];
+      for (var k2 = 0; k2 < lr.idx.length; k2++) {
+        var idx = lr.idx[k2], r2 = rows[idx];
+        var x2 = M + (idx % 2) * (cw + colGap);
+        card(s, x2, yy, cw, lr.h, { name: "LuckRow" });
+        placeText(s, { x: x2 + 0.14, y: yy + 0.02, w: labelW - 0.14, h: lr.h - 0.04, anchor: "ctr", name: "LuckRowK", minSize: 6.6,
+          paras: [P(r2.k, sizes, { bold: true, color: COL.teal, lh: 1.28 })] });
+        placeText(s, { x: x2 + labelW + 0.06, y: yy + 0.02, w: cw - labelW - 0.20, h: lr.h - 0.04, anchor: "ctr", name: "LuckRowV", minSize: 6.6,
+          paras: [P(r2.v, sizes, { color: COL.ink, lh: 1.42 })] });
+      }
+      yy += lr.h + 0.075;
+    }
+    if (d.mirror && yy + 0.30 <= 6.80) {
+      placeText(s, { x: M, y: yy, w: CW, h: 0.32, anchor: "ctr", name: "LuckMirror", minSize: 7,
+        paras: [P(d.mirror, 10.2, { bold: true, color: COL.goldD, italic: true, align: "c", lh: 1.24 })] });
+      yy += 0.38;
+    }
+    var sn = d.colors.length;
     if (sn) {
-      var sw = Math.min(2.2, (12.233 - (sn - 1) * 0.16) / sn);
-      for (var k = 0; k < sn; k++) {
-        var c0 = d.colors[k], sx = 0.55 + k * (sw + 0.16);
-        card(s, sx, sy0, sw, 1.05, { name: "SwatchCard" });
-        rect(s, { x: sx + 0.16, y: sy0 + 0.16, w: sw - 0.32, h: 0.44, prst: "roundRect", adj: 0.18, fill: c0.hex || COL.navy2, line: COL.line, lw: 0.5, name: "Swatch" });
-        label(s, sx, sy0 + 0.66, sw, 0.3, c0.name, { size: 10, bold: true, color: COL.ink2, align: "ctr" });
+      var sw = Math.min(2.6, (CW - (sn - 1) * 0.14) / sn);
+      var sy = Math.min(yy + 0.02, 6.80 - 0.96);
+      for (var c = 0; c < sn; c++) {
+        var c0 = d.colors[c], sx = M + c * (sw + 0.14);
+        card(s, sx, sy, sw, 0.94, { name: "SwatchCard" });
+        rect(s, { x: sx + 0.14, y: sy + 0.12, w: sw - 0.28, h: 0.42, prst: "roundRect", adj: 0.18, fill: c0.hex || COL.navy, line: COL.line, lw: 0.5, name: "Swatch" });
+        placeText(s, { x: sx + 0.10, y: sy + 0.60, w: sw - 0.20, h: 0.28, anchor: "ctr", name: "SwatchName", minSize: 6.4,
+          paras: [P(c0.name, 8.8, { bold: true, color: COL.ink2, align: "c", lh: 1.2 })] });
       }
     }
     return s;
   }
 
   /* ============================================================
-     8) 본문 흐름 추출 (모든 탭 공용)
+     9) 본문 흐름 추출 — 모든 탭 공용
      ============================================================ */
   var SKIP_CLS = ["dw-pdf-bar", "dw-pdf-subbar", "learn-sub", "nm-subtabs", "th-subtabs", "cal-grid", "cal-dow", "cal-nav",
     "cal-legend", "auth-gate", "toast", "modal", "sr-only", "p-plus", "rarrow", "acc-arrow", "rdot", "cal-blank",
-    "skip", "no-print", "dw-ppt-btn", "cp-mid"];
+    "skip", "no-print", "dw-ppt-btn", "cp-mid", "dw-skip-flow"];
   var INLINE = /^(SPAN|B|STRONG|EM|I|SMALL|BR|SUP|SUB|A|U|S|MARK|CODE|ABBR|FONT)$/;
 
   function clsList(el) { return String((el.getAttribute && el.getAttribute("class")) || "").split(/\s+/); }
-  function hasCls(el, n) { return clsList(el).indexOf(n) >= 0; }
   function skipCls(el) { var l = clsList(el); for (var i = 0; i < SKIP_CLS.length; i++) if (l.indexOf(SKIP_CLS[i]) >= 0) return true; return false; }
-
   function hasBlockChild(el) {
     var kids = el.children || [];
     for (var i = 0; i < kids.length; i++) if (!INLINE.test(kids[i].tagName)) return true;
@@ -16393,237 +16634,12 @@ window.DW_HANJA_CURATED_N=450;
     if (b) return clean((l ? clean(l.textContent) : "") + " " + clean(b.textContent));
     return clean(n.textContent);
   }
-
-  function extractFlow(root, out, ctx) {
-    ctx = ctx || {};
-    visit(root, out, ctx);
-    return mergeShort(out);
+  function sumText(el) {
+    if (!el) return "";
+    var b = q1(el, "b"), s = q1(el, "small");
+    if (b) return stripEmoji(clean(b.textContent)) + (s ? "  —  " + stripEmoji(clean(s.textContent)) : "");
+    return stripEmoji(clean(el.textContent));
   }
-  /* "년주" "丙午" "火 · 火" 처럼 잘게 쪼개진 짧은 조각들을 한 줄로 묶어 읽기 좋게 */
-  function mergeShort(blocks) {
-    var res = [], i = 0;
-    while (i < blocks.length) {
-      var b = blocks[i];
-      if (b && (b.k === "p") && b.text && b.text.length <= 10) {
-        var buf = [], total = 0, j = i;
-        while (j < blocks.length && blocks[j] && blocks[j].k === "p" && blocks[j].text && blocks[j].text.length <= 10 && total < 70) {
-          var piece = blocks[j].text.replace(/^·\s*/, "");
-          if (piece) { buf.push(piece); total += piece.length; }
-          j++;
-        }
-        if (buf.length >= 2) { res.push({ k: "li", text: buf.join(" · ") }); i = j; continue; }
-        if (j > i) { for (var q = i; q < j; q++) res.push(blocks[q]); i = j; continue; }
-      }
-      res.push(b); i++;
-    }
-    return res;
-  }
-
-  function visit(el, out, ctx) {
-    if (!el || el.nodeType !== 1) return;
-    var tag = el.tagName ? el.tagName.toUpperCase() : "";
-    if (tag === "SCRIPT" || tag === "STYLE" || tag === "SVG" || tag === "CANVAS" || tag === "NOSCRIPT" ||
-      tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA" || tag === "BUTTON" || tag === "SUMMARY") return;
-    if (tag === "BR" || tag === "IMG") return;
-    if (skipCls(el)) return;
-
-    var c = clsList(el);
-    function has(n) { return c.indexOf(n) >= 0; }
-
-    /* ---- 클래스 기반 특수 처리 ---- */
-    if (has("dw-card")) {
-      var age = tt(el, ".dw-age"), gz = tt(el, ".dw-gz").replace(/\s+/g, "");
-      var rows = qa(el, ".tg-row").map(function (r) { return lblVal(r, ""); });
-      var st = tt(el, ".dw-st"), now = tt(el, ".dw-now");
-      var s1 = (age ? age + " · " : "") + gz + (rows.length ? " — " + rows.join(" / ") : "") + (st ? " / 12운성 " + st : "") + (now ? "  " + now : "");
-      out.push({ k: "li", text: s1 }); return;
-    }
-    if (has("sw-item")) {
-      var sy = tt(el, ".sy"), sgz = tt(el, ".sgz");
-      var stg = lblVal(el, ".stg"), sst = lblVal(el, ".sst"), ssg = lblVal(el, ".ssg");
-      out.push({ k: "li", text: sy + " · " + sgz + " — " + [stg, sst, ssg].filter(Boolean).join(" / ") }); return;
-    }
-    if (has("pillar") && !has("ms-pillar")) {
-      var tgs = qa(el, ".p-tg").map(function (x) { return clean(x.textContent); });
-      var chars = qa(el, ".p-char").map(function (x) { return clean(x.textContent); });
-      if (chars.length >= 2) {
-        var hs = qa(el, ".p-hidden .hs").map(function (x) { return clean(x.textContent); }).join(" ");
-        out.push({ k: "li", text: tt(el, ".p-pos") + " 기둥 — " + chars[0] + "(" + (tgs[0] || "") + ") · " + chars[1] + "(" + (tgs[1] || "") + ") · 지장간 " + hs + " · 12운성 " + tt(el, ".p-stage") });
-        return;
-      }
-    }
-    if (has("tk-item")) {
-      var rank = tt(el, ".tk-rank"), date = tt(el, ".tk-date b"), when = tt(el, ".tk-date span"), gz2 = tt(el, ".tk-date em");
-      var chips2 = qa(el, ".tk-trad .tk-chip").map(function (x) { return clean(x.textContent); }).join(" · ");
-      var god = tt(el, ".tk-god"), reasons = qa(el, ".tk-reasons span").map(function (x) { return clean(x.textContent); }).join(" / ");
-      var sc2 = tt(el, ".tk-score b");
-      out.push({ k: "li", text: clean(rank + " " + date + " (" + when + ") · " + gz2 + " · " + sc2 + "점 — " + god) });
-      out.push({ k: "note", text: [chips2, reasons].filter(Boolean).join(" · ") });
-      return;
-    }
-    if (has("cal-tk-tile")) {
-      var sm = tt(el, "small");
-      out.push({ k: "kv", key: tt(el, "span"), val: tt(el, "b") + (sm ? " — " + sm : "") }); return;
-    }
-    if (has("ritem")) {
-      var rt = txtNo(el, ".rt", ".rtag");
-      if (rt) out.push({ k: "sub", text: rt });
-      var pp = tt(el, "p"); if (pp) out.push({ k: "p", text: pp });
-      return;
-    }
-    if (has("acc-item")) {
-      ctx.acc = (ctx.acc || 0) + 1;
-      if (ctx.maxAcc && ctx.acc > ctx.maxAcc) return;
-      var ah = q1(el, ".acc-hd");
-      var nm = ah ? tt(ah, "b") : "", em = ah ? tt(ah, "em") : "";
-      if (nm) out.push({ k: "sub", text: nm + (em ? " · " + em : "") });
-      qa(el, ".acc-dl > div").forEach(function (d) { out.push({ k: "kv", key: tt(d, "dt"), val: tt(d, "dd") }); });
-      return;
-    }
-    if (has("tt-tile")) {
-      out.push({ k: "sub", text: tt(el, ".tt-tile-h") });
-      out.push({ k: "p", text: tt(el, "p") }); return;
-    }
-    if (has("dr-item")) {
-      ctx.dream = (ctx.dream || 0) + 1;
-      if (ctx.maxDream && ctx.dream > ctx.maxDream) return;
-      var hd = q1(el, ".dr-hd");
-      out.push({ k: "sub", text: hd ? (tt(hd, ".dr-badge") + " " + tt(hd, "b") + " · " + tt(hd, "em")) : "" });
-      var kws = qa(el, ".dr-kw span").map(function (x) { return clean(x.textContent); });
-      if (kws.length) out.push({ k: "chips", items: kws });
-      out.push({ k: "p", text: tt(el, "p") });
-      var tip = tt(el, ".dr-tip"); if (tip) out.push({ k: "note", text: tip });
-      return;
-    }
-    if (has("nm-bd-row")) {
-      out.push({ k: "kv", key: tt(el, "span"), val: tt(el, "b") }); return;
-    }
-    if (has("nst-arc")) {
-      var ahd = q1(el, ".nst-arc-hd");
-      out.push({ k: "kv", key: ahd ? (tt(ahd, "b") + " · " + tt(ahd, "em")) : "", val: tt(el, "p") }); return;
-    }
-    if (has("ms-match")) {
-      out.push({ k: "sub", text: tt(el, ".ms-match-hd b") + " — " + qa(el, ".ms-match-rs em").map(function (x) { return clean(x.textContent); }).join(" · ") });
-      out.push({ k: "p", text: tt(el, "p") }); return;
-    }
-    if (has("ms-pillar")) {
-      out.push({ k: "li", text: tt(el, ".mp-pos") + " · " + tt(el, "b") + " — " + tt(el, "small") + " (" + tt(el, ".mp-scene") + ")" }); return;
-    }
-    if (has("lk-row")) {
-      out.push({ k: "kv", key: tt(el, "span"), val: tt(el, "b") }); return;
-    }
-    if (has("lk-mini-col")) {
-      var lv = tt(el, "b"); if (!lv) lv = clean(el.textContent).replace(tt(el, "span"), "").trim();
-      out.push({ k: "kv", key: tt(el, "span"), val: lv }); return;
-    }
-    if (has("lk-color")) { out.push({ k: "p", text: clean(el.textContent) }); return; }
-    if (has("lk-mirror") || has("ms-quote")) { out.push({ k: "quote", text: clean(el.textContent) }); return; }
-    if (has("chips") || has("ms-kws") || has("dr-kw") || has("tt-badges") || has("tk-trad") || has("nst-tag-row") || has("lk-colors")) {
-      var items = [];
-      Array.prototype.forEach.call(el.children, function (ch) { var tx = clean(ch.textContent); if (tx) items.push(tx); });
-      if (items.length) out.push({ k: "chips", items: items });
-      return;
-    }
-    if (has("cal-dt-hd")) {
-      out.push({ k: "h", text: tt(el, "b") + " · " + tt(el, ".cal-dt-lu") + " · " + qa(el, ".cal-dt-gz i").map(function (x) { return clean(x.textContent); }).join(" ") });
-      return;
-    }
-    if (has("cal-dt-rel") || has("cal-dt-why")) {
-      out.push({ k: "kv", key: tt(el, "span"), val: qa(el, "em").map(function (x) { return clean(x.textContent); }).join(" / ") }); return;
-    }
-    if (has("cal-dt-grid")) {
-      qa(el, "> div").forEach(function (d) { out.push({ k: "kv", key: tt(d, "span"), val: tt(d, "b") + (tt(d, "small") ? " — " + tt(d, "small") : "") }); });
-      return;
-    }
-
-    if (has("rel-list")) {
-      var rls = qa(el, ".rel").map(function (x) { return clean(x.textContent); });
-      if (rls.length) out.push({ k: "chips", items: rls });
-      return;
-    }
-    if (has("cp-person")) {
-      out.push({ k: "sub", text: tt(el, ".cp-role") + " · " + tt(el, "b") + "  (" + tt(el, ".cp-gz") + ")" });
-      out.push({ k: "kv", key: "명식", val: tt(el, ".cp-meta") + "   |   " + tt(el, ".cp-four") });
-      return;
-    }
-    if (has("cp-rel")) {
-      out.push({ k: "kv", key: tt(el, "b"), val: tt(el, "span") }); return;
-    }
-    if (has("comp-row")) {
-      out.push({ k: "sub", text: tt(el, ".cr-head b") + "  " + tt(el, ".cr-score") });
-      out.push({ k: "kv", key: "교환", val: tt(el, ".cr-note") + (tt(el, ".chips") ? " — " + tt(el, ".chips") : "") });
-      return;
-    }
-    if (has("ij-tile")) {
-      out.push({ k: "kv", key: tt(el, ".ijt-lab"), val: tt(el, ".ijt-gz") + "  (" + tt(el, ".ijt-el") + ")" }); return;
-    }
-    if (has("ij-factors")) {
-      var fs = qa(el, "span").map(function (x) { return clean(x.textContent); });
-      if (fs.length) out.push({ k: "chips", items: fs });
-      else { var ft = clean(el.textContent); if (ft) out.push({ k: "note", text: ft }); }
-      return;
-    }
-    if (has("ij-main")) {
-      out.push({ k: "p", text: tt(el, ".ij-gz") + " 일진 — " + tt(el, ".ij-main-t") }); return;
-    }
-    if (has("ij-sum-box")) {
-      out.push({ k: "sub", text: tt(el, "b") });
-      out.push({ k: "p", text: tt(el, "p") });
-      return;
-    }
-    /* ---- 태그 기반 ---- */
-    if (tag === "H1" || tag === "H2" || tag === "H3") {
-      out.push({ k: "h", text: headText(el) }); return;
-    }
-    if (tag === "H4" || tag === "H5" || tag === "H6") { out.push({ k: "sub", text: headText(el) }); return; }
-    if (tag === "P") {
-      var tx = clean(el.textContent); if (!tx) return;
-      if (has("hint") || has("disclaimer") || has("note") || has("acc-note") || has("gdesc") || has("report-intro")) out.push({ k: "note", text: tx });
-      else out.push({ k: "p", text: tx });
-      return;
-    }
-    if (tag === "TABLE") {
-      qa(el, "tr").forEach(function (tr) {
-        var cells = qa(tr, "th,td").map(function (x) { return clean(x.textContent); }).filter(Boolean);
-        if (!cells.length) return;
-        if (cells.length === 1) out.push({ k: "li", text: cells[0] });
-        else out.push({ k: "kv", key: cells[0], val: cells.slice(1).join(" · ") });
-      });
-      return;
-    }
-    if (tag === "DL") {
-      var dt = null;
-      Array.prototype.forEach.call(el.children, function (ch) {
-        var tg = ch.tagName.toUpperCase();
-        if (tg === "DT") dt = clean(ch.textContent);
-        else if (tg === "DD") { out.push({ k: "kv", key: dt || "", val: clean(ch.textContent) }); dt = null; }
-        else { var d2 = q1(ch, "dt"); if (d2) out.push({ k: "kv", key: clean(d2.textContent), val: tt(ch, "dd") }); }
-      });
-      return;
-    }
-    if (tag === "UL" || tag === "OL") {
-      Array.prototype.forEach.call(el.children, function (li) {
-        if (li.tagName.toUpperCase() === "LI") { var s = clean(li.textContent); if (s) out.push({ k: "li", text: s }); }
-      });
-      return;
-    }
-    if (tag === "DETAILS") {
-      var sum = q1(el, "summary");
-      if (sum) out.push({ k: "sub", text: clean(sum.textContent) });
-      Array.prototype.forEach.call(el.children, function (ch) { if (ch !== sum) visit(ch, out, ctx); });
-      return;
-    }
-    if (tag === "BLOCKQUOTE" || tag === "FIGCAPTION") { var q = clean(el.textContent); if (q) out.push({ k: "quote", text: q }); return; }
-
-    /* ---- 일반 컨테이너 ---- */
-    if (hasBlockChild(el)) {
-      Array.prototype.forEach.call(el.children, function (ch) { visit(ch, out, ctx); });
-    } else {
-      var t2 = clean(el.textContent);
-      if (t2) out.push({ k: "p", text: t2 });
-    }
-  }
-
   function headText(el) {
     var sm = q1(el, "small");
     var main = "";
@@ -16637,12 +16653,948 @@ window.DW_HANJA_CURATED_N=450;
     return main + (s ? "  ·  " + s : "");
   }
 
+  function extractFlow(root, out, ctx) {
+    ctx = ctx || {};
+    visit(root, out, ctx);
+    return out;
+  }
+  function gid(ctx) { ctx.gc = (ctx.gc || 0) + 1; return "g" + ctx.gc; }
+  function push(out, k, text, extra) {
+    var t = stripEmoji(text);
+    if (!t) return;
+    var b = { k: k, text: t };
+    if (extra) for (var x in extra) if (extra.hasOwnProperty(x)) b[x] = extra[x];
+    out.push(b);
+  }
+  function pushKV(out, key, val, grp) {
+    var k = stripEmoji(key), v = stripEmoji(val);
+    if (!v && !k) return;
+    if (!k) { push(out, "p", v, grp ? { grp: grp } : null); return; }
+    var b = { k: "kv", key: k, val: v };
+    if (grp) b.grp = grp;
+    out.push(b);
+  }
+  function parsePct(style) {
+    var m = String(style || "").match(/(?:width|height)\s*:\s*([\d.]+)%/);
+    return m ? parseFloat(m[1]) : 0;
+  }
+
+  function visit(el, out, ctx) {
+    if (!el || el.nodeType !== 1) return;
+    var tag = el.tagName ? el.tagName.toUpperCase() : "";
+    if (tag === "SCRIPT" || tag === "STYLE" || tag === "SVG" || tag === "CANVAS" || tag === "NOSCRIPT" ||
+      tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA" || tag === "BUTTON" || tag === "SUMMARY") return;
+    if (tag === "BR" || tag === "IMG") return;
+    if (skipCls(el)) return;
+
+    var c = clsList(el);
+    function has(n) { return c.indexOf(n) >= 0; }
+
+    /* ================= 명식 상세 해설 (DWExplainDeep · exd-*) ================= */
+    if (has("exd-hero-title")) { push(out, "sub2", el.textContent); return; }
+    if (has("exd-mini-h")) { push(out, "sub2", el.textContent); return; }
+    if (has("exd-item-hd")) { return; }
+    if (has("exd-pat")) {
+      var pg = gid(ctx), hd = q1(el, ".exd-pat-hd");
+      var ptitle = hd ? stripEmoji(tt(hd, "b")) : "";
+      var ptag = hd ? stripEmoji(tt(hd, "span")) : "";
+      push(out, "sub2", ptitle + (ptag ? "  —  " + ptag : ""), { grp: pg });
+      var pw = q1(el, ".exd-pat-where"); if (pw) push(out, "note", pw.textContent, { grp: pg });
+      qa(el, ".exd-pat-read").forEach(function (x) { push(out, "p", x.textContent, { grp: pg }); });
+      qa(el, ".exd-tip").forEach(function (x) { push(out, "tip", x.textContent, { grp: pg }); });
+      return;
+    }
+    if (has("exd-subcard")) {
+      var sg = gid(ctx);
+      var sh = q1(el, ".exd-mini-h");
+      if (sh) push(out, "sub2", sh.textContent, { grp: sg });
+      var stmp = [];
+      Array.prototype.forEach.call(el.children, function (ch) {
+        if (ch === sh || ch.tagName.toUpperCase() === "SUMMARY") return;
+        visit(ch, stmp, ctx);
+      });
+      stmp.forEach(function (b) { if (b && b.k && !b.grp) b.grp = sg; out.push(b); });
+      return;
+    }
+    if (has("exd-item")) {
+      var ig = gid(ctx), ih = q1(el, ".exd-item-hd");
+      var iname = ih ? tt(ih, "b") : "";
+      var iwhere = ih ? tt(ih, ".exd-where") : "", icat = ih ? tt(ih, ".exd-cat") : "";
+      push(out, "sub2", iname + (iwhere ? "  ·  " + iwhere : "") + (icat ? "  ·  " + icat : ""), { grp: ig });
+      var il = q1(el, ".exd-lead"); if (il) push(out, "p", il.textContent, { grp: ig });
+      Array.prototype.forEach.call(el.children, function (ch) {
+        var tg = ch.tagName.toUpperCase();
+        if (tg === "DL") {
+          Array.prototype.forEach.call(ch.children, function (d) {
+            if (d.tagName.toUpperCase() !== "DIV") return;
+            pushKV(out, tt(d, "dt"), tt(d, "dd"), ig);
+          });
+        } else if (tg === "DETAILS") {
+          var sm = q1(ch, "summary"); if (sm) push(out, "note", "기본 뜻 · 강점 · 유의 · 활용", { grp: ig });
+          Array.prototype.forEach.call(qa(ch, "dl").reduce(function (acc, dl) { return acc.concat(Array.prototype.slice.call(dl.children)); }, []), function (d) {
+            if (d.tagName.toUpperCase() !== "DIV") return;
+            pushKV(out, tt(d, "dt"), tt(d, "dd"), ig);
+          });
+        }
+      });
+      return;
+    }
+    if (has("exd-dl")) {
+      Array.prototype.forEach.call(el.children, function (d) {
+        if (d.tagName.toUpperCase() === "DIV") pushKV(out, tt(d, "dt"), tt(d, "dd"), ctx.grp);
+      });
+      return;
+    }
+    if (has("exd-bars")) {
+      qa(el, ".exd-bar").forEach(function (bar) {
+        var lb = stripEmoji(tt(bar, ".exd-bar-lb"));
+        var pct = parsePct((q1(bar, ".exd-bar-tr i") || { getAttribute: function () { return ""; } }).getAttribute("style"));
+        var v = stripEmoji(tt(bar, ".exd-bar-v")), g = stripEmoji(tt(bar, ".exd-bar-g"));
+        out.push({ k: "bar", label: lb, pct: pct, value: v + (g ? " · " + g : "") });
+      });
+      return;
+    }
+    if (has("exd-curve")) {
+      qa(el, ".exd-curve-col").forEach(function (col) {
+        var st = stripEmoji(tt(col, ".exd-curve-st")), pos = stripEmoji(tt(col, ".exd-curve-pos"));
+        var pct = parsePct((q1(col, ".exd-curve-tr i") || { getAttribute: function () { return ""; } }).getAttribute("style"));
+        var gg = stripEmoji(tt(col, ".exd-curve-g"));
+        out.push({ k: "bar", label: pos + " · " + st, pct: pct, value: gg + " · " + Math.round(pct) });
+      });
+      return;
+    }
+    if (has("exd-curve-col")) return;
+    if (has("exd-points")) {
+      qa(el, "li").forEach(function (li) { push(out, "li", li.textContent, ctx.grp ? { grp: ctx.grp } : null); });
+      return;
+    }
+    if (has("exd-chips")) {
+      var xs = qa(el, ".exd-chip, span").map(function (x) { return clean(x.textContent); }).filter(Boolean);
+      if (xs.length) out.push({ k: "tags", items: xs });
+      return;
+    }
+    if (has("exd-act")) {
+      var ah = q1(el, ".exd-act-hd");
+      if (ah) push(out, "kv", tt(ah, "b"), tt(ah, "span") + " — " + tt(el, "p"), ctx.grp);
+      else push(out, "p", el.textContent, ctx.grp ? { grp: ctx.grp } : null);
+      return;
+    }
+    if (has("exd-sec-h")) {
+      var shm = q1(el, "small");
+      var smTxt = shm ? clean(shm.textContent) : "";
+      var mainEl = el.cloneNode(true);
+      qa(mainEl, "small").forEach(function (x) { if (x.parentNode) x.parentNode.removeChild(x); });
+      push(out, "sub", clean(mainEl.textContent) + (smTxt ? "  " + smTxt : ""));
+      return;
+    }
+    if (has("exd-lead") || has("exd-read") || has("exd-posline") || has("exd-cat")) { push(out, "p", el.textContent, ctx.grp ? { grp: ctx.grp } : null); return; }
+    if (has("exd-note")) { push(out, "note", el.textContent, ctx.grp ? { grp: ctx.grp } : null); return; }
+    if (has("exd-tip")) { push(out, "tip", el.textContent, ctx.grp ? { grp: ctx.grp } : null); return; }
+    if (has("exd")) { Array.prototype.forEach.call(el.children, function (ch) { visit(ch, out, ctx); }); return; }
+
+    /* ================= 궁합 심층 (DWCompatDeep · cpd-*) ================= */
+    if (has("cpd-hero")) {
+      var htop = q1(el, ".cpd-hero-top");
+      if (htop) {
+        var nick = q1(htop, ".cpd-hero-nick"); if (nick) push(out, "sub2", nick.textContent);
+        var htt = q1(htop, ".cpd-hero-title"); if (htt) push(out, "sub", htt.textContent);
+        var hsb = q1(htop, ".cpd-hero-sub"); if (hsb) push(out, "p", hsb.textContent);
+        var hch = qa(htop, ".cpd-chip").map(function (x) { return clean(x.textContent); }).filter(Boolean);
+        if (hch.length) out.push({ k: "tags", items: hch });
+      }
+      var sayEl = q1(el, ".cpd-hero-say p") || q1(el, ".cpd-hero-say"); if (sayEl) push(out, "p", sayEl.textContent);
+      var tip0 = q1(el, ".cpd-tip p"); if (tip0) push(out, "tip", tip0.textContent);
+      qa(el, ".cpd-gauge").forEach(function (gg) {
+        var gl = stripEmoji(tt(gg, ".cpd-g-hd span")), gv = stripEmoji(tt(gg, ".cpd-g-hd b"));
+        var pct = parsePct((q1(gg, ".cpd-g-track span") || { getAttribute: function () { return ""; } }).getAttribute("style"));
+        out.push({ k: "gauge", label: gl, value: gv, pct: pct });
+      });
+      var hf = q1(el, ".cpd-hero-foot"); if (hf) push(out, "note", hf.textContent);
+      return;
+    }
+    if (has("cpd-gauge")) {
+      var gl2 = stripEmoji(tt(el, ".cpd-g-hd span")), gv2 = stripEmoji(tt(el, ".cpd-g-hd b"));
+      var pct2 = parsePct((q1(el, ".cpd-g-track span") || { getAttribute: function () { return ""; } }).getAttribute("style"));
+      out.push({ k: "gauge", label: gl2, value: gv2, pct: pct2 });
+      return;
+    }
+    if (has("cpd-rel")) {
+      var smy = q1(el, "summary");
+      if (smy) {
+        var rtt = q1(smy, ".cpd-rel-tt b"), rsm = q1(smy, ".cpd-rel-tt small"), rkey = q1(smy, ".cpd-rel-key");
+        push(out, "sub", (rtt ? clean(rtt.textContent) : "") + (rsm ? "  ·  " + clean(rsm.textContent) : "") + (rkey ? "   [" + clean(rkey.textContent) + "]" : ""));
+      }
+      var body = q1(el, ".cpd-rel-body") || el;
+      Array.prototype.forEach.call(body.children, function (ch) { if (ch.tagName.toUpperCase() !== "SUMMARY") visit(ch, out, ctx); });
+      return;
+    }
+    if (has("cpd-sub")) {
+      var subh = q1(el, ".cpd-sub-h");
+      if (subh) push(out, "sub2", subh.textContent);
+      Array.prototype.forEach.call(el.children, function (ch) { if (ch !== subh) visit(ch, out, ctx); });
+      return;
+    }
+    if (has("cpd-duo")) {
+      qa(el, ".cpd-duo-col").forEach(function (col) {
+        var who = stripEmoji(tt(col, "b"));
+        var pp = q1(col, "p");
+        var lis = qa(col, "li").map(function (x) { return clean(x.textContent); });
+        if (pp) pushKV(out, who, pp.textContent, null);
+        if (lis.length) pushKV(out, pp ? who + " (계속)" : who, lis.join("  ·  "), null);
+      });
+      return;
+    }
+    if (has("cpd-steps")) {
+      qa(el, ".cpd-step").forEach(function (x) { push(out, "li", x.textContent); });
+      return;
+    }
+    if (has("cpd-script")) {
+      var scg = gid(ctx);
+      var sch = q1(el, ".cpd-sc-hd"); if (sch) push(out, "sub2", sch.textContent, { grp: scg });
+      qa(el, ".cpd-sc-bg").forEach(function (x) { push(out, "p", x.textContent, { grp: scg }); });
+      qa(el, ".cpd-sc-row").forEach(function (row) {
+        var rcls = clsList(row), bad = rcls.indexOf("bad") >= 0;
+        var rlb = stripEmoji(tt(row, ".cpd-sc-tag")), rq = stripEmoji(tt(row, "q"));
+        if (!rq) rq = stripEmoji(tt(row, "p"));
+        if (bad) out.push({ k: "sayBad", label: rlb, text: rq, grp: scg });
+        else out.push({ k: "sayGood", label: rlb, text: rq, why: stripEmoji(tt(row, ".cpd-sc-why")), grp: scg });
+      });
+      return;
+    }
+    if (has("cpd-do") || has("cpd-dont")) {
+      var dhh = null;
+      for (var dk = 0; dk < el.children.length; dk++) if (el.children[dk].tagName.toUpperCase() === "B") { dhh = el.children[dk]; break; }
+      if (dhh) push(out, "sub2", dhh.textContent);
+      qa(el, "ol > li, ul > li").forEach(function (li) {
+        var lb = q1(li, "b"), sp = q1(li, "span");
+        var head2 = stripEmoji(lb ? lb.textContent : "");
+        var body2 = stripEmoji(sp ? sp.textContent : (lb ? "" : li.textContent));
+        if (head2) push(out, "li", head2 + (body2 ? "  —  " + body2 : ""));
+        else if (body2) push(out, "li", body2);
+      });
+      return;
+    }
+    if (has("cpd-tip")) { var tp = q1(el, "p"); if (tp) push(out, "tip", tp.textContent); return; }
+    if (has("cpd-note")) { push(out, "note", el.textContent); return; }
+    if (has("cpd-ul")) { qa(el, "li").forEach(function (li) { push(out, "li", li.textContent); }); return; }
+    if (has("cpd-p")) { push(out, "p", el.textContent); return; }
+    if (has("cpd-chips")) {
+      var chs = qa(el, ".cpd-chip, span").map(function (x) { return clean(x.textContent); }).filter(Boolean);
+      if (chs.length) out.push({ k: "tags", items: chs });
+      return;
+    }
+    if (has("cpd-chart")) {
+      qa(el, ".cpd-chart-col").forEach(function (col) {
+        var val = stripEmoji(tt(col, ".cpd-chart-val")), yr = stripEmoji(tt(col, ".cpd-chart-yr")), gz3 = stripEmoji(tt(col, ".cpd-chart-gz"));
+        var pct3 = parsePct((q1(col, ".cpd-chart-tr i") || { getAttribute: function () { return ""; } }).getAttribute("style"));
+        out.push({ k: "bar", label: yr + " " + gz3, pct: pct3, value: val });
+      });
+      return;
+    }
+    if (has("cpd-year")) {
+      var yg = gid(ctx);
+      var ytop = q1(el, ".cpd-yr-top b"), ytemp = q1(el, ".cpd-yr-temp");
+      push(out, "sub2", (ytop ? clean(ytop.textContent) : "") + (ytemp ? "   " + clean(ytemp.textContent) : ""), { grp: yg });
+      var yw = q1(el, ".cpd-yr-word"); if (yw) push(out, "p", yw.textContent, { grp: yg });
+      qa(el, ".cpd-yr-p").forEach(function (yp, idx) {
+        var who2 = stripEmoji(tt(yp, "b")), tags2 = qa(yp, ".cpd-tag").map(function (x) { return clean(x.textContent); }).join(" · ");
+        var ptxt = tt(yp, "p");
+        push(out, idx === 0 ? "kv" : "kv", who2, (tags2 ? "[" + tags2 + "]  " : "") + ptxt, yg);
+      });
+      var yadv = q1(el, ".cpd-yr-advice"); if (yadv) push(out, "tip", yadv.textContent, { grp: yg });
+      return;
+    }
+    if (has("cpd-sc-hd") || has("cpd-sc-bg") || has("cpd-sc-row")) return;
+
+    /* ================= 일진 (ij-*) ================= */
+    if (has("ij-hero")) {
+      var ijDate = q1(el, ".ij-date small"); if (ijDate) push(out, "note", ijDate.textContent);
+      var ijMain = q1(el, ".ij-main");
+      if (ijMain) {
+        push(out, "sub", tt(ijMain, ".ij-gz") + " 일진  ·  " + tt(ijMain, ".ij-main-t b") + "  —  " + tt(ijMain, ".ij-main-t span"));
+      }
+      var ijTip = q1(el, ".ij-tip"); if (ijTip) push(out, "tip", ijTip.textContent);
+      return;
+    }
+    if (has("ij-score-head")) {
+      var badge = tt(el, ".ij-score-badge strong"), grade = tt(el, ".ij-score-grade");
+      push(out, "sub", "오늘 총운 " + badge + "점  ·  " + grade);
+      var ov = q1(el, ".ij-overview"); if (ov) push(out, "p", ov.textContent);
+      return;
+    }
+    if (has("ijr")) {
+      var irk = tt(el, ".ijr-l"), irb = tt(el, "b"), irs = tt(el, "span");
+      pushKV(out, irk, irb + (irs ? " — " + irs : ""), null);
+      return;
+    }
+    if (has("ij-day")) {
+      var dtop = tt(el, ".ijd-top b"), now2 = tt(el, ".ijd-now");
+      var cg2 = stripEmoji(tt(el, ".ijd-gz")), tg2 = tt(el, ".ijd-tg"), sc3 = tt(el, ".ijd-score"), rel2 = tt(el, ".ijd-rel"), tag2 = tt(el, ".ijd-tag");
+      pushKV(out, dtop + (now2 ? " (" + now2 + ")" : ""), [cg2, tg2, sc3, rel2 !== "—" ? rel2 : "", tag2].filter(Boolean).join("  ·  "), null);
+      return;
+    }
+    if (has("ijd-tag")) return;
+
+    /* ================= 물상 (ms-* — 히어로에서 다룬 부분은 dw-skip-flow) ================= */
+    if (has("ms-match")) {
+      var mhd = q1(el, ".ms-match-hd");
+      push(out, "sub2", (mhd ? clean(mhd.textContent) : "") + "  —  " + qa(el, ".ms-match-rs em").map(function (x) { return clean(x.textContent); }).join(" · "));
+      push(out, "p", tt(el, "p"));
+      return;
+    }
+    if (has("ms-mt-h")) { push(out, "sub", el.textContent); return; }
+    if (has("ms-pillar")) {
+      push(out, "li", tt(el, ".mp-pos") + " · " + tt(el, "b") + " — " + tt(el, "small") + " (" + tt(el, ".mp-scene") + ")");
+      return;
+    }
+    if (has("ms-pano-hd")) { push(out, "sub", el.textContent); return; }
+    if (has("ms-pano")) {
+      qa(el, "p").forEach(function (p) { push(out, "p", p.textContent); });
+      return;
+    }
+    if (has("ms-sum")) { push(out, "p", el.textContent); return; }
+
+    /* ================= 성명학 블록 (nm-*) ================= */
+    if (has("subhead")) { push(out, "sub", el.textContent); return; }
+    if (has("nm-verdict")) {
+      push(out, "p", [tt(el, "b"), tt(el, "span")].filter(Boolean).join("  —  "));
+      return;
+    }
+    if (has("nm-oh-item")) {
+      pushKV(out, tt(el, ".nm-oh-el"), tt(el, ".nm-oh-need") + " / " + tt(el, ".nm-oh-have"), null);
+      return;
+    }
+    if (has("nm-g")) {
+      var ghd = q1(el, ".nm-g-hd");
+      var gk = (ghd ? clean(ghd.textContent) : "") + "  ·  " + tt(el, ".nm-g-num") + "수  ·  " + tt(el, ".nm-g-grade");
+      var gv3 = [tt(el, "p"), tt(el, ".nm-g-raw")].filter(Boolean).join("  —  ");
+      pushKV(out, gk, gv3, null);
+      return;
+    }
+    if (has("nm-flow")) {
+      var parts = qa(el, ".nm-chip").map(function (x) { return tt(x, "b") + "(" + tt(x, "span") + ")"; });
+      var arrows = qa(el, ".nm-arrow").map(function (x) { return clean(x.textContent); });
+      var sflow = "";
+      for (var fi = 0; fi < parts.length; fi++) { sflow += parts[fi]; if (fi < arrows.length) sflow += "  " + arrows[fi] + "  "; }
+      push(out, "p", sflow);
+      return;
+    }
+    if (has("nm-eye-row")) {
+      push(out, "p", qa(el, ".nm-eye").map(function (x) { return tt(x, "b") + "(" + tt(x, "small") + ")"; }).join("  ·  ") + "   —   " + tt(el, ".nm-verdict b"));
+      return;
+    }
+    if (has("nm-eye")) return;
+    if (has("nm-hcard")) {
+      var htop2 = q1(el, ".nm-hc-top");
+      var hk = (htop2 ? clean(htop2.textContent) : "") + "  ·  " + qa(el, ".nm-hc-meta span").map(function (x) { return clean(x.textContent); }).join(" / ");
+      pushKV(out, hk, tt(el, ".nm-hc-han"), null);
+      return;
+    }
+    if (has("nm-guide-row")) { push(out, "li", el.textContent); return; }
+    if (has("nm-bul")) { push(out, "li", el.textContent); return; }
+    if (has("nm-cov")) { push(out, "p", el.textContent); return; }
+    if (has("nm-advice")) { push(out, "p", el.textContent); return; }
+    if (has("nm-chip")) return;
+    if (has("nm-arrow")) return;
+    if (has("nm-block")) {
+      Array.prototype.forEach.call(el.children, function (ch) { visit(ch, out, ctx); });
+      return;
+    }
+    if (has("nm-4gyeok")) {
+      qa(el, ".nm-g").forEach(function (g) { visit(g, out, ctx); });
+      return;
+    }
+
+    /* ================= 공용 커스텀 컴포넌트 ================= */
+    if (has("bar-row")) {
+      var bl = stripEmoji(tt(el, ".bl")), bv2 = stripEmoji(tt(el, ".bv"));
+      var fill = q1(el, ".bar-fill");
+      var pct4 = parsePct(fill ? (fill.getAttribute("style") || "") : "");
+      if (!bl) return;
+      out.push({ k: "bar", label: bl, pct: pct4, value: bv2 });
+      return;
+    }
+    if (has("dw-card")) {
+      var age = tt(el, ".dw-age"), gz = tt(el, ".dw-gz").replace(/\s+/g, "");
+      var rows = qa(el, ".tg-row").map(function (r) { return lblVal(r, ""); });
+      var st = tt(el, ".dw-st"), now = tt(el, ".dw-now");
+      var s1 = (age ? age + " · " : "") + gz + (rows.length ? " — " + rows.join(" / ") : "") + (st ? " / 12운성 " + st : "") + (now ? "  " + now : "");
+      push(out, "li", s1);
+      return;
+    }
+    if (has("sw-item")) {
+      var sy = tt(el, ".sy"), sgz = tt(el, ".sgz");
+      var stg = lblVal(el, ".stg"), sst = lblVal(el, ".sst"), ssg = lblVal(el, ".ssg");
+      push(out, "li", sy + " · " + sgz + " — " + [stg, sst, ssg].filter(Boolean).join(" / "));
+      return;
+    }
+    if (has("pillar") && !has("ms-pillar")) {
+      var tgs = qa(el, ".p-tg").map(function (x) { return clean(x.textContent); });
+      var chars = qa(el, ".p-char").map(function (x) { return clean(x.textContent); });
+      if (chars.length >= 2) {
+        var hs = qa(el, ".p-hidden .hs").map(function (x) { return clean(x.textContent); }).join(" ");
+        push(out, "li", tt(el, ".p-pos") + " 기둥 — " + chars[0] + "(" + (tgs[0] || "") + ") · " + chars[1] + "(" + (tgs[1] || "") + ") · 지장간 " + hs + " · 12운성 " + tt(el, ".p-stage"));
+        return;
+      }
+    }
+    if (has("tk-item")) {
+      var rank = tt(el, ".tk-rank"), date = tt(el, ".tk-date b"), when = tt(el, ".tk-date span"), gz2 = tt(el, ".tk-date em");
+      var chips2 = qa(el, ".tk-trad .tk-chip").map(function (x) { return clean(x.textContent); }).join(" · ");
+      var god = tt(el, ".tk-god"), reasons = qa(el, ".tk-reasons span").map(function (x) { return clean(x.textContent); }).join(" / ");
+      var sc2 = tt(el, ".tk-score b");
+      push(out, "li", clean(rank + " " + date + " (" + when + ") · " + gz2 + " · " + sc2 + "점 — " + god));
+      push(out, "note", [chips2, reasons].filter(Boolean).join(" · "));
+      return;
+    }
+    if (has("cal-tk-tile")) {
+      var sm2 = tt(el, "small");
+      pushKV(out, tt(el, "span"), tt(el, "b") + (sm2 ? " — " + sm2 : ""), null);
+      return;
+    }
+    if (has("rcard-head")) {
+      var rn = tt(el, ".rname"), rs = tt(el, ".rstyle");
+      push(out, rs && rn ? "sub" : "sub2", rn + (rs ? "  —  " + rs : ""));
+      return;
+    }
+    if (has("ritem")) {
+      var rt = txtNo(el, ".rt", ".rtag");
+      if (rt) push(out, "sub2", rt);
+      var pp = tt(el, "p"); if (pp) push(out, "p", pp);
+      return;
+    }
+    if (has("tt-tile")) {
+      push(out, "sub2", tt(el, ".tt-tile-h"));
+      push(out, "p", tt(el, "p"));
+      return;
+    }
+    if (has("dr-item")) {
+      ctx.dream = (ctx.dream || 0) + 1;
+      if (ctx.maxDream && ctx.dream > ctx.maxDream) return;
+      var hd2 = q1(el, ".dr-hd");
+      push(out, "sub2", hd2 ? (tt(hd2, ".dr-badge") + " " + tt(hd2, "b") + " · " + tt(hd2, "em")) : "");
+      var kws = qa(el, ".dr-kw span").map(function (x) { return clean(x.textContent); });
+      if (kws.length) out.push({ k: "tags", items: kws });
+      push(out, "p", tt(el, "p"));
+      var tip2 = tt(el, ".dr-tip"); if (tip2) push(out, "tip", tip2);
+      return;
+    }
+    if (has("nm-bd-row")) { pushKV(out, tt(el, "span"), tt(el, "b"), null); return; }
+    if (has("nst-arc")) {
+      var ahd = q1(el, ".nst-arc-hd");
+      pushKV(out, ahd ? (tt(ahd, "b") + " · " + tt(ahd, "em")) : "", tt(el, "p"), null);
+      return;
+    }
+    if (has("lk-row")) { pushKV(out, tt(el, "span"), tt(el, "b"), null); return; }
+    if (has("lk-mini-col")) {
+      var lv = tt(el, "b"); if (!lv) lv = clean(el.textContent).replace(tt(el, "span"), "").trim();
+      pushKV(out, tt(el, "span"), lv, null);
+      return;
+    }
+    if (has("lk-color")) { push(out, "p", el.textContent); return; }
+    if (has("lk-mirror") || has("ms-quote")) { push(out, "quote", el.textContent); return; }
+    if (has("chips") || has("ms-kws") || has("dr-kw") || has("tt-badges") || has("tk-trad") || has("nst-tag-row") || has("lk-colors")) {
+      var items = [];
+      Array.prototype.forEach.call(el.children, function (ch) { var tx = clean(ch.textContent); if (tx) items.push(tx); });
+      if (items.length) out.push({ k: "tags", items: items });
+      return;
+    }
+    if (has("cal-dt-hd")) {
+      push(out, "h", tt(el, "b") + " · " + tt(el, ".cal-dt-lu") + " · " + qa(el, ".cal-dt-gz i").map(function (x) { return clean(x.textContent); }).join(" "));
+      return;
+    }
+    if (has("cal-dt-rel") || has("cal-dt-why")) {
+      pushKV(out, tt(el, "span"), qa(el, "em").map(function (x) { return clean(x.textContent); }).join(" / "), null);
+      return;
+    }
+    if (has("cal-dt-grid")) {
+      Array.prototype.forEach.call(el.children, function (d) {
+        if (d.tagName && d.tagName.toUpperCase() === "DIV") pushKV(out, tt(d, "span"), tt(d, "b") + (tt(d, "small") ? " — " + tt(d, "small") : ""), null);
+      });
+      return;
+    }
+    if (has("rel-list")) {
+      var rls = qa(el, ".rel").map(function (x) { return clean(x.textContent); });
+      if (rls.length) out.push({ k: "tags", items: rls });
+      return;
+    }
+    if (has("cp-person")) {
+      push(out, "sub", tt(el, ".cp-role") + " · " + tt(el, "b") + "  (" + tt(el, ".cp-gz") + ")");
+      pushKV(out, "명식", tt(el, ".cp-meta") + "   |   " + tt(el, ".cp-four"), null);
+      return;
+    }
+    if (has("cp-rel")) { pushKV(out, tt(el, "b"), tt(el, "span"), null); return; }
+    if (has("comp-row")) {
+      push(out, "sub2", tt(el, ".cr-head b") + "  " + tt(el, ".cr-score"));
+      pushKV(out, "교환", tt(el, ".cr-note") + (tt(el, ".chips") ? " — " + tt(el, ".chips") : ""), null);
+      return;
+    }
+    if (has("ij-tile")) {
+      pushKV(out, tt(el, ".ijt-lab"), tt(el, ".ijt-gz") + "  (" + tt(el, ".ijt-el") + ")", null);
+      return;
+    }
+    if (has("ij-factors")) {
+      var fs = qa(el, "span").map(function (x) { return clean(x.textContent); });
+      if (fs.length) out.push({ k: "tags", items: fs });
+      else { var ft = clean(el.textContent); if (ft) push(out, "note", ft); }
+      return;
+    }
+    if (has("ij-main")) {
+      push(out, "sub", tt(el, ".ij-gz") + " 일진 — " + tt(el, ".ij-main-t"));
+      return;
+    }
+    if (has("ij-sum-box")) {
+      push(out, "sub2", tt(el, "b"));
+      push(out, "p", tt(el, "p"));
+      return;
+    }
+    if (has("ij-overview")) { push(out, "p", el.textContent); return; }
+
+    /* ================= 태그 기반 ================= */
+    if (tag === "H1" || tag === "H2" || tag === "H3") { push(out, "h", headText(el)); return; }
+    if (tag === "H4" || tag === "H5" || tag === "H6") { push(out, "sub", headText(el)); return; }
+    if (tag === "P") {
+      var tx = clean(el.textContent); if (!tx) return;
+      if (has("hint") || has("disclaimer") || has("note") || has("acc-note") || has("gdesc") || has("report-intro")) push(out, "note", tx);
+      else push(out, "p", tx);
+      return;
+    }
+    if (tag === "TABLE") {
+      qa(el, "tr").forEach(function (tr) {
+        var cells = qa(tr, "th,td").map(function (x) { return clean(x.textContent); }).filter(Boolean);
+        if (!cells.length) return;
+        if (cells.length === 1) push(out, "li", cells[0]);
+        else pushKV(out, cells[0], cells.slice(1).join(" · "), null);
+      });
+      return;
+    }
+    if (tag === "DL") {
+      var dt = null;
+      Array.prototype.forEach.call(el.children, function (ch) {
+        var tg = ch.tagName.toUpperCase();
+        if (tg === "DT") dt = clean(ch.textContent);
+        else if (tg === "DD") { pushKV(out, dt || "", clean(ch.textContent), null); dt = null; }
+        else { var d2 = q1(ch, "dt"); if (d2) pushKV(out, clean(d2.textContent), tt(ch, "dd"), null); }
+      });
+      return;
+    }
+    if (tag === "UL" || tag === "OL") {
+      Array.prototype.forEach.call(el.children, function (li) {
+        if (li.tagName.toUpperCase() === "LI") { var s = clean(li.textContent); if (s) push(out, "li", s); }
+      });
+      return;
+    }
+    if (tag === "DETAILS") {
+      var sum2 = q1(el, "summary");
+      if (sum2) push(out, "sub2", sumText(sum2));
+      Array.prototype.forEach.call(el.children, function (ch) { if (ch !== sum2) visit(ch, out, ctx); });
+      return;
+    }
+    if (tag === "BLOCKQUOTE" || tag === "FIGCAPTION") { var q = clean(el.textContent); if (q) push(out, "quote", q); return; }
+
+    /* ================= 일반 컨테이너 ================= */
+    if (hasBlockChild(el)) {
+      Array.prototype.forEach.call(el.children, function (ch) { visit(ch, out, ctx); });
+    } else {
+      var t2 = stripEmoji(el.textContent);
+      if (t2) push(out, "p", t2);
+    }
+  }
+  function txtNo(root, sel, dropSel) {
+    var n = sel ? q1(root, sel) : root;
+    if (!n) return "";
+    if (!dropSel) return clean(n.textContent);
+    var c = n.cloneNode(true);
+    qa(c, dropSel).forEach(function (x) { if (x.parentNode) x.parentNode.removeChild(x); });
+    return clean(c.textContent);
+  }
+
   /* ============================================================
-     9) 덱 조립
+     10) 블록 정규화 (이모지 제거 · 긴 문단 분할 · 짧은 조각 병합)
+     ============================================================ */
+  function splitLong(text, max) {
+    if (text.length <= max) return [text];
+    var out = [], rest = text;
+    while (rest.length > max) {
+      var cut = -1, seg = rest.slice(0, max);
+      for (var k = max; k > max * 0.55; k--) {
+        var ch = rest.charAt(k - 1);
+        if (ch === "." || ch === "!" || ch === "?" || ch === "。" || ch === "！" || ch === "？") { cut = k; break; }
+      }
+      if (cut < 0) cut = rest.lastIndexOf(" ", max);
+      if (cut < max * 0.55) cut = max;
+      out.push(clean(rest.slice(0, cut)));
+      rest = rest.slice(cut);
+    }
+    if (clean(rest)) out.push(clean(rest));
+    return out;
+  }
+  function normalizeBlocks(blocks) {
+    var out = [];
+    for (var i = 0; i < blocks.length; i++) {
+      var b = blocks[i];
+      if (!b || !b.k) continue;
+      if (b.k === "tags") {
+        var items = (b.items || []).map(stripEmoji).filter(Boolean);
+        if (items.length) out.push({ k: "tags", items: items });
+        continue;
+      }
+      if (b.k === "bar" || b.k === "gauge") {
+        if (b.label || b.value) out.push({ k: b.k, label: stripEmoji(b.label), pct: b.pct || 0, value: stripEmoji(b.value), grp: b.grp });
+        continue;
+      }
+      if (b.k === "kv") {
+        var key = stripEmoji(b.key), val = stripEmoji(b.val);
+        if (!key && !val) continue;
+        if (!key) { out.push({ k: "p", text: val, grp: b.grp }); continue; }
+        if (val.length > 420) {
+          var parts = splitLong(val, 420);
+          for (var pi = 0; pi < parts.length; pi++) out.push({ k: "kv", key: pi === 0 ? key : "", val: parts[pi], grp: b.grp });
+        } else out.push({ k: "kv", key: key, val: val, grp: b.grp });
+        continue;
+      }
+      var text = stripEmoji(b.text);
+      if (!text) continue;
+      if (b.k === "h") {
+        var m = text.match(/^(.{1,46}?)\s{2}·\s{2}([\s\S]+)$/);
+        if (m) out.push({ k: "h", title: clean(m[1]), sub: clean(m[2]) });
+        else out.push({ k: "h", title: text, sub: "" });
+        continue;
+      }
+      if (b.k === "p" && text.length > 520) {
+        splitLong(text, 520).forEach(function (x) { out.push({ k: "p", text: x }); });
+        continue;
+      }
+      if (b.k === "li" && text.length > 320) {
+        splitLong(text, 320).forEach(function (x) { out.push({ k: "li", text: x }); });
+        continue;
+      }
+      if (b.k === "note" && text.length > 420) {
+        splitLong(text, 420).forEach(function (x) { out.push({ k: "note", text: x }); });
+        continue;
+      }
+      var nb = { k: b.k, text: text };
+      if (b.grp) nb.grp = b.grp;
+      if (b.label != null) nb.label = stripEmoji(b.label);
+      if (b.why != null) nb.why = stripEmoji(b.why);
+      out.push(nb);
+    }
+    /* 짧은 p 조각 병합 (카드형 DOM 이 잘게 쪼개진 것을 한 줄로 정돈) */
+    var merged = [], i2 = 0;
+    while (i2 < out.length) {
+      var b2 = out[i2];
+      if (b2.k === "p" && !b2.grp && b2.text.length <= 13) {
+        var buf = [], tot = 0, j = i2;
+        while (j < out.length && out[j].k === "p" && !out[j].grp && out[j].text.length <= 13 && buf.length < 5 && tot + out[j].text.length <= 72) {
+          buf.push(out[j].text); tot += out[j].text.length; j++;
+        }
+        if (buf.length >= 2) { merged.push({ k: "p", text: buf.join("  ·  ") }); i2 = j; continue; }
+      }
+      merged.push(b2); i2++;
+    }
+    return merged;
+  }
+
+  /* ============================================================
+     11) 본문 흐름 유닛 · 자동 페이지 분할
+     ============================================================ */
+  var FS = { h: 15.5, hs: 9.0, sub: 11.6, sub2: 10.4, p: 9.8, li: 9.8, kvK: 9.2, kvV: 9.8, tags: 9.0, note: 8.6, tip: 9.2, quote: 10.6, sayL: 8.6, sayQ: 9.6, sayW: 8.7 };
+  var GPAD = 0.44; /* 그룹 카드 좌우 패딩 합 */
+
+  function mkPara(text, size, o) {
+    o = o || {};
+    return { align: o.align || "l", lh: o.lh || LINE_F, spB: o.spB || 0, spA: o.spA || 0, marL: o.marL || 0, bullet: o.bullet || null, buCol: o.buCol || COL.teal,
+      runs: [{ t: text, size: size, bold: !!o.bold, italic: !!o.italic, color: o.color || COL.ink }] };
+  }
+  function mkRuns(runs, size, o) {
+    o = o || {};
+    return { align: o.align || "l", lh: o.lh || LINE_F, spB: o.spB || 0, spA: o.spA || 0, marL: o.marL || 0, bullet: o.bullet || null, buCol: o.buCol || COL.teal, runs: runs };
+  }
+  function autoBox(s, x, y, w, h, paras, opts) {
+    opts = opts || {};
+    return placeText(s, {
+      x: x, y: y, w: w, h: h, anchor: opts.anchor || "t", name: opts.name || "FlowText",
+      padL: opts.padL || 0, padR: opts.padR || 0, padT: opts.padT || 0, padB: opts.padB || 0,
+      minSize: opts.minSize || 6.8, paras: paras
+    });
+  }
+
+  function buildUnits(blocks) {
+    var units = [];
+    blocks.forEach(function (b) {
+      var grp = b.grp || null;
+      if (b.k === "h") {
+        var hp = [];
+        if (b.title) hp.push(mkPara(b.title, FS.h, { bold: true, color: COL.ink, lh: 1.24 }));
+        if (b.sub) hp.push(mkPara(b.sub, FS.hs, { color: COL.muted, lh: 1.34, spB: 2.5 }));
+        units.push({
+          kind: "h", title: b.title, heading: true, gap: 0.15, grp: null,
+          hf: function (w) { return Math.max(0.34, measureParas(hp, w - 0.22)); },
+          draw: function (s, x, y, w, h) {
+            rect(s, { x: x, y: y + 0.045, w: 0.055, h: Math.max(0.18, h - 0.08), fill: COL.teal, name: "SecBar" });
+            autoBox(s, x + 0.20, y, w - 0.20, h, hp, { name: "Section" });
+          }
+        });
+        return;
+      }
+      if (b.k === "sub") {
+        var sp = [mkPara(b.text, FS.sub, { bold: true, color: COL.teal, lh: 1.26 })];
+        units.push({ kind: "sub", heading: true, gap: 0.11, grp: grp,
+          hf: function (w) { return measureParas(sp, w); },
+          draw: function (s, x, y, w, h) { autoBox(s, x, y, w, h, sp, { name: "SubHead" }); } });
+        return;
+      }
+      if (b.k === "sub2") {
+        var s2p = [mkPara(b.text, FS.sub2, { bold: true, color: COL.navy, lh: 1.28 })];
+        units.push({ kind: "sub2", heading: true, gap: 0.07, grp: grp,
+          hf: function (w) { return measureParas(s2p, w); },
+          draw: function (s, x, y, w, h) { autoBox(s, x, y, w, h, s2p, { name: "SubHead2" }); } });
+        return;
+      }
+      if (b.k === "p") {
+        var pp = [mkPara(b.text, FS.p, { color: COL.ink, lh: 1.46 })];
+        units.push({ kind: "p", gap: 0.05, grp: grp,
+          hf: function (w) { return measureParas(pp, w); },
+          draw: function (s, x, y, w, h) { autoBox(s, x, y, w, h, pp, { name: "Para" }); } });
+        return;
+      }
+      if (b.k === "li") {
+        var lip = [mkPara(b.text, FS.li, { color: COL.ink, lh: 1.44, marL: 0.18, bullet: "•", buCol: COL.teal })];
+        units.push({ kind: "li", gap: 0.035, grp: grp,
+          hf: function (w) { return measureParas(lip, w); },
+          draw: function (s, x, y, w, h) { autoBox(s, x, y, w, h, lip, { name: "Bullet" }); } });
+        return;
+      }
+      if (b.k === "note") {
+        var np = [mkPara(b.text, FS.note, { color: COL.muted, lh: 1.42 })];
+        units.push({ kind: "note", gap: 0.045, grp: grp,
+          hf: function (w) { return measureParas(np, w); },
+          draw: function (s, x, y, w, h) { autoBox(s, x, y, w, h, np, { name: "Note" }); } });
+        return;
+      }
+      if (b.k === "kv") {
+        var labelW = 1.95;
+        var kpar = b.key ? [mkPara(b.key, FS.kvK, { bold: true, color: COL.tealD, lh: 1.32 })] : null;
+        var vpar = [mkPara(b.val || "", FS.kvV, { color: COL.ink, lh: 1.40 })];
+        units.push({ kind: "kv", gap: 0.0, grp: grp,
+          hf: function (w) {
+            var kw = Math.min(labelW, w * 0.36) - 0.12;
+            var hk = kpar ? measureParas(kpar, kw) : 0;
+            var hv = measureParas(vpar, w - labelW);
+            return Math.max(hk, hv) + 0.075;
+          },
+          draw: function (s, x, y, w, h) {
+            var kw2 = Math.min(labelW, w * 0.36);
+            if (kpar) autoBox(s, x, y + 0.008, kw2 - 0.12, h - 0.045, kpar, { name: "DefKey" });
+            autoBox(s, x + kw2, y, w - kw2, h - 0.045, vpar, { name: "DefVal" });
+            rectLine(s, x, y + h - 0.010, w, 0.006, COL.line2, "DefLine");
+          } });
+        return;
+      }
+      if (b.k === "tags") {
+        var items = b.items || [];
+        var tp = [mkRuns([RUN("  ◆  ".trim() + " ", FS.tags, { bold: true, color: COL.teal }), RUN(items.join("   ·   "), FS.tags, { bold: true, color: COL.tealD })], FS.tags, { lh: 1.4 })];
+        units.push({ kind: "tags", gap: 0.055, grp: grp,
+          hf: function (w) { return measureParas(tp, w); },
+          draw: function (s, x, y, w, h) { autoBox(s, x, y, w, h, tp, { name: "Tags" }); } });
+        return;
+      }
+      if (b.k === "quote") {
+        var qp = [mkPara(b.text, FS.quote, { bold: true, italic: true, color: COL.goldD, align: "c", lh: 1.42 })];
+        units.push({ kind: "quote", gap: 0.09, grp: grp,
+          hf: function (w) { return measureParas(qp, w - 0.55) + 0.20; },
+          draw: function (s, x, y, w, h) {
+            rect(s, { x: x, y: y, w: w, h: h, prst: "roundRect", adj: 0.10, fill: COL.goldS, name: "QuoteBg" });
+            rect(s, { x: x, y: y + 0.08, w: 0.05, h: h - 0.16, fill: COL.goldL, name: "QuoteBar" });
+            autoBox(s, x + 0.28, y + 0.06, w - 0.55, h - 0.12, qp, { anchor: "ctr", name: "Quote" });
+          } });
+        return;
+      }
+      if (b.k === "tip") {
+        var tx0 = b.text || "";
+        var tipRuns = [];
+        if (!/^TIP\b/i.test(tx0)) tipRuns.push(RUN("TIP  ", 8.4, { bold: true, color: COL.teal }));
+        tipRuns.push(RUN(tx0, FS.tip, { color: COL.ink2 }));
+        var tipp = [mkRuns(tipRuns, FS.tip, { lh: 1.42 })];
+        units.push({ kind: "tip", gap: 0.06, grp: grp,
+          hf: function (w) { return measureParas(tipp, w - 0.32) + 0.15; },
+          draw: function (s, x, y, w, h) {
+            rect(s, { x: x, y: y, w: w, h: h, prst: "roundRect", adj: 0.10, fill: COL.tealS, name: "TipBg" });
+            autoBox(s, x + 0.16, y + 0.05, w - 0.32, h - 0.10, tipp, { anchor: "ctr", name: "Tip" });
+          } });
+        return;
+      }
+      if (b.k === "bar" || b.k === "gauge") {
+        var isGauge = b.k === "gauge";
+        var labelW2 = isGauge ? 2.05 : 1.95;
+        var valW = isGauge ? 0.9 : 1.35;
+        var bparL = [mkPara(b.label || "", 9.4, { bold: true, color: COL.ink, lh: 1.2 })];
+        var bparV = [mkPara(b.value || "", 8.8, { bold: true, color: isGauge ? COL.teal : COL.ink2, align: "r", lh: 1.2 })];
+        units.push({ kind: b.k, gap: 0.05, grp: grp,
+          hf: function (w) { return Math.max(0.28, measureParas(bparL, labelW2 - 0.1), measureParas(bparV, valW - 0.08)) + 0.06; },
+          draw: function (s, x, y, w, h) {
+            var vy = y + Math.max(0, (h - 0.2) / 2);
+            autoBox(s, x, vy, labelW2 - 0.10, 0.20, bparL, { anchor: "ctr", name: "BarLabel" });
+            var trkX = x + labelW2, trkW = w - labelW2 - valW - 0.14, trkY = vy + 0.035, trkH = 0.13;
+            rect(s, { x: trkX, y: trkY, w: trkW, h: trkH, prst: "roundRect", adj: 0.5, fill: COL.soft, name: "BarTrack" });
+            var bw = trkW * Math.min(100, Math.max(0, b.pct || 0)) / 100;
+            if (bw > 0.02) rect(s, { x: trkX, y: trkY, w: Math.max(0.04, bw), h: trkH, prst: "roundRect", adj: 0.5, fill: isGauge ? COL.teal : COL.teal, name: "BarFill" });
+            autoBox(s, x + w - valW, vy, valW, 0.20, bparV, { anchor: "ctr", name: "BarValue" });
+          } });
+        return;
+      }
+      if (b.k === "sayBad") {
+        var sbp = [
+          mkPara(b.label || "이렇게 말하면 전쟁", FS.sayL, { bold: true, color: COL.red, lh: 1.32 }),
+          mkPara("“" + (b.text || "") + "”", FS.sayQ, { color: COL.ink, lh: 1.44, spB: 1.5 })
+        ];
+        units.push({ kind: "sayBad", gap: 0.05, grp: grp,
+          hf: function (w) { return measureParas(sbp, w); },
+          draw: function (s, x, y, w, h) { autoBox(s, x, y, w, h, sbp, { name: "SayBad" }); } });
+        return;
+      }
+      if (b.k === "sayGood") {
+        var sgp = [
+          mkPara(b.label || "이렇게 말하면 100% 먹혀요", FS.sayL, { bold: true, color: COL.teal, lh: 1.32 }),
+          mkPara("“" + (b.text || "") + "”", FS.sayQ, { color: COL.ink, bold: true, lh: 1.44, spB: 1.5 })
+        ];
+        if (b.why) sgp.push(mkPara(b.why, FS.sayW, { color: COL.muted, lh: 1.42, spB: 2 }));
+        units.push({ kind: "sayGood", gap: 0.05, grp: grp,
+          hf: function (w) { return measureParas(sgp, w); },
+          draw: function (s, x, y, w, h) { autoBox(s, x, y, w, h, sgp, { name: "SayGood" }); } });
+        return;
+      }
+      /* 알 수 없는 종류 → 문단으로 */
+      var up = [mkPara(b.text || b.val || "", FS.p, { color: COL.ink, lh: 1.46 })];
+      units.push({ kind: "p", gap: 0.05, grp: grp,
+        hf: function (w) { return measureParas(up, w); },
+        draw: function (s, x, y, w, h) { autoBox(s, x, y, w, h, up, { name: "Para" }); } });
+    });
+    return units;
+  }
+
+  /* 자동 페이지 분할 — 사용 가능 높이(5.55in) 초과 시 "(계속)" 페이지로 분할 */
+  function paginate(units, info) {
+    var pages = [], cur = null, section = "", i = 0;
+    var innerW = CW - GPAD;
+    function openPage() { cur = { items: [], used: 0, title: "" }; pages.push(cur); }
+    function startTitle(it) {
+      if (it.kind === "h") return it.title || "";
+      return section ? section + "  (계속)" : (info.tabTitle + " 리포트");
+    }
+    function pushItem(it, gap, h) {
+      if (!cur.items.length) gap = 0;
+      cur.items.push({ u: it, gap: gap, h: h, w: it.grp ? innerW : CW });
+      cur.used += gap + h;
+    }
+    function groupRunHeight(start) {
+      var j = start, gh = 0.20, cnt = 0;
+      while (j < units.length && units[j].grp && units[j].grp === units[start].grp) {
+        var hh = units[j].hf(innerW);
+        gh += (cnt === 0 ? 0 : (units[j].gap || 0.05)) + hh;
+        cnt++; j++;
+      }
+      return { h: gh, end: j };
+    }
+    /* 제목(연속 heading) + 바로 다음 본문 첫 조각까지 한 슬라이드에 들어가는지 (orphan 방지) */
+    function chainNeed(start) {
+      var j = start, tot = 0, cnt = 0;
+      while (j < units.length && cnt < 5) {
+        var u = units[j];
+        if (u.grp) {
+          var gr0 = groupRunHeight(j);
+          tot += (cnt ? (u.gap || 0) : 0) + (gr0.h <= 2.45 ? gr0.h : 0.85);
+          return tot;
+        }
+        if (!u.heading) { tot += (cnt ? (u.gap || 0) : 0) + Math.min(u.hf(CW), 0.75); return tot; }
+        tot += (cnt ? (u.gap || 0) : 0) + u.hf(CW);
+        j++; cnt++;
+      }
+      return tot;
+    }
+    while (i < units.length) {
+      var it = units[i];
+      var isGStart = !!(it.grp && (i === 0 || units[i - 1].grp !== it.grp));
+      if (isGStart) {
+        var gr = groupRunHeight(i);
+        var needG = gr.h + (cur && cur.items.length ? 0.055 : 0);
+        if (gr.h <= 2.45) {
+          if (cur && cur.items.length && cur.used + needG > FLOW_MAX) openPage();
+          if (!cur) openPage();
+          var hasPrev = cur.items.length > 0;
+          var prevIsGrp = hasPrev && !!(cur.items[cur.items.length - 1].u.grp);
+          for (var k = i; k < gr.end; k++) {
+            var u = units[k];
+            var uh = u.hf(innerW);
+            var gap = (k === i) ? (hasPrev ? (prevIsGrp ? 0.24 : 0.145) : 0.10) : (u.gap || 0.05);
+            if (!cur.items.length) { cur.title = startTitle(u); }
+            if (u.kind === "h") { section = u.title || section; }
+            pushItem(u, gap, uh);
+          }
+          cur.used += 0.10; /* 그룹 카드 하단 여백 */
+          if (!cur.title) cur.title = startTitle(units[i]);
+          i = gr.end; continue;
+        }
+        /* 그룹이 한 페이지보다 크면 일반 유닛처럼 분할 */
+      }
+      if (!cur) openPage();
+      var w = it.grp ? innerW : CW;
+      var h = it.hf(w);
+      if (h > FLOW_MAX) h = FLOW_MAX;
+      var gap2 = cur.items.length ? (it.gap || 0) : 0;
+      if (it.grp && isGStart) {
+        if (cur.items.length) { var prevG = !!(cur.items[cur.items.length - 1].u.grp); gap2 = gap2 + 0.10 + (prevG ? 0.12 : 0.06); }
+        else gap2 = 0.10;
+      }
+      if (cur.items.length && cur.items[cur.items.length - 1].u.grp && !it.grp) gap2 += 0.10; /* 그룹 카드 아래 여백 확보 */
+      if (it.heading && cur.items.length) {
+        if (cur.used + gap2 + chainNeed(i) > FLOW_MAX) openPage();
+      }
+      if (cur.items.length && cur.used + gap2 + h > FLOW_MAX) openPage();
+      if (!cur.items.length) cur.title = startTitle(it);
+      if (it.kind === "h") section = it.title || section;
+      pushItem(it, gap2, h);
+      if (it.grp && (i + 1 >= units.length || units[i + 1].grp !== it.grp)) cur.used += 0.10;
+      i++;
+    }
+    return pages;
+  }
+
+  /* 페이지 그리기 — 그룹 카드 패널을 먼저 깔고 텍스트를 그 위에 배치 */
+  function drawFlowPage(pg, info, pageNo, total) {
+    var s = new Slide(COL.bg);
+    chrome(s, info, { title: pg.title || info.tabTitle, pageTag: pageNo + " / " + total });
+    /* 그룹 runs 계산 + 각 항목의 절대 좌표 확정 */
+    var runs = [], curRun = null, y = BODY_TOP, placed = [];
+    for (var i = 0; i < pg.items.length; i++) {
+      var it = pg.items[i];
+      var top = y + it.gap;
+      var item = { u: it.u, x: it.u.grp ? M + 0.24 : M, y: top, w: it.u.grp ? CW - GPAD : CW, h: it.h, grp: it.u.grp || null };
+      placed.push(item);
+      y = top + it.h;
+      if (it.u.grp) {
+        if (curRun && curRun.grp === it.u.grp) { curRun.items.push(item); curRun.bottom = y; }
+        else { curRun = { grp: it.u.grp, top: top, bottom: y, items: [item] }; runs.push(curRun); }
+      } else curRun = null;
+    }
+    /* 그룹 카드 패널 (텍스트보다 뒤) */
+    runs.forEach(function (rn) {
+      var py = Math.max(BODY_TOP - 0.06, rn.top - 0.10);
+      var ph = Math.min(BODY_BOT, rn.bottom + 0.10) - py;
+      rect(s, { x: M, y: py, w: CW, h: ph, prst: "roundRect", adj: 0.035, fill: COL.soft2, line: COL.line, lw: 0.75, name: "CardPanel" });
+      rect(s, { x: M, y: py + 0.10, w: 0.05, h: Math.max(0.1, ph - 0.20), fill: COL.teal, name: "CardPanelBar" });
+    });
+    /* 유닛 그리기 */
+    placed.forEach(function (item) {
+      try { item.u.draw(s, item.x, item.y, item.w, item.h); } catch (e) {}
+    });
+    return s;
+  }
+
+  /* ============================================================
+     12) 덱 조립
      ============================================================ */
   function resolveInfo(key, panel, opts) {
     var TABS = (window.DWPDF && window.DWPDF.TABS) || TAB_META;
-    var TH = (window.DWPDF && window.DWPDF.THEME_SUBS) || null;
     var meta = TAB_META[key] || { title: (TABS[key] && TABS[key].title) || key, file: (TABS[key] && TABS[key].file) || key, sub: "" };
     var info = { key: key, tabTitle: meta.title, fileBase: meta.file, sub: meta.sub, subKey: "" };
     if (key === "theme") {
@@ -16661,38 +17613,61 @@ window.DW_HANJA_CURATED_N=450;
     }
     info.now = (window.DWPDF && window.DWPDF.kstNow) ? window.DWPDF.kstNow() : { ymd: "20260101", label: "2026-01-01 00:00" };
     info.customer = (window.DWPDF && window.DWPDF.customerInfo) ? window.DWPDF.customerInfo() : null;
-    /* ISO 타임스탬프 */
     var nowD = new Date();
     try {
-      var kstMs = nowD.getTime() + 9 * 3600 * 1000;
-      var kd = new Date(kstMs);
+      var kd = new Date(nowD.getTime() + 9 * 3600 * 1000);
       info.iso = kd.getUTCFullYear() + "-" + pad2(kd.getUTCMonth() + 1) + "-" + pad2(kd.getUTCDate()) + "T" + pad2(kd.getUTCHours()) + ":" + pad2(kd.getUTCMinutes()) + ":" + pad2(kd.getUTCSeconds()) + "Z";
     } catch (e) { info.iso = "2026-01-01T00:00:00Z"; }
     return info;
   }
 
-  function heroSlidesPaged(key, clone, info, total, startIdx) {
-    var out = [];
-    function push(fn, data) {
-      if (!data) return;
-      try {
-        info.pageTag = (startIdx + out.length) + " / " + total;
-        var s = fn(data, info);
-        if (s) { if (Array.isArray(s)) out = out.concat(s); else out.push(s); }
-      } catch (e) {}
+  /* 히어로가 이미 다루는 영역은 본문 흐름에서 제외 (중복 방지) */
+  function markFlowSkips(key, clone, info) {
+    function skip(el) { if (el && el.classList) el.classList.add("dw-skip-flow"); }
+    function skipCardByTitle(needle) { var c = findCard(clone, needle); if (c) skip(c); }
+    if (key === "chart") {
+      skip(q1(clone, ".res-head")); skip(q1(clone, ".pillars")); skip(q1(clone, ".dayline"));
+      skipCardByTitle("사주 명식표"); skipCardByTitle("오행 분포"); skipCardByTitle("조후"); skipCardByTitle("형 · 충 · 회 · 합");
+      var fs = q1(clone, ".fstrip"); if (fs) skip(fs);
+    } else if (key === "name") {
+      skip(q1(clone, ".nm-scorecard")); skip(q1(clone, ".nm-story"));
+    } else if (key === "mulsang") {
+      qa(clone, ".ms-mine-note, .ms-top, .ms-hero, .ms-image, .ms-kws, .ms-scene, .ms-sec, .ms-two, .ms-quote, .ms-pillars, .ms-sum, .ms-pano").forEach(skip);
+    } else if (key === "theme") {
+      var sub = info.subKey;
+      if (sub === "tarot") { qa(clone, ".tt-read, .tt-info, .tt-grid, details.tt-opp, .tt-link").forEach(skip); }
+      else if (sub === "luck") { skip(q1(clone, ".lk-card")); }
+      else if (sub === "iljin") { qa(clone, ".cal-detail, .tk-list, .disclaimer, .hint").forEach(skip); }
     }
-    if (key === "chart") push(heroChart, chartData(clone));
-    else if (key === "name") push(heroName, nameData(clone));
-    else if (key === "mulsang") push(heroMulsang, mulsangData(clone));
-    else if (key === "theme") {
-      if (info.subKey === "tarot") push(heroTarot, tarotData(clone));
-      else if (info.subKey === "iljin") { var td = taekilData(clone); if (td) { push(heroTaekil, td); push(heroTaekil2, td); } }
-      else if (info.subKey === "luck") push(heroLuck, luckData(clone));
-    }
-    return out;
+  }
+  function heroPlanFor(key, clone, info) {
+    var plan = [];
+    try {
+      if (key === "chart") { var cd = chartData(clone); if (cd) plan.push({ kind: "chart", data: cd }); }
+      else if (key === "name") { var nd = nameData(clone); if (nd) plan.push({ kind: "name", data: nd }); }
+      else if (key === "mulsang") { var md = mulsangData(clone); if (md) plan.push({ kind: "mulsang", data: md }); }
+      else if (key === "theme") {
+        if (info.subKey === "tarot") { var td = tarotData(clone); if (td) plan.push({ kind: "tarot", data: td }); }
+        else if (info.subKey === "iljin") { var kd2 = taekilData(clone); if (kd2) { plan.push({ kind: "taekil", data: kd2 }); plan.push({ kind: "taekil2", data: kd2 }); } }
+        else if (info.subKey === "luck") { var ld = luckData(clone); if (ld) plan.push({ kind: "luck", data: ld }); }
+      }
+    } catch (e) {}
+    return plan;
+  }
+  function buildHero(kind, data, info, pageTag) {
+    info.pageTag = pageTag;
+    try {
+      if (kind === "chart") return heroChart(data, info);
+      if (kind === "name") return heroName(data, info);
+      if (kind === "mulsang") return heroMulsang(data, info);
+      if (kind === "tarot") return heroTarot(data, info);
+      if (kind === "taekil") return heroTaekil(data, info);
+      if (kind === "taekil2") return heroTaekil2(data, info);
+      if (kind === "luck") return heroLuck(data, info);
+    } catch (e) { return null; }
+    return null;
   }
 
-  /* 탭 하나 → 슬라이드 XML 배열 */
   function renderDeck(key, panel, opts) {
     var info = resolveInfo(key, panel, opts);
     var clone = panel.cloneNode(true);
@@ -16701,46 +17676,81 @@ window.DW_HANJA_CURATED_N=450;
     var isEmpty = !!(clone.querySelector && clone.querySelector(".empty")) || plain.length < 20;
     if (isEmpty) return { empty: true, info: info };
 
-    var ctx = { maxDream: 16, maxAcc: key === "chart" ? 16 : 999 };
+    var heroPlan = heroPlanFor(key, clone, info);
+    markFlowSkips(key, clone, info);
+
+    var ctx = { maxDream: 16 };
     var blocks = [];
     try { extractFlow(clone, blocks, ctx); } catch (e) { blocks = []; }
-    var contents = layoutContent(blocks, info);
+    blocks = normalizeBlocks(blocks);
+    var units = buildUnits(blocks);
+    var pages = paginate(units, info);
 
-    var heroCount = heroSlidesPaged(key, clone, info, 1, 0).length;   /* 개수만 먼저 센다 */
-    var total = 2 + heroCount + contents.length;
+    var heroSlides = [];
+    var total = 2 + heroPlan.length + pages.length;
     var slides = [];
-
-    info.pageTag = "1 / " + total;
-    slides.push(coverSlide(info));
-
-    if (heroCount) {
-      var heroes = heroSlidesPaged(key, clone, info, total, 2);
-      for (var i = 0; i < heroes.length; i++) slides.push(heroes[i]);
+    var pageNo = 1;
+    slides.push(coverSlide(info, pageNo + " / " + total));
+    pageNo++;
+    for (var h = 0; h < heroPlan.length; h++) {
+      var hs = buildHero(heroPlan[h].kind, heroPlan[h].data, info, pageNo + " / " + total);
+      if (hs) { slides.push(hs); heroSlides.push(hs); pageNo++; }
     }
-    for (var c = 0; c < contents.length; c++) {
-      var pg = contents[c];
-      var idx = 2 + heroCount + c;
-      var s = new Slide(COL.ivory);
-      chrome(s, trunc(pg.title || info.tabTitle, 34), idx + " / " + total, info);
-      card(s, BODY.x, BODY.y, BODY.w, BODY.h, { name: "ContentCard", adj: 0.025, line: COL.lineSoft });
-      textBox(s, { x: BODY.x + BOX_PAD, y: BODY.y + 0.16, w: TEXT_W, h: BODY.h - 0.3, name: "Content", paras: pg.paras, anchor: "t" });
-      slides.push(s);
+    for (var c = 0; c < pages.length; c++) {
+      slides.push(drawFlowPage(pages[c], info, pageNo, total));
+      pageNo++;
     }
-    info.pageTag = total + " / " + total;
-    slides.push(closingSlide(info));
+    info.pageTag = pageNo + " / " + total;
+    slides.push(closingSlide(info, pageNo + " / " + total));
 
     var meta = {
-      title: "동월 명리사주풀이 · " + info.tabTitle + " 결과 리포트",
+      title: "동월 명리사주풀이 · " + info.tabTitle + " 결과 보고서",
       subject: info.tabTitle + " — " + info.sub,
-      desc: "동월 명리사주풀이에서 생성한 " + info.tabTitle + " 결과 리포트 (편집 가능한 PowerPoint)",
+      desc: "동월 명리사주풀이에서 생성한 " + info.tabTitle + " 결과 보고서 (편집 가능한 PowerPoint)",
       iso: info.iso
     };
     var xmls = slides.map(function (x) { return x.xml(); });
-    return { empty: false, info: info, xmls: xmls, meta: meta, slideCount: slides.length, heroCount: heroCount, contentCount: contents.length };
+    return { empty: false, info: info, xmls: xmls, meta: meta, slides: slides, slideCount: slides.length,
+      heroCount: heroSlides.length, contentCount: pages.length, blockCount: blocks.length, unitCount: units.length };
+  }
+
+  /* 슬라이드 내 겹침·이탈·넘침 자체 점검 (테스트용) */
+  function auditSlides(slides) {
+    var issues = [];
+    slides.forEach(function (s, si) {
+      var marks = s.marks || [];
+      for (var i = 0; i < marks.length; i++) {
+        var a = marks[i];
+        if (a.x < -0.001 || a.y < -0.001 || a.x + a.w > W_IN + 0.002 || a.y + a.h > H_IN + 0.002) {
+          issues.push({ slide: si + 1, type: "bounds", name: a.name, box: [a.x, a.y, a.w, a.h] });
+        }
+        if (a.type === "text") {
+          var need = measureParas(a.paras, a.availW);
+          if (need > a.availH + 0.01) issues.push({ slide: si + 1, type: "overflow", name: a.name, need: Math.round(need * 1000) / 1000, have: Math.round(a.availH * 1000) / 1000 });
+        }
+      }
+      for (var i2 = 0; i2 < marks.length; i2++) {
+        for (var j = i2 + 1; j < marks.length; j++) {
+          var A = marks[i2], B = marks[j];
+          var ox = Math.min(A.x + A.w, B.x + B.w) - Math.max(A.x, B.x);
+          var oy = Math.min(A.y + A.h, B.y + B.h) - Math.max(A.y, B.y);
+          if (ox > 0.012 && oy > 0.012) {
+            var aInB = A.x >= B.x - 0.02 && A.y >= B.y - 0.02 && A.x + A.w <= B.x + B.w + 0.02 && A.y + A.h <= B.y + B.h + 0.02;
+            var bInA = B.x >= A.x - 0.02 && B.y >= A.y - 0.02 && B.x + B.w <= A.x + A.w + 0.02 && B.y + B.h <= A.y + A.h + 0.02;
+            var bothText = A.type === "text" && B.type === "text";
+            if (bothText || (!aInB && !bInA)) {
+              issues.push({ slide: si + 1, type: bothText ? "text-overlap" : "shape-overlap", a: A.name, b: B.name,
+                ov: [Math.round(ox * 1000) / 1000, Math.round(oy * 1000) / 1000] });
+            }
+          }
+        }
+      }
+    });
+    return issues;
   }
 
   /* ============================================================
-     10) 파일 이름 · 다운로드 · 내보내기
+     13) 파일 이름 · 다운로드 · 내보내기
      ============================================================ */
   function cleanBase(s) { return String(s == null ? "" : s).replace(/[\s\\/:*?"<>|]+/g, "").replace(/\.+/g, ""); }
   function fileName(info) {
@@ -16776,7 +17786,6 @@ window.DW_HANJA_CURATED_N=450;
     if (window.DWPDF && typeof window.DWPDF.notify === "function") { window.DWPDF.notify(msg); return; }
     try { if (window.DWApp && window.DWApp.extra && window.DWApp.extra.toast) window.DWApp.extra.toast(msg); } catch (e) {}
   }
-
   function saveBytes(bytes, filename) {
     try {
       var blob = new Blob([bytes], { type: "application/vnd.openxmlformats-officedocument.presentationml.presentation" });
@@ -16796,7 +17805,6 @@ window.DW_HANJA_CURATED_N=450;
     } catch (e) { return false; }
   }
 
-  /* ---------- 버튼 HTML (PDF 버튼 바로 옆) ---------- */
   function btnHTML(key, opts) {
     opts = opts || {};
     var k = String(key == null ? "" : key).replace(/^panel-/, "");
@@ -16809,7 +17817,6 @@ window.DW_HANJA_CURATED_N=450;
       '<span class="dw-pdf-ico" aria-hidden="true">📊</span><span class="dw-pdf-lb">PPT 저장</span></button>';
   }
 
-  /* ---------- 메인: DWPPTX.export(panelId, opts) ---------- */
   function exportPPT(panelId, opts) {
     opts = opts || {};
     var key = String(panelId == null ? "" : panelId).replace(/^panel-/, "");
@@ -16817,8 +17824,6 @@ window.DW_HANJA_CURATED_N=450;
     if (!meta) { toast("내보낼 수 있는 탭이 아닙니다."); return false; }
     var panel = document.getElementById("panel-" + key);
     if (!panel) { toast("내보낼 내용을 찾지 못했어요."); return false; }
-
-    /* 잠금 게이트 — PDF 저장과 동일하게 우회 금지 */
     var gate = (window.DWPDF && window.DWPDF.topGate) ? window.DWPDF.topGate(panel) : null;
     if (gate) {
       var extra = (window.DWApp && window.DWApp.extra) || null;
@@ -16827,11 +17832,9 @@ window.DW_HANJA_CURATED_N=450;
       toast(logged && !paid ? TOAST_PAID : TOAST_LOGIN);
       return false;
     }
-
     var deck;
     try { deck = renderDeck(key, panel, key === "theme" ? { sub: opts.sub } : null); }
     catch (e) { toast(TOAST_FAIL); return false; }
-
     if (deck.empty) {
       toast(key === "saved" ? "저장한 명식이 없어 내보낼 내용이 없어요." : key === "name" ? "먼저 풀이할 이름을 입력해 주세요." : "먼저 만세력 탭에서 생년월일시를 조회해 주세요.");
       return false;
@@ -16843,7 +17846,6 @@ window.DW_HANJA_CURATED_N=450;
     return ok;
   }
 
-  /* ---------- 클릭 위임 ---------- */
   function onDocClick(e) {
     var t = e && e.target && e.target.closest ? e.target.closest(".dw-ppt-btn") : null;
     if (!t) return;
@@ -16852,7 +17854,6 @@ window.DW_HANJA_CURATED_N=450;
     var sub = t.getAttribute("data-ppt-sub") || "";
     exportPPT(target, sub ? { sub: sub } : null);
   }
-
   function enhance() {
     if (typeof document === "undefined") return;
     if (!document._dwPptBound) {
@@ -16861,7 +17862,6 @@ window.DW_HANJA_CURATED_N=450;
     }
   }
 
-  /* ---------- 공개 API ---------- */
   window.DWPPTX = {
     VERSION: VER,
     SLIDE_W: SLIDE_W, SLIDE_H: SLIDE_H,
@@ -16870,7 +17870,6 @@ window.DW_HANJA_CURATED_N=450;
     btnHTML: btnHTML,
     exportPPT: exportPPT,
     enhance: enhance,
-    /* 테스트·검증용 */
     _crc32: crc32,
     _zip: zipStore,
     _emit: emit,
@@ -16884,11 +17883,29 @@ window.DW_HANJA_CURATED_N=450;
     _flow: function (panelId, opts) {
       var key = String(panelId).replace(/^panel-/, "");
       var panel = document.getElementById("panel-" + key);
+      var info = resolveInfo(key, panel, opts || null);
       var clone = panel.cloneNode(true);
       if (window.DWPDF && window.DWPDF.sanitize) window.DWPDF.sanitize(clone, key);
       var blocks = [];
-      extractFlow(clone, blocks, { maxDream: 16, maxAcc: 999 });
-      return blocks;
+      extractFlow(clone, blocks, { maxDream: 16 });
+      return normalizeBlocks(blocks);
+    },
+    _blocks: function (panelId, opts) {
+      var key = String(panelId).replace(/^panel-/, "");
+      var panel = document.getElementById("panel-" + key);
+      var info = resolveInfo(key, panel, opts || null);
+      var clone = panel.cloneNode(true);
+      if (window.DWPDF && window.DWPDF.sanitize) window.DWPDF.sanitize(clone, key);
+      markFlowSkips(key, clone, info);
+      var blocks = [];
+      extractFlow(clone, blocks, { maxDream: 16 });
+      return normalizeBlocks(blocks);
+    },
+    _audit: function (panelId, opts) {
+      var key = String(panelId).replace(/^panel-/, "");
+      var d = renderDeck(key, document.getElementById("panel-" + key), opts || null);
+      if (d.empty) return { empty: true, issues: [] };
+      return { empty: false, slides: d.slideCount, heroCount: d.heroCount, contentCount: d.contentCount, issues: auditSlides(d.slides) };
     },
     _file: function (panelId, opts) {
       var key = String(panelId).replace(/^panel-/, "");
@@ -16897,7 +17914,6 @@ window.DW_HANJA_CURATED_N=450;
     }
   };
 
-  /* ---------- 부팅 ---------- */
   function boot() { try { setTimeout(enhance, 0); } catch (e) { enhance(); } }
   if (typeof document !== "undefined" && document.addEventListener) {
     var rs = document.readyState;
