@@ -13835,7 +13835,6 @@ var DWMyeongri = (function () {
     return '<div id="dwcpRoot" class="dwcp">' +
       '<div id="dwcpSummary">' + summaryHTML(state.res) + '</div>' +
       '<p class="dwcp-notice">유료 전용 · 현재 일시 개방 중 (실시간 AI 서버 연동 전 — 사주 정밀 계산 엔진 기반 1:1 상담 v2.0 · 전 모듈 통합)</p>' +
-      '<div class="dwcp-chips-wrap"><div class="dwcp-chips" id="dwcpChips" role="group" aria-label="빠른 질문">' + chipsHTML() + '</div></div>' +
       '<div class="dwcp-thread" id="dwcpThread"></div>' +
       '<div class="dwcp-composer" id="dwcpComposer">' +
         '<div class="dwcp-inputrow">' +
@@ -13873,7 +13872,6 @@ var DWMyeongri = (function () {
         '<div class="dwcp-block"><div class="dwcp-k">깊이 있는 실전 풀이</div><div class="dwcp-body">' + bd + '</div></div>' +
         '<div class="dwcp-block dwcp-action"><div class="dwcp-k">오늘부터 실천할 한 가지</div><p>' + esc(ans.action) + '</p></div>' +
         lk +
-        (fu ? '<div class="dwcp-followups"><div class="dwcp-k">이어서 물어보기</div><div class="dwcp-fu-row">' + fu + '</div></div>' : '') +
       '</div>' +
     '</div>';
   }
