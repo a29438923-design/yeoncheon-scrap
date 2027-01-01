@@ -665,37 +665,38 @@
   }
   html.gj-view-mobile body{max-width:430px; margin:0 auto; overflow-x:hidden!important; box-shadow:0 0 0 1px #E2E8F0, 0 24px 60px rgba(15,23,42,.12); background:#FFFFFF;}
   html.gj-view-mobile .gnb{max-width:430px; width:100%; left:50%; transform:translateX(-50%); height:auto!important;}
-  html.gj-view-mobile .gnb .in{padding:8px 14px!important; gap:8px!important; height:auto!important; flex-wrap:wrap!important; align-items:center!important;}
-  html.gj-view-mobile .brand{order:1; gap:8px!important; min-width:0; flex:1 1 calc(100% - 48px)!important;}
-  html.gj-view-mobile .brand .bname, html.gj-view-mobile .brand b{font-size:14.5px!important; white-space:nowrap; overflow:visible!important; text-overflow:clip!important;}
-  html.gj-view-mobile .brand small{display:block!important; font-size:9.5px!important;}
-  html.gj-view-mobile .brand .bmk{width:32px!important; height:32px!important; font-size:13px!important; flex:0 0 32px;}
-  html.gj-view-mobile .gact{order:2; display:flex!important; width:100%!important; justify-content:space-between!important; align-items:center!important; gap:8px!important; padding-top:6px!important; border-top:1px solid #F1F5F9;}
+  html.gj-view-mobile .gnb-in{padding:8px 14px!important; gap:6px 10px!important; height:auto!important; flex-wrap:wrap!important; align-items:center!important;}
+  html.gj-view-mobile .brand{order:1; gap:8px!important; min-width:0; flex:1 1 auto!important;}
+  html.gj-view-mobile .brand-txt strong{font-size:14px!important; white-space:nowrap; overflow:visible!important; text-overflow:clip!important;}
+  html.gj-view-mobile .brand-txt small{display:block!important; font-size:9px!important; white-space:nowrap;}
+  html.gj-view-mobile .brand .mark{width:32px!important; height:32px!important; font-size:13px!important; flex:0 0 32px;}
+  html.gj-view-mobile .gact{order:2; display:flex!important; flex:0 0 100%!important; width:100%!important; justify-content:space-between!important; align-items:center!important; gap:8px!important; padding-top:6px!important; border-top:1px solid #E2E8F0;}
   html.gj-view-mobile .vmode{height:32px!important; flex:0 0 auto;}
   html.gj-view-mobile .vmode button{padding:0 11px!important; font-size:11.5px!important; gap:4px!important;}
   html.gj-view-mobile .lang{height:32px!important; flex:0 0 auto; margin-left:auto!important;}
   html.gj-view-mobile .lang button{padding:0 11px!important; font-size:11.5px!important;}
-  html.gj-view-mobile .menu-btn{display:inline-flex!important; width:32px!important; height:32px!important; padding:0!important; font-size:15px!important; flex:0 0 32px; order:10;}
+  html.gj-view-mobile .menu-btn{display:inline-flex!important; width:34px!important; height:32px!important; padding:0!important; font-size:16px!important; flex:0 0 34px; margin-left:4px!important;}
   html.gj-view-mobile .gnav, html.gj-view-mobile .gact .gbtn{display:none!important;}
   html.gj-view-mobile .hero{overflow-x:hidden!important;}
-  html.gj-view-mobile .hero-in{padding:128px 18px 56px!important;}
+  html.gj-view-mobile .hero-in{padding:134px 18px 56px!important;}
   html.gj-view-mobile .hero h1{font-size:34px!important; line-height:1.06!important; letter-spacing:-.02em!important; word-break:break-word!important; overflow-wrap:anywhere!important;}
   html.gj-view-mobile .hero-copy, html.gj-view-mobile .hero p{font-size:14px!important;}
   html.gj-view-mobile .stats-grid, html.gj-view-mobile .sol-grid, html.gj-view-mobile .proc-grid, html.gj-view-mobile .res-grid, html.gj-view-mobile .net-grid, html.gj-view-mobile .part-grid, html.gj-view-mobile .vis-grid{grid-template-columns:1fr!important;}
   html.gj-view-mobile .cta-band .in, html.gj-view-mobile .foot-in{flex-direction:column!important; align-items:flex-start!important;}
   @media(max-width:768px){
     .gnb{height:auto!important;}
-    .gnb .in{padding:8px 14px!important; gap:8px!important; height:auto!important; flex-wrap:wrap!important;}
-    .brand{flex:1 1 calc(100% - 44px)!important; min-width:0;}
-    .brand b{font-size:14.5px!important; white-space:nowrap;}
-    .brand small{display:block!important; font-size:9.5px!important;}
-    .gact{display:flex!important; width:100%!important; justify-content:space-between!important; align-items:center!important; gap:8px!important; padding-top:6px!important; border-top:1px solid #F1F5F9;}
+    .gnb-in{padding:8px 14px!important; gap:6px 10px!important; height:auto!important; flex-wrap:wrap!important; align-items:center!important;}
+    .brand{flex:1 1 auto!important; min-width:0; gap:8px!important;}
+    .brand-txt strong{font-size:14px!important; white-space:nowrap;}
+    .brand-txt small{display:block!important; font-size:9px!important; white-space:nowrap;}
+    .brand .mark{width:32px!important; height:32px!important; font-size:13px!important;}
+    .gact{display:flex!important; flex:0 0 100%!important; width:100%!important; justify-content:space-between!important; align-items:center!important; gap:8px!important; padding-top:6px!important; border-top:1px solid #E2E8F0;}
     .vmode{height:32px!important;}
     .vmode button{padding:0 11px!important; font-size:11.5px!important;}
     .lang{height:32px!important; margin-left:auto!important;}
     .lang button{padding:0 11px!important; font-size:11.5px!important;}
-    .menu-btn{width:32px!important; height:32px!important;}
-    .hero-in{padding-top:128px!important;}
+    .menu-btn{width:34px!important; height:32px!important; font-size:16px!important; margin-left:4px!important;}
+    .hero-in{padding-top:134px!important;}
   }
 </style>
 </head>
