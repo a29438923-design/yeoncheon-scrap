@@ -1975,6 +1975,75 @@ html[data-theme="dark"] .dwcp-action{background:rgba(52,211,153,.09); border-col
   .dcp-go{padding:7px 8px; font-size:10.5px;}
 }
 
+/* ============================================================
+   임상 보정 배지·안내 (2027-01-02)
+   · 신살 희소도 배지(121,038명식 실측 빈도) — 흔함/보통/희소
+   · 土 달력 편중 안내
+   ============================================================ */
+.sal-freq,.exd-freq{display:inline-flex;align-items:center;font-size:10.6px;font-weight:900;line-height:1.5;padding:1px 8px;border-radius:999px;border:1px solid var(--line);background:var(--surface-2);color:var(--muted);white-space:nowrap;letter-spacing:-.01em}
+.sal-freq-mid,.exd-freq-mid{color:var(--ink-2);border-color:var(--line-2);background:var(--surface)}
+.sal-freq-rare,.exd-freq-rare{color:#065f46;border-color:rgba(16,185,129,.55);background:linear-gradient(135deg,rgba(251,191,36,.24),rgba(16,185,129,.16));box-shadow:0 0 0 2px rgba(251,191,36,.12)}
+html[data-theme="dark"] .sal-freq-rare,html[data-theme="dark"] .exd-freq-rare{color:#6ee7b7;border-color:rgba(52,211,153,.6);background:linear-gradient(135deg,rgba(251,191,36,.18),rgba(52,211,153,.16));box-shadow:0 0 0 2px rgba(251,191,36,.10)}
+.sal-freq-note,.exd-freq-note{margin:4px 0 8px;font-size:11.6px;color:var(--muted);line-height:1.62;font-weight:600;word-break:keep-all}
+.exd-freq-note .exd-freq{margin-left:3px}
+.exd-cal-note,.oh-cal-note{margin-top:5px;font-size:11.4px;color:var(--muted);line-height:1.62;font-weight:600;word-break:keep-all;padding:6px 9px;border-radius:9px;border:1px dashed var(--line-2);background:var(--surface-2)}
+.acc-hd .sal-freq{flex:none}
+
+/* ============================================================
+   💞 속궁합 보기 (DWCompatDeep ⑤-2) — 기본 접힘 <details>
+   ============================================================ */
+.cpd-intimacy{margin-bottom:10px;scroll-margin-top:70px}
+.cpd-intimacy-fold{border:1px solid var(--gold-line);border-radius:14px;background:linear-gradient(135deg,var(--gold-soft),var(--surface) 62%);overflow:hidden;transition:border-color .15s ease,box-shadow .15s ease}
+.cpd-intimacy-fold>summary{list-style:none;display:flex;align-items:center;gap:10px;padding:12px 13px;cursor:pointer;min-height:60px;outline:none}
+.cpd-intimacy-fold>summary::-webkit-details-marker{display:none}
+.cpd-intimacy-fold>summary::marker{content:""}
+.cpd-intimacy-fold>summary:focus-visible{box-shadow:0 0 0 2px var(--gold-line) inset;border-radius:14px}
+.cpd-in-ic{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:20px;background:color-mix(in srgb,#e11d48 12%,var(--surface));border:1px solid var(--gold-line)}
+.cpd-in-tt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.cpd-in-tt b{font-family:var(--serif);font-size:15.5px;font-weight:800;color:var(--ink);word-break:keep-all}
+.cpd-in-tt small{font-size:11.5px;font-weight:600;color:var(--muted);word-break:keep-all;line-height:1.42}
+.cpd-in-k{flex:none;font-size:11.5px;font-weight:900;color:var(--gold);background:var(--surface);border:1px solid var(--gold-line);border-radius:999px;padding:3px 9px;white-space:nowrap}
+.cpd-intimacy-fold>summary:after{content:"▾";flex:none;font-size:13px;color:var(--muted);transition:transform .15s ease}
+.cpd-intimacy-fold[open]>summary:after{transform:rotate(180deg)}
+.cpd-intimacy-fold[open]{border-color:var(--gold-line);background:var(--surface);box-shadow:var(--shadow-sm)}
+.cpd-in-body{padding:4px 13px 14px;border-top:1px dashed var(--line-2)}
+.cpd-in-lead{font-family:var(--serif);font-size:14.6px;font-weight:800;color:var(--ink);line-height:1.62;margin:9px 0 9px;word-break:keep-all;overflow-wrap:anywhere}
+.cpd-in-axis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+@media(min-width:640px){.cpd-in-axis{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.cpd-in-meter{border:1px solid var(--line);border-radius:12px;background:var(--surface-2);padding:8px 10px;min-width:0}
+.cpd-in-m-hd{display:flex;align-items:baseline;justify-content:space-between;gap:6px}
+.cpd-in-m-hd span{font-size:11.5px;font-weight:800;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cpd-in-m-hd b{font-family:var(--serif);font-size:14.5px;font-weight:800;color:var(--gold);flex:none}
+.cpd-in-tr{height:8px;border-radius:999px;background:var(--track);overflow:hidden;margin-top:5px}
+.cpd-in-tr span{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--gold-2),var(--gold) 55%,var(--ok))}
+.cpd-in-word{margin:5px 0 0;font-size:11px;font-weight:700;color:var(--muted);line-height:1.46;word-break:keep-all}
+.cpd-in-soft{border:1px solid var(--line);border-left:3px solid var(--gold-2);border-radius:12px;background:var(--surface-2);padding:9px 11px;margin-top:10px}
+.cpd-in-soft b{display:block;font-size:12.8px;font-weight:900;color:var(--gold);margin-bottom:4px}
+.cpd-in-soft p{margin:0;font-size:12.6px;font-weight:600;color:var(--ink-2);line-height:1.72;word-break:keep-all;overflow-wrap:anywhere}
+.cpd-in-tips{margin-top:11px}
+.cpd-in-tips .cpd-sub-h{margin-top:0}
+.cpd-in-tip{border:1px solid var(--line-2);border-radius:12px;background:var(--surface);padding:9px 11px;margin-top:7px}
+.cpd-in-tip b{display:block;font-size:12.6px;font-weight:900;color:var(--ink);margin-bottom:3px}
+.cpd-in-tip p{margin:0;font-size:12.4px;font-weight:600;color:var(--ink-2);line-height:1.68;word-break:keep-all;overflow-wrap:anywhere}
+.cpd-in-foot{margin-top:9px;font-size:11px;font-weight:600;color:var(--muted);line-height:1.56;word-break:keep-all}
+@media(max-width:420px){
+  .cpd-in-tt b{font-size:14px}
+  .cpd-in-ic{width:34px;height:34px;font-size:18px}
+  .cpd-in-body{padding:4px 10px 12px}
+  .cpd-in-k{font-size:11px;padding:2px 7px}
+  .cpd-in-lead{font-size:13.4px}
+  .cpd-in-axis{gap:6px}
+  .cpd-in-meter{padding:7px 8px}
+  .cpd-in-m-hd span{font-size:10.8px}
+  .cpd-in-m-hd b{font-size:13.5px}
+}
+html[data-theme="dark"] .cpd-in-ic{background:color-mix(in srgb,#e11d48 22%,var(--surface))}
+html[data-theme="dark"] .cpd-intimacy-fold{background:linear-gradient(135deg,rgba(251,191,36,.10),var(--surface) 62%)}
+.exd-freq-lg{display:inline-flex;align-items:center;font-size:10.2px;font-weight:900;line-height:1.45;padding:1px 7px;border-radius:999px;border:1px solid var(--line);background:var(--surface-2);color:var(--muted);white-space:nowrap;margin-left:2px}
+.exd-freq-lg-mid{color:var(--ink-2);border-color:var(--line-2);background:var(--surface)}
+.exd-freq-lg-rare{color:#065f46;border-color:rgba(16,185,129,.55);background:linear-gradient(135deg,rgba(251,191,36,.24),rgba(16,185,129,.16))}
+html[data-theme="dark"] .exd-freq-lg-rare{color:#6ee7b7;border-color:rgba(52,211,153,.6);background:linear-gradient(135deg,rgba(251,191,36,.18),rgba(52,211,153,.16))}
+
 /* ============ 공식 홈페이지 전용 — FRESH DAYLIGHT (화사한 데이라이트 팔레트) ============ */
 html{scroll-behavior:smooth;scroll-padding-top:84px}
 body{background:var(--bg);overflow-x:clip}
@@ -2276,7 +2345,20 @@ html[data-theme="light"] .site-foot p.disc{color:#4b5563}
 .metric{border:1px solid rgba(230,199,119,.24);border-radius:11px;padding:7px 10px;background:rgba(255,255,255,.04);min-width:0}
 .metric b{display:block;font-family:var(--serif);font-size:13.5px;color:#f2ddab;letter-spacing:.01em;white-space:nowrap;line-height:1.25}
 .metric span{display:block;font-size:10px;font-weight:700;color:#c9bb96;margin-top:1px;line-height:1.25}
-.hero-art{display:grid;place-items:center;min-width:0;padding:10px 8px}
+.hero-art{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;min-width:0;padding:10px 8px}
+/* 히어로 오행 링 아래 — 👑 동월 1:1 상담 포털 CTA (홈페이지 전용) */
+.dw-hero-counsel-cta{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:11px;width:100%;max-width:410px;margin:0;padding:12px 14px;border-radius:16px;cursor:pointer;text-align:left;font-family:inherit;border:1.5px solid rgba(243,212,137,.85);background:radial-gradient(120% 160% at 100% 0%,rgba(243,212,137,.26),transparent 46%),linear-gradient(135deg,#0b3b2e 0%,#0d4a38 42%,#13634a 72%,#0a2f26 100%);color:#fdf6e3;box-shadow:0 14px 32px rgba(4,32,24,.34),inset 0 1px 0 rgba(255,255,255,.18),0 0 0 3px rgba(243,212,137,.13);overflow:hidden;isolation:isolate;-webkit-tap-highlight-color:transparent;transition:transform .16s ease,box-shadow .2s ease,filter .2s ease}
+.dw-hero-counsel-cta:hover{transform:translateY(-2px);filter:brightness(1.04);box-shadow:0 18px 36px rgba(4,32,24,.4),inset 0 1px 0 rgba(255,255,255,.2),0 0 0 3px rgba(243,212,137,.22)}
+.dw-hero-counsel-cta:active{transform:translateY(0) scale(.992)}
+.dw-hero-counsel-cta:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(243,212,137,.5),0 14px 32px rgba(4,32,24,.34)}
+.dhc-ic{flex:none;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font-size:19px;background:linear-gradient(140deg,#f3d489,#d9aa4a);color:#2a1c03;box-shadow:0 4px 10px rgba(0,0,0,.25)}
+.dhc-tx{min-width:0;display:flex;flex-direction:column;gap:1px}
+.dhc-tx b{font-family:var(--serif);font-size:15.5px;font-weight:800;color:#fdf6e3;letter-spacing:.01em;white-space:nowrap}
+.dhc-tx small{font-size:11px;font-weight:700;color:#d8e8dd;line-height:1.38;word-break:keep-all}
+.dhc-go{flex:none;font-size:11.5px;font-weight:900;color:#0d3b2c;background:linear-gradient(140deg,#f3d489,#e2b859);border-radius:999px;padding:6px 10px;white-space:nowrap}
+.dhc-go i{font-style:normal}
+@media(max-width:520px){.dw-hero-counsel-cta{padding:10px 11px;gap:9px;border-radius:14px}.dhc-ic{width:34px;height:34px;font-size:17px}.dhc-tx b{font-size:14px}.dhc-tx small{font-size:10.2px}.dhc-go{font-size:10.5px;padding:5px 8px}}
+@media(max-width:360px){.dhc-tx small{display:none}}
 .ring .branches{transform-origin:220px 220px;animation:ringSpin 120s linear infinite}
 @keyframes ringSpin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion: reduce){.ring .branches{animation:none}}
@@ -3062,7 +3144,7 @@ html[data-theme="dark"] .dw-greet-sign{color:#fcd34d}
       </div>
       <div class="share-msg" id="heroShareMsg" hidden></div>
     </div>
-    <div class="hero-art" aria-hidden="true">
+    <div class="hero-art">
       <svg class="ring" viewBox="0 0 440 440" role="img" aria-label="오행 상생상극 순환 그래픽" style="width:100%;max-width:410px;height:auto;display:block">
         <defs>
           <radialGradient id="hGold" cx="35%" cy="30%" r="80%">
@@ -3097,6 +3179,11 @@ html[data-theme="dark"] .dw-greet-sign{color:#fcd34d}
         <circle cx="220" cy="220" r="55" fill="url(#hGold)"/>
         <text x="220" y="220" font-size="46" fill="#111827" text-anchor="middle" dominant-baseline="central">☯</text>
       </svg>
+      <button type="button" class="dw-hero-counsel-cta" id="heroCounselCta" aria-controls="panel-counsel" aria-expanded="false" title="동월 1:1 상담 — 사주·궁합·타로 통합 상담실 바로 열기">
+        <span class="dhc-ic" aria-hidden="true">👑</span>
+        <span class="dhc-tx"><b>동월 1:1 상담</b><small>명식에 맞춰 사주·궁합·타로까지 — 바로 물어보세요</small></span>
+        <span class="dhc-go">상담실 입장 <i aria-hidden="true">→</i></span>
+      </button>
     </div>
   </div>
 </section>
@@ -3728,10 +3815,14 @@ var DWMyeongri = (function () {
               : "한랭·냉습 쪽 — 화(火)의 온기와 활동량이 균형을 돕는 구조";
 
       // 9) 신강/신약 (억부 참고 점수)
+      //    라벨 컷은 121,038건 실측 분포(ratio 평균 0.4816)를 균등 3분위로 나누는 대칭 컷(0.415 / 0.545 = 평균 ±0.065).
+      //    기존 0.45 / 0.60 컷은 비대칭이라 신약(42.4%)이 신강(21.7%)의 2배로 쏠렸다 → 보정 후 약 33.7 / 32.9 / 33.5에 수렴.
+      //    원래 세력 비율은 rawRatio에 그대로 보존한다(화면에 투명 표기).
       var dayElem = GAN_ELEM[dayStem], motherElem = (dayElem + 4) % 5;
       var supportW = weighted[dayElem] + weighted[motherElem];
       var ratio = wTotal ? supportW / wTotal : 0;
-      var strengthLabel = ratio >= 0.60 ? "신강" : ratio >= 0.45 ? "중화" : "신약";
+      var STRENGTH_CUT_LO = 0.415, STRENGTH_CUT_HI = 0.545;
+      var strengthLabel = ratio >= STRENGTH_CUT_HI ? "신강" : ratio >= STRENGTH_CUT_LO ? "중화" : "신약";
       var deukryeong = (ZHI_ELEM[monthZhi] === dayElem || ZHI_ELEM[monthZhi] === motherElem);
       var deukji = (ZHI_ELEM[dayZhi] === dayElem || ZHI_ELEM[dayZhi] === motherElem);
       var deukse = 0;
@@ -3828,7 +3919,7 @@ var DWMyeongri = (function () {
         sinsal: sinsal, relations: relations,
         count8: count8, count8Total: count8Total, weighted: weighted, weightedPct: weightedPct,
         johoo: { score: johooScore, label: johooLabel, desc: johooDesc },
-        strength: { ratio: ratio, score: strengthScore, label: strengthLabel, deukryeong: deukryeong, deukji: deukji, deukse: deukse },
+        strength: { ratio: ratio, rawRatio: ratio, score: strengthScore, label: strengthLabel, cutLo: STRENGTH_CUT_LO, cutHi: STRENGTH_CUT_HI, basis: "121038", deukryeong: deukryeong, deukji: deukji, deukse: deukse },
         saryeong: { stem: saryeong.stem, role: saryeong.role, tenGod: tenGod(dayStem, saryeong.stem), daysFromJie: Math.round(daysFromJie * 10) / 10 },
         prevJie: prev, nextJie: next, daysFromJie: daysFromJie,
         gyeok: gyeok, gyeokCands: gyeokCands,
@@ -3925,7 +4016,7 @@ var DWMyeongri = (function () {
         : (c.strength.label === "신약"
           ? "혼자 끙끙대기보다 좋은 사람·시스템·환경의 힘을 빌릴 때 엄청난 레버리지가 나는 타입이에요. 신약하다고 절대 기죽을 필요 없어요 — 큰 부자와 리더 중에도 신약 명조가 수두룩하거든요!"
           : "어느 한쪽으로 치우치지 않은 밸런스형이에요. 상황에 맞춰 치고 나갈 때와 물러날 때를 영리하게 조절하는 재주가 있습니다.");
-      items.push({ t: "신강·신약은 참고값", s: "info", text: "억부 참고 점수는 " + c.strength.score + "/100 (" + c.strength.label + " · 득령 " + (c.strength.deukryeong ? "○" : "×") + " / 득지 " + (c.strength.deukji ? "○" : "×") + " / 득세 " + c.strength.deukse + ")이에요. " + strMsg + " 결국 강약은 '좋다 나쁘다'의 성적표가 아니라 내 차의 운전 스타일을 알려 주는 표지판일 뿐이에요." });
+      items.push({ t: "신강·신약은 참고값", s: "info", text: "억부 참고 점수는 " + c.strength.score + "/100 (" + c.strength.label + " · 세력 비율 " + c.strength.score + "% · 12만 명식 균형 기준 · 득령 " + (c.strength.deukryeong ? "○" : "×") + " / 득지 " + (c.strength.deukji ? "○" : "×") + " / 득세 " + c.strength.deukse + ")이에요. " + strMsg + " 결국 강약은 '좋다 나쁘다'의 성적표가 아니라 내 차의 운전 스타일을 알려 주는 표지판일 뿐이에요." });
       out.push({ key: "logic", title: "01 · 구조·논리 분석", style: "일간·천간·지지 전체 유기 구조", color: "#2ec4b6", items: items });
     })();
 
@@ -4417,6 +4508,26 @@ var DWMyeongri = (function () {
     "원진살": { m: "밉고 원망하는 감정의 살. 가까울수록 애증·오해·거리감이 생기는 인연.", g: "상대의 감정을 민감하게 읽어 내는 공감 능력이 있습니다.", w: "가까운 사이라도 서운함·질투·오해가 쌓여 감정의 골이 생기기 쉽습니다.", t: "서운함을 쌓지 말고 그 자리에서 부드럽게 말로 꺼내세요. 거리를 조금 두는 것이 오히려 관계를 지킵니다." }
   };
 
+  /* 신살 32종 실측 출현율(%) — archive/clinical/stress_test_100k.json(유효 121,038명식 · 2027-01-01) 그대로.
+     흔함(40%↑)은 기본 기질, 희소(20% 미만)는 두드러진 특징으로 읽도록 희소도 배지에 쓴다. */
+  var SINSAL_FREQ = {
+    "현침살": 85.26, "장성살": 66.33, "화개살": 66.01, "지살": 65.96, "태극귀인": 54.76, "복성귀인": 44.12, "천을귀인": 42.65,
+    "겁살": 35.85, "반안살": 35.55, "귀문관살": 35.55, "망신살": 35.54, "원진살": 35.47, "천살": 35.38, "재살(수옥살)": 33.99,
+    "도화살(년살)": 33.83, "육해살": 33.82, "월살(고초살)": 33.81, "역마살": 33.49, "월덕귀인": 32.56, "홍염살": 30.09,
+    "천덕귀인": 29.17, "양인살": 28.97, "암록": 28.89, "학당귀인": 28.77, "문창귀인": 28.66, "건록(록신)": 26.54,
+    "금여록": 26.27, "과숙살": 20.96, "고신살": 20.85, "백호대살": 14.99, "고란살": 13.44, "괴강살": 6.64
+  };
+  var SINSAL_FREQ_TOTAL = 121038;
+  var SINSAL_FREQ_NOTE = "전체 121,038명식 실측 빈도 기준 — 흔한 신살은 기본 기질로, 희소한 신살은 두드러진 특징으로 읽으세요.";
+  function sinsalFreqTier(p) { return p >= 40 ? "common" : (p >= 20 ? "mid" : "rare"); }
+  function sinsalFreqLabel(p) { var t = sinsalFreqTier(p); return (t === "common" ? "흔함" : t === "mid" ? "보통" : "희소"); }
+  function sinsalFreqBadgeHTML(name, clsPrefix) {
+    var p = SINSAL_FREQ[name];
+    if (p == null) return "";
+    var t = sinsalFreqTier(p), pre = clsPrefix || "sal-freq";
+    return '<span class="' + pre + ' ' + pre + '-' + t + '" title="121,038명식 실측 출현율 ' + p + '%">' + sinsalFreqLabel(p) + ' · ' + Math.round(p) + '%</span>';
+  }
+
   var STAGE_DESC = {
     "장생": { m: "새 생명이 막 태어난 기세. 시작·배움·성장의 씨앗이 트는 자리.", g: "호기심과 배움의 의욕이 왕성하고 새 일에 뛰어드는 용기가 있습니다. 주변의 후원·기회를 얻기 쉽습니다.", w: "초심에 머물러 마무리가 약하거나 시작만 반복할 수 있습니다.", t: "새 프로젝트·입문·자격 공부에 좋은 자리입니다. 시작한 일을 끝까지 밀고 나가는 습관이 성장을 결정합니다." },
     "목욕": { m: "태어난 아기를 씻기는 기세. 노출·매력·변화와 방향 전환을 상징.", g: "매력과 표현력이 살고, 새로운 환경·인연에 대한 적응이 빠릅니다.", w: "기분과 방향이 자주 흔들리고 화려함에 치우쳐 중심을 잃기 쉽습니다.", t: "스타일·표현·인간관계를 정리하는 데 쓰세요. 한 가지 목표를 정해 변화의 방향을 고정하면 좋습니다." },
@@ -4539,11 +4650,11 @@ var DWMyeongri = (function () {
     rel: "형·충·회·합·파·해 상세 설명은 유료 회원 전용입니다. 원국에 실제로 나타난 합·충·형·파·해의 뜻과 작용·활용법을 해설합니다."
   };
 
-  function accItemHTML(title, where, d, note) {
+  function accItemHTML(title, where, d, note, badgeHTML) {
     if (!d) return "";
     var w = "";
     if (where) { if (where.length) w = '<em>' + esc(Array.isArray(where) ? where.join(" · ") : where) + '</em>'; }
-    var h = '<div class="acc-item"><div class="acc-hd"><b>' + esc(title) + '</b>' + w + '</div>';
+    var h = '<div class="acc-item"><div class="acc-hd"><b>' + esc(title) + '</b>' + (badgeHTML || "") + w + '</div>';
     if (note) h += '<p class="acc-note">' + esc(note) + '</p>';
     h += '<dl class="acc-dl">';
     if (d.m) h += '<div><dt>뜻</dt><dd>' + esc(d.m) + '</dd></div>';
@@ -4643,8 +4754,9 @@ var DWMyeongri = (function () {
   function sinsalBodyHTML(res) {
     var items = sinsalItems(res);
     var h = '<p class="acc-note">내 명식에 실제로 들어 있는 신살 ' + items.length + '종의 뜻·강점·유의점·활용법입니다. 신살은 해석의 보조 지표로, 원국의 구조(십성·격국)를 먼저 보고 참고로 읽습니다.</p>';
+    h += '<p class="acc-note sal-freq-note">' + esc(SINSAL_FREQ_NOTE) + '</p>';
     if (!items.length) h += '<p class="acc-note">원국에 두드러진 신살이 없습니다.</p>';
-    items.forEach(function (it) { h += accItemHTML(it.name, it.where, it.d); });
+    items.forEach(function (it) { h += accItemHTML(it.name, it.where, it.d, null, sinsalFreqBadgeHTML(it.name)); });
     return h;
   }
   function stageBodyHTML(res) {
@@ -5568,16 +5680,18 @@ var DWMyeongri = (function () {
       s += '<div class="bar-row e' + e + '"><span class="bl">' + T.ELEM[e] + '</span><div class="bar-track"><div class="bar-fill" style="width:' + pct + '%"></div></div><span class="bv">' + res.count8[e] + '개 · ' + pct + '%</span></div>';
     }
     s += '</div></div>' +
-      '<p class="hint">가중치: ' + [0, 1, 2, 3, 4].map(function (e2) { return T.ELEM[e2] + ' ' + res.weightedPct[e2] + '%'; }).join(' · ') + '</p></div>';
+      '<p class="hint">가중치: ' + [0, 1, 2, 3, 4].map(function (e2) { return T.ELEM[e2] + ' ' + res.weightedPct[e2] + '%'; }).join(' · ') + '</p>' +
+      '<p class="hint oh-cal-note">📅 달력 구조 안내 — 12지지 중 土가 4개(辰戌丑未)라 달력상 평균 土 비율이 약 25~27%(월지 33%)로 높고, 水 결핍(31~34%)은 누구에게나 가장 흔하게 나타납니다. 결핍은 큰 흉이 아니라 달력 기저율과 비교해 가볍게 읽으세요.</p></div>';
 
     s += '<div class="card"><h3>조후 · 신강약 · 격국 <small>간이 규칙 기반 참고 지표</small></h3>' +
       '<div class="gv">' + res.johoo.label + ' <small>조후 점수 ' + res.johoo.score + ' (냉습 ↔ 조열)</small></div>' +
       '<div class="gauge"><div class="mark" style="left:' + ((res.johoo.score + 100) / 2) + '%"></div></div>' +
       '<div class="gauge-labels"><span>냉습</span><span>중화</span><span>조열</span></div>' +
       '<p class="gdesc">' + esc(res.johoo.desc) + '</p>' +
-      '<div class="gv" style="margin-top:12px">' + res.strength.label + ' <small>억부 참고 ' + res.strength.score + '/100</small></div>' +
+      '<div class="gv" style="margin-top:12px">' + res.strength.label + ' <small>억부 참고 ' + res.strength.score + '/100 · 세력 비율 ' + Math.round((res.strength.rawRatio != null ? res.strength.rawRatio : res.strength.ratio) * 100) + '% · 12만 명식 균형 기준</small></div>' +
       '<div class="gauge calm"><div class="mark" style="left:' + res.strength.score + '%"></div></div>' +
       '<div class="gauge-labels"><span>신약</span><span>중화</span><span>신강</span></div>' +
+      '<p class="hint">신강·중화·신약 컷은 121,038명식 실측 세력 비율 분포(평균 48%)를 균등 3등분한 균형 기준(41.5% / 54.5%)이에요. 세력 비율은 일간과 그를 생조하는 인성·비겁의 가중 몫입니다.</p>' +
       '<div class="chips" style="margin-top:6px"><span class="chip">득령 ' + (res.strength.deukryeong ? "○" : "×") + '</span><span class="chip">득지 ' + (res.strength.deukji ? "○" : "×") + '</span><span class="chip">득세 ' + res.strength.deukse + '</span></div>' +
       '<div class="subhead">격국 · 사령</div>' +
       '<div class="chips"><span class="chip gold">격국 · ' + esc(res.gyeok.name) + ' (' + esc(res.gyeok.type) + ')</span>' +
@@ -7187,6 +7301,7 @@ var DWMyeongri = (function () {
       sinsalItems: sinsalItems, stageItems: stageItems, sipsinItems: sipsinItems, relationItems: relationItems,
       sinsalBodyHTML: sinsalBodyHTML, stageBodyHTML: stageBodyHTML, sipsinBodyHTML: sipsinBodyHTML, relationBodyHTML: relationBodyHTML,
       explainCardHTML: explainCardHTML,
+      sinsalFreq: SINSAL_FREQ, sinsalFreqBadgeHTML: sinsalFreqBadgeHTML,
       tables: { sinsal: SINSAL_DESC, stage: STAGE_DESC, sipsin: SIPSIN_DESC, ganHap: GAN_HAP_DESC, ganChung: GAN_CHUNG_DESC, yukhap: YUKHAP_DESC, samhap: SAMHAP_DESC, banhap: BANHAP_DESC, banghap: BANGHAP_DESC, chung: CHUNG_DESC, hyeong: HYEONG_DESC, pa: PA_DESC, hae: HAE_DESC }
     }
   };
@@ -8084,6 +8199,7 @@ var DWMyeongri = (function () {
         '<span class="exd-bar-g">' + (gs.length ? esc(gs.join("·")) : "없음") + '</span></div>';
     });
     h += '</div>';
+    h += '<p class="exd-note exd-cal-note">📅 달력 구조 안내 — 12지지 중 土가 4개(辰戌丑未)라 달력상 평균 土 비율이 약 25~27%(월지 33%)로 높고, 水 결핍(31~34%)은 누구에게나 가장 흔하게 나타납니다. 결핍은 큰 흉이 아니라 달력 기저율과 비교해 가볍게 읽으세요.</p>';
 
     /* 3~5가지 핵심 포인트 */
     var pts = [];
@@ -8307,7 +8423,7 @@ var DWMyeongri = (function () {
     var shadow = (base && base.w ? base.w : "");
     var tip = (base && base.t ? base.t : "") + " 이 사주에서는 " + (positions.length ? positions.map(function (p) { return POS_DOMAIN[p]; }).join(" / ") : "원국의 전반") + " 영역에서 이 별을 의식적으로 다루면 좋습니다.";
     var h = '<div class="exd-item exd-sal">' +
-      '<div class="exd-item-hd"><b>' + esc(name) + '</b>' +
+      '<div class="exd-item-hd"><b>' + esc(name) + '</b>' + salFreqBadgeHTML(name) +
       '<span class="exd-where">' + esc(where.join(" · ") || "원국") + '</span>' +
       '<span class="exd-cat">' + esc(cat) + '</span></div>' +
       '<p class="exd-lead">' + esc(lead) + '</p>' +
@@ -8319,6 +8435,18 @@ var DWMyeongri = (function () {
       (tip ? '<div><dt>상담</dt><dd>' + esc(tip) + '</dd></div>' : '') +
       '</dl>' + baseDetailsHTML(base, "📖 " + name + " 기본 뜻·강점·유의·활용 보기") + '</div>';
     return h;
+  }
+
+  function salFreqMap() {
+    try { if (ROOT.DWApp && ROOT.DWApp.explain && ROOT.DWApp.explain.sinsalFreq) return ROOT.DWApp.explain.sinsalFreq; } catch (e) {}
+    return null;
+  }
+  function salFreqBadgeHTML(name) {
+    var m = salFreqMap(); if (!m) return "";
+    var p = m[name]; if (p == null) return "";
+    var tier = p >= 40 ? "common" : (p >= 20 ? "mid" : "rare");
+    var lbl = tier === "common" ? "흔함" : (tier === "mid" ? "보통" : "희소");
+    return '<span class="exd-freq exd-freq-' + tier + '" title="121,038명식 실측 출현율 ' + p + '%">' + lbl + ' · ' + Math.round(p) + '%</span>';
   }
 
   function gongmangBlockHTML(c) {
@@ -8366,6 +8494,8 @@ var DWMyeongri = (function () {
     else h += '<p class="exd-note">두드러진 신살 조합은 적고, 아래에서 하나씩 단독 작용을 깊이 읽으면 좋습니다.</p>';
     h += gongmangBlockHTML(c);
     h += '</div>';
+
+    h += '<p class="exd-note exd-freq-note">전체 121,038명식 실측 빈도 기준 — 흔한 신살은 기본 기질로, 희소한 신살은 두드러진 특징으로 읽으세요. <span class="exd-freq-lg exd-freq-lg-common">흔함 · 40%↑</span> <span class="exd-freq-lg exd-freq-lg-mid">보통 · 20~40%</span> <span class="exd-freq-lg exd-freq-lg-rare">희소 · 20% 미만</span></p>';
 
     h += '<div class="exd-sec-h">🔮 신살별 초심층 상담 <small>— ' + items.length + '종</small></div>';
     h += '<p class="exd-note">내 명식에 실제로 들어 있는 신살마다 궁성(어느 기둥·어느 자리)과 이 사주의 십성·형충·공망·12운성과 어떻게 맞물리는지를 하나씩 풀어 드립니다.</p>';
@@ -11055,6 +11185,222 @@ var DWMyeongri = (function () {
   }
 
   /* ============================================================
+     ⑤-2 💞 속궁합 보기 — 두 사람의 끌림·온도·템포·여운 (기본 접힘 <details>)
+     · 일간/일지 합·충·형·해, 도화·홍염·역마·화개 교차, 火·水 한난조습 온도,
+       식상·재성·관성 교차(다가가는 스타일·주도권·표현)를 실제 명식에서 읽는다.
+     · 품격 있는 어른의 상담 화법 — 노골적 표현 0, 외부 출처명 0, 모든 텍스트 esc().
+     ============================================================ */
+  var IN_TRIAD_TEMP = [-80, -60, -20, 0, 15, 40, 70, 55, 25, 0, -15, -55];
+  var IN_YEOKMA_T = [2, 11, 8, 5, 2, 11, 8, 5, 2, 11, 8, 5];
+  var IN_HWAGAE_T = [4, 1, 10, 7, 4, 1, 10, 7, 4, 1, 10, 7];
+  var IN_TEMP_META = [
+    { min: 55, key: "hot", label: "뜨거운 태양형", short: "뜨거운", temp: "뜨거운 체온", body: "火 기운이 활활 타올라 마음이 식기 전에 몸이 먼저 움직이는 뜨거운 체질" },
+    { min: 20, key: "warm", label: "따뜻한 온기형", short: "따뜻한", temp: "따뜻한 체온", body: "햇살처럼 은근히 데워 주고 표현도 부드럽게 따라오는 따뜻한 체질" },
+    { min: -20, key: "mild", label: "고른 상온형", short: "고른", temp: "고른 체온", body: "더울 때와 서늘할 때를 스스로 조절하는, 온도가 고른 체질" },
+    { min: -55, key: "cool", label: "서늘한 달빛형", short: "서늘한", temp: "서늘한 체온", body: "달빛처럼 차분하게 식어 가고 마음이 정리된 뒤에야 온기가 드러나는 서늘한 체질" },
+    { min: -101, key: "cold", label: "차가운 서리형", short: "차가운", temp: "차가운 체온", body: "쉽게 뜨거워지지 않지만 한번 마음이 열리면 서리처럼 오래 남는 차가운 체질" }
+  ];
+  var IN_PACE = [
+    { name: "계획 출발형", rate: 74, desc: "마음먹으면 계획부터 그리고 빠르게 출발하는" },
+    { name: "번개 직진형", rate: 90, desc: "느낌이 오면 그 자리에서 바로 달려가는" },
+    { name: "천천히 데우는 형", rate: 38, desc: "확인하고 다지고 나서야 움직이는" },
+    { name: "칼같은 결단형", rate: 64, desc: "결정하면 직진, 마음이 식으면 칼같이 멈추는" },
+    { name: "정리 후 출발형", rate: 50, desc: "마음을 정리한 뒤에야 성큼 다가가는" }
+  ];
+  var IN_APPROACH = {
+    식상: { name: "표현형", love: "솔직한 표현과 즉각적인 반응", tip: "느낌을 바로 말로 해 주고, 말에는 꼭 반응 한마디를 붙여 주세요" },
+    재성: { name: "챙김형", love: "말보다 실제로 챙겨 주는 행동", tip: "“고마워, 덕분에 편했어”처럼 챙김을 알아주는 한마디를 꼭 건네 주세요" },
+    관성: { name: "예의형", love: "약속을 지키는 성실함과 예의", tip: "약속 시간과 말의 예의를 지켜 주고, 고맙다는 말은 한 박자 늦더라도 꼭 말해 주세요" },
+    비겁: { name: "동지형", love: "내 편이 되어 주는 든든함", tip: "먼저 편을 들어주고, 함께할 다음 약속을 구체적으로 잡아 주세요" },
+    인성: { name: "포근형", love: "조용히 들어주고 오래 기억해 주는 마음", tip: "말을 끊지 말고 끝까지 들어준 뒤, 기억하고 있었다는 걸 한마디로 보여 주세요" }
+  };
+  var IN_OPENERS = [
+    "“오늘 하루 어땠어?” 하고 먼저 물어보는 것",
+    "“너랑 있으면 마음이 놓여”라고 짧게 고백하는 것",
+    "“지금 기분이 어때?” 하고 눈을 보고 묻는 것",
+    "“오늘 같이 있고 싶었어”라고 솔직하게 말하는 것"
+  ];
+
+  function inTempOf(S) {
+    var mz = S.month ? S.month.z : S.dayZhiIdx;
+    var score = IN_TRIAD_TEMP[mz] + ((S.count8[1] || 0) - (S.count8[4] || 0)) * 5;
+    score = Math.max(-100, Math.min(100, score));
+    var meta = IN_TEMP_META[IN_TEMP_META.length - 1];
+    for (var i = 0; i < IN_TEMP_META.length; i++) { if (score >= IN_TEMP_META[i].min) { meta = IN_TEMP_META[i]; break; } }
+    return { score: score, meta: meta };
+  }
+  function inHasStar(S, map) {
+    var bases = [];
+    if (S.year) bases.push(S.year.z);
+    bases.push(S.dayZhiIdx);
+    for (var i = 0; i < bases.length; i++) { if (S.branches.indexOf(map[bases[i]]) >= 0) return true; }
+    return false;
+  }
+  function inPaceOf(S) {
+    var p = IN_PACE[S.dayElem] || IN_PACE[2];
+    var rate = p.rate + (((S.grp["식상"] || {}).pct || 0) - ((S.grp["관성"] || {}).pct || 0)) * 0.45;
+    return { name: p.name, desc: p.desc, rate: clamp(Math.round(rate), 15, 95) };
+  }
+
+  function intimacyModel(X) {
+    var A = X.A, B = X.B, z = X.zTypes, seed = pairSeed(X);
+    var tA = inTempOf(A), tB = inTempOf(B);
+    var pA = inPaceOf(A), pB = inPaceOf(B);
+    var hA = inHasStar(A, IN_HWAGAE_T), hB = inHasStar(B, IN_HWAGAE_T);
+    var yA = inHasStar(A, IN_YEOKMA_T), yB = inHasStar(B, IN_YEOKMA_T);
+    var dohwaAny = !!(X.cross.dohwaAinB || X.cross.dohwaBinA);
+    var hongAny = !!(X.cross.hongAinB || X.cross.hongBinA);
+
+    var pull = X.indices.pull + (dohwaAny ? 4 : 0) + (hongAny ? 4 : 0) + (dohwaAny && hongAny ? 3 : 0) + (z.chung ? 4 : 0) + (z.hyeong ? 2 : 0) + ((yA || yB) ? 2 : 0);
+    pull = clamp(Math.round(pull), 30, 98);
+
+    var tdiff = Math.abs(tA.score - tB.score);
+    var opposite = tA.score * tB.score < 0;
+    var tempFit = opposite ? 88 - Math.round(tdiff * 0.10) : 86 - Math.round(tdiff * 0.45);
+    if (tA.score >= 55 && tB.score >= 55) tempFit -= 12;
+    if (tA.score <= -55 && tB.score <= -55) tempFit -= 10;
+    tempFit = clamp(tempFit, 28, 96);
+
+    var pdiff = Math.abs(pA.rate - pB.rate);
+    var tempoFit = 92 - Math.round(pdiff * 0.85) + ((z.yukhap || z.samhap) ? 4 : 0) - ((z.chung || z.hyeong) ? 6 : 0) - ((z.hae || z.pa || z.wonjin) ? 3 : 0);
+    tempoFit = clamp(tempoFit, 28, 96);
+
+    var waterPct = (A.pct[4] || 0) + (B.pct[4] || 0);
+    var inPct = ((A.grp["인성"] || {}).pct || 0) + ((B.grp["인성"] || {}).pct || 0);
+    var after = 40 + (hA ? 11 : 0) + (hB ? 11 : 0) + (dohwaAny ? 6 : 0) + (hongAny ? 6 : 0) + Math.round(waterPct * 0.30) + Math.round(inPct * 0.25) + ((z.yukhap || z.samhap) ? 6 : 0) - (z.chung ? 4 : 0);
+    after = clamp(Math.round(after), 25, 96);
+
+    return { A: tA, B: tB, pA: pA, pB: pB, hA: hA, hB: hB, yA: yA, yB: yB, dohwaAny: dohwaAny, hongAny: hongAny, seed: seed, pull: pull, tempFit: tempFit, tempoFit: tempoFit, after: after, tdiff: tdiff, pdiff: pdiff };
+  }
+
+  function inGanLine(X, aN, bN) {
+    var t = X.ganType;
+    if (t === "hap") return josa(aN, "과", "와") + " " + josa(bN, "은", "는") + " 말을 섞기 전에 눈빛부터 ‘어?’ 하고 전류가 톡 오가는 사이예요";
+    if (t === "chung") return josa(aN, "과", "와") + " " + josa(bN, "은", "는") + " 부딪힐수록 이상하게 더 눈이 가는, 아슬아슬한 자극이 살아 있는 사이예요";
+    if (t === "saeng-out") return josa(aN, "은", "는") + " " + josa(bN, "을", "를") + " 보면 왠지 챙겨 주고 싶어지는, 다정한 온기가 흐르는 사이예요";
+    if (t === "saeng-in") return josa(bN, "의", "의") + " 기운이 " + josa(aN, "에게", "에게") + " 스며들어 “곁에 있으면 편하다”는 감각이 먼저 드는 사이예요";
+    if (t === "geuk-out") return josa(aN, "이", "가") + " 먼저 끌어당기고 " + josa(bN, "은", "는") + " 은근히 그 리드가 좋아지는 사이예요";
+    if (t === "geuk-in") return bN + " 쪽에서 오는 묘한 긴장감이 설렘으로 바뀌는 사이예요";
+    return "같은 " + ELEM[X.A.dayElem] + " 기운끼리라 거울을 보듯 편안한데, 그만큼 설렘은 둘이 직접 만들어 가야 하는 사이예요";
+  }
+  function inZhiLine(X) {
+    var z = X.zTypes, A = X.A, B = X.B, pair = A.dayZhi + B.dayZhi;
+    if (z.yukhap) return "일지 " + pair + " 육합 — 가까워질수록 생활의 온도까지 스르륵 맞아드는 결";
+    if (z.samhap) return "일지 " + pair + " 반합 — 같은 곳을 바라보면 기세가 한곳으로 모이는 결";
+    if (z.chung) return "일지 " + pair + " 충 — 가까울수록 온도가 확 올랐다가 툭 식는 롤러코스터 결";
+    if (z.hyeong) return "일지 " + pair + " 형 — 서로를 닮게 다듬고 싶어지는, 조금 예민한 결";
+    if (z.wonjin) return "일지 " + pair + " 원진 — 가까울수록 이유 없이 서운해지는 미묘한 결";
+    if (z.hae || z.pa) return "일지 " + pair + " " + (z.hae ? "해" : "파") + " — 말의 결이 살짝 어긋날 때마다 온도가 출렁이는 결";
+    if (z.same) return "일지 " + pair + " 같은 글자 — 거울을 보듯 닮아 편안한 만큼 설렘이 잦아들기 쉬운 결";
+    return "일지 " + pair + " — 부딪힘 없이 담백하게 오래 곁을 지키는 결";
+  }
+  function inTempBrief(X, M) {
+    var ta = M.A.meta, tb = M.B.meta, aN = X.aName, bN = X.bName;
+    if (ta.key === "hot" && (tb.key === "cool" || tb.key === "cold")) return "뜨거운 쪽은 " + aN + ", 서늘한 쪽은 " + bN + " — 서로의 계절을 채워 주는 온도예요.";
+    if (tb.key === "hot" && (ta.key === "cool" || ta.key === "cold")) return "뜨거운 쪽은 " + bN + ", 서늘한 쪽은 " + aN + " — 서로의 계절을 채워 주는 온도예요.";
+    if (ta.key === "hot" && tb.key === "hot") return "둘 다 뜨거운 불기운이라 시작은 화끈하지만, 식을 때의 낙차를 조심해야 해요.";
+    if ((ta.key === "cold" || ta.key === "cool") && (tb.key === "cold" || tb.key === "cool")) return "둘 다 서늘한 쪽이라 천천히 데워지는 만큼, 먼저 손을 내미는 쪽이 필요해요.";
+    if (ta.key === "hot" || tb.key === "hot") return "한쪽의 뜨거운 온기가 다른 쪽의 잔잔한 결을 데워 주는 온도예요.";
+    return "온도 차이가 크지 않아 함께 있으면 체감이 편안한 조합이에요.";
+  }
+  function inCharmLine(X, M) {
+    var out = [];
+    if (M.dohwaAny) out.push("도화가 서로의 사주에 걸려 눈을 떼기 어려운 무드");
+    if (M.hongAny) out.push("홍염이 서로를 비춰 말투와 눈빛에 은근한 설렘이 묻어나요");
+    if (M.yA || M.yB) out.push("역마가 살아 있어 새로운 곳으로의 즉흥 데이트가 관계에 산소를 불어넣어요");
+    if (M.hA || M.hB) out.push("화개가 있어 둘만의 조용한 취향 이야기에 깊이 빠지는 밤이 잘 어울려요");
+    if (!out.length) return "도화·홍염 같은 화려한 살보다는 편안함과 신뢰로 천천히 무드를 쌓는 쪽이에요.";
+    return out.slice(0, 2).join(", ") + ".";
+  }
+  function intimacySummary(X, M) {
+    var aN = X.aName, bN = X.bName;
+    return "한 줄로 말하면 — " + inGanLine(X, aN, bN) + ". " + inZhiLine(X) + ". " + inTempBrief(X, M) + " " + inCharmLine(X, M);
+  }
+
+  function intimacyCare(X, M) {
+    var z = X.zTypes, A = X.A, B = X.B, aN = X.aName, bN = X.bName;
+    var ta = M.A.score, tb = M.B.score, base;
+    if (z.chung) base = "일지가 충(" + A.dayZhi + B.dayZhi + ")이라 가까울수록 생활 리듬이 정면으로 부딪히기 쉬워요. 화가 난 그날 밤에 결론을 내리면 온도가 확 식어 버리니, “하루만 재우고 이야기하자”를 둘만의 약속으로 정해 두세요. 먼저 손을 내미는 쪽은 지는 게 아니라 관계를 데우는 쪽이에요.";
+    else if (z.hyeong) base = "일지가 형(" + A.dayZhi + B.dayZhi + ")이라 서로를 더 나은 쪽으로 다듬고 싶은 마음이 앞서요. 그 마음이 “이렇게 해야 돼”라는 지적으로 들리면 상대는 마음을 닫아요. 고치고 싶은 건 한 가지만 꺼내고, “이건 정말 좋았어”라는 말 한마디를 먼저 얹어 주세요.";
+    else if (z.wonjin || z.hae || z.pa) base = "일지의 " + (z.wonjin ? "원진" : (z.hae ? "해" : "파")) + " 결은 작은 서운함이 조용히 쌓이게 해요. 큰 잘못이 없어도 이유 없이 서슬 퍼지는 밤이 오면, 짐작으로 결론 내리지 말고 “나 지금 이게 서운했어”라고 그날 세 줄 안에 말해 주세요. 서운함은 말하면 반으로 줄고, 삼키면 두 배로 불어나요.";
+    else if (ta >= 55 && tb >= 55) base = "둘 다 뜨거운 불기운이라 시작은 화끈한데, 한번 어긋나면 둘 다 식을 줄 몰라요. “잠깐 물 한 잔 마시고 다시 말하기” 같은 냉각 신호를 미리 정해 두면 뜨거운 마음도 다치지 않아요.";
+    else if (ta <= -55 && tb <= -55) base = "둘 다 서늘한 쪽이라 서로 기다리기만 하다 시간이 훅 지나가요. 먼저 다가서는 걸 번갈아 맡아 보세요 — 이번 주는 " + aN + ", 다음 주는 " + bN + "가 먼저 안부를 건네는 식이면 온도가 유지돼요.";
+    else if (Math.abs(ta - tb) >= 60) base = "온도 차이가 큰 편이라 뜨거운 쪽은 “왜 이렇게 차가워?” 하고 서둘러 몰아붙이기 쉽고, 서늘한 쪽은 그 말에 더 얼어붙어요. 뜨거운 쪽은 하루를 기다려 주고, 서늘한 쪽은 마음이 정리되면 먼저 한마디를 건네는 것이 둘의 보약이에요.";
+    else if (Math.abs(M.pA.rate - M.pB.rate) >= 30) base = "다가오는 속도가 달라서 빠른 쪽은 “왜 반응이 없지?” 하고 초조해지고 느린 쪽은 “너무 급해” 하고 숨이 차요. 빠른 쪽은 반 박자 기다리고, 느린 쪽은 생각 중이라는 신호 한마디만 먼저 주면 오해가 확 줄어요.";
+    else base = "어긋나는 지점은 적은 대신 익숙함에 기대는 순간 설렘이 잦아들 수 있어요. 고마움을 말로, 낯선 데이트를 한 달에 한 번 — 작은 새로움을 일부러 만들어 주세요.";
+    var gA = A.grp, gB = B.grp;
+    var gw = null;
+    if ((gA["관성"].pct >= 28 && gB["식상"].pct >= 24)) gw = { d: aN, s: bN };
+    else if ((gB["관성"].pct >= 28 && gA["식상"].pct >= 24)) gw = { d: bN, s: aN };
+    if (gw) base += " 게다가 " + josa(gw.d, "은", "는") + " 약속과 선을 정리하고 싶어 하는 편, " + josa(gw.s, "은", "는") + " 분위기와 표현으로 판을 띄우는 편이라 주도권이 한쪽으로 쏠리기 쉬워요. 결정은 번갈아, 표현은 자주 주고받으면 훨씬 고르게 맞아요.";
+    return base;
+  }
+
+  function intimacyTips(X, M) {
+    var A = X.A, B = X.B, aN = X.aName, bN = X.bName, ta = M.A, tb = M.B;
+    var hotA = ta.meta.key === "hot", hotB = tb.meta.key === "hot";
+    var coolA = (ta.meta.key === "cool" || ta.meta.key === "cold"), coolB = (tb.meta.key === "cool" || tb.meta.key === "cold");
+    var mood;
+    if (hotA && coolB) mood = "뜨거운 " + aN + "가 먼저 손끝을 건네고, 서늘한 " + bN + "는 잔잔한 한마디로 온도를 맞춰 주세요. " + aN + "가 지친 날에는 " + bN + "의 조용한 어깨 기대기 한 번이 복용약처럼 들어요.";
+    else if (hotB && coolA) mood = "뜨거운 " + bN + "가 먼저 손끝을 건네고, 서늘한 " + aN + "는 잔잔한 한마디로 온도를 맞춰 주세요. " + bN + "가 지친 날에는 " + aN + "의 조용한 어깨 기대기 한 번이 복용약처럼 들어요.";
+    else if (hotA && hotB) mood = "둘 다 불이 붙는 날은 조명을 낮추고 목소리를 반 키 낮춰 보세요. “우리는 같은 편”이라는 말 한마디면 뜨거운 기세가 서로를 태우지 않고 불씨가 돼요.";
+    else if (coolA && coolB) mood = "금요일 저녁 9시처럼 미리 정한 시간에 번갈아 먼저 연락하기 — 서로 기다리지 않도록 약속을 달력에 적어 두면 서늘한 사이에도 온기가 돌아요.";
+    else mood = "평소와 다른 동선으로 저녁 산책을 해 보세요 — 같은 길도 낯선 시간에 걸으면 대화가 절로 살아나요.";
+    if (M.dohwaAny || M.hongAny) mood += " 좋아하는 향 하나를 곁에 두거나 노래 한 곡을 함께 골라 보면 분위기가 한 단계 깊어져요.";
+    else if (M.hA || M.hB) mood += " 둘만의 조용한 취향(음악·그림·산책)을 나누는 밤이 여운을 길게 남겨요.";
+    else if (M.yA || M.yB) mood += " 가까운 바다나 산책길처럼 낯선 풍경으로 즉흥 미니 데이트를 다녀오면 설렘이 리셋돼요.";
+    var cm = combinedMissing(X);
+    if (cm && ELEM_ACT[cm.e]) mood += " " + ELEM_ACT[cm.e] + " 같은 활동도 두 사람 무드에 보약이에요.";
+
+    var apA = IN_APPROACH[A.mainGrp] || IN_APPROACH.인성;
+    var apB = IN_APPROACH[B.mainGrp] || IN_APPROACH.인성;
+    var open0 = IN_OPENERS[hashPick(M.seed, 7, IN_OPENERS.length)];
+    var talk = apA.name + "인 " + aN + "에게는 " + apA.tip + ". " + apB.name + "인 " + bN + "에게는 " + apB.tip + ". 말문은 " + open0 + "이면 부드럽게 열려요.";
+    return [
+      { t: "🌙 무드 한 스푼", p: mood },
+      { t: "💬 대화 한 스푼", p: talk }
+    ];
+  }
+
+  function inMeterHTML(label, val, word) {
+    return '<div class="cpd-in-meter"><div class="cpd-in-m-hd"><span>' + E(label) + '</span><b>' + val + '°</b></div>' +
+      '<div class="cpd-in-tr"><span style="width:' + val + '%"></span></div><p class="cpd-in-word">' + E(word) + '</p></div>';
+  }
+
+  function intimacyHTML(c, X) {
+    var M = intimacyModel(X);
+    var aN = X.aName, bN = X.bName;
+    var lead = intimacySummary(X, M);
+    var care = intimacyCare(X, M);
+    var tips = intimacyTips(X, M);
+    var pullWord = M.pull >= 80 ? "눈만 마주쳐도 전류가 톡 — 첫 끌림이 센 편" : M.pull >= 66 ? "천천히 데워지지만 한번 붙으면 확 오르는 끌림" : M.pull >= 52 ? "잔잔하게 스며드는 끌림" : "무뚝뚝해 보여도 알게 모르게 남는 끌림";
+    var ta = M.A.meta, tb = M.B.meta;
+    var tempWord = (ta.key === "hot" && (tb.key === "cool" || tb.key === "cold")) || (tb.key === "hot" && (ta.key === "cool" || ta.key === "cold")) ? "뜨거움 × 서늘함 — 서로의 계절을 채우는 온도" :
+      (ta.key === "hot" && tb.key === "hot") ? "뜨거움 × 뜨거움 — 화끈하지만 한 박자 식히는 여유가 필요" :
+        (ta.key === "hot" || tb.key === "hot") ? "뜨거움 × 잔잔함 — 온기가 서로를 데워 주는 조합" :
+          ((ta.key === "cool" || ta.key === "cold") && (tb.key === "cool" || tb.key === "cold")) ? "서늘함 × 서늘함 — 먼저 손 내미는 쪽이 필요한 온도" :
+            "고른 온도 × 고른 온도 — 함께 있으면 체감이 편안";
+    var tempoWord = M.pA.name + " × " + M.pB.name + (M.pdiff <= 15 ? " — 발맞추기 수월한 템포" : M.pdiff <= 35 ? " — 반 박자 조율하면 리듬이 맞아요" : " — 빠른 쪽이 반 박자만 기다려 주세요");
+    var afterWord = M.after >= 72 ? "식고 나서도 오래 남는 잔향 — 여운이 긴 관계" : M.after >= 56 ? "은은하게 남는 여운" : M.after >= 42 ? "짧고 선명하게 남는 여운" : "금방 식지만 다음 날 다시 차분히 돌아오는 여운";
+
+    var body = '<p class="cpd-in-lead">' + E(lead) + '</p>';
+    body += '<div class="cpd-in-axis">' +
+      inMeterHTML("💘 끌림", M.pull, pullWord) +
+      inMeterHTML("🌡️ 온도", M.tempFit, tempWord) +
+      inMeterHTML("⏱️ 템포", M.tempoFit, tempoWord) +
+      inMeterHTML("🌙 여운", M.after, afterWord) + '</div>';
+    body += '<div class="cpd-in-soft"><b>🩹 조심히 만져 줄 한 곳</b><p>' + E(care) + '</p></div>';
+    body += '<div class="cpd-in-tips"><div class="cpd-sub-h">✨ 서로 설레게 하는 무드·대화 팁</div>';
+    for (var i = 0; i < tips.length; i++) body += '<div class="cpd-in-tip"><b>' + E(tips[i].t) + '</b><p>' + E(tips[i].p) + '</p></div>';
+    body += '</div>';
+    body += '<p class="cpd-in-foot">※ 속궁합은 두 사람의 기질·온도·표현 방식이 맞물리는 결을 어른의 화법으로 풀어 본 참고 상담이에요. 두 사람의 온도는 ' + E(ta.label) + '(' + E(aN) + ') · ' + E(tb.label) + '(' + E(bN) + ')로 읽었어요. 관계의 답을 정하는 점괘가 아니랍니다.</p>';
+
+    return '<div class="card cp-panel cpd-intimacy"><details class="cpd-intimacy-fold">' +
+      '<summary><span class="cpd-in-ic" aria-hidden="true">💞</span><span class="cpd-in-tt"><b>💞 속궁합 보기 · 두 사람의 끌림·온도·템포</b><small>눌러서 펼치면 끌림 · 온도 · 템포 · 여운 4축과 무드·대화 팁이 열려요</small></span><span class="cpd-in-k">끌림 ' + M.pull + '°</span></summary>' +
+      '<div class="cpd-in-body">' + body + '</div></details></div>';
+  }
+
+  /* ============================================================
      공개 API
      ============================================================ */
   var lastError = null;
@@ -11064,7 +11410,7 @@ var DWMyeongri = (function () {
       if (!c || c.ok === false || !c.a || !c.b) return "";
       var X = analyze(c);
       var h = '<div class="cpd tone-' + esc(X.overall.tone || "mid") + '">' +
-        heroHTML(c, X) + relsCardHTML(c, X) + flowHTML(c, X) + manHTML(c, X) +
+        heroHTML(c, X) + relsCardHTML(c, X) + intimacyHTML(c, X) + flowHTML(c, X) + manHTML(c, X) +
         '</div>';
       lastError = null;
       return h;
@@ -11134,11 +11480,11 @@ var DWMyeongri = (function () {
   function trimPunct(s) { return str(s).replace(/[.。]\s*$/, ""); }
   function elemStateWord(cnt) { return cnt <= 1 ? "부족한 편" : (cnt >= 4 ? "넘치는 편" : "균형 잡힌 편"); }
 
-  /* 10만 명식 검증 분포 스냅샷 — archive/clinical/stress_test_100k.json(유효 121,038건 · 2027-01-01 실행)을
+  /* 10만 명식 검증 분포 스냅샷 — archive/clinical/stress_test_100k.json(유효 121,038건 · 2027-01-02 신강약 균형 컷 0.415/0.545 보정 후 재실행)을
      읽기 전용으로 참고한 상수. 통계가 갱신되면 이 객체만 교체하면 상담 근거 줄도 함께 갱신된다. */
   var DIST_BENCHMARKS = {
     total: 121038,
-    strength: { "신강": 21.7, "중화": 35.9, "신약": 42.4 },
+    strength: { "신강": 33.4, "중화": 32.4, "신약": 34.3 },
     johoo: { "조열": 14.9, "온조": 20.7, "중화": 31.5, "냉습": 11.3, "한랭": 21.6 },
     relations: { ganHap: 40.9, yukhap: 35.3, samhap: 4.0, banhap: 57.2, banghap: 3.9, chung: 35.3, hyeong: 49.2, pa: 35.4, hae: 35.5 },
     sinsal: {
@@ -13450,7 +13796,7 @@ var DWMyeongri = (function () {
     }).join("");
   }
   function saveNote() {
-    return memId() ? "회원 상담 이력은 이 기기에 명식별로 저장됩니다." : "비회원은 이 화면을 닫으면 대화가 저장되지 않습니다 · 로그인하면 명식별로 보관됩니다.";
+    return memId() ? "" : "비회원은 이 화면을 닫으면 대화가 저장되지 않습니다 · 로그인하면 명식별로 보관됩니다.";
   }
   function skeletonHTML() {
     return '<div id="dwcpRoot" class="dwcp">' +
@@ -13475,7 +13821,7 @@ var DWMyeongri = (function () {
     return '<div class="dwcp-intro">' +
       '<div class="dwcp-intro-hd"><span class="dwcp-intro-ico" aria-hidden="true">👑</span><b>어서 오세요, 동월 대표 상담사입니다.</b></div>' +
       '<p>지금 연동된 명식 <b>' + esc(chartLine) + '</b>을 펼쳐 놓고, 마주 앉아 이야기하듯 바로 짚어 드리겠습니다.</p>' +
-      '<p>궁금한 주제를 아래 빠른 질문에서 고르시거나, 직접 한 줄로 적어 주세요. “올해 이직해도 될까요?”, “돈이 모이는 구조인가요?”처럼 물으시면 이 명식의 실제 글자로 답해 드립니다.</p><p>사주 10주제에 <b>꿈해몽 · 길일택일 · 성명학 · 물상 · 타로 · 궁합 · 가정사</b>까지 — 지금 앱과 웹에 모인 모든 모듈을 이 명식에 맞춰 교차해 짚어 드립니다.</p>' +
+      '<p>궁금한 주제를 아래 빠른 질문에서 고르시거나, 직접 한 줄로 적어 주세요. “올해 이직해도 될까요?”, “돈이 모이는 구조인가요?”처럼 물으시면 이 명식의 실제 글자로 답해 드립니다.</p>' +
       '<p class="dwcp-intro-note">' + esc(saveNote()) + '</p>' +
     '</div>';
   }
@@ -22731,6 +23077,25 @@ window.DW_HANJA_CURATED_N=450;
         if (!tabName) return;
         openPortalTab(tabName, card.getAttribute("data-sub") || "");
       });
+    });
+  })();
+  // ── 히어로 오행 링 아래 👑 동월 1:1 상담 CTA → 상담실 바로 열기 + 부드럽게 스크롤 ──
+  (function () {
+    var hc = document.getElementById("heroCounselCta");
+    if (!hc) return;
+    hc.addEventListener("click", function () {
+      try {
+        if (window.DWApp && window.DWApp.extra && window.DWApp.extra.goTab) window.DWApp.extra.goTab("counsel");
+        else { var cp = document.getElementById("dwCounselPortal"); if (cp) cp.click(); }
+        if (window.DWCounselPortal && window.DWCounselPortal.open) window.DWCounselPortal.open();
+        setTimeout(function () {
+          try {
+            if (window.DWCounselPortal && window.DWCounselPortal.scrollIntoView) window.DWCounselPortal.scrollIntoView();
+            else { var pc = document.getElementById("panel-counsel"); if (pc && pc.scrollIntoView) pc.scrollIntoView({ behavior: "smooth", block: "start" }); }
+          } catch (e0) {}
+        }, 60);
+        hc.setAttribute("aria-expanded", "true");
+      } catch (e) {}
     });
   })();
   var gnb = document.getElementById("gnb");
