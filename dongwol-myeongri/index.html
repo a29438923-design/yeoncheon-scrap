@@ -1880,6 +1880,9 @@ html[data-theme="light"] .site-foot p.disc{color:#4b5563}
 .metric b{display:block;font-family:var(--serif);font-size:17px;color:#f2ddab;letter-spacing:.02em;white-space:nowrap}
 .metric span{display:block;font-size:11.5px;font-weight:700;color:#c9bb96;margin-top:2px}
 .hero-art{display:grid;place-items:center;min-width:0;padding:10px 8px}
+.ring .branches{transform-origin:220px 220px;animation:ringSpin 120s linear infinite}
+@keyframes ringSpin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion: reduce){.ring .branches{animation:none}}
 .share-msg{font-size:12px;font-weight:600;color:#d6cbb0;margin-top:10px;word-break:break-all}
 
 /* SECTION */
@@ -3332,7 +3335,7 @@ var DWMyeongri = (function () {
   var DW = window.DWMyeongri || (typeof DWMyeongri !== "undefined" ? DWMyeongri : null);
   var T = DW.tables;
   var WEB_URL = "https://a29438923-design.github.io/yeoncheon-scrap/dongwol-myeongri/";
-  var K_PROFILE = "mr_profile", K_THEME = "mr_theme", K_CHART = "mr_chart_", K_NOTE = "mr_note_", K_PARTNER = "mr_partner";
+  var K_PROFILE = "mr_profile", K_THEME = "mr_theme", K_CHART = "mr_chart_", K_NOTE = "mr_note_", K_PARTNER = "mr_partner", K_COMPAT_SRC = "mr_compat_src";
   var K_MEMBERS = "mr_members", K_SESSION = "mr_session", K_PREVIEW_GRADE = "mr_preview_grade";
 
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
@@ -4191,6 +4194,7 @@ var DWMyeongri = (function () {
                 '<div class="field"><span>출생 시간</span><input id="cBTime" type="time" value="12:00"><label class="chk" id="cBWrapLeap" hidden><input type="checkbox" id="cBLeap"><span>윤달</span></label></div>' +
                 '<div class="field"><span>시간 모름</span><label class="chk"><input type="checkbox" id="cBUnknown"><span>시간 모름 (시주 제외)</span></label></div>' +
               '</div>' +
+              '<div class="cp-save-row" style="display:flex;justify-content:flex-end;margin-top:10px"><button type="button" class="btn gold sm" id="btnSavePartner">💾 상대 명식 저장</button></div>' +
             '</div>' +
           '</div>' +
           '<p class="err" id="compatErr" hidden></p>' +
@@ -4274,10 +4278,43 @@ var DWMyeongri = (function () {
     if (!k) return;
     lsSet(k, JSON.stringify(state.input));
   }
+  function loadCompatSource() {
+    var k = memberScopedKey(K_COMPAT_SRC);
+    if (!k) return "__current__";
+    return lsGet(k) || "__current__";
+  }
+  function saveCompatSource() {
+    var k = memberScopedKey(K_COMPAT_SRC);
+    if (!k) return;
+    lsSet(k, state.compatSource || "__current__");
+  }
   function savePartner() {
     var k = memberScopedKey(K_PARTNER);
     if (!k) return;
     lsSet(k, JSON.stringify(state.partner));
+  }
+  function savePartnerToCharts() {
+    if (!getMember()) { toast("먼저 로그인해 주세요"); return; }
+    if (!isPaidMember()) { toast("유료 회원 전용 기능이에요"); return; }
+    var P = readCompatB();
+    if (!P || P.y < 1900 || P.y > 2050) { toast("상대방 생년월일을 먼저 확인해 주세요"); return; }
+    var r = null;
+    try { r = DW.compute({ name: P.name, gender: P.gender, cal: P.cal, y: P.y, m: P.m, d: P.d, hh: P.hh, mm: P.mm, timeKnown: P.timeKnown, kor30: P.kor30, jasi: P.jasi, leap: !!P.leap }); } catch (e) {}
+    if (!r || !r.yearPillar) { toast("상대 명식을 계산할 수 없어요"); return; }
+    var prefix = memberChartPrefix();
+    if (!prefix) { toast("먼저 로그인해 주세요"); return; }
+    var ts = Date.now();
+    var nm = P.name || "상대방";
+    var obj = {
+      ts: ts, name: nm, role: "partner", input: clone(P),
+      summary: r.solar.y + "." + pad2(r.solar.m) + "." + pad2(r.solar.d) + (r.timeKnown ? " " + pad2(r.input.hh || 0) + ":" + pad2(r.input.mm || 0) : " 시간 모름"),
+      gz: r.yearPillar.gan + r.yearPillar.zhiChar + " " + r.monthPillar.gan + r.monthPillar.zhiChar + " " + r.dayPillar.gan + r.dayPillar.zhiChar + (r.hourPillar ? " " + r.hourPillar.gan + r.hourPillar.zhiChar : "")
+    };
+    lsSet(prefix + ts, JSON.stringify(obj));
+    savePartner();
+    renderSaved();
+    if ($("cASource")) buildCompatSource();
+    toast("'" + nm + "' 상대 명식을 저장했어요");
   }
 
   /* ---------- 토스트 ---------- */
@@ -4446,7 +4483,7 @@ var DWMyeongri = (function () {
   function refreshAuthViews() {
     state.input = loadProfile();
     state.partner = loadPartner();
-    state.compatSource = "__current__";
+    state.compatSource = loadCompatSource();
     state.compatRes = null;
     syncFormFromInput();
     if ($("cBName")) syncCompatForm(true);
@@ -4992,7 +5029,7 @@ var DWMyeongri = (function () {
       bindAuthGate(area);
       return;
     }
-    var P = readCompatB();
+    var P = skipSave ? state.partner : readCompatB();
     if (!skipSave) savePartner();
     var errEl = $("compatErr");
     if (P.y < 1900 || P.y > 2050) { errEl.hidden = false; errEl.textContent = "상대방 생년월일은 1900~2050년 범위에서 입력해 주세요."; area.innerHTML = ""; return; }
@@ -5407,7 +5444,7 @@ var DWMyeongri = (function () {
     var h = "";
     list.forEach(function (c) {
       var armed = state.deleteChartArm === c._key;
-      h += '<div class="saved-item"><div class="si-body"><div class="si-name">' + esc(c.name) + '</div><div class="si-meta">' + esc(c.summary) + '</div><div class="si-gz">' + esc(c.gz) + '</div></div>' +
+      h += '<div class="saved-item"><div class="si-body"><div class="si-name">' + esc(c.name) + (c.role === "partner" ? ' <span class="chip" style="font-size:11px;padding:1px 6px;vertical-align:middle">상대</span>' : '') + '</div><div class="si-meta">' + esc(c.summary) + '</div><div class="si-gz">' + esc(c.gz) + '</div></div>' +
         '<div class="si-act"><button type="button" class="btn gold sm" data-chart-load="' + esc(c._key) + '">불러오기</button>' +
         '<button type="button" class="btn ghost sm" data-chart-compat-a="' + esc(c._key) + '">궁합 A로</button>' +
         '<button type="button" class="btn ghost sm" data-chart-compat="' + esc(c._key) + '">상대 B로</button>' +
@@ -5420,6 +5457,7 @@ var DWMyeongri = (function () {
         try { o = JSON.parse(lsGet(key)); } catch (e) {}
         if (!o || !o.input) return;
         state.compatSource = "chart:" + key;
+        saveCompatSource();
         syncCompatForm(true); recalcCompat(true);
         switchTab("compat"); window.scrollTo({ top: 0, behavior: "smooth" });
         toast("'" + o.name + "' 명식을 궁합 본인(A)으로 넣었어요");
@@ -5905,7 +5943,8 @@ var DWMyeongri = (function () {
     if ($("noteFilter")) $("noteFilter").addEventListener("change", function () { state.noteFilter = $("noteFilter").value; renderNotes(); });
 
     // 궁합 입력
-    $("cASource").addEventListener("change", function () { state.compatSource = $("cASource").value; recalcCompat(false); });
+    $("cASource").addEventListener("change", function () { state.compatSource = $("cASource").value; saveCompatSource(); recalcCompat(false); });
+    if ($("btnSavePartner")) $("btnSavePartner").addEventListener("click", savePartnerToCharts);
     if ($("cBSource")) {
       $("cBSource").addEventListener("change", function () {
         var key = $("cBSource").value;
