@@ -1986,6 +1986,20 @@ html[data-miniapp] .dwcp-mic{display:none!important;}
   .dwcp-send{padding:0 11px; font-size:13px;}
   .dwcp-mic{width:42px; min-height:42px; font-size:17px;}
 }
+html[data-miniapp] .dwcp-composer{padding:6px 7px; border-radius:12px;}
+html[data-miniapp] .dwcp-inputrow{gap:5px;}
+html[data-miniapp] .dwcp-inputrow textarea{min-height:36px; max-height:96px; padding:7px 10px; font-size:13px; border-radius:10px;}
+html[data-miniapp] .dwcp-send{min-height:36px; padding:0 10px; font-size:12px; border-radius:10px;}
+html[data-miniapp] .dwcp-comp-foot{margin-top:3px;}
+html[data-miniapp] .dwcp-reset{min-height:26px; padding:0 8px; font-size:10.5px; border-radius:8px;}
+
+/* 동월 태극마크 연속 회전 */
+@keyframes dwTaegeukSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+.tg-spin{display:inline-flex; align-items:center; justify-content:center; line-height:1; animation:dwTaegeukSpin 10s linear infinite; will-change:transform;}
+.tg-spin-svg{transform-box:fill-box; transform-origin:center; animation:dwTaegeukSpin 12s linear infinite; will-change:transform;}
+@media (prefers-reduced-motion: reduce){
+  .tg-spin, .tg-spin-svg{animation:none;}
+}
 @media(max-width:400px){
   .dw-counsel-portal-btn{padding:9px 9px; gap:6px;}
   .dcp-crown{width:32px; height:32px; border-radius:10px; font-size:18px;}
@@ -3087,7 +3101,7 @@ html[data-theme="dark"] .dw-greet-sign{color:#fcd34d}
 <header class="site-gnb" id="gnb">
   <div class="in">
     <a class="lg" href="#top">
-      <span class="mk" aria-hidden="true">☯</span>
+      <span class="mk" aria-hidden="true"><span class="tg-spin">☯</span></span>
       <span><b>동월 명리사주풀이</b><small>DONGWOL MYEONGRIGAK</small></span>
     </a>
     <nav>
@@ -3196,7 +3210,7 @@ html[data-theme="dark"] .dw-greet-sign{color:#fcd34d}
         </g>
         <circle cx="220" cy="220" r="64" fill="none" stroke="rgba(245,158,11,.55)" stroke-width="1.6"/>
         <circle cx="220" cy="220" r="55" fill="url(#hGold)"/>
-        <text x="220" y="220" font-size="46" fill="#111827" text-anchor="middle" dominant-baseline="central">☯</text>
+        <text class="tg-spin-svg" x="220" y="220" font-size="46" fill="#111827" text-anchor="middle" dominant-baseline="central">☯</text>
       </svg>
       <button type="button" class="dw-hero-counsel-cta" id="heroCounselCta" aria-controls="panel-counsel" aria-expanded="false" title="동월 1:1 상담 — 사주·궁합·타로 통합 상담실 바로 열기">
         <span class="dhc-ic" aria-hidden="true">👑</span>
@@ -3331,7 +3345,7 @@ html[data-theme="dark"] .dw-greet-sign{color:#fcd34d}
 
 <footer class="site-foot">
   <div class="in">
-    <div class="fb"><span class="mk" aria-hidden="true">☯</span><span><b>동월 명리사주풀이</b><small>東月命理學 · DONGWOL MYEONGRIGAK</small></span></div>
+    <div class="fb"><span class="mk" aria-hidden="true"><span class="tg-spin">☯</span></span><span><b>동월 명리사주풀이</b><small>東月命理學 · DONGWOL MYEONGRIGAK</small></span></div>
     <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
       <span class="foot-vc">오늘 <b id="vcTodayFoot">—</b> · 누적 <b id="vcTotalFoot">—</b></span>
       <button class="btn golden" type="button" data-share>🔗 동월 명리사주풀이 공유하기</button>
@@ -5232,7 +5246,7 @@ var DWMyeongri = (function () {
     return '' +
       '<header class="dw-hero">' +
         '<div class="hero-top">' +
-          '<div class="brand"><div class="brand-mark" aria-hidden="true">☯</div>' +
+          '<div class="brand"><div class="brand-mark" aria-hidden="true"><span class="tg-spin">☯</span></div>' +
             '<div class="brand-txt"><div class="brand-name">동월 명리사주풀이</div><div class="brand-sub">東月命理學 · 만세력 · 궁합 · 일진 · 4대 통변</div></div></div>' +
           '<div class="hero-btns"><button class="hbtn member" id="btnMember" type="button">👤 로그인</button><button class="hbtn logout" id="btnLogoutHero" type="button" hidden>🚪 로그아웃</button><button class="hbtn" id="btnTheme" type="button" aria-label="낮/밤 테마">☾</button><button class="hbtn" id="btnShare" type="button">공유</button></div>' +
         '</div>' +
