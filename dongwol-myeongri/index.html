@@ -2622,6 +2622,76 @@ html[data-theme="light"] #planCard{
 html[data-theme="dark"] #planCard{
   border:1.5px solid rgba(251,191,36,.48) !important;
 }
+/* ============ 방문 현황 아래 앱 다운로드 바 ============ */
+.app-dl-bar{
+  margin-top:12px;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  max-width:520px;
+}
+.app-dl-row{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:8px 12px;
+}
+.app-dl-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  min-height:44px;
+  padding:0 18px;
+  border-radius:12px;
+  font-size:13.5px;
+  font-weight:900;
+  cursor:pointer;
+  border:none;
+  letter-spacing:-.01em;
+  transition:transform .12s ease,box-shadow .16s ease;
+}
+.app-dl-btn:active{transform:scale(.97)}
+html[data-theme="light"] .app-dl-btn{
+  background:linear-gradient(135deg,#059669 0%,#0f766e 100%);
+  color:#ffffff;
+  box-shadow:0 6px 18px rgba(5,150,105,.26);
+}
+html[data-theme="dark"] .app-dl-btn{
+  background:linear-gradient(135deg,#34d399 0%,#10b981 100%);
+  color:#052e16;
+  box-shadow:0 6px 20px rgba(52,211,153,.28);
+}
+.app-dl-hint{
+  font-size:11.5px;
+  font-weight:600;
+  line-height:1.45;
+}
+html[data-theme="light"] .app-dl-hint{color:#475569}
+html[data-theme="dark"] .app-dl-hint{color:#cbd5e1}
+.app-dl-guide{
+  padding:12px 14px;
+  border-radius:12px;
+  font-size:12.5px;
+  line-height:1.65;
+  display:grid;
+  gap:5px;
+}
+html[data-theme="light"] .app-dl-guide{
+  background:rgba(255,255,255,.96);
+  border:1.5px solid rgba(5,150,105,.24);
+  color:#1e293b;
+  box-shadow:0 8px 22px rgba(15,23,42,.08);
+}
+html[data-theme="dark"] .app-dl-guide{
+  background:rgba(15,23,42,.92);
+  border:1.5px solid rgba(52,211,153,.32);
+  color:#e2e8f0;
+  box-shadow:0 10px 24px rgba(0,0,0,.36);
+}
+.app-dl-guide b{font-weight:800}
+html[data-theme="light"] .app-dl-guide b{color:#047857}
+html[data-theme="dark"] .app-dl-guide b{color:#6ee7b7}
 </style>
 </head>
 <body>
@@ -2672,6 +2742,17 @@ html[data-theme="dark"] #planCard{
         <span class="vb-item">오늘 <b id="vcToday">—</b>명</span>
         <span class="vb-sep" aria-hidden="true"></span>
         <span class="vb-item">누적 <b id="vcTotal">—</b>명</span>
+      </div>
+      <div class="app-dl-bar" id="appDlBar" aria-label="앱 다운로드 안내">
+        <div class="app-dl-row">
+          <button type="button" class="app-dl-btn" id="btnAppInstall">📲 앱 다운로드</button>
+          <span class="app-dl-hint" id="appDlHint">스토어 출시 전 · 홈 화면에 추가해 앱처럼 바로 실행</span>
+        </div>
+        <div class="app-dl-guide" id="appDlGuide" hidden>
+          <div><b>삼성 브라우저</b> · 하단 <b>≡</b> 메뉴 → <b>현재 페이지 추가</b> → <b>홈 화면</b></div>
+          <div><b>크롬 (Android)</b> · 우측 상단 <b>⋮</b> → <b>홈 화면에 추가 / 앱 설치</b></div>
+          <div><b>아이폰 (Safari)</b> · 하단 공유 <b>↑</b> 버튼 → <b>홈 화면에 추가</b></div>
+        </div>
       </div>
       <div class="share-msg" id="heroShareMsg" hidden></div>
     </div>
@@ -19684,6 +19765,29 @@ window.DW_HANJA_CURATED_N=450;
       if (msg) { msg.hidden = false; msg.textContent = "공유 링크 (길게 눌러 복사해 주세요): " + url; }
     });
   });
+
+  // 앱 다운로드(홈 화면 추가 / PWA 설치 프롬프트 + 브라우저별 안내)
+  (function () {
+    var deferredPrompt = null;
+    var btn = document.getElementById("btnAppInstall");
+    var guide = document.getElementById("appDlGuide");
+    var hint = document.getElementById("appDlHint");
+    window.addEventListener("beforeinstallprompt", function (e) {
+      e.preventDefault();
+      deferredPrompt = e;
+      if (hint) hint.textContent = "지금 바로 홈 화면에 앱으로 설치할 수 있어요";
+    });
+    if (btn) {
+      btn.addEventListener("click", function () {
+        if (deferredPrompt) {
+          deferredPrompt.prompt();
+          deferredPrompt.userChoice.then(function () { deferredPrompt = null; }).catch(function () { deferredPrompt = null; });
+          return;
+        }
+        if (guide) guide.hidden = !guide.hidden;
+      });
+    }
+  })();
 
   // 실시간 방문자 카운터 (오늘/누적, 동일 브라우저·당일 중복 증가 방지)
   (function () {
