@@ -13872,7 +13872,26 @@ var DWMyeongri = (function () {
     var items = thread.querySelectorAll(".dwcp-msg");
     if (!items.length) return;
     var el = items[items.length - 1];
-    try { if (el.scrollIntoView) el.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (e) {}
+    try {
+      if (el.getBoundingClientRect && WIN.scrollTo) {
+        var offset = 12;
+        var sticky = DOC.querySelector ? DOC.querySelector(".dw-nav-sticky") : null;
+        if (sticky && sticky.getBoundingClientRect) {
+          var sr = sticky.getBoundingClientRect();
+          if (sr && sr.bottom > 0) offset = Math.round(sr.bottom + 10);
+        } else {
+          var mini = DOC.documentElement && DOC.documentElement.hasAttribute && DOC.documentElement.hasAttribute("data-miniapp");
+          offset = mini ? 58 : 86;
+        }
+        var rect = el.getBoundingClientRect();
+        var curY = WIN.pageYOffset || (DOC.documentElement && DOC.documentElement.scrollTop) || 0;
+        var y = rect.top + curY - offset;
+        if (y < 0) y = 0;
+        try { WIN.scrollTo({ top: y, behavior: "smooth" }); } catch (e0) { WIN.scrollTo(0, y); }
+        return;
+      }
+      if (el.scrollIntoView) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    } catch (e) {}
   }
   function goChart() {
     if (!DOC) return;
