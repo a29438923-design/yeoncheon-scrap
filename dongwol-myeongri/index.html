@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="ko" data-wide>
+<html lang="ko" data-wide data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=1200, minimum-scale=0.25, maximum-scale=3.0, user-scalable=yes">
-<meta name="theme-color" content="#0f1930">
+<meta name="theme-color" content="#fbfaf7">
 <title>동월 명리사주풀이 | 무료 만세력 · 사주 명식 · 궁합 · 오늘의 일진 · 4대 통변</title>
 <meta name="description" content="동월 명리사주풀이(東月命理學) 공식 홈페이지 — 정확한 절기·음력 변환 만세력으로 사주 명식표, 십신·지장간·12운성·신살, 10개 대운과 세운, 오행 분포·조후·신강약·격국, 그리고 동월 명리사주풀이 자체 4대 통변 프레임(구조·논리 / 정통·십성궁합 / 인문·실천 경영 / 실전·시주·대운) 리포트와 두 사람 궁합 분석, 오늘의 일진, 성명학(한글+한자·발음오행·자원오행·원형이정 4격·음양·불용한자·셀프 이름짓기), 60일주 물상, 테마운세(개운법·타로·길일 택일·꿈해몽)까지 무료로 확인하세요.">
 <meta property="og:type" content="website">
@@ -1492,19 +1492,85 @@ html.view-mobile .hs-grid{grid-template-columns:repeat(auto-fill,minmax(140px,1f
 @media print{.dw-pdf-bar,.dw-pdf-subbar{display:none!important}}
 @media print{.dw-ppt-btn{display:none!important}}
 
-/* ============ 공식 홈페이지 전용 (고급 동양 에디토리얼) ============ */
+/* ============ 공식 홈페이지 전용 (밝고 세련된 에디토리얼 팔레트) ============ */
 html{scroll-behavior:smooth;scroll-padding-top:84px}
 body{background:var(--bg);overflow-x:clip}
 html:not([data-miniapp]) .foot-links{display:none!important}
-.dw-app .tabbar{position:sticky;top:var(--gnb-h,64px);z-index:80;background:var(--bg)}
-.compact-parts{padding:24px 0 36px}
-.sec-fold{background:var(--surface);border:1px solid var(--line);border-radius:18px;margin-bottom:12px;box-shadow:var(--shadow-sm);overflow:hidden}
-.sec-fold>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;user-select:none}
+html[data-theme="light"]{
+  --bg:#faf9f6;
+  --bg-2:#f1f5f4;
+  --surface:#ffffff;
+  --surface-2:#f5f4ef;
+  --ink:#112038;
+  --ink-2:#334155;
+  --muted:#64748b;
+  --line:rgba(17,32,56,.11);
+  --line-2:rgba(17,32,56,.06);
+  --navy:#0f766e;
+  --navy-2:#0d9488;
+  --navy-ink:#ffffff;
+  --gold:#b47d17;
+  --gold-2:#d99b26;
+  --gold-line:rgba(217,155,38,.42);
+  --gold-soft:#fef6df;
+  --btn-bg:linear-gradient(135deg,#0f766e,#0d9488);
+  --btn-ink:#ffffff;
+  --shadow:0 18px 40px rgba(17,32,56,.08);
+  --shadow-sm:0 6px 18px rgba(17,32,56,.05);
+  --ok:#0f766e;
+  --warn:#c2410c;
+  --info:#2563eb;
+  --track:#e6ecea;
+}
+html[data-theme="light"] body{
+  background:#faf9f6;
+  background-image:
+    radial-gradient(ellipse 60% 40% at 8% 0%,rgba(45,212,191,.10),transparent 65%),
+    radial-gradient(ellipse 55% 38% at 96% 18%,rgba(251,191,36,.12),transparent 65%),
+    radial-gradient(ellipse 45% 35% at 50% 100%,rgba(251,113,133,.06),transparent 70%);
+}
+.dw-app .tabbar{position:sticky;top:var(--gnb-h,64px);z-index:80;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+html[data-theme="light"] .dw-app .tabbar{background:rgba(255,255,255,.90);border:1px solid rgba(17,32,56,.08);box-shadow:0 8px 22px rgba(17,32,56,.05)}
+html[data-theme="light"] .dw-app .tabbar button.on{background:linear-gradient(135deg,#0f766e,#14b8a6);color:#ffffff;box-shadow:0 6px 16px rgba(13,148,136,.28)}
+html[data-theme="light"] .dw-app .tabbar button:hover:not(.on){background:rgba(13,148,136,.08);color:#0f766e}
+html[data-theme="light"] .dw-app.wide .dw-hero{
+  background:
+    radial-gradient(circle at 86% -10%,rgba(251,191,36,.28),transparent 48%),
+    radial-gradient(circle at 10% 110%,rgba(45,212,191,.20),transparent 50%),
+    linear-gradient(135deg,#ffffff 0%,#f3fbf9 52%,#fff8ea 100%);
+  color:#112038;
+  border:1px solid rgba(217,155,38,.30);
+  border-bottom:2px solid rgba(217,155,38,.45);
+  box-shadow:0 12px 30px rgba(17,32,56,.06);
+}
+html[data-theme="light"] .dw-app.wide .dw-hero:before{background:radial-gradient(circle,rgba(251,191,36,.22),transparent 66%)}
+html[data-theme="light"] .dw-app.wide .dw-hero:after{background:linear-gradient(90deg,transparent,rgba(13,148,136,.45),rgba(217,155,38,.55),transparent)}
+html[data-theme="light"] .dw-app.wide .brand-mark{
+  background:linear-gradient(135deg,#ffe9a8,#e6aa2d 68%,#c58612);
+  color:#1d1404;
+  box-shadow:0 0 0 2px rgba(255,255,255,.8) inset,0 6px 16px rgba(217,155,38,.28);
+}
+html[data-theme="light"] .dw-app.wide .brand-name{color:#0f1f38}
+html[data-theme="light"] .dw-app.wide .brand-sub{color:#0f766e;font-weight:700}
+html[data-theme="light"] .dw-app.wide .hbtn{
+  background:rgba(255,255,255,.85);
+  border-color:rgba(17,32,56,.14);
+  color:#112038;
+  box-shadow:0 3px 10px rgba(17,32,56,.05);
+}
+html[data-theme="light"] .dw-app.wide .hbtn:hover{border-color:#0d9488;color:#0f766e}
+.compact-parts{padding:24px 0 42px}
+.sec-fold{background:var(--surface);border:1px solid var(--line);border-radius:20px;margin-bottom:14px;box-shadow:var(--shadow-sm);overflow:hidden}
+html[data-theme="light"] .sec-fold{border-color:rgba(17,32,56,.09)}
+html[data-theme="light"] .sec-fold[open]{border-color:rgba(13,148,136,.28);box-shadow:0 14px 32px rgba(17,32,56,.07)}
+.sec-fold>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 22px;user-select:none}
 .sec-fold>summary::-webkit-details-marker{display:none}
 .sf-title{display:flex;flex-direction:column;gap:2px;min-width:0}
-.sf-title .eb{margin:0;font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--gold);text-transform:uppercase}
-.sf-title h2{margin:0;font-family:var(--serif);font-size:18px;color:var(--ink);line-height:1.3}
-.sf-pill{flex:0 0 auto;font-size:12px;font-weight:800;padding:6px 12px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);color:var(--ink-2)}
+.sf-title .eb{margin:0;font-size:11px;font-weight:800;letter-spacing:.1em;color:var(--gold);text-transform:uppercase}
+html[data-theme="light"] .sf-title .eb{color:#0f766e}
+.sf-title h2{margin:0;font-family:var(--serif);font-size:19px;color:var(--ink);line-height:1.3}
+.sf-pill{flex:0 0 auto;font-size:12px;font-weight:800;padding:6px 13px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);color:var(--ink-2)}
+html[data-theme="light"] .sf-pill{background:#f0fdfa;border-color:rgba(13,148,136,.24);color:#0f766e}
 .sec-fold[open]>summary{border-bottom:1px solid var(--line-2)}
 .sec-fold[open]>summary .sf-pill::after{content:"접기 ▴"}
 .sec-fold:not([open])>summary .sf-pill::after{content:"펼치기 ▾"}
@@ -1533,27 +1599,91 @@ html:not([data-miniapp]) .foot-links{display:none!important}
 /* GNB */
 .site-gnb{position:fixed;top:0;left:0;right:0;height:64px;z-index:100;background:rgba(10,17,34,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(226,192,119,.30);color:#f6efd9;transition:box-shadow .25s ease}
 .site-gnb.scrolled{box-shadow:0 10px 30px rgba(0,0,0,.35)}
-html[data-theme="light"] .site-gnb{background:rgba(251,247,236,.94);border-bottom:1px solid rgba(176,138,62,.32);color:#182235}
-html[data-theme="light"] .site-gnb .lg{color:#182235}
-html[data-theme="light"] .site-gnb .lg small{color:#6f644d}
-html[data-theme="light"] .site-gnb nav{border-left-color:rgba(176,138,62,.28)}
-html[data-theme="light"] .site-gnb nav a{color:#3c4657}
-html[data-theme="light"] .site-gnb nav a:hover{background:rgba(176,138,62,.12);color:#101a30}
-html[data-theme="light"] .vm-toggle{background:rgba(16,26,48,.06);border-color:rgba(176,138,62,.35)}
-html[data-theme="light"] .vm-btn{color:#465063}
-html[data-theme="light"] .gnb-theme{background:rgba(16,26,48,.06);border-color:rgba(176,138,62,.38);color:#8a651d}
-html[data-theme="light"] .gnb-btn{background:rgba(16,26,48,.05);border-color:rgba(176,138,62,.35);color:#182235}
-html[data-theme="light"] .gnb-btn.primary{background:linear-gradient(135deg,#e2c077,#b08a3e);color:#0c1526;border-color:transparent}
-html[data-theme="light"] .hero{color:#182235;background:
-  radial-gradient(circle at 80% 12%,rgba(202,163,85,.20),transparent 42%),
-  radial-gradient(circle at 10% 94%,rgba(46,196,182,.10),transparent 46%),
-  linear-gradient(140deg,#fbf6ea 0%,#f3ebd7 52%,#e9dfc5 100%)}
-html[data-theme="light"] .hero:before{background-image:radial-gradient(rgba(16,26,48,.08) 1px,transparent 1px)}
-html[data-theme="light"] .hero .eyebrow,html[data-theme="light"] .hero .lead,html[data-theme="light"] .hero h1 small{color:#4f4634}
-html[data-theme="light"] .hero .cta-ghost,html[data-theme="light"] .hero-cta .cta-2{border-color:rgba(176,138,62,.5);color:#182235;background:rgba(255,255,255,.55)}
-html[data-theme="light"] .metric,html[data-theme="light"] .visitor-bar{background:rgba(255,255,255,.68);border-color:rgba(176,138,62,.32);color:#182235}
-html[data-theme="light"] .metric small,html[data-theme="light"] .vb-item{color:#5c5340}
-html[data-theme="light"] .metric b,html[data-theme="light"] .vb-item b{color:#8a651d}
+html[data-theme="light"] .site-gnb{background:rgba(255,255,255,.90);border-bottom:1px solid rgba(217,155,38,.26);color:#112038;box-shadow:0 4px 20px rgba(17,32,56,.04)}
+html[data-theme="light"] .site-gnb.scrolled{box-shadow:0 10px 28px rgba(17,32,56,.09)}
+html[data-theme="light"] .site-gnb .lg{color:#0f1f38}
+html[data-theme="light"] .site-gnb .lg .mk{background:linear-gradient(135deg,#ffe9a8,#e6aa2d 68%,#c58612);color:#1d1404;box-shadow:0 0 0 1px rgba(255,255,255,.75) inset,0 4px 12px rgba(217,155,38,.30)}
+html[data-theme="light"] .site-gnb .lg small{color:#0f766e;font-weight:700}
+html[data-theme="light"] .site-gnb nav{border-left-color:rgba(17,32,56,.10)}
+html[data-theme="light"] .site-gnb nav a{color:#334155}
+html[data-theme="light"] .site-gnb nav a:hover{background:rgba(13,148,136,.09);color:#0f766e}
+html[data-theme="light"] .vm-toggle{background:#f1f5f4;border-color:rgba(13,148,136,.20)}
+html[data-theme="light"] .vm-btn{color:#475569}
+html[data-theme="light"] .vm-btn.on{background:linear-gradient(135deg,#0f766e,#14b8a6);color:#ffffff;box-shadow:0 3px 8px rgba(13,148,136,.25)}
+html[data-theme="light"] .gnb-theme{background:#fff8e6;border-color:rgba(217,155,38,.38);color:#b47d17}
+html[data-theme="light"] .gnb-theme:hover{background:#ffefc2}
+html[data-theme="light"] .gnb-btn{background:#ffffff;border-color:rgba(17,32,56,.14);color:#112038;box-shadow:0 2px 8px rgba(17,32,56,.04)}
+html[data-theme="light"] .gnb-btn:hover{border-color:rgba(13,148,136,.40);color:#0f766e}
+html[data-theme="light"] .gnb-btn.primary{background:linear-gradient(135deg,#f6c859,#dc8f1e);color:#1c1303;border-color:transparent;box-shadow:0 5px 14px rgba(220,143,30,.28)}
+html[data-theme="light"] .hero{color:#112038;background:
+  radial-gradient(ellipse 68% 60% at 82% 20%,rgba(251,191,36,.24),transparent 62%),
+  radial-gradient(ellipse 56% 58% at 10% 88%,rgba(45,212,191,.20),transparent 62%),
+  radial-gradient(ellipse 40% 42% at 62% 92%,rgba(251,113,133,.13),transparent 60%),
+  linear-gradient(135deg,#fffefb 0%,#f4faf9 48%,#fcf5e8 100%)}
+html[data-theme="light"] .hero:before{background-image:radial-gradient(rgba(13,148,136,.13) 1px,transparent 1px);opacity:.45}
+html[data-theme="light"] .hero:after{height:2px;background:linear-gradient(90deg,transparent,rgba(13,148,136,.45),rgba(217,155,38,.55),transparent)}
+html[data-theme="light"] .hero .eyebrow{background:rgba(13,148,136,.10);border:1px solid rgba(13,148,136,.26);color:#0f766e;padding:6px 14px;border-radius:999px;letter-spacing:.14em}
+html[data-theme="light"] .hero h1{color:#0f1f38;text-shadow:none}
+html[data-theme="light"] .hero h1 .han{color:#c08214}
+html[data-theme="light"] .hero p.lead{color:#334155}
+html[data-theme="light"] .hero p.lead b{color:#0f766e}
+html[data-theme="light"] .hero .btn.golden{background:linear-gradient(135deg,#f6c859,#dc8f1e);color:#1c1303;box-shadow:0 10px 26px rgba(220,143,30,.28)}
+html[data-theme="light"] .hero .btn.ghost-w{background:rgba(255,255,255,.86);border:1.5px solid rgba(13,148,136,.32);color:#0f766e;box-shadow:0 6px 18px rgba(17,32,56,.06)}
+html[data-theme="light"] .hero .btn.ghost-w:hover{background:#f0fdfa;border-color:#0d9488}
+html[data-theme="light"] .metric{background:rgba(255,255,255,.84);border:1px solid rgba(217,155,38,.26);box-shadow:0 8px 22px rgba(17,32,56,.05);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+html[data-theme="light"] .metric b{color:#b47d17}
+html[data-theme="light"] .metric span{color:#475569}
+html[data-theme="light"] .visitor-bar{background:rgba(255,255,255,.86);border:1px solid rgba(13,148,136,.24);box-shadow:0 8px 22px rgba(17,32,56,.05);color:#112038}
+html[data-theme="light"] .vb-live{color:#059669}
+html[data-theme="light"] .vb-dot{background:#10b981;box-shadow:0 0 0 3px rgba(16,185,129,.22)}
+html[data-theme="light"] .vb-item{color:#475569}
+html[data-theme="light"] .vb-item b{color:#0f766e}
+html[data-theme="light"] .vb-sep{background:rgba(17,32,56,.14)}
+html[data-theme="light"] .share-msg{color:#475569}
+html[data-theme="light"] .ring{filter:drop-shadow(0 18px 36px rgba(17,32,56,.12))}
+html[data-theme="light"] .ring .branch-lbl{fill:#9f6b12}
+html[data-theme="light"] .ring .ring-dash{stroke:rgba(13,148,136,.32)}
+html[data-theme="light"] .ring .ring-outer{stroke:rgba(217,155,38,.36)}
+html[data-theme="light"] .ring .ring-mid{stroke:rgba(217,155,38,.55)}
+html[data-theme="light"] .ring .el-lines{stroke:rgba(13,148,136,.22)}
+html[data-theme="light"] .ring .el-node circle{fill:#ffffff;filter:drop-shadow(0 6px 12px rgba(17,32,56,.10))}
+html[data-theme="light"] .ring .el-node.wood circle{stroke:#0d9488}
+html[data-theme="light"] .ring .el-node.wood text{fill:#0f766e}
+html[data-theme="light"] .ring .el-node.fire circle{stroke:#e11d48}
+html[data-theme="light"] .ring .el-node.fire text{fill:#be123c}
+html[data-theme="light"] .ring .el-node.earth circle{stroke:#d97706}
+html[data-theme="light"] .ring .el-node.earth text{fill:#b45309}
+html[data-theme="light"] .ring .el-node.metal circle{stroke:#64748b}
+html[data-theme="light"] .ring .el-node.metal text{fill:#334155}
+html[data-theme="light"] .ring .el-node.water circle{stroke:#2563eb}
+html[data-theme="light"] .ring .el-node.water text{fill:#1d4ed8}
+html[data-theme="light"] .section.alt{background:linear-gradient(180deg,#f5f8f7 0%,#faf9f6 100%)}
+html[data-theme="light"] .sec-head .eb{display:inline-block;background:rgba(217,155,38,.12);border:1px solid rgba(217,155,38,.28);color:#a66f0c;padding:4px 12px;border-radius:999px;font-size:11.5px;letter-spacing:.14em}
+html[data-theme="light"] .sec-head h2{color:#0f1f38}
+html[data-theme="light"] .cta-band{
+  color:#112038;
+  background:
+    radial-gradient(circle at 14% 18%,rgba(251,191,36,.26),transparent 52%),
+    radial-gradient(circle at 86% 85%,rgba(45,212,191,.20),transparent 52%),
+    linear-gradient(135deg,#fffaf0 0%,#eefaf8 56%,#fff3f5 100%);
+  border:1px solid rgba(217,155,38,.32);
+  box-shadow:0 16px 36px rgba(17,32,56,.07);
+}
+html[data-theme="light"] .cta-band h3{color:#0f1f38}
+html[data-theme="light"] .cta-band p{color:#334155}
+html[data-theme="light"] .cta-band .btn.golden{background:linear-gradient(135deg,#f6c859,#dc8f1e);color:#1c1303;box-shadow:0 8px 20px rgba(220,143,30,.28)}
+html[data-theme="light"] .site-foot{
+  background:linear-gradient(180deg,#f3f7f6 0%,#edf2f1 100%);
+  color:#334155;
+  border-top:1px solid rgba(217,155,38,.30);
+}
+html[data-theme="light"] .site-foot .fb .mk{background:linear-gradient(135deg,#ffe9a8,#e6aa2d 68%,#c58612);color:#1d1404}
+html[data-theme="light"] .site-foot .fb b{color:#0f1f38}
+html[data-theme="light"] .site-foot .fb small{color:#0f766e;font-weight:700}
+html[data-theme="light"] .site-foot .foot-vc{color:#475569}
+html[data-theme="light"] .site-foot .foot-vc b{color:#0f766e}
+html[data-theme="light"] .site-foot .btn.golden{background:linear-gradient(135deg,#f6c859,#dc8f1e);color:#1c1303;border:0;box-shadow:0 6px 16px rgba(220,143,30,.24)}
+html[data-theme="light"] .site-foot p.disc{color:#64748b}
 .site-gnb .in{max-width:1320px;margin:0 auto;height:64px;display:flex;align-items:center;gap:16px;padding:0 24px}
 .site-gnb .lg{display:flex;align-items:center;gap:10px;text-decoration:none;color:#f6efd9;flex:0 0 auto;margin-right:2px}
 .site-gnb .lg>span{min-width:0}
@@ -1738,6 +1868,7 @@ html[data-theme="light"] .gnb-btn.logout-gnb{border-color:rgba(180,58,46,.42);ba
       <h1>동월 명리사주풀이<span class="han">東 月 命 理 學</span></h1>
       <p class="lead">정확한 절기·음력 만세력으로 사주 명식을 풀고, <b>동월 4대 통변</b>과 두 사람 궁합·오늘의 일진·대운까지 한 화면에서. 배우고 기록하고, 내 명식으로 바로 복습하는 명리 포털입니다.</p>
       <div class="btns">
+        <a class="btn golden" href="#portal">무료 만세력 바로 풀기</a>
         <a class="btn ghost-w" href="#frame">4대 통변 보기</a>
       </div>
       <div class="metrics">
@@ -1766,25 +1897,25 @@ html[data-theme="light"] .gnb-btn.logout-gnb{border-color:rgba(180,58,46,.42);ba
           </radialGradient>
         </defs>
         <circle cx="220" cy="220" r="214" fill="url(#hGlow)"/>
-        <circle cx="220" cy="220" r="208" fill="none" stroke="rgba(230,199,119,.32)" stroke-width="1.4" stroke-dasharray="3 7"/>
-        <g class="branches" font-family="Hahmlet,serif" font-size="15" fill="#dcc78f" text-anchor="middle" dominant-baseline="central">
+        <circle class="ring-dash" cx="220" cy="220" r="208" fill="none" stroke="rgba(230,199,119,.32)" stroke-width="1.4" stroke-dasharray="3 7"/>
+        <g class="branches branch-lbl" font-family="Hahmlet,serif" font-size="15" fill="#dcc78f" text-anchor="middle" dominant-baseline="central">
           <text x="220" y="42">子</text><text x="309" y="66">丑</text><text x="374" y="131">寅</text><text x="398" y="220">卯</text>
           <text x="374" y="309">辰</text><text x="309" y="374">巳</text><text x="220" y="398">午</text><text x="131" y="374">未</text>
           <text x="66" y="309">申</text><text x="42" y="220">酉</text><text x="66" y="131">戌</text><text x="131" y="66">亥</text>
         </g>
-        <circle cx="220" cy="220" r="152" fill="none" stroke="rgba(230,199,119,.28)" stroke-width="1.5"/>
-        <circle cx="220" cy="220" r="152" fill="none" stroke="rgba(240,214,150,.55)" stroke-width="2.4" stroke-dasharray="14 20"/>
-        <g stroke="rgba(255,255,255,.12)" stroke-width="1.2">
+        <circle class="ring-outer" cx="220" cy="220" r="152" fill="none" stroke="rgba(230,199,119,.28)" stroke-width="1.5"/>
+        <circle class="ring-mid" cx="220" cy="220" r="152" fill="none" stroke="rgba(240,214,150,.55)" stroke-width="2.4" stroke-dasharray="14 20"/>
+        <g class="el-lines" stroke="rgba(255,255,255,.12)" stroke-width="1.2">
           <line x1="220" y1="68" x2="309" y2="343"/><line x1="309" y1="343" x2="75" y2="173"/>
           <line x1="75" y1="173" x2="365" y2="173"/><line x1="365" y1="173" x2="131" y2="343"/>
           <line x1="131" y1="343" x2="220" y2="68"/>
         </g>
         <g font-family="Hahmlet,serif" font-size="25" font-weight="700" text-anchor="middle" dominant-baseline="central">
-          <g><circle cx="220" cy="68" r="29" fill="#0d1830" stroke="#6fe0d3" stroke-width="1.8"/><text x="220" y="68" fill="#6fe0d3">木</text></g>
-          <g><circle cx="365" cy="173" r="29" fill="#0d1830" stroke="#ff9c92" stroke-width="1.8"/><text x="365" y="173" fill="#ff9c92">火</text></g>
-          <g><circle cx="309" cy="343" r="29" fill="#0d1830" stroke="#f7c56c" stroke-width="1.8"/><text x="309" y="343" fill="#f7c56c">土</text></g>
-          <g><circle cx="131" cy="343" r="29" fill="#0d1830" stroke="#dfe6f0" stroke-width="1.8"/><text x="131" y="343" fill="#dfe6f0">金</text></g>
-          <g><circle cx="75" cy="173" r="29" fill="#0d1830" stroke="#9bb9ff" stroke-width="1.8"/><text x="75" y="173" fill="#9bb9ff">水</text></g>
+          <g class="el-node wood"><circle cx="220" cy="68" r="29" fill="#0d1830" stroke="#6fe0d3" stroke-width="2.2"/><text x="220" y="68" fill="#6fe0d3">木</text></g>
+          <g class="el-node fire"><circle cx="365" cy="173" r="29" fill="#0d1830" stroke="#ff9c92" stroke-width="2.2"/><text x="365" y="173" fill="#ff9c92">火</text></g>
+          <g class="el-node earth"><circle cx="309" cy="343" r="29" fill="#0d1830" stroke="#f7c56c" stroke-width="2.2"/><text x="309" y="343" fill="#f7c56c">土</text></g>
+          <g class="el-node metal"><circle cx="131" cy="343" r="29" fill="#0d1830" stroke="#dfe6f0" stroke-width="2.2"/><text x="131" y="343" fill="#dfe6f0">金</text></g>
+          <g class="el-node water"><circle cx="75" cy="173" r="29" fill="#0d1830" stroke="#9bb9ff" stroke-width="2.2"/><text x="75" y="173" fill="#9bb9ff">水</text></g>
         </g>
         <circle cx="220" cy="220" r="64" fill="none" stroke="rgba(230,199,119,.6)" stroke-width="1.2"/>
         <circle cx="220" cy="220" r="55" fill="url(#hGold)"/>
@@ -11936,6 +12067,9 @@ window.DW_HANJA_CURATED_N=450;
       return '<div class="wframe f-' + f.key + '"><div class="no">' + f.no + '</div><h3>' + f.title + '</h3><div class="sub">' + f.sub + '</div><ul>' + f.points.map(function (p) { return '<li>' + p + '</li>'; }).join("") + '</ul></div>';
     }).join("");
   }
+  try {
+    if (!localStorage.getItem("mr_theme")) localStorage.setItem("mr_theme", "light");
+  } catch (e) {}
   DWApp.mount("dwApp");
   var gnb = document.getElementById("gnb");
   function onScroll() { if (gnb) gnb.classList.toggle("scrolled", window.scrollY > 8); }
