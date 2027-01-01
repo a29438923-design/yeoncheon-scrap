@@ -663,11 +663,24 @@
     .vmode{height:32px;}
     .vmode button{padding:0 6px; font-size:10.5px;}
   }
-  html.gj-view-mobile body{max-width:430px; margin:0 auto; box-shadow:0 0 0 1px #E2E8F0, 0 24px 60px rgba(15,23,42,.12); background:#FFFFFF;}
-  html.gj-view-mobile .gnb{max-width:430px; left:50%; transform:translateX(-50%);}
+  html.gj-view-mobile body{max-width:430px; margin:0 auto; overflow-x:hidden!important; box-shadow:0 0 0 1px #E2E8F0, 0 24px 60px rgba(15,23,42,.12); background:#FFFFFF;}
+  html.gj-view-mobile .gnb{max-width:430px; width:100%; left:50%; transform:translateX(-50%);}
+  html.gj-view-mobile .gnb .in{padding:0 10px!important; gap:6px!important;}
+  html.gj-view-mobile .brand{gap:6px!important; min-width:0; flex:1 1 auto;}
+  html.gj-view-mobile .brand .bname, html.gj-view-mobile .brand b{font-size:12px!important; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  html.gj-view-mobile .brand small{display:none!important;}
+  html.gj-view-mobile .brand .bmk{width:28px!important; height:28px!important; font-size:11px!important; flex:0 0 28px;}
+  html.gj-view-mobile .gact{gap:4px!important; flex:0 0 auto;}
+  html.gj-view-mobile .vmode{height:28px!important;}
+  html.gj-view-mobile .vmode button{padding:0 6px!important; font-size:10px!important; gap:2px!important;}
+  html.gj-view-mobile .lang{height:28px!important;}
+  html.gj-view-mobile .lang button{padding:0 6px!important; font-size:10px!important;}
+  html.gj-view-mobile .menu-btn{display:inline-flex!important; width:30px!important; height:30px!important; padding:0!important; font-size:14px!important;}
   html.gj-view-mobile .gnav, html.gj-view-mobile .gact .gbtn{display:none!important;}
-  html.gj-view-mobile .menu-btn{display:inline-flex!important;}
-  html.gj-view-mobile .hero-in{padding:112px 20px 64px!important;}
+  html.gj-view-mobile .hero{overflow-x:hidden!important;}
+  html.gj-view-mobile .hero-in{padding:102px 18px 56px!important;}
+  html.gj-view-mobile .hero h1{font-size:34px!important; line-height:1.06!important; letter-spacing:-.02em!important; word-break:break-word!important; overflow-wrap:anywhere!important;}
+  html.gj-view-mobile .hero-copy, html.gj-view-mobile .hero p{font-size:14px!important;}
   html.gj-view-mobile .stats-grid, html.gj-view-mobile .sol-grid, html.gj-view-mobile .proc-grid, html.gj-view-mobile .res-grid, html.gj-view-mobile .net-grid, html.gj-view-mobile .part-grid, html.gj-view-mobile .vis-grid{grid-template-columns:1fr!important;}
   html.gj-view-mobile .cta-band .in, html.gj-view-mobile .foot-in{flex-direction:column!important; align-items:flex-start!important;}
 </style>
