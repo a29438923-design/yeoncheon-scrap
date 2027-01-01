@@ -622,12 +622,6 @@ html[data-theme="dark"] .grade-chip.g-premium{color:#0f1930}
 #planCard{scroll-margin-top:76px}
 #planCard .sf-title .eb{display:inline-flex;align-self:flex-start;align-items:center;padding:4px 11px;margin:0 0 5px;border-radius:999px;font-size:11.5px;font-weight:900;letter-spacing:.14em;line-height:1.15;text-transform:uppercase;background:linear-gradient(135deg,#f59e0b 0%,#ea580c 100%);color:#ffffff;box-shadow:0 3px 10px rgba(234,88,12,.30)}
 html[data-theme="dark"] #planCard .sf-title .eb{background:linear-gradient(135deg,#fbbf24 0%,#f59e0b 100%);color:#0a0f1a;box-shadow:0 0 14px rgba(251,191,36,.44)}
-.dw-back-bar{display:flex;align-items:center;gap:10px;padding:6px 12px 0;margin-bottom:4px}
-.dw-back-bar[hidden]{display:none !important}
-.dw-back-btn{display:inline-flex;align-items:center;gap:4px;min-height:36px;padding:0 13px;border-radius:999px;font-size:12.5px;font-weight:800;cursor:pointer;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);transition:transform .12s ease,background .14s ease}
-.dw-back-btn:active{transform:scale(.96)}
-html[data-theme="dark"] .dw-back-btn{background:#131c2e;border-color:rgba(148,163,184,.28);color:#f8fafc}
-.dw-back-label{font-size:12px;font-weight:600;color:var(--muted)}
 @media(max-width:360px){
   .dw-acc>summary{padding:9px 10px;gap:6px}
   .dw-acc-sum .acc-t b{font-size:14px}
@@ -4818,7 +4812,6 @@ var DWMyeongri = (function () {
         '<button type="button" data-tab="member" role="tab">회원·결제</button>' +
         '<button type="button" data-tab="policy" role="tab">운영방침</button>' +
       '</nav>' +
-      '<div class="dw-back-bar" id="dwBackBar" hidden><button type="button" class="dw-back-btn" id="btnTabBack">← 뒤로</button><span class="dw-back-label" id="dwBackLabel"></span></div>' +
       '<div class="sim-badge" role="note"><b>체험·설계 모드</b> · 실제 DB/PG 연동 전 (브라우저 내 로컬 시뮬레이션)</div>' +
 
       '<section class="panel on" id="panel-chart">' +
@@ -6533,24 +6526,7 @@ var DWMyeongri = (function () {
 
   /* ---------- 탭 ---------- */
   var PANELS = ["chart", "compat", "iljin", "daeun", "learn", "saved", "name", "mulsang", "theme", "member", "policy"];
-  var TAB_LABEL = {
-    chart: "만세력", compat: "궁합", iljin: "일진", daeun: "대운·세운",
-    learn: "아카데미", saved: "내 명식", name: "성명학", mulsang: "물상",
-    theme: "테마운세", member: "회원·결제", policy: "운영방침"
-  };
   var tabHistory = [];
-  function updateBackBar() {
-    var bar = $("dwBackBar");
-    var lbl = $("dwBackLabel");
-    if (!bar) return;
-    if (!tabHistory.length) {
-      bar.hidden = true;
-      return;
-    }
-    var prev = tabHistory[tabHistory.length - 1];
-    bar.hidden = false;
-    if (lbl) lbl.textContent = "이전: " + (TAB_LABEL[prev] || prev);
-  }
   function goBackTab() {
     if (!tabHistory.length) return false;
     var prev = tabHistory.pop();
@@ -6583,7 +6559,6 @@ var DWMyeongri = (function () {
     if (name === "iljin") renderIljin();
     if (name === "member") renderMember();
     if (window.DWExtra && (name === "name" || name === "mulsang" || name === "theme")) window.DWExtra.renderTab(name);
-    updateBackBar();
   }
   function switchLearn(name) {
     state.learnSub = name;
@@ -6615,9 +6590,6 @@ var DWMyeongri = (function () {
 
   function bindEvents() {
     Array.prototype.forEach.call($("tabbar").querySelectorAll("button"), function (b) { b.addEventListener("click", function () { switchTab(b.getAttribute("data-tab")); }); });
-    if ($("btnTabBack")) {
-      $("btnTabBack").addEventListener("click", function () { goBackTab(); });
-    }
     try {
       if (window.history && typeof window.history.replaceState === "function") {
         window.history.replaceState({ dwTab: state.tab || "chart" }, "", window.location.href);
