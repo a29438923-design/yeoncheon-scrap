@@ -5946,8 +5946,6 @@ var DWMyeongri = (function () {
       var armed = state.deleteChartArm === c._key;
       h += '<div class="saved-item"><div class="si-body"><div class="si-name">' + esc(c.name) + (c.role === "partner" ? ' <span class="chip" style="font-size:11px;padding:1px 6px;vertical-align:middle">상대</span>' : '') + '</div><div class="si-meta">' + esc(c.summary) + '</div><div class="si-gz">' + esc(c.gz) + '</div></div>' +
         '<div class="si-act"><button type="button" class="btn gold sm" data-chart-load="' + esc(c._key) + '">불러오기</button>' +
-        '<button type="button" class="btn ghost sm" data-chart-compat-a="' + esc(c._key) + '">궁합 A로</button>' +
-        '<button type="button" class="btn ghost sm" data-chart-compat="' + esc(c._key) + '">상대 B로</button>' +
         '<button type="button" class="btn sm ' + (armed ? "danger" : "ghost") + '" data-chart-del="' + esc(c._key) + '">' + (armed ? "확정" : "삭제") + '</button></div></div>';
     });
     box.innerHTML = h;
