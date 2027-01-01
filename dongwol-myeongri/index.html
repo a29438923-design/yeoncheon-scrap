@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=1200, minimum-scale=0.25, maximum-scale=3.0, user-scalable=yes">
-<meta name="color-scheme" content="light only">
+<meta name="color-scheme" content="light">
+<meta name="supported-color-schemes" content="light">
 <meta name="theme-color" content="#ffffff">
 <title>동월 명리사주풀이 | 무료 만세력 · 사주 명식 · 궁합 · 오늘의 일진 · 4대 통변</title>
 <meta name="description" content="동월 명리사주풀이(東月命理學) 공식 홈페이지 — 정확한 절기·음력 변환 만세력으로 사주 명식표, 십신·지장간·12운성·신살, 10개 대운과 세운, 오행 분포·조후·신강약·격국, 그리고 동월 명리사주풀이 자체 4대 통변 프레임(구조·논리 / 정통·십성궁합 / 인문·실천 경영 / 실전·시주·대운) 리포트와 두 사람 궁합 분석, 오늘의 일진, 성명학(한글+한자·발음오행·자원오행·원형이정 4격·음양·불용한자·셀프 이름짓기), 60일주 물상, 테마운세(개운법·타로·길일 택일·꿈해몽)까지 무료로 확인하세요.">
@@ -2166,6 +2167,7 @@ html[data-theme="light"] .gnb-btn.logout-gnb{border-color:rgba(190,18,60,.30);ba
 /* ============ EDITORIAL EMERALD (순백 · 에메랄드 민트 · 블랙 잉크) ============ */
 html[data-theme="light"]{
   color-scheme:only light;
+  forced-color-adjust:none;
   --bg:#ffffff;
   --bg-2:#f4f8f6;
   --surface:#ffffff;
@@ -8761,10 +8763,10 @@ var DWMyeongri = (function () {
     var t = X.ganType;
     if (t === "hap") {
       var k = Math.min(a.dayGanIdx, b.dayGanIdx);
-      return "두 분의 일간은 " + a.dayGan + b.dayGan + " " + HAP_NAME[k] + "으로 착 달라붙는 강한 끌림이 있어요. " + josa(STEM_IMG[a.dayGanIdx], "과", "와") + " " + STEM_IMG[b.dayGanIdx] + josa(STEM_IMG[b.dayGanIdx], "이", "가") + " 서로를 끌어당기는 그림이라, 말을 섞기 전부터 '어? 이 사람?' 싶은 전류가 통하는 사이예요.";
+      return "두 분의 일간은 " + a.dayGan + b.dayGan + " " + HAP_NAME[k] + "으로 착 달라붙는 강한 끌림이 있어요. " + josa(STEM_IMG[a.dayGanIdx], "과", "와") + " " + josa(STEM_IMG[b.dayGanIdx], "이", "가") + " 서로를 끌어당기는 그림이라, 말을 섞기 전부터 '어? 이 사람?' 싶은 전류가 통하는 사이예요.";
     }
-    if (t === "chung") return "두 분의 일간은 " + a.dayGan + b.dayGan + " 천간충 — 정면으로 부딪히는 만큼 서로를 자극하는 힘도 커요. " + josa(STEM_IMG[a.dayGanIdx], "과", "와") + " " + STEM_IMG[b.dayGanIdx] + josa(STEM_IMG[b.dayGanIdx], "이", "가") + " 맞부딪히니 싫어도 잊히지 않는, 자극적인 인연이에요.";
-    if (t === "saeng-out") return "두 분의 일간은 " + ELEM[a.dayElem] + "→" + ELEM[b.dayElem] + " 상생 — " + josa(aN, "이", "가") + " 먼저 챙기고 이끄는 그림이 자연스러워요. " + STEM_IMG[a.dayGanIdx] + josa(STEM_IMG[a.dayGanIdx], "이", "가") + " " + STEM_IMG[b.dayGanIdx] + josa(STEM_IMG[b.dayGanIdx], "을", "를") + " 살려 주는 구조예요.";
+    if (t === "chung") return "두 분의 일간은 " + a.dayGan + b.dayGan + " 천간충 — 정면으로 부딪히는 만큼 서로를 자극하는 힘도 커요. " + josa(STEM_IMG[a.dayGanIdx], "과", "와") + " " + josa(STEM_IMG[b.dayGanIdx], "이", "가") + " 맞부딪히니 싫어도 잊히지 않는, 자극적인 인연이에요.";
+    if (t === "saeng-out") return "두 분의 일간은 " + ELEM[a.dayElem] + "→" + ELEM[b.dayElem] + " 상생 — " + josa(aN, "이", "가") + " 먼저 챙기고 이끄는 그림이 자연스러워요. " + josa(STEM_IMG[a.dayGanIdx], "이", "가") + " " + josa(STEM_IMG[b.dayGanIdx], "을", "를") + " 살려 주는 구조예요.";
     if (t === "saeng-in") return "두 분의 일간은 " + ELEM[b.dayElem] + "→" + ELEM[a.dayElem] + " 상생 — " + josa(bN, "이", "가") + " " + josa(aN, "을", "를") + " 채워 주는 구조라, " + josa(aN, "은", "는") + " 곁에 있으면 에너지가 차오르는 편이에요.";
     if (t === "geuk-out") return "두 분의 일간은 " + a.dayGan + "(" + ELEM[a.dayElem] + ")이 " + b.dayGan + "(" + ELEM[b.dayElem] + ")을 다스리는 상극 — " + josa(aN, "이", "가") + " 주도하되 조절만 잘하면 판을 이끄는 좋은 구도예요.";
     if (t === "geuk-in") return "두 분의 일간은 " + b.dayGan + "(" + ELEM[b.dayElem] + ")이 " + a.dayGan + "(" + ELEM[a.dayElem] + ")을 다스리는 상극 — 긴장이 끌림으로 바뀌는 구도라, 압박을 성장으로 바꾸는 조율이 관건이에요.";
@@ -9211,7 +9213,7 @@ var DWMyeongri = (function () {
     };
     var f = flow[ga + "|" + gb];
     var s;
-    if (f) s = "「" + f + "」 — " + desc[f] + ". " + josa(X.aName, "의", "의") + " 「" + GINFO[ga].role + "」" + (hasBatchim(GINFO[ga].role) ? "과 " : "와 ") + josa(X.bName, "의", "의") + " 「" + GINFO[gb].role + josa(GINFO[gb].role, "이", "가") + " 이어져요.";
+    if (f) s = "「" + f + "」 — " + desc[f] + ". " + josa(X.aName, "의", "의") + " 「" + GINFO[ga].role + "」" + (hasBatchim(GINFO[ga].role) ? "과 " : "와 ") + josa(X.bName, "의", "의") + " " + josa("「" + GINFO[gb].role + "」", "이", "가") + " 이어져요.";
     else if (ga === gb) s = "두 사람 주력이 같은 「" + ga + "」 — 속도는 빠르지만 검증·마무리 역할이 비기 쉬워요. 그 자리는 셋째 사람이나 체크리스트로 채우세요.";
     else s = "「" + ga + " × " + gb + "」 — 서로 다른 무기를 가진 조합이라 역할을 나누면 시너지가 커요.";
     var af = X.comp.a.filled || [], bf = X.comp.b.filled || [];
