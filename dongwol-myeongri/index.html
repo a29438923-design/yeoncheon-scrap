@@ -1979,8 +1979,12 @@ html[data-miniapp] .dwcp-mic{display:none!important;}
   .dwcp-conclusion p{font-size:13.5px;}
   .dwcp-body p, .dwcp-action p{font-size:13px;}
   .dwcp-evidence{font-size:12.5px;}
-  .dwcp-composer{position:static; margin-top:2px; padding:8px; border-radius:14px;}
-  .dwcp-send{padding:0 12px; font-size:13px;}
+  .dwcp-composer{position:sticky; bottom:calc(6px + env(safe-area-inset-bottom)); z-index:25; margin-top:2px; padding:7px 8px; border-radius:14px;}
+  .dwcp-comp-foot{margin-top:4px; gap:6px;}
+  .dwcp-reset{min-height:30px; padding:0 9px; font-size:11px;}
+  .dwcp-inputrow{gap:6px;}
+  .dwcp-send{padding:0 11px; font-size:13px;}
+  .dwcp-mic{width:42px; min-height:42px; font-size:17px;}
 }
 @media(max-width:400px){
   .dw-counsel-portal-btn{padding:9px 9px; gap:6px;}
