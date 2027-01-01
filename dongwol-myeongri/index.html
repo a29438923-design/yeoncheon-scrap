@@ -12099,7 +12099,12 @@ window.DW_HANJA_CURATED_N=450;
     }).join("");
   }
   try {
-    if (!localStorage.getItem("mr_theme")) localStorage.setItem("mr_theme", "light");
+    if (!localStorage.getItem("dw_theme_v2_bright")) {
+      localStorage.setItem("mr_theme", "light");
+      localStorage.setItem("dw_theme_v2_bright", "1");
+    } else if (!localStorage.getItem("mr_theme")) {
+      localStorage.setItem("mr_theme", "light");
+    }
   } catch (e) {}
   DWApp.mount("dwApp");
   var gnb = document.getElementById("gnb");
