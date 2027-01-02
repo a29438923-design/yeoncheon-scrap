@@ -24,7 +24,7 @@
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
 <meta name="copyright" content="© (주)금오환경 · (주)주원산업. All rights reserved. 무단 복제 및 자동 수집 금지.">
 <meta name="description" content="(주)금오환경 · (주)주원산업 공식 홈페이지. 정수처리오니·하수준설토·무기성오니·광재류·분진·폐내화물·폐토사 등 취급 품목 전문 수집·운반·적법 처리. 부산·경남·울산 및 전국 원스톱 배차, 1차 사진 견적·2차 현장 실사.">
-<meta name="keywords" content="금오환경, 주원산업, 산업폐기물 처리, 폐기물 종합재활용업, 부산 폐기물, 김해 폐기물, 정수처리오니, 하수준설토, 무기성오니, 광재류, 분진, 폐내화물, 폐토사, 올바로, Allbaro">
+<meta name="keywords" content="금오환경, 주원산업, 거한환경, 산업폐기물 처리, 폐기물 종합재활용업, 부산 폐기물, 김해 폐기물, 양산 폐기물, 정수처리오니, 하수준설토, 무기성오니, 광재류, 분진, 폐내화물, 폐토사, 올바로, Allbaro">
 <link rel="canonical" href="https://a29438923-design.github.io/yeoncheon-scrap/geumo-juwon/home/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M10 8h44l-10 48H6z' fill='%23FF6A13'/%3E%3Ctext x='30' y='44' font-family='Arial,Helvetica,sans-serif' font-size='30' font-weight='900' font-style='italic' text-anchor='middle' fill='%230D1117'%3EGJ%3C/text%3E%3C/svg%3E">
 <meta property="og:type" content="website">
@@ -72,6 +72,18 @@
         "addressRegion": "경상남도",
         "addressLocality": "김해시",
         "streetAddress": "상동면 상동로 375번길 44-24"
+      }
+    },
+    {
+      "@type": "Place",
+      "name": "양산 사업장",
+      "description": "(주)거한환경 · (주)주원산업 (건설 폐기물)",
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "KR",
+        "addressRegion": "경상남도",
+        "addressLocality": "양산시",
+        "streetAddress": "장기터1길 5(주남동)"
       }
     }
   ],
@@ -358,13 +370,14 @@
   .step .en-tag { display: inline-block; margin-bottom: 4px; font-size: 10.5px; font-weight: 900; letter-spacing: 0.16em; color: var(--amber-ink); text-transform: uppercase; }
 
   /* ===== Network ===== */
-  .net-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 42px; }
+  .net-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 42px; }
   .loc { background: #FFFFFF; border: 1px solid var(--line); clip-path: var(--cut); padding: 28px 26px 24px; box-shadow: var(--shadow-sm); }
   .block.alt .loc { background: #FFFFFF; }
   .loc-tag { display: inline-flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 900; letter-spacing: 0.18em; color: var(--teal); }
   .loc-tag::before { content: ""; width: 18px; height: 3px; background: var(--teal); transform: skewX(-26deg); }
   .loc h3 { margin: 10px 0 12px; font-size: 22px; font-weight: 900; letter-spacing: -0.02em; color: var(--ink); }
   .loc-addr { font-size: 15px; color: var(--steel); line-height: 1.65; min-height: 50px; }
+  .loc-sub { margin: 8px 0 0; font-size: 13px; font-weight: 800; color: var(--teal); line-height: 1.55; letter-spacing: -0.01em; }
   .loc-maps { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
   .mapbtn {
     display: inline-flex; align-items: center; gap: 6px; min-height: 42px; padding: 0 14px; font-size: 13px; font-weight: 800;
@@ -409,6 +422,7 @@
   .foot-info b { color: var(--ink); font-weight: 800; }
   .foot-info a { color: var(--steel); }
   .foot-info a:hover { color: var(--teal); }
+  .foot-info .foot-co { white-space: nowrap; }
   .foot-links { display: grid; gap: 8px; }
   .foot-links a { display: flex; align-items: center; justify-content: space-between; padding: 12px 14px; border: 1px solid var(--line); font-size: 13.5px; font-weight: 800; color: var(--ink); background: #FFFFFF; transition: border-color 0.2s, color 0.2s; }
   .foot-links a::after { content: "›"; color: var(--teal); font-size: 18px; line-height: 1; }
@@ -625,7 +639,7 @@
   html.gj-view-pc .partner { min-height: 116px; padding: 22px 24px 20px; }
   html.gj-view-pc .vision-grid { grid-template-columns: 1.05fr 0.95fr; gap: 54px; }
   html.gj-view-pc .proc-grid { grid-template-columns: 0.92fr 1.08fr; gap: 48px; }
-  html.gj-view-pc .net-grid { grid-template-columns: 1fr 1fr; }
+  html.gj-view-pc .net-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   html.gj-view-pc .contact-bar { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   html.gj-view-pc .cust-bar { grid-template-columns: 1.05fr 0.95fr; }
   html.gj-view-pc .pt-grid { grid-template-columns: 0.9fr 1.1fr; gap: 28px; }
@@ -645,6 +659,8 @@
     html.gj-view-pc .gact .gbtn { display: none; }
     html.gj-view-pc .gnav a { padding: 10px 5px; font-size: 12px; }
     html.gj-view-pc .sol-grid, html.gj-view-pc .res-grid, html.gj-view-pc .partner-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    html.gj-view-pc .net-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    html.gj-view-pc .net-grid > .loc:last-child:nth-child(odd) { grid-column: 1 / -1; }
     html.gj-view-pc .contact-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
 
@@ -772,6 +788,7 @@
   html.gj-view-mobile .loc{ padding:22px 18px 20px; }
   html.gj-view-mobile .loc h3{ font-size:20px; }
   html.gj-view-mobile .loc-addr{ font-size:14.5px; min-height:0; }
+  html.gj-view-mobile .loc-sub{ margin-top:6px; font-size:12.5px; }
   html.gj-view-mobile .contact-bar{ grid-template-columns:repeat(2, minmax(0, 1fr)); }
   html.gj-view-mobile .cbox{ padding:16px 14px; }
   html.gj-view-mobile .cbox small{ font-size:10.5px; letter-spacing:.08em; }
@@ -838,6 +855,10 @@
   html.gj-view-mobile .cust-side, html.gj-view-mobile .brand-txt{ min-width:0; }
   html.gj-view-mobile .btn{ white-space:normal; text-align:center; }
   html.gj-view-mobile .pt-contact a, html.gj-view-mobile .foot-info a{ word-break:break-all; }
+
+  /* 영문 협력사 롱네임 : 2줄로 균형 유지 */
+  html[lang="en"] .partner-name--long{ font-size:clamp(18px, 1.8vw, 23px); }
+  html[lang="en"].gj-view-mobile .partner-name--long{ font-size:16px; }
 </style>
 </head>
 <body>
@@ -1141,7 +1162,7 @@
       <div>
         <span class="eyebrow">NETWORK</span>
         <h2 class="sec-title" data-ko="인프라 &amp; <span class=&quot;o&quot;>거점</span>" data-en="Infrastructure &amp; <span class=&quot;o&quot;>Network</span>">인프라 &amp; <span class="o">거점</span></h2>
-        <p class="sec-sub" data-ko="부산 본사와 김해 사업장, 두 거점으로 부산·경남·울산 전역을 대응합니다." data-en="Two bases — Busan HQ and Gimhae site — covering Busan, Gyeongnam and Ulsan.">부산 본사와 김해 사업장, 두 거점으로 부산·경남·울산 전역을 대응합니다.</p>
+        <p class="sec-sub" data-ko="부산 본사 · 김해 사업장 · 양산 사업장, 세 거점으로 부산·경남·울산 전역을 대응합니다." data-en="Three bases — Busan HQ, Gimhae site and Yangsan site — covering Busan, Gyeongnam and Ulsan.">부산 본사 · 김해 사업장 · 양산 사업장, 세 거점으로 부산·경남·울산 전역을 대응합니다.</p>
       </div>
     </div>
     <div class="net-grid">
@@ -1161,6 +1182,16 @@
         <div class="loc-maps">
           <a class="mapbtn naver" href="https://map.naver.com/p/search/%EA%B2%BD%EC%83%81%EB%82%A8%EB%8F%84%20%EA%B9%80%ED%95%B4%EC%8B%9C%20%EC%83%81%EB%8F%99%EB%A9%B4%20%EC%83%81%EB%8F%99%EB%A1%9C%20375%EB%B2%88%EA%B8%B8%2044-24" target="_blank" rel="noopener" data-ko="네이버지도" data-en="Naver Map">네이버지도</a>
           <a class="mapbtn kakao" href="https://map.kakao.com/link/search/%EA%B2%BD%EC%83%81%EB%82%A8%EB%8F%84%20%EA%B9%80%ED%95%B4%EC%8B%9C%20%EC%83%81%EB%8F%99%EB%A9%B4%20%EC%83%81%EB%8F%99%EB%A1%9C%20375%EB%B2%88%EA%B8%B8%2044-24" target="_blank" rel="noopener" data-ko="카카오맵" data-en="Kakao Map">카카오맵</a>
+        </div>
+      </div>
+      <div class="loc reveal">
+        <span class="loc-tag" data-ko="SITE · 양산 사업장" data-en="SITE · YANGSAN">SITE · 양산 사업장</span>
+        <h3 data-ko="양산 사업장 (주남동)" data-en="Yangsan Site (Junam-dong)">양산 사업장 (주남동)</h3>
+        <p class="loc-addr" data-ko="경상남도 양산시 장기터1길 5(주남동)" data-en="5, Janggi-teo 1-gil, Junam-dong, Yangsan-si, Gyeongnam">경상남도 양산시 장기터1길 5(주남동)</p>
+        <p class="loc-sub" data-ko="(주)거한환경 · (주)주원산업 (건설 폐기물)" data-en="Geohan Environment · Juwon Industry (Construction Waste)">(주)거한환경 · (주)주원산업 (건설 폐기물)</p>
+        <div class="loc-maps">
+          <a class="mapbtn naver" href="https://map.naver.com/p/search/%EA%B2%BD%EC%83%81%EB%82%A8%EB%8F%84%20%EC%96%91%EC%82%B0%EC%8B%9C%20%EC%9E%A5%EA%B8%B0%ED%84%B01%EA%B8%B8%205" target="_blank" rel="noopener" data-ko="네이버지도" data-en="Naver Map">네이버지도</a>
+          <a class="mapbtn kakao" href="https://map.kakao.com/link/search/%EA%B2%BD%EC%83%81%EB%82%A8%EB%8F%84%20%EC%96%91%EC%82%B0%EC%8B%9C%20%EC%9E%A5%EA%B8%B0%ED%84%B01%EA%B8%B8%205" target="_blank" rel="noopener" data-ko="카카오맵" data-en="Kakao Map">카카오맵</a>
         </div>
       </div>
     </div>
@@ -1221,7 +1252,7 @@
         </div>
         <div class="partner">
           <span class="partner-no">04</span>
-          <strong class="partner-name" data-ko="거한환경" data-en="Geohan Environment">거한환경</strong>
+          <strong class="partner-name partner-name--long" data-ko="(주)거한환경" data-en="Geohan Environment Co., Ltd.">(주)거한환경</strong>
           <span class="partner-badge" data-ko="공식 협력사" data-en="Official Partner">공식 협력사</span>
         </div>
       </div>
@@ -1382,6 +1413,7 @@
         <p class="foot-info">
           <b data-ko="본사" data-en="HQ">본사</b> 부산광역시 사하구 비봉로21번길 31 더블루오피스텔 512호<br>
           <b data-ko="사업장" data-en="Site">사업장</b> 경상남도 김해시 상동면 상동로 375번길 44-24<br>
+          <b data-ko="양산 사업장" data-en="Yangsan Site">양산 사업장</b> 경상남도 양산시 장기터1길 5(주남동) · <span class="foot-co" data-ko="(주)거한환경 · (주)주원산업" data-en="Geohan Environment · Juwon Industry">(주)거한환경 · (주)주원산업</span><br>
           T 055-311-1378 &nbsp;·&nbsp; F 055-311-1379 &nbsp;·&nbsp; E <a href="mailto:1000yr@naver.com">1000yr@naver.com</a><br>
           <b data-ko="문자예약" data-en="SMS Booking">문자예약</b> <a href="sms:01053703883?body=%5B%EA%B8%88%EC%98%A4%ED%99%98%EA%B2%BD%C2%B7%EC%A3%BC%EC%9B%90%EC%82%B0%EC%97%85%20%EC%A0%84%ED%99%94%EC%98%88%EC%95%BD%20%EB%AC%B8%EC%9E%90%5D%0A%EC%84%B1%ED%95%A8/%EC%97%85%EC%B2%B4%EB%AA%85%3A%20%0A%ED%86%B5%ED%99%94%20%ED%9D%AC%EB%A7%9D%20%EC%8B%9C%EA%B0%84%3A%20%0A%EB%AC%B8%EC%9D%98%20%ED%92%88%EB%AA%A9/%EB%AC%BC%EB%9F%89%3A%20%0A%EB%B0%B0%EC%B6%9C%EC%A7%80%20%EC%A3%BC%EC%86%8C%3A%20">010-5370-3883</a>
         </p>
@@ -1498,7 +1530,7 @@
         title: "(주)금오환경·(주)주원산업 회사·취급품목 안내서",
         lead: "회사 정보, 취급 품목, 처리 절차를 한 장으로 정리한 기본 안내서입니다.",
         secs: [
-          { h: "회사 개요", items: ["상호: (주)금오환경 · (주)주원산업", "업종: 폐기물 종합재활용업", "부산 본사: 부산광역시 사하구 비봉로21번길 31 더블오피스텔 512호", "김해 사업장: 경상남도 김해시 상동면 상동로 375번길 44-24", "서비스 권역: 부산 · 경남 · 울산"] },
+          { h: "회사 개요", items: ["상호: (주)금오환경 · (주)주원산업", "업종: 폐기물 종합재활용업", "부산 본사: 부산광역시 사하구 비봉로21번길 31 더블오피스텔 512호", "김해 사업장: 경상남도 김해시 상동면 상동로 375번길 44-24", "양산 사업장: 경상남도 양산시 장기터1길 5(주남동) ((주)거한환경·(주)주원산업)", "서비스 권역: 부산 · 경남 · 울산"] },
           { h: "취급 품목", items: ["정수처리오니 · 하수준설토 · 그 밖의 무기성오니 · 그 밖의 광재류", "그 밖의 분진 · 폐내화물 · 폐토사", "목록 외 폐기물도 성상에 따라 처리 가능 여부를 확인해 드립니다."] },
           { h: "처리 프로세스", items: ["01 사진/물량 접수 → 02 현장 실사·톤당 단가 확정 → 03 전용 차량 배차·수거 → 04 적법 처리·인계서 완료", "올바로(Allbaro) 등록과 인계서로 처리 전 과정을 확인할 수 있습니다."] },
           { h: "연락처", items: ["T 055-311-1378 / F 055-311-1379", "E 1000yr@naver.com", "문자예약 010-5370-3883", "1차 사진 견적: 홈페이지 상단 견적·방문 웹 메뉴"] }
@@ -1509,7 +1541,7 @@
         title: "Geumo Environment · Juwon Industry Company & Waste Stream Guide",
         lead: "A one-page reference covering our company profile, waste streams and treatment process.",
         secs: [
-          { h: "Company Overview", items: ["Name: Geumo Environment · Juwon Industry", "Business: Waste recycling business", "Busan HQ: 512, The Blue Officetel, 31 Bibong-ro 21beon-gil, Saha-gu, Busan", "Gimhae Site: 44-24, Sangdong-ro 375beon-gil, Sangdong-myeon, Gimhae-si, Gyeongnam", "Service Area: Busan · Gyeongnam · Ulsan"] },
+          { h: "Company Overview", items: ["Name: Geumo Environment · Juwon Industry", "Business: Waste recycling business", "Busan HQ: 512, The Blue Officetel, 31 Bibong-ro 21beon-gil, Saha-gu, Busan", "Gimhae Site: 44-24, Sangdong-ro 375beon-gil, Sangdong-myeon, Gimhae-si, Gyeongnam", "Yangsan Site: 5, Janggi-teo 1-gil, Junam-dong, Yangsan-si, Gyeongnam (Geohan Environment · Juwon Industry)", "Service Area: Busan · Gyeongnam · Ulsan"] },
           { h: "Waste Streams", items: ["Water treatment sludge · Dredged sewer soil · Other inorganic sludge · Other slag", "Other dust · Waste refractory · Waste soil", "We also check whether other waste can be treated based on its condition."] },
           { h: "Treatment Process", items: ["01 Photo & volume intake → 02 Site inspection & unit price → 03 Dedicated vehicle dispatch & collection → 04 Compliant treatment & handover", "Allbaro registration and handover documents keep every step verifiable."] },
           { h: "Contact", items: ["T +82-55-311-1378 / F +82-55-311-1379", "E 1000yr@naver.com", "SMS booking 010-5370-3883", "First photo quote: Quote & Visit web page in the top menu"] }
